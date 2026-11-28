@@ -33,7 +33,8 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+BOT_TOKEN = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))  # ortiqcha bo'sh joylar olib tashlanadi
+TOKEN_OK = bool(re.fullmatch(r"\d{5,}:[\w-]{30,}", BOT_TOKEN))
 ADMIN_IDS = {int(x) for x in re.findall(r"\d+", os.environ.get("ADMIN_IDS", ""))}
 PORT = int(os.environ.get("PORT", "8080"))
 DB_PATH = os.environ.get("DB_PATH", "results.db")
@@ -71,10 +72,12 @@ def check_init_data(init_data):
         return None
     data = dict(pairs)
     got = data.pop("hash", "")
-    check = "\n".join(f"{k}={data[k]}" for k in sorted(data))
     secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
-    want = hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(want, got):
+    # Telegram 8.0+ initData'da «signature» maydoni bor; ikkala variant ham tekshiriladi
+    variants = [data, {k: v for k, v in data.items() if k != "signature"}]
+    if not any(hmac.compare_digest(
+            hmac.new(secret, "\n".join(f"{k}={d[k]}" for k in sorted(d)).encode(), hashlib.sha256).hexdigest(), got)
+            for d in variants):
         return None
     try:
         if time.time() - int(data.get("auth_date", "0")) > INIT_MAX_AGE:
@@ -175,7 +178,7 @@ class Core:
     def _route(self, method):
         u = urllib.parse.urlparse(self.path)
         if u.path == "/health":
-            return self._send(200, {"ok": True})
+            return self._send(200, {"ok": True, "token_format_ok": TOKEN_OK, "admins": len(ADMIN_IDS)})
         user = self._auth()
         if not user:
             return self._send(401, {"error": "auth"})
