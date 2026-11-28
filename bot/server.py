@@ -153,48 +153,24 @@ def send_message(chat_id, text):
         return {"ok": False, "description": "network"}
 
 
-class H(BaseHTTPRequestHandler):
-    server_version = "TarixMuallim/1"
-
-    def log_message(self, fmt, *a):  # tokenni yoki initData ni logga yozmaslik
-        pass
-
-    def _send(self, code, obj):
-        b = json.dumps(obj, ensure_ascii=False).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(b)))
-        self.send_header("Access-Control-Allow-Origin", ALLOW_ORIGIN)
-        self.send_header("Vary", "Origin")
-        self.end_headers()
-        self.wfile.write(b)
-
-    def do_OPTIONS(self):
-        self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", ALLOW_ORIGIN)
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
-        self.send_header("Access-Control-Max-Age", "86400")
-        self.end_headers()
+class Core:
+    """So'rovlarni qayta ishlash mantig'i; oddiy HTTP server va WSGI (PythonAnywhere) uchun umumiy."""
 
     def _auth(self):
         a = self.headers.get("Authorization", "")
         return check_init_data(a[4:]) if a.startswith("tma ") else None
 
     def _body(self):
-        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return None
         if n > 200_000:
             return None
         try:
             return json.loads(self.rfile.read(n) or b"{}")
         except ValueError:
             return None
-
-    def do_GET(self):
-        self._route("GET")
-
-    def do_POST(self):
-        self._route("POST")
 
     def _route(self, method):
         u = urllib.parse.urlparse(self.path)
@@ -294,6 +270,81 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, {"ok": bool(r.get("ok")), "error": r.get("description")})
 
         return self._send(404, {"error": "path"})
+
+
+class H(Core, BaseHTTPRequestHandler):
+    server_version = "TarixMuallim/1"
+
+    def log_message(self, fmt, *a):  # tokenni yoki initData ni logga yozmaslik
+        pass
+
+    def _send(self, code, obj):
+        b = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(b)))
+        self.send_header("Access-Control-Allow-Origin", ALLOW_ORIGIN)
+        self.send_header("Vary", "Origin")
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        for k, v in CORS_PREFLIGHT:
+            self.send_header(k, v)
+        self.end_headers()
+
+    def do_GET(self):
+        self._route("GET")
+
+    def do_POST(self):
+        self._route("POST")
+
+
+CORS_PREFLIGHT = [
+    ("Access-Control-Allow-Origin", ALLOW_ORIGIN),
+    ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"),
+    ("Access-Control-Allow-Headers", "Authorization, Content-Type"),
+    ("Access-Control-Max-Age", "86400"),
+]
+
+
+class _WsgiReq(Core):
+    def __init__(self, environ):
+        qs = environ.get("QUERY_STRING", "")
+        self.path = environ.get("PATH_INFO", "/") + ("?" + qs if qs else "")
+        self.headers = {
+            "Authorization": environ.get("HTTP_AUTHORIZATION", ""),
+            "Content-Length": environ.get("CONTENT_LENGTH", "") or "0",
+        }
+        self.rfile = environ["wsgi.input"]
+        self.result = (500, {"error": "server"})
+
+    def _send(self, code, obj):
+        self.result = (code, obj)
+
+
+_STATUS = {200: "200 OK", 204: "204 No Content", 400: "400 Bad Request", 401: "401 Unauthorized",
+           403: "403 Forbidden", 404: "404 Not Found", 500: "500 Internal Server Error"}
+
+
+def application(environ, start_response):
+    """WSGI kirish nuqtasi (PythonAnywhere: WSGI fayliga `from server import application`)."""
+    method = environ.get("REQUEST_METHOD", "GET")
+    if method == "OPTIONS":
+        start_response(_STATUS[204], CORS_PREFLIGHT)
+        return [b""]
+    if method not in ("GET", "POST"):
+        start_response("405 Method Not Allowed", [("Access-Control-Allow-Origin", ALLOW_ORIGIN)])
+        return [b""]
+    r = _WsgiReq(environ)
+    r._route(method)
+    code, obj = r.result
+    b = json.dumps(obj, ensure_ascii=False).encode()
+    start_response(_STATUS.get(code, str(code)), [
+        ("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(b))),
+        ("Access-Control-Allow-Origin", ALLOW_ORIGIN), ("Vary", "Origin")])
+    return [b]
 
 
 def main():

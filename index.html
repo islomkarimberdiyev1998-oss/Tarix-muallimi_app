@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://t.me https://*.t.me https://*.telegram.org; connect-src 'self'; font-src 'self' data:; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://t.me https://*.t.me https://*.telegram.org; connect-src 'self' https://islomkarimberdiyev.pythonanywhere.com; font-src 'self' data:; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tarix muallim</title>
@@ -289,7 +289,7 @@ const BOT_LINK='https://t.me/Tarixustoz_bot';
 // Natijalar serveri (bot/server.py) manzili, masalan 'https://api.sizning-domen.uz'.
 // DIQQAT: shu manzilni yuqoridagi Content-Security-Policy dagi connect-src ga ham qo'shing.
 // Bo'sh qoldirilsa natijalar faqat telefonda saqlanadi, umumiy reyting ko'rinmaydi.
-const API_URL='';
+const API_URL='https://islomkarimberdiyev.pythonanywhere.com';
 const app=document.getElementById('app'),tabbar=document.getElementById('tabbar');
 let DATA=null,S={},timer=null,backFn=null;
 const L=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
