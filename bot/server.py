@@ -33,7 +33,22 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+_RAW_TOKEN = os.environ.get("BOT_TOKEN", "")
+# Telefonda nusxalashda paydo bo'ladigan belgilarni tozalash: bo'sh joy, ko'rinmas belgilar, uzun chiziqlar
+_norm = re.sub(r"[\s\u200b-\u200f\u2060\ufeff]+", "", _RAW_TOKEN)
+_norm = re.sub("[\u2010-\u2015\u2212]", "-", _norm)
+_m = re.search(r"\d{5,}:[A-Za-z0-9_-]{30,}", _norm)
+BOT_TOKEN = _m.group(0) if _m else _norm
+TOKEN_OK = bool(_m)
+
+
+def token_hint():
+    """Tokenning faqat shaklini qaytaradi (tokenning o'zini emas)."""
+    r = _RAW_TOKEN
+    left, _, right = r.strip().partition(":")
+    odd = sorted({f"U+{ord(c):04X}" for c in r if not (c.isascii() and (c.isalnum() or c in "_-:"))})
+    return {"length": len(r), "colons": r.count(":"), "digits_before_colon": sum(c.isdigit() for c in left),
+            "chars_after_colon": len(right), "odd_chars": odd[:8], "is_placeholder": r.strip() == "TOKEN"}
 ADMIN_IDS = {int(x) for x in re.findall(r"\d+", os.environ.get("ADMIN_IDS", ""))}
 PORT = int(os.environ.get("PORT", "8080"))
 DB_PATH = os.environ.get("DB_PATH", "results.db")
@@ -71,10 +86,12 @@ def check_init_data(init_data):
         return None
     data = dict(pairs)
     got = data.pop("hash", "")
-    check = "\n".join(f"{k}={data[k]}" for k in sorted(data))
     secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
-    want = hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(want, got):
+    # Telegram 8.0+ initData'da «signature» maydoni bor; ikkala variant ham tekshiriladi
+    variants = [data, {k: v for k, v in data.items() if k != "signature"}]
+    if not any(hmac.compare_digest(
+            hmac.new(secret, "\n".join(f"{k}={d[k]}" for k in sorted(d)).encode(), hashlib.sha256).hexdigest(), got)
+            for d in variants):
         return None
     try:
         if time.time() - int(data.get("auth_date", "0")) > INIT_MAX_AGE:
@@ -175,7 +192,10 @@ class Core:
     def _route(self, method):
         u = urllib.parse.urlparse(self.path)
         if u.path == "/health":
-            return self._send(200, {"ok": True})
+            out = {"ok": True, "token_format_ok": TOKEN_OK, "admins": len(ADMIN_IDS)}
+            if not TOKEN_OK:
+                out["token_hint"] = token_hint()
+            return self._send(200, out)
         user = self._auth()
         if not user:
             return self._send(401, {"error": "auth"})
