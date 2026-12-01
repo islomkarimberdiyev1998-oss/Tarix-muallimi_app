@@ -285,13 +285,8 @@ textarea.fld{min-height:110px;resize:vertical}
 .rfp{display:grid;gap:6px;margin:6px 0;text-align:left}
 .list .item.lock{opacity:.5}
 /* shaxsiy kabinet */
-.cabw{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,0);transition:background .25s}
-.cabw.on{background:rgba(0,0,0,.55)}
-.cab{position:absolute;left:0;top:0;bottom:0;width:min(88vw,400px);overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-102%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
-.cabw.on .cab{transform:none}
 .cabk{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
 .cabh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.cabh .inf{flex:1;min-width:0}
-.cabx{flex:none;width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:15px}
 .cabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .cst{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;display:grid;gap:2px}
 .cst b{font-size:17px;color:var(--gold)}.cst small{font-size:10.5px;color:var(--mute);line-height:1.2}
@@ -306,8 +301,6 @@ textarea.fld{min-height:110px;resize:vertical}
 .cl{display:grid;justify-items:center;gap:2px;opacity:.4;filter:grayscale(1)}.cl.on{opacity:1;filter:none}
 .cl .em{width:40px;height:40px}.cl small{font-size:9.5px;color:var(--mute);text-align:center;line-height:1.1;word-break:break-word}
 .cl.on small{color:var(--ink)}
-.cab .card{margin-bottom:10px}
-.cabhint{text-align:center;margin-top:8px}
 /* salyut va sharlar */
 .cele{position:fixed;inset:0;z-index:400;background:radial-gradient(circle at 50% 45%,rgba(30,20,70,.82),rgba(5,8,20,.94));display:grid;place-items:center;overflow:hidden;animation:celin .35s ease}
 .cele.out{opacity:0;transition:opacity .3s}
@@ -330,6 +323,14 @@ textarea.fld{min-height:110px;resize:vertical}
 .subc{width:min(100%,380px);text-align:center;display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 18px}
 .subl svg{width:64px;height:64px;margin:0 auto}.subc>b{font:700 24px Georgia,serif;color:var(--gold)}
 .subn{font-weight:700;color:var(--tq);font-size:18px}.subc .btn{margin:0}
+.bdg{position:relative;display:inline-grid;place-items:center;width:52px;height:62px;flex:none}
+.bdg svg{position:absolute;inset:0;width:100%;height:100%}
+.bdg i{position:relative;font-style:normal;font-size:22px;line-height:1;margin-top:-10px}
+.bdg.on svg{filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--gold) 55%,transparent))}
+.bdg.sm{width:34px;height:41px}.bdg.sm i{font-size:14px;margin-top:-7px}
+.bstrip{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+.prof{text-align:center}.prof .plg{gap:8px;background:none;padding:0;margin:6px auto 8px;justify-content:center;display:flex;align-items:center}
+.ach .aci{display:none}
 </style>
 </head>
 <body>
@@ -952,26 +953,6 @@ function ratingScreen(){
   if(AMI)app.append(h('button','btn','👥 Ishtirokchilar natijalari (admin)',adminScreen));
   app.append(topCard(),st,leagueList(),h('div','mute sm','Milliy sertifikat va attestatsiya natijalari ligalarga qo‘shilmaydi.'));
 }
-function profileScreen(){
-  screen(null,'profile');
-  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
-  const name=u?[u.first_name,u.last_name].filter(Boolean).join(' ')||'Mehmon':'Mehmon';
-  const c=h('div','card');c.style.textAlign='center';
-  const av=h('div','avatar');av.style.cssText='width:84px;height:84px;font-size:34px;margin:0 auto 10px';
-  const ini=()=>{av.textContent=Array.from(name)[0].toUpperCase()};
-  if(u&&safeUrl(u.photo_url)){const im=document.createElement('img');im.alt='';im.src=safeUrl(u.photo_url);im.onerror=()=>{im.remove();ini()};av.append(im)}else ini();
-  const nm=h('div','name');nm.style.justifyContent='center';nm.append(name);
-  if(u&&u.is_premium)nm.append(h('span','badge','★ Premium'));
-  c.append(av,nm);
-  if(u&&u.username)c.append(h('div','mute','@'+u.username));
-  {const p=myPoints(),i=lgIdx(p);c.append(h('div','mute sm',`Reyting: ${String(p).replace('.',',')} ball · ${i<0?'liga yo‘q':lgName(i)}`))}
-  app.append(h('h2',null,'Profil'),c);
-  const light=document.documentElement.dataset.theme==='light';
-  const l=h('div','list'),th=h('button','item',null,()=>{applyTheme(light?'dark':'light',true);profileScreen()});
-  th.append(h('span',null,'Ko‘rinish'),h('span','gold',light?'🌙 Tungi rejim':'☀️ Kunduzgi rejim'));
-  l.append(th);app.append(l);
-  const sp=h('div');sp.style.height='14px';app.append(sp,refCard());
-}
 // ===== Referal ball: Milliy sertifikat uchun 10 ball kerak (1 taklif = 5 ball) =====
 const REF_PT=5,REF_NEED=10;
 const refN=()=>Math.max(0,+L('refs_n')||0);
@@ -1036,7 +1017,7 @@ function dxCard(){
   const rt=h('div','dxr');rt.append(h('span','dxi',v==null?'🎯':'✅'),h('span','dxs',st?`🔥 ${st} kun`:'Boshlash'));
   c.append(tx,rt);return c;
 }
-// ===== Shaxsiy kabinet (yonga surilganda chiqadi) =====
+// ===== Shaxsiy kabinet (Profil bo'limi) =====
 function achList(){
   let done=0,full=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v!=null){done++;if(v>=PT_MAX)full++}});
   const lg=lgIdx(myPoints()),dxn=dxDays().length,[,best]=dxStreak(),rf=refN();
@@ -1059,31 +1040,48 @@ function achList(){
     ['🏅','Sertifikat','Milliy sertifikatda C va yuqori',ms>=28],
     ['👑','A+ daraja','Milliy sertifikatda A+',ms>=48]];
 }
-function cabClose(){const w=document.querySelector('.cabw');if(!w)return;w.classList.remove('on');setTimeout(()=>w.remove(),260)}
-function openCab(){
-  if(!DATA||document.querySelector('.cabw'))return;
-  const w=h('div','cabw'),c=h('div','cab');w.onclick=e=>{if(e.target===w)cabClose()};
+const ACH_C=['#e6b445','#34b8a6','#6aa7ff','#a78bfa','#ff8f6b','#f472b6','#7bd389','#ffd166'];
+function achBadge(ic,ok,k,cls){ // yutuq belgisi: lentali medal
+  const c=ok?ACH_C[k%ACH_C.length]:'#5b6985',rim=ok?'#e6b445':'#3b4a68',r1=ok?'#c2349b':'#46546f',r2=ok?'#7b2ff7':'#3b4863';
+  const b=h('span',cls||'bdg'+(ok?' on':''));
+  b.innerHTML=`<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M21 44 13 74l11-7 8 9 5-30z" fill="${r1}"/><path d="M43 44l8 30-11-7-8 9-5-30z" fill="${r2}"/>`+
+    `<circle cx="32" cy="30" r="27" fill="${rim}"/><circle cx="32" cy="30" r="23" fill="${c}"/><circle cx="32" cy="30" r="23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`;
+  b.append(h('i',null,ok?ic:'🔒'));return b;
+}
+function profileScreen(){
+  screen(null,'profile');
   const u=meUser(),name=u?[u.first_name,u.last_name].filter(Boolean).join(' ')||'Mehmon':'Mehmon';
-  const p=myPoints(),li=lgIdx(p);
-  // sarlavha
-  const hd=h('div','cabh'),av=h('div','avatar');
-  if(u&&safeUrl(u.photo_url)){const im=document.createElement('img');im.alt='';im.src=safeUrl(u.photo_url);im.onerror=()=>{im.remove();av.textContent=Array.from(name)[0].toUpperCase()};av.append(im)}else av.textContent=Array.from(name)[0].toUpperCase();
-  const nx=h('div','inf');nx.append(h('div','name',name),h('div','mute sm',`${li<0?'Liga yo‘q':lgName(li)} · ${String(p).replace('.',',')} ball`));
-  hd.append(av,nx,h('button','cabx','✕',cabClose));
-  c.append(h('div','cabk','SHAXSIY KABINET'),hd);
+  const p=myPoints(),li=lgIdx(p),A=achList(),got=A.filter(a=>a[3]).length;
+  // sarlavha kartasi
+  const c=h('div','card prof');
+  const av=h('div','avatar');av.style.cssText='width:84px;height:84px;font-size:34px;margin:0 auto 10px';
+  const ini=()=>{av.textContent=Array.from(name)[0].toUpperCase()};
+  if(u&&safeUrl(u.photo_url)){const im=document.createElement('img');im.alt='';im.src=safeUrl(u.photo_url);im.onerror=()=>{im.remove();ini()};av.append(im)}else ini();
+  const nm=h('div','name');nm.style.justifyContent='center';nm.append(name);
+  if(u&&u.is_premium)nm.append(h('span','badge','★ Premium'));
+  c.append(av,nm);
+  if(u&&u.username)c.append(h('div','mute','@'+u.username));
+  const lr=h('button','lg plg',null,ratingScreen);const e0=em(li);e0.style.cssText='width:26px;height:26px;flex:none';
+  lr.append(e0,h('span','mute',`${li<0?'Liga yo‘q':lgName(li)} · ${String(p).replace('.',',')} ball`));c.append(lr);
+  const strip=h('div','bstrip');
+  A.forEach((a,k)=>{if(a[3])strip.append(achBadge(a[0],true,k,'bdg sm on'))});
+  if(!got)strip.append(h('span','mute sm','Hali yutuq belgisi yo‘q – birinchi testni yeching!'));
+  c.append(h('div','mute sm',`🏅 Yutuq belgilari: ${got} / ${A.length}`),strip);
+  app.append(h('h2',null,'Shaxsiy kabinet'),c);
   // ko'rsatkichlar
   let done=0;eachLeagueTopic(t=>{if(getPts(t.id)!=null)done++});
   const [st]=dxStreak(),tl=h('div','cabs');
   [[String(p).replace('.',','),'ball'],[done,'mavzu'],[refPts(),'referal ball'],[st,'kunlik seriya']].forEach(([n,l])=>{const x=h('div','cst');x.append(h('b',null,String(n)),h('small',null,l));tl.append(x)});
-  c.append(tl);
+  app.append(tl);
   // yutuqlar
-  const A=achList(),got=A.filter(a=>a[3]).length,ag=h('div','achs');
-  A.forEach(([ic,t,d,ok])=>{const x=h('div','ach'+(ok?' on':''));x.title=d;x.append(h('div','aci',ic),h('b',null,t),h('small',null,ok?'Erishildi ✓':d));ag.append(x)});
-  const ah=h('div','cabt');ah.append(h('span',null,'🏆 Yutuqlar'),h('span','gold',`${got} / ${A.length}`));c.append(ah,ag);
+  const ah=h('div','cabt');ah.append(h('span',null,'🏆 Yutuqlar'),h('span','gold',`${got} / ${A.length}`));
+  const ag=h('div','achs');
+  A.forEach(([ic,t,d,ok],k)=>{const x=h('div','ach'+(ok?' on':''));x.title=d;x.append(achBadge(ic,ok,k),h('b',null,t),h('small',null,ok?'Erishildi ✓':d));ag.append(x)});
+  app.append(ah,ag);
   // ligalar
   const lh=h('div','cabt');lh.append(h('span',null,'🛡️ Ligalar'),h('span','gold',`${li+1} / ${LG.length}`));
   const lgw=h('div','cablg');LG.forEach((l,i)=>{const x=h('div','cl'+(i<=li?' on':''));x.append(em(i,i>li),h('small',null,l[1]));lgw.append(x)});
-  c.append(lh,lgw);
+  app.append(lh,lgw);
   // attestatsiya
   const at=(sd('attestatsiya').topics||[]).map(t=>[t.title,+L('tm_'+t.id)||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   const ac=h('div','card');ac.append(h('b',null,'🎓 Attestatsiya — eng yuqori natijalar'));
@@ -1094,31 +1092,19 @@ function openCab(){
   const mc=h('div','card');mc.append(h('b',null,'🏅 Milliy sertifikat natijalari'));
   if(!msOpen())mc.append(h('div','mute sm',`🔒 Ochish uchun ${REF_NEED} referal ball kerak (sizda ${refPts()}).`));
   else if(!ms.length)mc.append(h('div','mute sm','Hali milliy sertifikat testi ishlanmagan.'));
-  ms.forEach(([t,s])=>{const lv=msLevel(s),r=h('div','row2');r.append(h('span',null,t),h('span','gold',`${s}/${MS_N} · ${msPct(s)}% · ${lv?lv[1]:'darajasiz'}`));mc.append(r)});
-  const rc=h('div','card');rc.append(h('b',null,'👥 Referal'),refBar());
+  ms.forEach(([t,s2])=>{const lv=msLevel(s2),r=h('div','row2');r.append(h('span',null,t),h('span','gold',`${s2}/${MS_N} · ${msPct(s2)}% · ${lv?lv[1]:'darajasiz'}`));mc.append(r)});
+  app.append(ac,mc);
+  // ko'rinish
+  const light=document.documentElement.dataset.theme==='light';
+  const l=h('div','list'),th=h('button','item',null,()=>{applyTheme(light?'dark':'light',true);profileScreen()});
+  th.append(h('span',null,'Ko‘rinish'),h('span','gold',light?'🌙 Tungi rejim':'☀️ Kunduzgi rejim'));
+  l.append(th);app.append(l);
+  // referal
+  const rc=h('div','card');rc.append(h('b',null,'👥 Do‘stlarni taklif qiling'),refBar());
   const rb=h('div','rrow');rb.append(h('button','btn','Ulashish',shareRef),h('button','btn alt','Nusxalash',copyRef));rc.append(rb);
-  c.append(ac,mc,rc,h('div','mute sm cabhint','‹ Yopish uchun chapga suring'));
-  w.append(c);document.body.append(w);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));
-  if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');
+  const sp=h('div');sp.style.height='6px';app.append(sp,rc);
   refreshRefs();
 }
-(function(){ // gorizontal surish: o'ngga – kabinet ochiladi, chapga – yopiladi
-  let s=null;
-  document.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1){s=null;return}
-    const t=e.touches[0],tg2=e.target;
-    if(tg2.closest&&tg2.closest('input,textarea,select,.ex-fs,.sheet,.cele'))return s=null;
-    s={x:t.clientX,y:t.clientY,at:Date.now()};
-  },{passive:true});
-  document.addEventListener('touchend',e=>{
-    if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y,dt=Date.now()-s.at;s=null;
-    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||dt>900)return;
-    const open=document.querySelector('.cabw');
-    if(dx<0&&open)cabClose();
-    else if(dx>0&&!open&&!tabbar.hidden&&!document.body.classList.contains('exam'))openCab();
-  },{passive:true});
-})();
 // ===== Yangi ligaga ko'tarilganda: salyut va sharlar =====
 function celebrate(i){
   document.querySelectorAll('.cele').forEach(e=>e.remove());
@@ -1194,7 +1180,7 @@ function home(){
   const e0=em(li0);e0.style.cssText='width:26px;height:26px;flex:none';
   lr.append(e0,h('span','mute',`${li0<0?'Liga yo‘q':lgName(li0)} · ${String(pts).replace('.',',')} ball`));
   info2.append(nm,lr,lv);
-  me.append(av,info2,h('span','chev','›'));me.onclick=openCab;lr.onclick=e=>{e.stopPropagation();ratingScreen()};
+  me.append(av,info2,h('span','chev','›'));me.onclick=profileScreen;lr.onclick=e=>{e.stopPropagation();ratingScreen()};
   const fab=h('button','fab',null,openRef);fab.innerHTML=ICO.ref;fab.setAttribute('aria-label','Do‘stlarni taklif qilish');
   const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
   const q=h('div','quote'),qb=h('div','qb'),qi=document.createElement('img');
