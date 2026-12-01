@@ -213,6 +213,24 @@ def is_member(uid):
     return False
 
 
+def channel_diag():
+    """/health uchun: qaysi bot ishlayapti va u kanalda adminmi."""
+    me = tg_call("getMe", {})
+    if not me.get("ok"):
+        return {"bot": None, "bot_error": me.get("description")}
+    bot = me["result"]
+    out = {"bot": "@" + str(bot.get("username")), "channel": CHANNEL}
+    if CHANNEL:
+        r = tg_call("getChatMember", {"chat_id": CHANNEL, "user_id": bot["id"]})
+        if r.get("ok"):
+            st = (r.get("result") or {}).get("status")
+            out["bot_in_channel"] = st
+            out["channel_check"] = "ishlaydi" if st in ("administrator", "creator") else "bot kanalda admin emas"
+        else:
+            out["channel_check"] = "xato: " + str(r.get("description"))
+    return out
+
+
 def send_message(chat_id, text):
     body = json.dumps({"chat_id": chat_id, "text": text}).encode()
     req = urllib.request.Request(
@@ -257,6 +275,8 @@ class Core:
             out = {"ok": True, "token_format_ok": TOKEN_OK, "admins": len(ADMIN_IDS)}
             if not TOKEN_OK:
                 out["token_hint"] = token_hint()
+            else:
+                out.update(channel_diag())
             return self._send(200, out)
         user = self._auth()
         if not user:

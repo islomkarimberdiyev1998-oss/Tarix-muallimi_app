@@ -1137,29 +1137,37 @@ function celebrate(i){
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))requestAnimationFrame(loop);
 }
 // ===== Kanalga a'zolik: ilovadan foydalanish uchun kanalga obuna bo'lish shart =====
-const CHANNEL='tarix_muallimi',SUB_TTL=12*36e5;
+const CHANNEL='tarix_muallimi',SUB_TTL=6*36e5;
 function subOk(){const t=+L('sub_ok')||0;return t&&Date.now()-t<SUB_TTL}
-function subCheck(){
-  if(!apiOn()||subOk())return Promise.resolve(true);
-  return api('/api/sub').then(d=>{
-    if(d&&d.member===false)return false;
-    if(d&&d.member===true)L('sub_ok',String(Date.now()));
-    return true; // aniqlab bo'lmasa (server eski, bot admin emas) – to'smaymiz
-  }).catch(()=>true);
+function subCheck(){ // true – a'zo; false – a'zo emas; null – tekshirib bo'lmadi (3 urinishdan keyin)
+  if(!apiOn())return Promise.resolve(null);
+  const once=()=>api('/api/sub').then(d=>d&&d.member===true?true:(d&&d.member===false?false:null)).catch(()=>null);
+  return once().then(r=>r===null?once():r).then(r=>r===null?once():r).then(r=>{
+    if(r===true)L('sub_ok',String(Date.now()));else if(r===false)L('sub_ok','');return r});
 }
-function subGate(){
+function subInit(){ // a'zolik tasdiqlanmaguncha ilova yopiq
+  const cached=subOk();
+  if(!cached)subGate(true);
+  subCheck().then(r=>{
+    if(r===true)document.querySelectorAll('.subg').forEach(e=>e.remove());
+    else if(r===false||!cached)subGate(false,r);
+  });
+}
+function subGate(checking,res){
   document.querySelectorAll('.subg').forEach(e=>e.remove());
   const w=h('div','subg'),c=h('div','subc');
   const lg=h('div','subl');lg.innerHTML=LOGO;
-  const st=h('div','mute sm','');
+  const st=h('div','mute sm',checking?'A’zolik tekshirilmoqda…':'');
+  if(!checking&&res===null)st.textContent=apiOn()?'A’zolikni tekshirib bo‘lmadi. «Tasdiqlash»ni qayta bosing.':'Ilovani Telegram’dagi bot orqali oching.';
   const hp=t=>{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(t)};
   const openCh=()=>{const l='https://t.me/'+CHANNEL;if(tg&&tg.openTelegramLink)tg.openTelegramLink(l);else window.open(l,'_blank')};
   const ch=h('button','subn','📢 @'+CHANNEL,openCh);
   const ok=h('button','btn sy','✅ Tasdiqlash',()=>{
-    ok.disabled=true;st.textContent='Tekshirilmoqda…';L('sub_ok','');
+    ok.disabled=true;st.textContent='Tekshirilmoqda…';
     subCheck().then(r=>{ok.disabled=false;
-      if(r){w.remove();toast('Xush kelibsiz!');hp('success')}
-      else{st.textContent='Siz hali kanalga a’zo emassiz. Kanalga qo‘shiling, so‘ng «Tasdiqlash»ni bosing.';hp('error');openCh()}})});
+      if(r===true){w.remove();toast('Xush kelibsiz!');hp('success')}
+      else if(r===false){st.textContent='Siz hali kanalga a’zo emassiz. Kanalga qo‘shiling, so‘ng «Tasdiqlash»ni bosing.';hp('error');openCh()}
+      else{st.textContent=apiOn()?'Tekshirib bo‘lmadi (aloqa xatosi). Birozdan so‘ng qayta bosing.':'Ilovani Telegram’dagi bot orqali oching.';hp('error')}})});
   const no=h('button','btn sn','✖ Rad etish',()=>{
     hp('warning');
     if(tg&&tg.close){try{tg.close();return}catch(e){}}
@@ -1388,7 +1396,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 const mg=(a,b)=>{for(const k in b){if(k==='__proto__'||k==='constructor'||k==='prototype'||!Object.prototype.hasOwnProperty.call(b,k))continue;a[k]=(a[k]&&b[k]&&typeof a[k]=='object'&&typeof b[k]=='object'&&!Array.isArray(b[k]))?mg(a[k],b[k]):b[k]}return a};
 const ld=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
 const ldMsg=h('div','loadmsg');ldMsg.append(h('div','spin'),h('p','mute',"Savollar yuklanmoqda…"));app.append(ldMsg);
-ld('questions.json').then(a=>{if(!a)throw 0;DATA=norm(a);home();subCheck().then(ok=>{if(!ok)subGate()});loadMsgs();setInterval(loadMsgs,60000);const s=SCRN;
+ld('questions.json').then(a=>{if(!a)throw 0;DATA=norm(a);home();subInit();loadMsgs();setInterval(loadMsgs,60000);const s=SCRN;
   ld('questions2.json').then(b=>{if(!b)return;mg(DATA,norm(b));migratePts();if(SCRN===s)home();sendRef().then(syncPts)})})
   .catch(()=>{ldMsg.remove();app.append(h('p',null,"Savollarni yuklab bo'lmadi. Internet aloqasini tekshirib, ilovani qayta oching."))});
 </script>
