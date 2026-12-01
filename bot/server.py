@@ -71,6 +71,9 @@ CREATE TABLE IF NOT EXISTS attempts(
   id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, topic TEXT, title TEXT,
   ok INTEGER, n INTEGER, pts REAL, first INTEGER, at INTEGER);
 CREATE INDEX IF NOT EXISTS att_user ON attempts(user_id, at);
+CREATE TABLE IF NOT EXISTS refs(
+  user_id INTEGER PRIMARY KEY, ref_by INTEGER, at INTEGER);
+CREATE INDEX IF NOT EXISTS refs_by ON refs(ref_by);
 """
 )
 _db.commit()
@@ -134,6 +137,29 @@ def save_points(uid, topic, title, pts):
            pts=MAX(points.pts,excluded.pts),updated=excluded.updated""",
         (uid, topic, _s(title, 200), round(float(pts), 1), int(time.time())),
     )
+
+
+REF_NEW_SEC = 3 * 24 * 3600  # taklif faqat yangi foydalanuvchi uchun (3 kun ichida) hisoblanadi
+
+
+def ref_count(uid):
+    return _db.execute("SELECT COUNT(*) FROM refs WHERE ref_by=?", (uid,)).fetchone()[0]
+
+
+def add_ref(uid, ref_by):
+    """uid foydalanuvchini ref_by taklif qilgan deb yozadi. Natija: (ok, sabab)."""
+    if not isinstance(ref_by, int) or ref_by <= 0 or ref_by == uid:
+        return False, "self"
+    if _db.execute("SELECT 1 FROM refs WHERE user_id=?", (uid,)).fetchone():
+        return False, "done"
+    if not _db.execute("SELECT 1 FROM users WHERE id=?", (ref_by,)).fetchone():
+        return False, "noref"
+    row = _db.execute("SELECT first_seen FROM users WHERE id=?", (uid,)).fetchone()
+    now = int(time.time())
+    if row and row[0] and now - row[0] > REF_NEW_SEC:
+        return False, "old"
+    _db.execute("INSERT INTO refs(user_id,ref_by,at) VALUES(?,?,?)", (uid, ref_by, now))
+    return True, "ok"
 
 
 def name_of(r):
@@ -218,7 +244,20 @@ class Core:
                 if (isinstance(it, list) and len(it) == 3 and isinstance(it[0], str)
                         and TOPIC_RE.match(it[0]) and valid_pts(it[2])):
                     save_points(uid, it[0], it[1], it[2])
-            return self._send(200, {"ok": True, "admin": admin})
+            return self._send(200, {"ok": True, "admin": admin, "refs": ref_count(uid)})
+
+        if method == "POST" and path == "/api/ref":
+            try:
+                rb = int(str(body.get("ref", ""))[:20])
+            except ValueError:
+                return self._send(400, {"error": "ref"})
+            ok, why = add_ref(uid, rb)
+            touch_user(user)
+            return self._send(200, {"ok": ok, "reason": why, "refs": ref_count(uid)})
+
+        if method == "GET" and path == "/api/me":
+            touch_user(user)
+            return self._send(200, {"admin": admin, "refs": ref_count(uid)})
 
         if method == "POST" and path == "/api/result":
             touch_user(user)
