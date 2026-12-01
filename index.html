@@ -331,6 +331,10 @@ textarea.fld{min-height:110px;resize:vertical}
 .bstrip{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
 .prof{text-align:center}.prof .plg{gap:8px;background:none;padding:0;margin:6px auto 8px;justify-content:center;display:flex;align-items:center}
 .ach .aci{display:none}
+.subt{font:700 22px Georgia,serif;color:var(--gold)}
+.subc button.subn{background:none;border:1.5px dashed var(--tq);border-radius:12px;padding:10px;color:var(--tq);font-weight:700;font-size:17px}
+.subr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subr .btn.sy{background:var(--tq);color:var(--onacc)}.subr .btn.sn{background:var(--bad);color:#fff}
 </style>
 </head>
 <body>
@@ -1148,13 +1152,22 @@ function subGate(){
   const w=h('div','subg'),c=h('div','subc');
   const lg=h('div','subl');lg.innerHTML=LOGO;
   const st=h('div','mute sm','');
-  const go=h('button','btn','📢 Kanalga a’zo bo‘lish',()=>{const l='https://t.me/'+CHANNEL;if(tg&&tg.openTelegramLink)tg.openTelegramLink(l);else window.open(l,'_blank')});
-  const ck=h('button','btn alt','✅ A’zo bo‘ldim – tekshirish',()=>{
-    ck.disabled=true;st.textContent='Tekshirilmoqda…';L('sub_ok','');
-    subCheck().then(ok=>{ck.disabled=false;if(ok){w.remove();toast('Xush kelibsiz!');if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success')}
-      else{st.textContent='Hali a’zo bo‘lmagansiz. Kanalga qo‘shiling va qayta tekshiring.';if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('error')}})});
-  c.append(lg,h('b',null,'Tarix muallim'),h('div',null,'Ilovadan foydalanish uchun avval rasmiy kanalimizga a’zo bo‘ling.'),
-    h('div','subn','@'+CHANNEL),go,ck,st);
+  const hp=t=>{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(t)};
+  const openCh=()=>{const l='https://t.me/'+CHANNEL;if(tg&&tg.openTelegramLink)tg.openTelegramLink(l);else window.open(l,'_blank')};
+  const ch=h('button','subn','📢 @'+CHANNEL,openCh);
+  const ok=h('button','btn sy','✅ Tasdiqlash',()=>{
+    ok.disabled=true;st.textContent='Tekshirilmoqda…';L('sub_ok','');
+    subCheck().then(r=>{ok.disabled=false;
+      if(r){w.remove();toast('Xush kelibsiz!');hp('success')}
+      else{st.textContent='Siz hali kanalga a’zo emassiz. Kanalga qo‘shiling, so‘ng «Tasdiqlash»ni bosing.';hp('error');openCh()}})});
+  const no=h('button','btn sn','✖ Rad etish',()=>{
+    hp('warning');
+    if(tg&&tg.close){try{tg.close();return}catch(e){}}
+    st.textContent='Kanalga a’zo bo‘lmasdan ilovadan foydalanib bo‘lmaydi.';
+  });
+  const row=h('div','subr');row.append(ok,no);
+  c.append(lg,h('div','subt','Oldin kanalga a’zo bo‘ling'),
+    h('div','mute','«Tarix muallim» ilovasidan foydalanish uchun rasmiy kanalimizga a’zo bo‘ling va a’zolikni tasdiqlang.'),ch,row,st);
   w.append(c);document.body.append(w);
 }
 function home(){
