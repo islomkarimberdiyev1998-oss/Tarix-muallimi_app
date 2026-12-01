@@ -53,6 +53,7 @@ ADMIN_IDS = {int(x) for x in re.findall(r"\d+", os.environ.get("ADMIN_IDS", ""))
 PORT = int(os.environ.get("PORT", "8080"))
 DB_PATH = os.environ.get("DB_PATH", "results.db")
 ALLOW_ORIGIN = os.environ.get("ALLOW_ORIGIN", "*")
+CHANNEL = os.environ.get("CHANNEL", "@tarix_muallimi")  # ilovadan foydalanish uchun a'zo bo'linadigan kanal
 INIT_MAX_AGE = 30 * 24 * 3600  # initData 30 kungacha amal qiladi
 PT_MAX = 50
 TOPIC_RE = re.compile(r"^[\w\-]{1,60}$")
@@ -177,6 +178,41 @@ def leaderboard(limit=None):
     return rows[:limit] if limit else rows
 
 
+def tg_call(method, params):
+    body = json.dumps(params).encode()
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/{method}",
+        data=body,
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            return json.load(e)
+        except ValueError:
+            return {"ok": False, "description": f"HTTP {e.code}"}
+    except OSError:
+        return {"ok": False, "description": "network"}
+
+
+def is_member(uid):
+    """Kanalga a'zomi: True/False; aniqlab bo'lmasa (bot kanal admini emas va h.k.) None."""
+    if not CHANNEL:
+        return True
+    r = tg_call("getChatMember", {"chat_id": CHANNEL, "user_id": uid})
+    if not r.get("ok"):
+        return None
+    m = r.get("result") or {}
+    st = m.get("status")
+    if st in ("creator", "administrator", "member"):
+        return True
+    if st == "restricted":
+        return bool(m.get("is_member"))
+    return False
+
+
 def send_message(chat_id, text):
     body = json.dumps({"chat_id": chat_id, "text": text}).encode()
     req = urllib.request.Request(
@@ -231,6 +267,9 @@ class Core:
         if body is None or not isinstance(body, dict):
             return self._send(400, {"error": "body"})
         q = urllib.parse.parse_qs(u.query)
+        if method == "GET" and u.path == "/api/sub":  # tarmoq so'rovi – qulfdan tashqarida
+            m = True if admin else is_member(uid)
+            return self._send(200, {"member": m, "channel": CHANNEL})
         with _lock:
             try:
                 return self._handle(method, u.path, uid, user, admin, body, q)
