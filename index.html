@@ -961,7 +961,7 @@ function ratingScreen(){
 const REF_PT=5,REF_NEED=10;
 const refN=()=>Math.max(0,+L('refs_n')||0);
 const refPts=()=>refN()*REF_PT;
-function msOpen(){if(L('ms_open')==='1'||AMI)return true;if(refPts()>=REF_NEED){L('ms_open','1');return true}return false}
+function msOpen(){return true} // milliy sertifikat hamma uchun ochiq
 function setRefs(d){if(d&&typeof d.refs==='number'&&d.refs>=0)L('refs_n',String(d.refs|0))}
 function sendRef(){
   const r=L('ref_tm');if(!r||L('ref_sent')||!apiOn())return Promise.resolve();
