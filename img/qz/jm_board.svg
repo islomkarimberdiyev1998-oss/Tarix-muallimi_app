@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset="1" stop-color="#f6cf86"/></linearGradient>
+<linearGradient id="py" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2a64a"/><stop offset=".5" stop-color="#f2a64a"/><stop offset=".5" stop-color="#d9822b"/><stop offset="1" stop-color="#d9822b"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d690"/><stop offset="1" stop-color="#efc172"/></linearGradient>
+</defs>
+<rect width="460" height="360" fill="url(#sky)"/>
+<circle cx="425" cy="28" r="20" fill="#fff6d6"/><circle cx="425" cy="28" r="30" fill="#fff6d6" opacity=".35"/>
+<!-- uzoqdagi tepaliklar -->
+<path d="M0 95 Q60 70 120 92 T240 88 T360 96 T460 86 V140 H0Z" fill="#f4c57d"/>
+<!-- piramidalar -->
+<path d="M330 128 L385 40 L440 128Z" fill="url(#py)"/>
+<path d="M395 128 L428 76 L460 128Z" fill="url(#py)" opacity=".9"/>
+<path d="M300 128 L330 85 L360 128Z" fill="url(#py)" opacity=".85"/>
+<path d="M150 112 L178 70 L206 112Z" fill="url(#py)" opacity=".55"/>
+<!-- qum qatlamlari -->
+<path d="M0 120 Q80 100 170 118 T340 112 T460 120 V360 H0Z" fill="url(#sand)"/>
+<path d="M0 250 Q90 228 190 246 T380 236 T460 244 V360 H0Z" fill="#f2c778" opacity=".7"/>
+<path d="M0 300 Q110 286 230 300 T460 292 V360 H0Z" fill="#eebb67" opacity=".55"/>
+<!-- yozuvli tosh lavha -->
+<g transform="translate(150 6)">
+<rect width="110" height="34" rx="4" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/>
+<g fill="#7a4a1e"><circle cx="16" cy="17" r="5"/><rect x="28" y="9" width="4" height="16"/><path d="M40 25 L46 9 L52 25Z"/><rect x="58" y="12" width="12" height="4"/><rect x="58" y="19" width="12" height="4"/><circle cx="80" cy="13" r="3"/><path d="M76 26 Q80 16 84 26"/><rect x="92" y="9" width="3" height="16"/><rect x="99" y="9" width="3" height="16"/></g>
+</g>
+<!-- fir'avn niqobi -->
+<g transform="translate(36 62)">
+<path d="M-30 70 L-24 -6 Q0 -30 24 -6 L30 70Z" fill="#2563eb"/>
+<g stroke="#f6c343" stroke-width="5"><path d="M-27 6 H27"/><path d="M-28 22 H28"/><path d="M-29 38 H29"/><path d="M-30 54 H30"/></g>
+<ellipse cx="0" cy="14" rx="16" ry="22" fill="#f0a24a"/>
+<path d="M-9 8 h6 M3 8 h6" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+<rect x="-4" y="34" width="8" height="16" rx="2" fill="#1e3a8a"/>
+<circle cx="0" cy="-12" r="5" fill="#f6c343"/>
+</g>
+<!-- tuyalar -->
+<g fill="#b7792f" transform="translate(98 74)"><path d="M0 14 q6 -14 14 -4 q6 -10 12 0 q4 0 6 -6 l3 1 q-2 8 -8 9 v10 h-3 v-8 h-14 v8 h-3 v-10 q-6 0 -7 0z"/></g>
+<g fill="#b7792f" transform="translate(132 76) scale(.85)"><path d="M0 14 q6 -14 14 -4 q6 -10 12 0 q4 0 6 -6 l3 1 q-2 8 -8 9 v10 h-3 v-8 h-14 v8 h-3 v-10 q-6 0 -7 0z"/></g>
+<!-- yo'l -->
+<polyline fill="none" stroke="#fdecc4" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity=".85"
+ points="25,322 50,293 85,272 120,272 153,280 187,287 225,296 263,307 297,316 338,326 374,323 407,314 430,286 428,251 408,221 375,214 342,214 308,222 273,232 237,232 203,228 167,224 128,224 92,222 64,203 68,166 95,134 130,124 168,132 205,147 240,156 278,153 314,143 350,125"/>
+<!-- sfinks -->
+<g transform="translate(330 248)">
+<path d="M-18 40 V12 Q-18 -6 0 -8 Q16 -8 18 8 L22 16 H70 Q86 18 88 40Z" fill="#e0a456"/>
+<path d="M-14 6 Q-22 22 -20 40 H-10 Q-12 22 -4 10Z" fill="#c98a3a"/>
+<ellipse cx="2" cy="8" rx="9" ry="11" fill="#f0b86a"/>
+<path d="M-4 6 h3 M5 6 h3" stroke="#7a4a1e" stroke-width="2"/>
+<rect x="30" y="34" width="56" height="6" fill="#c98a3a"/>
+</g>
+<!-- sandiq -->
+<g transform="translate(106 160)">
+<rect width="40" height="26" rx="3" fill="#8b5a2b" stroke="#5b3a1a" stroke-width="2"/>
+<path d="M0 8 Q20 -6 40 8" fill="#a06a35" stroke="#5b3a1a" stroke-width="2"/>
+<rect x="17" y="10" width="6" height="8" fill="#f6c343"/>
+</g>
+<!-- ko'za va obelisk -->
+<g transform="translate(196 170)"><path d="M6 0 h12 v4 q8 6 6 18 q-2 10 -12 12 q-10 -2 -12 -12 q-2 -12 6 -18z" fill="#2563eb" stroke="#f6c343" stroke-width="2"/></g>
+<g transform="translate(160 170)" fill="#f6c343"><circle cx="8" cy="6" r="5" fill="none" stroke="#f6c343" stroke-width="3"/><rect x="6" y="10" width="4" height="22"/><rect x="0" y="14" width="16" height="4"/></g>
+<!-- ko'z belgisi -->
+<g transform="translate(96 296)" fill="none" stroke="#1e293b" stroke-width="3"><path d="M0 8 Q14 -4 28 8 Q14 18 0 8Z"/><circle cx="14" cy="8" r="3" fill="#1e293b"/><path d="M12 16 q-2 8 -8 8"/></g>
+<!-- tilla tangalar -->
+<g fill="#f6c343" stroke="#c48a14" stroke-width="1.5"><ellipse cx="392" cy="150" rx="12" ry="6"/><ellipse cx="398" cy="144" rx="12" ry="6"/><ellipse cx="386" cy="139" rx="12" ry="6"/><ellipse cx="34" cy="262" rx="10" ry="5"/><ellipse cx="300" cy="290" rx="9" ry="4.5"/></g>
+<!-- mash'al -->
+<g transform="translate(440 318)"><rect x="-3" y="0" width="6" height="34" fill="#7a4a1e"/><path d="M-10 0 Q0 -26 10 0Z" fill="#f97316"/><path d="M-5 0 Q0 -14 5 0Z" fill="#fde047"/></g>
+<!-- START / FINISH -->
+<rect x="2" y="340" width="46" height="16" rx="3" fill="#2563eb"/><text x="25" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="11" fill="#fff">START</text>
+<rect x="322" y="92" width="56" height="16" rx="3" fill="#dc2626"/><text x="350" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="11" fill="#fff">FINISH</text>
+</svg>
