@@ -921,9 +921,10 @@ function eachLeagueTopic(cb){
 function migratePts(){if(L('tp_mig')==='2')return;eachLeagueTopic(t=>{const o=L('tm_'+t.id);if(o!=null&&getPts(t.id)==null)setPts(t.id,(+o||0)/2)});L('tp_mig','2')}
 function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});return Math.round(s*10)/10}
 const LG=[[50,'Ibtidoiy'],[100,'Yunonlar'],[150,'Badaviylar'],[200,'Rim'],[250,'Salibchilar'],[300,'Karolinglar'],[350,'Guschilar'],[400,'Xorazmshohlar'],[450,'Temuriylar'],[500,'Gyozlar'],[550,'Elxoniylar'],
-[600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS']];
-const LG_R1=11,LGC=['#e6b445','#a78bfa'];
-const lgRound=i=>i<LG_R1?0:1;
+[600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS'],
+[1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT']];
+const LG_R1=11,LG_R2=20,LGC=['#e6b445','#a78bfa','#34d399'];
+const lgRound=i=>i<LG_R1?0:i<LG_R2?1:2;
 const lgName=i=>LG[i][1]+' ligasi';
 function lgIdx(p){let r=-1;LG.forEach((l,i)=>{if(p>=l[0])r=i});return r}
 const LGG=[
@@ -946,7 +947,27 @@ const LGG=[
 '<path d="M24 16c-4-3-9-3-13-1v19c4-2 9-2 13 1 4-3 9-3 13-1V15c-4-2-9-2-13 1zM24 16v19"/>',
 '<path d="M24 17a7 7 0 1 0 .1 0M24 11v4M24 33v4M13 24h4M31 24h4M16 16l3 3M29 29l3 3M32 16l-3 3M19 29l-3 3"/>',
 '<path d="M24 19a5 5 0 1 0 .1 0M24 10l2 6M24 38l-2-6M10 24l6 2M38 24l-6-2M14 14l5 4M34 34l-5-4M34 14l-4 5M14 34l4-5"/>',
-'<path d="M24 11a13 13 0 1 0 .1 0M11 24h26M24 11c-6 5-6 21 0 26M24 11c6 5 6 21 0 26M14 17h20M14 31h20"/>'];
+'<path d="M24 11a13 13 0 1 0 .1 0M11 24h26M24 11c-6 5-6 21 0 26M24 11c6 5 6 21 0 26M14 17h20M14 31h20"/>',
+'<path d="M24 16a4 4 0 1 0 .1 0M10 17c4 0 7 1 10 3M38 17c-4 0-7 1-10 3M12 22h8M36 22h-8M24 24v9M20 34h8"/>',
+'<path d="M14 30c0 2 4.5 4 10 4s10-2 10-4M14 26c0 2 4.5 4 10 4s10-2 10-4M14 22v8M34 22v8M24 18c5.5 0 10 1.8 10 4s-4.5 4-10 4-10-1.8-10-4 4.5-4 10-4z"/>',
+'<path d="M10 35l9-14 5 7 6-11 8 18zM30 17v-6l5 2-5 2"/>',
+'<path d="M16 37V11M16 12h16l-4 5 4 5H16M16 12c-3 3-4 7-2 11"/>',
+'<path d="M14 35V22h20v13zM14 22c0-6 4-9 10-9s10 3 10 9M20 35v-6a4 4 0 0 1 8 0v6"/>',
+'<path d="M15 14h16c2 0 3 1 3 3v17H18c-2 0-3-1-3-3zM15 14c-2 0-3 1-3 3h3M19 21h10M19 26h10M19 31h6"/>',
+'<path d="M14 36c8-6 14-14 19-25M12 31l6 6M15 34l-3 3"/>',
+'<path d="M24 18v16M24 24c-4-6-10-6-13-2 4 0 9 2 13 6 4-4 9-6 13-6-3-4-9-4-13 2zM21 13l3 5 3-5M20 34h8"/>',
+'<path d="M11 34h26M13 34v-9h22v9M13 25c3-6 7-9 11-9s8 3 11 9M24 16v-3M21 34v-6h6v6"/>',
+'<path d="M12 36h24M15 36V24h18v12M17 24c0-6 3-9 7-11 4 2 7 5 7 11M24 13v-2M11 36V18M37 36V18"/>',
+'<path d="M27 12a12 12 0 1 0 0 24 9 9 0 1 1 0-24zM33 20l1 2.5 2.6.2-2 1.7.6 2.6-2.2-1.4-2.2 1.4.6-2.6-2-1.7 2.6-.2z"/>',
+'<path d="M24 12v22M16 36h16M14 16h20M14 16l-4 9h8zM34 16l-4 9h8z"/>',
+'<path d="M11 36V20h6v4h4v-4h6v4h4v-4h6v16zM20 36v-7a4 4 0 0 1 8 0v7"/>',
+'<path d="M18 36l2-22h8l2 22zM15 36h18M20 20h8M19 27h10M24 14v-3"/>',
+'<path d="M17 12h14M17 36h14M18 12c0 7 12 8 12 12s-12 5-12 12M30 12c0 7-12 8-12 12s12 5 12 12"/>',
+'<path d="M15 37V11M15 13c5-3 9 3 17 0v12c-8 3-12-3-17 0"/>',
+'<path d="M35 11c-11 2-17 10-19 23M35 11c0 8-6 15-15 16M16 34l-3 3M24 20l-4 4"/>',
+'<path d="M11 28h21c0 4-4 7-10.5 7S11 32 11 28zM32 28c3 0 5-2 5-5M22 28v-4M22 24c-3-3 0-7 0-10 3 3 3 7 0 10"/>',
+'<path d="M24 11a9 9 0 1 0 .1 0M15 20h18M24 11c-3 3-3 15 0 18M24 29v7M18 36h12M34 13c4 4 4 11 0 15"/>',
+'<path d="M17 12h14v6c0 5-3 8-7 8s-7-3-7-8zM17 15h-4c0 4 2 6 4 6M31 15h4c0 4-2 6-4 6M24 26v5M18 36h12M20 31h8v5h-8z"/>'];
 function lgIcon(i,lock){
   if(i<0)return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="#9fb0cf" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 15v10M24 31h.01" stroke="#9fb0cf" stroke-width="3" stroke-linecap="round"/></svg>';
   const c=LGC[lgRound(i)];
@@ -961,14 +982,14 @@ function leagueCard(click){
   tx.append(h('b',null,i<0?'Hali ligada emassiz':lgName(i)),h('div','mute sm',`${String(p).replace('.',',')} ball`+(i>=0?` · ${lgRound(i)+1}-davra`:'')));
   const lv=h('div','lvl'),li=h('i');const lo=i<0?0:LG[i][0],hi=nx?nx[0]:LG[i][0];
   li.style.width=(nx?Math.min(100,(p-lo)/(hi-lo)*100):100)+'%';li.style.background=i<0?'var(--gold)':LGC[lgRound(i)];lv.append(li);
-  tx.append(lv,h('div','mute sm',nx?`${lgName(i+1)}gacha ${String(Math.round((nx[0]-p)*10)/10).replace('.',',')} ball`:'Eng yuqori liga – BRIKS!'));
+  tx.append(lv,h('div','mute sm',nx?`${lgName(i+1)}gacha ${String(Math.round((nx[0]-p)*10)/10).replace('.',',')} ball`:'Eng yuqori liga – ShHT!'));
   c.append(em(i),tx);return c;
 }
 function leagueList(){
   const p=myPoints(),cur=lgIdx(p),box=h('div','card');
   box.append(h('b',null,'Ligalar'),h('div','mute sm','Har bir test birinchi urinishda ko‘pi bilan 50 ball beradi. Qayta urinishlar bilimni mustahkamlash uchun, ballga ta’sir qilmaydi.'));
   LG.forEach((l,i)=>{
-    if(i===0||i===LG_R1){const d=h('div','dv',i?'2-davra':'1-davra');d.style.setProperty('--lc',LGC[lgRound(i)]);box.append(d)}
+    if(i===0||i===LG_R1||i===LG_R2){const d=h('div','dv',(lgRound(i)+1)+'-davra');d.style.setProperty('--lc',LGC[lgRound(i)]);box.append(d)}
     const r=h('div','lgrow'+(i===cur?' cur':'')+(p<l[0]?' lock':''));r.style.setProperty('--lc',LGC[lgRound(i)]);
     r.append(em(i,p<l[0]),h('span','nm',lgName(i)),h('span','pt',`${l[0]} ball`+(p>=l[0]?' ✓':'')));box.append(r);
   });
@@ -1087,7 +1108,8 @@ function achList(){
     ['💎','Benuqson','10 ta testda 50/50 ball',full>=10],
     ['🏆','Liga a’zosi','Birinchi ligaga kiring',lg>=0],
     ['⚔️','2-davra','Dekabristlar ligasiga yeting',lg>=LG_R1],
-    ['🌍','Cho‘qqi','Eng yuqori – BRIKS ligasi',lg>=LG.length-1],
+    ['🌍','3-davra','Ahamoniylar ligasiga yeting',lg>=LG_R2],
+    ['👑','Cho‘qqi','Eng yuqori – ShHT ligasi',lg>=LG.length-1],
     ['☀️','Diagnostika','Kunlik diagnostikani bajaring',dxn>=1],
     ['🔥','Olov seriya','7 kun ketma-ket diagnostika',best>=7],
     ['🤝','Taklifchi','1 ta do‘stni taklif qiling',rf>=1],
