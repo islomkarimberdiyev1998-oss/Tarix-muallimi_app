@@ -1,4 +1,4 @@
-"""Yangi darslik: 5-sinf «Tarixdan hikoyalar» (2026), 1–13 va 17–27-mavzular — oddiy, qiziqarli testlar.
+"""Yangi darslik: 5-sinf «Tarixdan hikoyalar» (2026), 1–27-mavzular — oddiy, qiziqarli testlar.
 
 Foydalanish (repo ildizidan): python3 jimi/yangi5.py
 questions.json -> sections.yangi.grades['5'].topics ichidagi 5m1-2 … 5m13
@@ -6,7 +6,7 @@ mavzularining savollarini qayta yozadi. Savol formati: {q, a:[to'g'ri, ...], c:0
 """
 import json, os
 
-T = {'5m1-2': [], '5m3-4': [], '5m5': [], '5m6-7': [], '5m8-9': [], '5m10': [], '5m11-12': [], '5m13': [],
+T = {'5m1-2': [], '5m3-4': [], '5m5': [], '5m6-7': [], '5m8-9': [], '5m10': [], '5m11-12': [], '5m13': [], '5m14-16': [],
      '5m17-18': [], '5m19-20': [], '5m21': [], '5m22-23': [], '5m24': [], '5m25': [], '5m26-27': []}
 
 
@@ -234,6 +234,53 @@ q(K, "«Ikki emas, to‘rt til lozim» deb kim da’vat qilgan?", "Mahmudxo‘ja
 q(K, "Navoiy va Boburning ustozi bo‘lgan buyuk shoir kim?", "Lutfiy", "Ali Qushchi", "Shohrux", "Narshaxiy", "Lutfiy (1366–1465) – ko‘plab ijodkorlarning ustozi.")
 q(K, "Lutfiy qaysi shaharda tug‘ilgan?", "Toshkentda", "Hirotda", "Samarqandda", "Andijonda", "Lutfiy 1366-yili Toshkentda tug‘ilgan.")
 q(K, "Lutfiy Amir Temurga bag‘ishlab qanday doston yozgan?", "«Zafarnoma»", "«Xamsa»", "«Alpomish»", "«Kecha va kunduz»", "Lutfiy «Zafarnoma» dostonini yozgan.")
+
+# 14–16-mavzular. Samarqand, Buxoro va Navoiy viloyatlari
+K = '5m14-16'
+q(K, "Samarqand viloyati qaysi vodiyda joylashgan?", "Zarafshon vodiysida", "Farg‘ona vodiysida", "Surxon vohasida", "Xorazm vohasida", "Samarqand – Zarafshon vodiysida.")
+q(K, "Samarqand viloyati yerlarida odamlar kamida qachondan beri yashab kelmoqda?", "100 000 yil burundan", "1000 yil burundan", "10 yil burundan", "10 million yil burundan", "Kamida 100 000 yil burungi davrlardan buyon.")
+q(K, "🏙 Ajdodlarimiz Samarqandni qanday atashgan?", "Semizkent – yirik va mo‘l-ko‘l shahar", "Boykent – boy shahar", "Kesh – o‘qdon", "Naxshab", "Semizkent – yirik va mo‘l-ko‘l shahar.")
+q(K, "Eski turkiy tilda «kent» so‘zi nimani anglatadi?", "qishloq, shahar", "daryo", "tog‘", "saroy", "Kent – qishloq, shahar.")
+q(K, "Samarqandga 3000 yil oldin qayerda asos solingan?", "Ko‘ktepada", "Afrosiyobda", "Registonda", "Cho‘ponota tepaligida", "Hozirda Ko‘ktepa sifatida tanilgan yerda.")
+q(K, "Rivoyatga ko‘ra Afrosiyob kentini kim qurdirgan?", "Alp Er To‘nga", "Amir Temur", "Ulug‘bek", "Chingizxon", "Xalq rivoyatlariga ko‘ra Alp Er To‘nga qurdirgan.")
+q(K, "Chingizxon Samarqandga qaysi yili hujum qilgan?", "1220-yili", "1405-yili", "1370-yili", "1127-yili", "1220-yili shaharni vayronaga aylantirgan.")
+q(K, "🗺 1405-yili Amir Temur saltanati tarkibiga nechta hozirgi davlat hududlari kirgan?", "29 ta", "9 ta", "195 ta", "12 ta", "29 ta davlatning hududlari kirgan.")
+q(K, "Samarqandning eng yuksalgan pallasi qaysi yillarga to‘g‘ri keladi?", "1370–1405-yillar", "1220–1250-yillar", "1917–1918-yillar", "870–944-yillar", "Amir Temur boshchilik qilgan yillar (1370–1405).")
+q(K, "Samarqandga eng ko‘p tilga olinadigan qanday ta’rif berilgan?", "«Yer yuzining sayqali»", "«Bilimlar yurti»", "«Quyosh o‘lkasi»", "«Yashil shahar»", "«Yer yuzining sayqali».")
+q(K, "Ulug‘bek tuzgan Bilimlar akademiyasida nechtadan ortiq olim ishlagan?", "200 dan ortiq", "20 dan ortiq", "2000 dan ortiq", "1018 ta", "O‘z davrining 200 dan ortiq atoqli olimlari.")
+q(K, "Temuriylar oltin chog‘i dunyo olimlari tomonidan qanday tan olingan?", "Ikkinchi Uyg‘onish davri", "Tosh davri", "Temir davri", "Muxtoriyat davri", "Temuriylar oltin chog‘i – Ikkinchi Uyg‘onish davri.")
+q(K, "Amir Temur maqbarasi qaysi yillari bunyod etilgan?", "1403–1424-yillari", "1399–1404-yillari", "1424–1428-yillari", "1370–1405-yillari", "1403–1424-yillari bunyod etilgan.")
+q(K, "Bibixonim jome masjidi kimga atab barpo etilgan?", "Saroymulkxonimga", "Amir Temurning onasiga", "Ulug‘bekka", "Sayyid Barakaga", "Amir Temur suyukli xotini, bosh malika Saroymulkxonimga atagan.")
+q(K, "🕌 Bibixonim masjidining asosiy gumbazi balandligi qancha?", "40 metr", "400 metr", "4 metr", "18 metr", "Asosiy gumbaz 40 metr, 480 ta ustun, 400 ta gumbazcha.")
+q(K, "Registon maydoni qanday ulug‘lanadi?", "«Yer yuzining gavhari»", "«Islom dinining gumbazi»", "«Ochiq osmon ostidagi muzey»", "«Savdogarlar shahri»", "Registon – Yer yuzining gavhari.")
+q(K, "Ulug‘bek osmon jismlarini necha yoshida kuzatishni boshlagan?", "20 yoshida", "4 yoshida", "40 yoshida", "10 yoshida", "1414-yili, ya’ni 20 yoshida.")
+q(K, "Ulug‘bek rasadxonasi qayerda qurilgan?", "Cho‘ponota tepaligida", "Registonda", "Ko‘ktepada", "Afrosiyobda", "1424–1428-yillari Cho‘ponota tepaligida uch qavatli rasadxona qurilgan.")
+q(K, "⭐ «Ulug‘bek ziji»da nechta yulduzning o‘rni aniq ko‘rsatilgan?", "1018 ta", "108 ta", "10 180 ta", "200 ta", "1018 ta yulduz.")
+q(K, "Osmon jismlarining harakati va holatini ko‘rsatuvchi jadval nima deyiladi?", "zij", "sardoba", "koshin", "tamg‘a", "Zij – osmon jismlari jadvali.")
+q(K, "«Har bir mavzuda aql yuritish va tafakkur qilish kerak» – kimning shiori?", "Abu Mansur Moturidiy", "Imom Buxoriy", "Ulug‘bek", "Alisher Navoiy", "Abu Mansur Moturidiy (870–944) shiori.")
+q(K, "📚 «Buxoro» atamasi ishonchli taxminga ko‘ra nimani anglatadi?", "«bilimlar yurti»", "«yashil shahar»", "«xoqon saroyi»", "«qizil suv»", "«Bo‘gu» (bilag‘on) va «yer» – bilimlar yurti.")
+q(K, "Buxoro tarixda qanday yuksak nomga sazovor bo‘lgan?", "Qubbatul Islom – «Islom dinining gumbazi»", "«Yer yuzining sayqali»", "«Quyosh o‘lkasi»", "«Turk beshigi»", "Qubbatul Islom – Islom dinining gumbazi.")
+q(K, "«Sahihi Buxoriy» asarining muallifi kim?", "Imom Buxoriy", "Abu Mansur Moturidiy", "Muhammad Narshaxiy", "Imom Termiziy", "Imom Buxoriy hadislar to‘plami.")
+q(K, "Boykent qanday nom bilan ham yuritilgan?", "«Savdogarlar shahri»", "«Olimlar shahri»", "«Yashil shahar»", "«Xoqonlar shahri»", "Turondagi eng yirik savdo markazlaridan biri bo‘lgan.")
+q(K, "💧 Boykent shahri nima sababdan tanazzulga uchragan?", "Zarafshon irmoqlari qurib, suv kelmay qolgani uchun", "dushmanlar vayron qilgani uchun", "zilzila bo‘lgani uchun", "yong‘in chiqqani uchun", "Shaharga suv kelmay qolgan.")
+q(K, "«Yerni buzadigan ham suv, tuzadigan ham …» maqolini davom ettiring.", "suv", "yer", "odam", "quyosh", "Kun maqoli: Yerni buzadigan ham suv, tuzadigan ham suv.")
+q(K, "Buxoroda nechtadan ortiq tarixiy-madaniy yodgorlik saqlanib qolgan?", "300 dan ortiq", "30 dan ortiq", "3000 dan ortiq", "60 dan ortiq", "Buxoro – ochiq osmon ostidagi muzey: 300 dan ortiq yodgorlik.")
+q(K, "Zandona qishlog‘ida to‘qilgan mashhur matolar qanday ataladi?", "Zandonachi", "Atlas", "Adras", "Kimxob", "Zandonachi matolari Osiyo va Yevropa saroylarida qadrlangan.")
+q(K, "Ismoil Somoniy maqbarasi kimning xotirasiga atab qurilgan?", "otasi Ahmad xotirasiga", "nevarasi Nasr xotirasiga", "Amir Temur xotirasiga", "Arslonxon xotirasiga", "10-yuzyillikda otasi Ahmad xotirasiga barpo etilgan.")
+q(K, "🗼 Arslonxon minorasi tepasiga nechta aylanma zinadan chiqiladi?", "104 ta", "1127 ta", "50 ta", "40 ta", "Balandligi deyarli 50 metr, 104 ta aylanma zina.")
+q(K, "Abdullaxon onasiga hurmat belgisi sifatida qaysi madrasani qurdirgan?", "Modarixon madrasasini", "Ko‘kaldosh madrasasini", "Abdulazizxon madrasasini", "Ulug‘bek madrasasini", "Modarixon – «Xon onasi» madrasasi.")
+q(K, "Bir-biriga qaratib qurilgan hashamatli madrasalar qanday atalgan?", "«Qo‘sh madrasa»", "«Egizak madrasa»", "«Katta madrasa»", "«Ikki gumbaz»", "Tarixda ular «Qo‘sh madrasa» deb atalgan.")
+q(K, "Turondagi eng katta madrasa qaysi?", "Ko‘kaldosh madrasasi", "Modarixon madrasasi", "Sherdor madrasasi", "Abdulazizxon madrasasi", "Ko‘kaldosh madrasasini Qulbobo Ko‘kaldosh qurdirgan.")
+q(K, "Navoiy viloyatiga Alisher Navoiy nomi qaysi yili berilgan?", "1982-yili", "1991-yili", "1441-yili", "1992-yili", "1982-yili.")
+q(K, "🦖 Jaraquduq darasidagi noyob tabiiy yodgorlik qanday ataladi?", "Tosho‘rmon", "Sarmishsoy", "Siypantosh", "Zarautsoy", "Okeandan qolgan noyob yodgorlik – Tosho‘rmon.")
+q(K, "Sarmishsoy darasida nechtadan ortiq surat bor?", "6000 dan ortiq", "600 dan ortiq", "824 ta", "60 dan ortiq", "8000 yil burundan boshlab ishlangan 6000 dan ortiq surat.")
+q(K, "🐫 Sarmishsoydagi tuyali arava surati nimani ko‘rsatadi?", "ajdodlarimiz ilk aravalarni ixtiro qilganini", "tuyalar faqat Afrikada yashaganini", "aravalar temirdan yasalganini", "odamlar otda yurmaganini", "Ilk aravalarni ixtiro qilgan va tuyani qo‘lga o‘rgatgan mintaqa.")
+q(K, "Qaysi maqbaraning g‘ishtlari Ismoil Somoniy maqbarasidagidek terilgan?", "Mir Said Bahrom maqbarasi", "Amir Temur maqbarasi", "Pahlavon Mahmud maqbarasi", "Hakim Termiziy maqbarasi", "Karmanadagi Mir Said Bahrom maqbarasi.")
+q(K, "Raboti Malik dastlab kimlarning qarorgohi bo‘lgan?", "Qoraxoniy hukmdorlarning", "temuriylarning", "Xiva xonlarining", "kushoniylarning", "Keyinchalik u karvonsaroyga aylangan.")
+q(K, "«Sardoba» so‘zi qanday ma’noni anglatadi?", "«muzdek suv»", "«katta hovuz»", "«cho‘l uyi»", "«suv ariq»", "Sardoba – forscha, «muzdek suv»; yerosti suv ombori.")
+q(K, "Raboti Malik sardobasining chuqurligi qancha?", "18 metr", "180 metr", "8 metr", "50 metr", "Cho‘nqirligi 18 metr.")
+q(K, "Ajdodlarimiz sardoba suvini nima bilan tozalaganlar?", "ko‘mir va tuya junidan yasalgan suzgichlar bilan", "tuz bilan", "qum va tosh bilan", "olovda qaynatib", "Ko‘mir va tuya junidan maxsus suzgichlar qilganlar.")
+q(K, "Savdogarlar va sayohatchilar tunab qoladigan qadimgi mehmonxona nima?", "karvonsaroy", "qarorgoh", "sardoba", "madrasa", "Karvonsaroy – qadimgi mehmonxona.")
 
 # 17–18-mavzular. Davlat bayrog‘i
 K = '5m17-18'
