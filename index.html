@@ -384,10 +384,22 @@ textarea.fld{min-height:110px;resize:vertical}
 .dg-cal span{aspect-ratio:1;border-radius:7px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute)}
 .dg-cal span.ok{background:var(--tq);border-color:var(--tq);color:var(--onacc);font-weight:700}
 .dg-cal span.td{outline:2px solid var(--gold)}
+/* Kattalashtirish / kichraytirish tugmasi (noutbuk va kompyuter uchun) */
+.wbtn{position:fixed;top:calc(8px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));right:calc(8px + var(--tg-safe-area-inset-right,0px));z-index:150;width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--gold);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;opacity:.92}
+.wbtn:hover{opacity:1;border-color:var(--gold)}
+.wbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.exam .wbtn{display:none}
+.brand{padding-right:44px}
+body.wide{padding-top:calc(16px + var(--tg-content-safe-area-inset-top,0px))}
+body.wide #app{max-width:1000px}
+body.wide .tabbar{max-width:1000px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:16px 16px 0 0}
+@media (min-width:820px){body.wide .bks,body.wide .secs{grid-template-columns:1fr 1fr}}
+@media (min-width:820px){body.wide{font-size:17px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<button class="wbtn" id="wbtn" type="button" aria-label="Kattalashtirish"></button>
 <nav class="tabbar" id="tabbar" aria-label="Asosiy menyu">
   <button class="tab active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Bosh sahifa</button>
   <button class="tab" data-page="courses"><span class="icon"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></span>Kurslar</button>
@@ -412,6 +424,26 @@ function applyTheme(t,save){
   if(save)L('theme_tm',t);
   if(tg){try{tg.setHeaderColor(BG[t]);tg.setBackgroundColor(BG[t])}catch(e){}}
 }
+
+// ---- Kattalashtirish / kichraytirish (bitta tugma, yuqori o'ng burchakda) ----
+const WICO={
+ out:'<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',  // tashqi strelkalar – kattalashtirish
+ in:'<svg viewBox="0 0 24 24"><path d="M20 4l-6 6M14 5v5h5M4 20l6-6M10 19v-5H5"/></svg>'};   // ichki strelkalar – kichraytirish
+const tgFS=()=>!!(tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')&&tg.requestFullscreen);
+function wideSet(on,fromEvent){
+  document.body.classList.toggle('wide',on);L('wide',on?'1':'0');
+  const b=document.getElementById('wbtn');b.innerHTML=on?WICO.in:WICO.out;
+  b.title=b.ariaLabel=on?'Kichraytirish':'Kattalashtirish (to‘liq ekran)';
+  if(fromEvent)return;
+  try{
+    if(tgFS()){on?tg.requestFullscreen():tg.isFullscreen&&tg.exitFullscreen()}
+    else if(document.fullscreenEnabled){on?document.documentElement.requestFullscreen().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}
+  }catch(e){}
+}
+document.getElementById('wbtn').onclick=()=>wideSet(!document.body.classList.contains('wide'));
+if(tg&&tg.onEvent)tg.onEvent('fullscreenChanged',()=>{if(tgFS())wideSet(!!tg.isFullscreen,true)});
+document.addEventListener('fullscreenchange',()=>{if(!tgFS()&&!document.fullscreenElement&&document.body.classList.contains('wide'))wideSet(false,true)});
+wideSet(L('wide')==='1'&&!tgFS(),true);
 const savedTheme=L('theme_tm');
 applyTheme(BG[savedTheme]?savedTheme:(tg&&tg.colorScheme==='light'?'light':'dark'),false);
 (function(){const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;if(typeof sp==='string'&&/^ref_\d{1,20}$/.test(sp)&&!L('ref_tm'))L('ref_tm',sp.slice(4))})();
