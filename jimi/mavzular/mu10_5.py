@@ -1,134 +1,77 @@
-from qlib import Topic, PLACES, REG
+from qlib import Topic
 TOPICS = {}
-CA = 'ca'
-PLACES.update({'Vilnyus': (25.28, 54.69), 'Viborg': (28.75, 60.71)})
 
-# 14-§. Sovet hokimiyatining madaniy siyosati
-t = Topic('e10u14', 10114); TOPICS['e10u14'] = t
-t.B("“Tarbiya bizlar uchun yo hayot – yo mamot, yo najot – yo halokat...” degan so‘zlar kimga tegishli?", "Abdulla Avloniy", "Abdurauf Fitrat", "Mahmudxo‘ja Behbudiy", "Munavvarqori", "Ma’rifatparvar adib Abdulla Avloniy.")
-t.B("O‘zbekiston SSR Fanlar komiteti qachon tuzildi?", "1932-yil 14-oktyabrda", "1934-yilda", "1940-yil 9-yanvarda", "1936-yilda", "1932-yil 14-oktyabrda.")
-t.B("1934-yili O‘zSSR Fanlar komitetiga kim rais qilib saylandi?", "Otajon Hoshimov", "Toshmuhammad Qori-Niyozov", "Fayzulla Xo‘jayev", "Akmal Ikromov", "Otajon Hoshimov.")
-t.B("O‘zSSR Fanlar komiteti qachon SSSR FA O‘zbekiston filiali (O‘zFAN)ga aylantirildi?", "1940-yil 9-yanvarda", "1932-yil 14-oktyabrda", "1943-yilda", "1940-yil 8-mayda", "1940-yil 9-yanvarda.")
-t.B("1940-yili respublikada nechta oliy o‘quv yurti ishlab turdi?", "30 ta", "100 ga yaqin", "539 ta", "18 ta", "30 ta oliy va 100 ga yaqin o‘rta maxsus o‘quv yurti.")
-t.B("O‘zSSR Sovetlarining V qurultoyi necha yoshdagi bolalarni majburiy yetti yillik ta’limga tortishni taklif qildi?", "8 yoshdan 15 yoshgacha", "7 yoshdan 14 yoshgacha", "6 yoshdan 16 yoshgacha", "10 yoshdan 17 yoshgacha", "8 yoshdan 15 yoshgacha.")
-t.B("Ikkinchi besh yillik davrida nechta yangi maktab qurildi?", "539 ta", "413 ta", "289 ta", "30 ta", "35 000 o‘quvchi sig‘adigan 539 ta maktab.")
-t.B("Respublika maktablarida o‘qish nechta tilda olib borilgan?", "18 tilda", "10 tilda", "5 tilda", "3 tilda", "18 tilda.")
-t.B("1937-yili savodsizlikni tugatish maktablarining soni nechtaga yetdi?", "413 taga", "539 taga", "139 taga", "100 taga", "413 ta maktab, 28 700 kishi o‘qigan.")
-t.B("1937-yili nechta xotin-qiz o‘qish va yozishni o‘rganib oldi?", "139 000 nafar", "28 700 nafar", "931 800 nafar", "35 000 nafar", "139 000 nafar.")
-t.B("Sovet hokimiyatining dastlabki o‘n yilliklarida O‘zbekistonda imlo necha marta o‘zgartirildi?", "3 marta", "2 marta", "4 marta", "5 marta", "3 marta.")
-t.B("O‘zbek yozuvini lotin grafikasiga o‘tkazish haqidagi qaror qachon va qayerda qabul qilindi?", "1929-yil mayda Samarqandda", "1940-yil 8-mayda Toshkentda", "1921-yilda Toshkentda", "1929-yil 1-dekabrda Buxoroda", "1929-yil mayda Samarqanddagi konferensiyada.")
-t.B("O‘zbekistonda arab alifbosidan lotin yozuviga qachon o‘tildi?", "1929-yil 1-dekabrda", "1929-yil 10-avgustda", "1940-yil 8-mayda", "1922-yilda", "1929-yil 1-dekabrda.")
-t.B("Lotin yozuvidan kirillga o‘tish to‘g‘risidagi qaror qachon qabul qilindi?", "1940-yil 8-mayda", "1929-yil 1-dekabrda", "1940-yil 9-yanvarda", "1936-yilda", "1940-yil 8-mayda O‘zSSR Oliy Soveti III sessiyasida.")
-t.B("Kirill yozuviga o‘tish to‘g‘risida ma’ruza qilgan matematik olim kim?", "Toshmuhammad Qori-Niyozov", "Otajon Hoshimov", "Fayzulla Xo‘jayev", "Muxtor Ashrafiy", "Toshmuhammad Qori-Niyozov.")
-t.B("Toshkentda davlat konservatoriyasi qachon ochildi?", "1936-yili", "1940-yili", "1929-yili", "1932-yili", "1936-yili.")
-t.B("Quyidagilardan qaysi biri o‘zbek kompozitori sifatida tilga olingan?", "Muxtor Ashrafiy", "Mannon Uyg‘ur", "Komil Yormatov", "Abror Hidoyatov", "To‘xtasin Jalilov, Yunus Rajabiy, Muxtor Ashrafiy, Mutavakkil Burhonov.")
-t.B("Qaysi shaxs kinematografiya arbobi sifatida tilga olingan?", "Komil Yormatov", "Yunus Rajabiy", "Mannon Uyg‘ur", "Karim Zokirov", "Komil Yormatov, Nabi G‘aniyev, Rahim Pirmuhammedov.")
-t.NAT("Sovet hokimiyati lotin grafikasiga o‘tishni amalga oshirdi.", "arab yozuvidagi Qur’on, hadislar va boshqa kitoblardan xalqni uzoqlashtirish ko‘zlandi", "xalq savodxonligi bir zumda oshdi", "Turkiya bilan aloqalar uzildi", "rus tili taqiqlandi", "Arab tilidagi diniy va boshqa kitoblarni yo‘qotish ko‘zlangan.")
-t.NAT("1940-yilda kirill yozuviga o‘tildi.", "turkiy respublikalar lotin yozuvidagi Turkiya ta’siridan uzoqlashtirildi, ruslashtirish so‘nggi bosqichga o‘tdi", "arab yozuvi tiklandi", "o‘zbek tili taqiqlandi", "O‘zFAN tuzildi", "Turkiya bilan aloqalarni yo‘qotish va ruslashtirish ko‘zlangan.")
-t.TF("Oliy o‘quv yurtlaridagi talabalar orasida o‘zbeklar kamchilikni tashkil qilgan.", True, "To‘g‘ri: asosan slavyan tillariga mansub kishilar o‘qigan.")
-t.TF("Birinchi besh yillikda xalq maorifiga ikkinchi besh yillikka nisbatan ko‘proq mablag‘ ajratildi.", False, "Noto‘g‘ri: birinchisida 395,5 mln rubl, ikkinchisida 1,16 mlrd rubl.")
-t.MUL([("Ikkinchi besh yillikda o‘quvchilar soni 931 800 nafarga yetdi.", True),
-       ("O‘zbek tilida o‘qitiladigan maktablar soni o‘n yilda 10 marta oshgan.", True),
-       ("1921 – 1922-yillarda o‘zbek yozuvi to‘g‘ridan-to‘g‘ri kirillga o‘tkazildi.", False)],
-      "III noto‘g‘ri: 1921 – 1922-yillarda arab imlosi isloh qilinib soddalashtirildi.")
-t.MATCH("San’at arboblarini sohalari bilan moslashtiring.", ["Yunus Rajabiy", "Mannon Uyg‘ur", "Nabi G‘aniyev", "Tamaraxonim"],
-        ["raqs va xonandalik", "kinematografiya", "kompozitor", "teatr rejissyori"], "cdba",
-        "Rajabiy – kompozitor; Uyg‘ur – teatr; G‘aniyev – kino; Tamaraxonim – raqs.")
-t.CHR("Voqealarni xronologik tartibda joylashtiring.",
-      ["Arab imlosining isloh qilinishi", "Lotin yozuviga o‘tilishi", "O‘zSSR Fanlar komitetining tuzilishi", "Toshkent davlat konservatoriyasining ochilishi", "Kirill yozuviga o‘tish qarori"],
-      "1921 – 1922 → 1929-yil 1-dekabr → 1932-yil 14-oktyabr → 1936 → 1940-yil 8-may.")
-t.MAPN('uzb', ['Samarqand', 'Toshkent', 'Xiva', 'Andijon'], "1929-yil mayda o‘zbek yozuvini lotin grafikasiga o‘tkazish haqida qaror qabul qilingan konferensiya o‘tgan shahar qaysi raqam bilan belgilangan?",
-       "Konferensiya 1929-yil mayda Samarqandda o‘tgan.")
-t.VENN("Lotin yozuviga o‘tish (1929)", "Kirill yozuviga o‘tish (1940)",
-       [("Samarqanddagi konferensiyada qaror qabul qilingan", 1), ("arab grafikasidan voz kechilgan", 1),
-        ("Toshmuhammad Qori-Niyozov ma’ruzasi asosida qabul qilingan", 2), ("Turkiya ta’siridan uzoqlashtirish ko‘zlangan", 2),
-        ("sovet hokimiyatining alifbo islohoti", 3)],
-       "1929 – Samarqand, arab yozuvidan voz kechish; 1940 – Qori-Niyozov, Turkiya ta’siri; ikkalasi alifbo islohoti.")
+# 9 Milliy-hududiy chegaralanish
+t = Topic('e10u9', 10009); TOPICS['e10u9'] = t
+t.B("1924-yil fevral–iyun oylarida qaysi masala yuzasidan zo‘r berib ish olib borildi?", "milliy chegaralanish", "yer-suv islohoti", "kollektivlashtirish", "savodsizlikni tugatish", "Milliy chegaralanish masalalari.")
+t.B("1920-yildayoq yagona Turkistonni qismlarga ajratib bo‘lmaydi, degan g‘oyani ilgari surgan milliy kommunistlar guruhi rahbari kim?", "Turor Risqulov", "Y. Rudzutak", "Fayzulla Xo‘jayev", "Akmal Ikromov", "Turor Risqulov.")
+t.B("Markaz kommunistlari Risqulov guruhining g‘oyasini qanday baholagan?", "panturkizm, panislomizm", "internatsionalizm", "leninchilik", "demokratiya", "Panturkizm, panislomizm, burjua millatchiligi deb noto‘g‘ri baholagan.")
+t.B("1924-yil fevralda Buxoro Kompartiyasi kim yozgan tezislarni qabul qilgan?", "Fayzulla Xo‘jayev", "Turor Risqulov", "Sultonbek Xo‘janov", "Qalandar Odinayev", "Fayzulla Xo‘jayev tezislarini.")
+t.B("1920-yil 10-martda O‘rta Osiyo federatsiyasini tuzish taklifi bilan kimlar chiqqan?", "S. Xo‘janov, S. Asfandiyorov, N. Paskutskiy", "Stalin, Rudzutak", "F. Xo‘jayev, A. Ikromov", "P. Yusupov, Q. Odinayev", "Sultonbek Xo‘janov, Sanjar Asfandiyorov, N. Paskutskiy.")
+t.B("1923-yil dekabrda Farg‘ona vodiysi vakillari qanday taklif bilan chiqqan?", "RSFSR tarkibida Farg‘ona muxtor viloyatini tuzish", "Farg‘onani Qirg‘izistonga berish", "Farg‘ona respublikasini tuzish", "Buxoroga qo‘shilish", "RSFSR tarkibida Farg‘ona muxtor viloyatini tuzish.")
+t.B("Xorazmni chegaralanishga qo‘shmaslikni so‘ragan maktub qachon yuborilgan?", "1924-yil 8-mayda", "1924-yil 26-iyulda", "1924-yil 12-iyunda", "1924-yil 16-sentyabrda", "1924-yil 8-mayda.")
+t.B("Xorazm Kompartiyasi MK mas’ul kotibi sifatida vazifasidan olib tashlangan kim?", "Qalandar Odinayev", "Polvonniyoz Yusupov", "Abdulla Rahimboyev", "Sultonbek Xo‘janov", "Qalandar Odinayev, 1924-yil iyulda.")
+t.B("Xorazm Kompartiyasining yangi rahbarlari chegaralanishga qachon rozilik bildirgan?", "1924-yil 26-iyulda", "1924-yil 8-mayda", "1924-yil 29-oktyabrda", "1924-yil 15-iyulda", "1924-yil 26-iyulda.")
+t.B("«O‘rta Osiyo respublikalarini milliy-hududiy chegaralash to‘g‘risida» qaror kimning taklifi bilan qabul qilingan?", "I.V. Stalin", "Y. Rudzutak", "M. Kalinin", "F. Xo‘jayev", "1924-yil 12-iyunda Stalin taklifi bilan.")
+t.B("Turkiston ASSR MIK favqulodda sessiyasi chegaralanish haqida qachon qaror qabul qilgan?", "1924-yil 16-sentyabrda", "1924-yil 20-sentyabrda", "1924-yil 29-oktyabrda", "1924-yil 27-oktyabrda", "1924-yil 16-sentyabrda.")
+t.B("Butunxorazm xalq vakillarining V qurultoyi chegaralanish haqida qachon qaror qabul qilgan?", "1924-yil 29-oktyabrda", "1924-yil 20-sentyabrda", "1924-yil 16-sentyabrda", "1924-yil 14-oktyabrda", "1924-yil 29-oktyabrda.")
+t.B("SSSR MIQ III sessiyasi O‘rta Osiyoda milliy respublikalar tuzish haqida qachon qaror qabul qilgan?", "1924-yil 27-oktyabrda", "1924-yil 14-oktyabrda", "1924-yil 31-oktyabrda", "1924-yil 18-noyabrda", "1924-yil 27-oktyabrda Moskvada.")
+t.B("Turkiston ASSR, Buxoro va Xorazm respublikalari o‘rnida nechta milliy davlat birlashmasi tashkil etildi?", "6 ta", "3 ta", "5 ta", "7 ta", "Oltita.")
+t.B("Tojikiston ASSR 1929-yilgacha qaysi respublika tarkibida bo‘lgan?", "O‘zbekiston SSR", "RSFSR", "Turkmaniston SSR", "Qozog‘iston ASSR", "O‘zbekiston SSR tarkibida.")
+t.B("Qoraqalpoq muxtor viloyati dastlab qaysi respublika tarkibida tuzilgan?", "Qozog‘iston ASSR", "O‘zbekiston SSR", "Turkmaniston SSR", "Tojikiston ASSR", "Qozog‘iston ASSR tarkibida.")
+t.B("O‘zbekiston SSR Muvaqqat inqilobiy komiteti qachon tashkil topgan?", "1924-yil 31-oktyabrda", "1924-yil 18-noyabrda", "1925-yil 13-fevralda", "1924-yil 27-oktyabrda", "1924-yil 31-oktyabrda.")
+t.B("O‘zbekiston SSR Markaziy revkomiga kim raislik qilgan?", "Fayzulla Xo‘jayev", "Yo‘ldosh Oxunboboyev", "Akmal Ikromov", "Porso Xo‘jayev", "Fayzulla Xo‘jayev.")
+t.NAT("1924-yil 18-noyabrda Turkiston ASSR, Buxoro SSR va Xorazm SSR MIKlari qo‘shma qaror qabul qildi.", "o‘z vakolatlarini O‘zbekiston SSR Muvaqqat inqilobiy komitetiga topshirdi", "respublikalar mustaqil qoldi", "Turkiston federatsiyasi tuzildi", "chegaralanish bekor qilindi", "Vakolatlar ta’sis qurultoyigacha revkomga berildi.")
+t.NAT("Chegaralash tarafdorlari xo‘jalik, suv resurslari va sug‘orish tizimlarining umumiyligini kam hisobga oldi.", "o‘zbeklar yashagan hududlarning katta qismi qo‘shni respublikalarga berildi", "xalqlar yanada birlashdi", "suv muammolari hal bo‘ldi", "Turkiston yaxlit saqlandi", "O‘zbek xalqi manfaatlariga jiddiy zarar yetdi.")
+t.TF("Chegaralanish siyosatiga dastavval Turkiston ASSR, BXSR va XXSR rahbarlari qarshi bo‘lgan.", True, "To‘g‘ri.")
+t.TF("Chegaralanishda iqtisodiy omillar siyosiy jihatlardan ko‘ra ustun qo‘yilgan.", False, "Noto‘g‘ri: siyosiy jihatlarga alohida e’tibor qaratilgan.")
+t.MUL([("Qoraqirg‘iz (qirg‘iz) muxtor viloyati RSFSR tarkibida tuzilgan.", True),
+       ("Qoraqalpog‘iston 1936-yildan O‘zSSR tarkibiga kirgan.", True),
+       ("Turkmaniston SSR O‘zbekiston SSR tarkibidagi avtonom respublika bo‘lgan.", False)],
+      "III noto‘g‘ri: Turkmaniston SSR ittifoqdosh respublika bo‘lgan.")
+t.CHR("Voqealarni xronologik ketma-ketlikda joylashtiring.", ["Xorazm rahbarlarining maktubi", "Stalin taklifi bilan Siyosiy byuro qarori", "Turkiston ASSR MIK favqulodda sessiyasi qarori", "SSSR MIQ III sessiyasi qarori", "O‘zSSR Muvaqqat inqilobiy komiteti tuzildi"],
+      "1924-yil 8-may → 12-iyun → 16-sentyabr → 27-oktyabr → 31-oktyabr.")
+t.VENN("Turor Risqulov", "Y. Rudzutak",
+       [("yagona Turkistonni bo‘lib bo‘lmaydi, degan", 1), ("milliy kommunist", 1),
+        ("RKP(b) MK O‘rta Osiyo byurosi raisi", 2), ("milliy mojarolar mavjudligini ta’kidlagan", 2),
+        ("1920-yillarda Turkiston siyosiy hayotida ishtirok etgan", 3)],
+       "Risqulov — yagona Turkiston g‘oyasi; Rudzutak — O‘rta Osiyo byurosi raisi.")
 
-# 15-§. Qatag‘onlik siyosati
-t = Topic('e10u15', 10115); TOPICS['e10u15'] = t
-t.B("“Inog‘omovchilik” ishi kimning nomi bilan bog‘liq?", "O‘zSSR Maorif xalq komissari Rahim Inog‘omov", "O‘zSSR Oliy sudi raisi Sa’dulla Qosimov", "prokuror Shamsutdin Badriddinov", "Mannon Ramziy", "Rahim Inog‘omov – Maorif xalq komissari.")
-t.B("“Botir gapchilar” ishi qaysi shaharda to‘qilgan?", "Qo‘qonda", "Samarqandda", "Toshkentda", "Buxoroda", "Qo‘qonda Ashurali Zohiriy boshchiligidagi 19 nafar kishi.")
-t.B("Partiya saflarini “tozalash” natijasida O‘zKP a’zolarining necha foizi chiqarildi?", "25,6 foizi", "17 foizi", "50 foizi", "10 foizi", "25,6 foizi.")
-t.B("O‘zKP IV syezdi qachon va qayerda o‘tkazildi?", "1929-yil 17-fevral – 2-martda Samarqandda", "1925-yil noyabrda Samarqandda", "1934-yil yanvarda Toshkentda", "1927-yil noyabrda Toshkentda", "1929-yil 17-fevral – 2-martda Samarqandda.")
-t.B("O‘zSSR Oliy sudi raisi Sa’dulla Qosimov qachon qamoqqa olindi?", "1929-yil martda", "1930-yil avgustda", "1932-yil mayda", "1929-yil 5-noyabrda", "1929-yil martda.")
-t.B("“Qosimovchilik” ishida qancha kishi otib o‘ldirishga hukm qilindi?", "4 kishi", "15 kishi", "6 kishi", "3 kishi", "S.Qosimov, B.Sharipov, N.Alimov, Spiridinov – 4 kishi; 3 kishi 10 yilga.")
-t.B("“Badriddinovchilik” ishi bo‘yicha sud qachon va qayerda o‘tdi?", "1932-yil 5-may – 15-iyunda Toshkentda", "1930-yilda Samarqandda", "1931-yil 25-aprelda Moskvada", "1938-yil 4-oktyabrda Toshkentda", "1932-yil 5-may – 15-iyunda Toshkentda.")
-t.B("Qosimov va Badriddinov ishlarida prokuror kim bo‘lgan?", "R.Katanyan", "Vasilyev-Yujin", "Mannon Ramziy", "Botu", "Ikkala ishda ham prokuror R.Katanyan bo‘lgan.")
-t.B("“Narkompros” ishi bo‘yicha qachon rahbar xodimlar hibsga olindi?", "1930-yil avgustda", "1929-yil martda", "1932-yil mayda", "1937-yil yozida", "1930-yil avgustda Samarqandda.")
-t.B("Munavvarqori boshchiligidagi guruh qachon qamoqqa olindi?", "1929-yil 5-noyabrda", "1931-yil 25-aprelda", "1930-yil avgustda", "1937-yil yozida", "1929-yil 5-noyabrda Toshkentda 38 kishi.")
-t.B("Munavvarqori guruhiga qanday tashkilotlar a’zoligi ayb qilib qo‘yildi?", "“Milliy Ittihod” va “Milliy Istiqlol”", "“Sho‘roi Islomiya” va “Sho‘roi Ulamo”", "“Ittifoqi muslimin”", "“Yosh buxoroliklar”", "“Milliy Ittihod” va “Milliy Istiqlol”.")
-t.B("1931-yil 25-aprelda Moskvada Munavvarqori boshchiligidagi nechta kishi otib o‘ldirishga hukm qilindi?", "15 nafar", "87 nafar", "72 nafar", "38 nafar", "15 nafari otishga, 72 nafari qamoqqa.")
-t.B("Fitrat, Cho‘lpon va Abdulla Qodiriy qachon otib tashlandi?", "1938-yil 4-oktyabrda", "1938-yil 10-oktyabrda", "1937-yil 28-oktyabrda", "1931-yil 25-aprelda", "1938-yil 4-oktyabrda Toshkent atrofida.")
-t.B("Qaysi iste’dodli shoir qamoqxonada vafot etdi?", "Usmon Nosir", "Cho‘lpon", "Hamid Olimjon", "Oybek", "Usmon Nosir qamoqxonada vafot etdi.")
-t.B("Mirkomil Mirsharopov qachon va qayerda qamoqqa olindi?", "1937-yil 28-oktyabrda Maykopda", "1938-yil 10-oktyabrda Toshkentda", "1937-yil yozida Samarqandda", "1930-yil avgustda Moskvada", "1937-yil 28-oktyabrda Maykopda.")
-t.B("1937 – 1938-yillarda O‘zbekistonda nechadan ortiq kishi hibsga olindi?", "41 000 dan ortiq", "37 000 dan ortiq", "6920", "5758", "41 000 dan ortiq hibsga olinib, 37 000 dan ko‘prog‘i jazolandi.")
-t.B("“Shahidlar xotirasi” yodgorlik majmuasi qachon ochildi?", "2000-yil 12-mayda", "2002-yil 31-avgustda", "2001-yil 31-avgustda", "1991-yil 31-avgustda", "2000-yil 12-mayda.")
-t.B("“Qatag‘on qurbonlari xotirasi” muzeyi qachon ochildi?", "2002-yil 31-avgustda", "2000-yil 12-mayda", "2001-yil 31-avgustda", "2016-yilda", "2002-yil 31-avgustda.")
-t.B("2001-yildan qatag‘on qurbonlarini yod etish kuni qaysi sana?", "31-avgust", "9-may", "1-sentyabr", "4-oktyabr", "31-avgust.")
-t.NAT("1937-yil yozida siyosiy qatag‘onlik avjiga chiqdi.", "F.Xo‘jayev, A.Ikromov va ko‘plab rahbarlar qamoqqa olinib, otib tashlandi", "qatag‘on qurbonlari oqlandi", "O‘zKP saflari kengaydi", "jadidlar hukumatga keldi", "F.Xo‘jayev va A.Ikromov otib tashlandi.")
-t.NAT("O‘zbekiston mustaqillikka erishdi.", "qatag‘on qilinganlarning ko‘pchiligi huquqiy jihatdan oqlanib, nomlari tiklandi", "qatag‘onlar kuchaydi", "Munavvarqori ishi qayta ochildi", "O‘zbek diviziyasi tarqatildi", "Ko‘pchilik oqlanib, porloq nomlari tiklandi.")
-t.TF("Sh.Badriddinovga avval o‘lim hukmi chiqarilib, keyin u 10 yil qamoq bilan almashtirildi.", True, "To‘g‘ri.")
-t.TF("Botu va uning tarafdorlari 10 yillik qamoq jazosini o‘tab, ozodlikka chiqdi.", False, "Noto‘g‘ri: ular keyinchalik qamoqxonada otib tashlandi.")
-t.MUL([("M.Mirsharopov boshchiligida 18 nafar o‘zbek harbiylari 1938-yil 10-oktyabrda otib tashlangan.", True),
-       ("“Shahidlar xotirasi” majmuasi Bo‘zsuv kanali bo‘yida joylashgan.", True),
-       ("1937 – 1938-yillarda 4811 nafar kishi otib o‘ldirishga hukm qilingan.", False)],
-      "III noto‘g‘ri: umumiy 6920 nafar otishga hukm qilingan; 4811 nafari – davlat arboblari, yozuvchi, shoir va olimlardan.")
-t.MATCH("Siyosiy ishlarni ularga aloqador shaxslar bilan moslashtiring.", ["qosimovchilik", "badriddinovchilik", "“narkompros” ishi", "“botir gapchilar”"],
-        ["Ashurali Zohiriy", "Shamsutdin Badriddinov", "Sa’dulla Qosimov", "Mannon Ramziy va Botu"],
-        "cbda", "Qosimovchilik – Qosimov; badriddinovchilik – Badriddinov; narkompros – Ramziy, Botu; botir gapchilar – Zohiriy.")
-t.CHR("Voqealarni xronologik tartibda joylashtiring.",
-      ["O‘zKP IV syezdi", "Munavvarqori guruhining qamoqqa olinishi", "“Narkompros” ishi bo‘yicha hibslar", "Munavvarqori guruhi ustidan Moskvadagi sud", "Fitrat, Cho‘lpon va Qodiriyning otib tashlanishi"],
-      "1929-yil fevral – mart → 1929-yil 5-noyabr → 1930-yil avgust → 1931-yil 25-aprel → 1938-yil 4-oktyabr.")
-t.MAPN(CA, ['Samarqand', 'Toshkent', 'Qo‘qon', 'Buxoro'], "“Botir gapchilar” ishi to‘qilgan shahar qaysi raqam bilan belgilangan?",
-       "Qo‘qonda Ashurali Zohiriy boshchiligidagi 19 nafar kishi “botir gapchilar” deb ayblangan.", ask_idx=2)
-t.VENN("“Qosimovchilik”", "“Milliy Istiqlol” ishi",
-       [("O‘zSSR Oliy sudi raisi ayblangan", 1), ("sud 1930-yilda Samarqandda bo‘lgan", 1),
-        ("Munavvarqori boshchiligidagi 87 kishi ayblangan", 2), ("sud Moskvada bo‘lgan", 2),
-        ("ayblanuvchilarning bir qismi otishga hukm qilingan", 3)],
-       "Qosimovchilik – Oliy sud raisi, Samarqand; Milliy Istiqlol – Munavvarqori, Moskva; ikkalasida otish hukmlari chiqarilgan.")
-
-# 16-§. Ikkinchi jahon urushining boshlanishi
-t = Topic('e10u16', 10116); TOPICS['e10u16'] = t
-t.B("SSSR va Germaniya o‘rtasida hujum qilmaslik to‘g‘risidagi bitim qachon imzolandi?", "1939-yil 23-avgustda", "1939-yil 1-sentyabrda", "1939-yil 28-sentyabrda", "1941-yil 22-iyunda", "1939-yil 23-avgustda Moskvada.")
-t.B("1939-yil 23-avgustdagi bitim tarixda qanday nom bilan mashhur?", "Molotov-Ribbentrop pakti", "Myunxen bitimi", "Brest tinchligi", "Rapallo shartnomasi", "Molotov-Ribbentrop pakti.")
-t.B("Molotov-Ribbentrop pakti necha yil muddatga tuzilgan?", "10 yil", "5 yil", "20 yil", "25 yil", "10 yil muddatga.")
-t.B("Ikkinchi jahon urushi qachon boshlandi?", "1939-yil 1-sentyabrda", "1939-yil 3-sentyabrda", "1941-yil 22-iyunda", "1939-yil 17-sentyabrda", "Germaniyaning Polshaga hujumi bilan 1939-yil 1-sentyabrda.")
-t.B("SSSR qo‘shinlari Polsha hududiga qachon bostirib kirdi?", "1939-yil 17-sentyabrda", "1939-yil 1-sentyabrda", "1939-yil 22-sentyabrda", "1939-yil 28-sentyabrda", "17-sentyabrda.")
-t.B("Sovet va nemis qo‘shinlarining qo‘shma paradi qayerda o‘tkazildi?", "Brest-Litovskda", "Vilnyusda", "Varshavada", "Moskvada", "22-sentyabrda Brest-Litovskda.")
-t.B("SSSR va Germaniya o‘rtasida do‘stlik va chegaralar to‘g‘risidagi shartnoma qachon imzolandi?", "1939-yil 28-sentyabrda", "1939-yil 23-avgustda", "1939-yil 22-sentyabrda", "1940-yil iyulda", "28-sentyabrda.")
-t.B("Moldaviya SSR SSSR tarkibidagi nechanchi ittifoqdosh respublika edi?", "15-", "11-", "16-", "12-", "15-ittifoqdosh respublika.")
-t.B("Sovet-fin urushi qaysi sanalarda bo‘lib o‘tdi?", "1939-yil 30-noyabr – 1940-yil 12-mart", "1939-yil 1-sentyabr – 1940-yil iyul", "1940-yil 12-mart – 1941-yil 22-iyun", "1939-yil 17-sentyabr – 28-sentyabr", "1939-yil 30-noyabr – 1940-yil 12-mart.")
-t.B("Millatlar Ligasi SSSRni qachon agressor deb e’lon qilib, a’zolikdan chiqardi?", "1939-yil 14-dekabrda", "1940-yil 12-martda", "1939-yil 30-noyabrda", "1941-yil 22-iyunda", "1939-yil 14-dekabrda.")
-t.B("Sovet-fin urushi natijasida SSSR qaysi hududlarni qo‘lga kiritdi?", "Viborg shahri va Ladoga ko‘li atrofidagi hududlar", "Bessarabiya", "G‘arbiy Ukraina", "Latviya va Litva", "Viborg shahri va Ladoga ko‘li atroflari.")
-t.B("Davlat Mudofaa Qo‘mitasi (DMQ) qachon tuzildi?", "1941-yil 30-iyunda", "1941-yil 22-iyunda", "1941-yil 19-iyulda", "1941-yil 8-avgustda", "1941-yil 30-iyunda Stalin raisligida.")
-t.B("Stalin SSSR Qurolli kuchlari Oliy Bosh qo‘mondoni lavozimini qachon egalladi?", "1941-yil 8-avgustda", "1941-yil 19-iyulda", "1941-yil 30-iyunda", "1941-yil 22-iyunda", "8-avgustda; 19-iyulda esa Mudofaa xalq komissari bo‘ldi.")
-t.B("Urush yillarida O‘zKP MK birinchi sekretari kim bo‘lgan?", "Usmon Yusupov", "Akmal Ikromov", "Yo‘ldosh Oxunboboyev", "Fayzulla Xo‘jayev", "Usmon Yusupov.")
-t.B("Urushning dastlabki kunlarida harbiy komissarliklarga ko‘ngillilardan nechadan ortiq ariza tushdi?", "14 mingdan ortiq", "30 mingdan ortiq", "100 mingdan ortiq", "5 mingdan ortiq", "14 mingdan ortiq ariza.")
-t.B("Urush yillarida O‘zbekiston aholisi mudofaa jamg‘armasiga jami qancha pul topshirdi?", "649,9 mln rubl", "30 mln rubl", "1,16 mlrd rubl", "395,5 mln rubl", "649,9 mln rubl, 22 kg oltin va kumush.")
-t.B("Mashhur raqqosa Tamaraxonim mudofaa fondiga qancha mablag‘ topshirdi?", "50 ming so‘m", "100 ming so‘m", "30 ming so‘m", "1 mln so‘m", "50 ming so‘m.")
-t.B("O‘rta Osiyo va Qozog‘istonga evakuatsiya qilingan 308 korxonaning nechadan ortig‘i O‘zbekistonga joylashtirildi?", "100 dan ortig‘i", "50 dan ortig‘i", "200 dan ortig‘i", "308 tasi", "100 dan ortig‘i.")
-t.B("Toshkent aviatsiya zavodi qaysi shahardan ko‘chirib keltirilgan zavod asosida barpo etildi?", "Moskva viloyati Ximki shahridan", "Leningraddan", "Kiyevdan", "Xarkovdan", "Ximki shahridan ko‘chirilgan zavod asosida 1941-yil oktyabrda.")
-t.NAT("1941-yil 22-iyunda Germaniya to‘satdan SSSRga bostirib kirdi.", "mamlakatda harbiy holat joriy etildi", "SSSR Millatlar Ligasidan chiqarildi", "sovet-fin urushi boshlandi", "Molotov-Ribbentrop pakti imzolandi", "O‘sha kuni harbiy holat joriy etilganligi haqida farmon e’lon qilindi.")
-t.NAT("SSSR Finlyandiyaga hujum qildi.", "Millatlar Ligasi SSSRni agressor deb e’lon qilib, a’zolikdan chiqardi", "Finlyandiya SSSRga qo‘shildi", "Angliya SSSRga urush e’lon qildi", "Germaniya SSSRga hujum qildi", "1939-yil 14-dekabrda SSSR Ligadan chiqarildi.")
-t.TF("1940-yil iyulda Latviya, Litva va Estoniya majburiy ravishda SSSR tarkibiga kiritildi.", True, "To‘g‘ri.")
-t.TF("1939-yil 3-sentyabrda AQSH va Fransiya Germaniyaga urush e’lon qildi.", False, "Noto‘g‘ri: 3-sentyabrda Fransiya va Angliya urush e’lon qildi.")
-t.MUL([("1941-yil oxirigacha ko‘chirib keltirilgan korxonalardan 50 tasi ishga tushirildi.", True),
-       ("Toshkent aviatsiya zavodi front uchun qiruvchi samolyotlar ishlab chiqargan.", True),
-       ("Urushning dastlabki kunlarida aholidan 649,9 mln rubl mablag‘ tushdi.", False)],
-      "III noto‘g‘ri: dastlabki kunlarda 30 mln rubl tushgan; 649,9 mln rubl – butun urush yillaridagi jami.")
-t.MATCH("Sanalarni voqealar bilan moslashtiring.", ["1939-yil 23-avgust", "1939-yil 1-sentyabr", "1941-yil 22-iyun", "1941-yil 30-iyun"],
-        ["Germaniyaning SSSRga hujumi", "Davlat Mudofaa Qo‘mitasining tuzilishi", "Molotov-Ribbentrop pakti", "Germaniyaning Polshaga hujumi"],
-        "cdab", "23-avgust – pakt; 1-sentyabr – Polshaga hujum; 22-iyun – SSSRga hujum; 30-iyun – DMQ.")
-t.CHR("Voqealarni xronologik tartibda joylashtiring.",
-      ["Molotov-Ribbentrop paktining imzolanishi", "Sovet qo‘shinlarining Polshaga bostirib kirishi", "Sovet-fin urushining boshlanishi", "Boltiqbo‘yi respublikalarining SSSRga qo‘shib olinishi", "Germaniyaning SSSRga hujumi"],
-      "1939-yil 23-avgust → 17-sentyabr → 30-noyabr → 1940-yil iyul → 1941-yil 22-iyun.")
-t.MAPMATCH('europe', ['Moskva', 'Brest-Litovsk', 'Vilnyus', 'Viborg'],
-           ["1939-yil 23-avgustda hujum qilmaslik to‘g‘risidagi bitim imzolangan shahar", "1939-yil 22-sentyabrda sovet va nemis qo‘shinlarining qo‘shma paradi o‘tkazilgan shahar",
-            "1939-yil 19-sentyabrda qizil armiya bosib olgan shahar", "sovet-fin urushi natijasida SSSR qo‘lga kiritgan shahar"],
-           "1 – Moskva; 2 – Brest-Litovsk; 3 – Vilnyus; 4 – Viborg.")
-t.VENN("Polsha bo‘linishi (1939)", "Sovet-fin urushi (1939 – 1940)",
-       [("Brest-Litovskda qo‘shma parad o‘tkazilgan", 1), ("G‘arbiy Ukraina va G‘arbiy Belorusiya SSSRga qo‘shib olingan", 1),
-        ("SSSR Millatlar Ligasidan chiqarilgan", 2), ("o‘zbekistonlik jangchilar A.Magalov, F.Uteshev qatnashgan", 2),
-        ("SSSRning bosqinchilik siyosati natijasi", 3)],
-       "Polsha – Brest-Litovsk paradi, G‘arbiy Ukraina va Belorusiya; fin urushi – Ligadan chiqarish, o‘zbekistonliklar; ikkalasi SSSR bosqinchiligi.")
+# 10 O'zbekiston SSRning tashkil topishi
+t = Topic('e10u10', 10010); TOPICS['e10u10'] = t
+t.B("O‘zbekiston SSR Sovetlarining I ta’sis qurultoyi qachon ochilgan?", "1925-yil 13-fevralda", "1925-yil 17-fevralda", "1924-yil 31-oktyabrda", "1925-yil 13-mayda", "1925-yil 13-fevralda Buxoroda.")
+t.B("I ta’sis qurultoyi qayerda o‘tgan?", "Buxorodagi Xalq uyida", "Samarqandda", "Toshkentda", "Moskvada", "Buxoroda maxsus qurilgan Xalq uyida.")
+t.B("I ta’sis qurultoyida Moskvadan kelib nutq so‘zlagan kim?", "Mixail Kalinin", "I.V. Stalin", "Y. Rudzutak", "V. Ivanov", "SSSR MIQ raisi Mixail Kalinin.")
+t.B("«O‘zbekiston SSRni tashkil etish to‘g‘risida Deklaratsiya» qachon qabul qilingan?", "1925-yil 17-fevralda", "1925-yil 13-fevralda", "1925-yil 13-mayda", "1927-yil 30-martda", "1925-yil 17-fevralda.")
+t.B("O‘zbekiston SSR XKS raisi kim bo‘lgan?", "Fayzulla Xo‘jayev", "Yo‘ldosh Oxunboboyev", "Akmal Ikromov", "Vladimir Ivanov", "Fayzulla Xo‘jayev.")
+t.B("O‘zbekiston SSR MIQ raisi etib kim saylangan?", "Yo‘ldosh Oxunboboyev", "Fayzulla Xo‘jayev", "Akmal Ikromov", "Porso Xo‘jayev", "«Qo‘shchi» uyushmasi faoli Yo‘ldosh Oxunboboyev.")
+t.B("1925-yil fevral–aprelda O‘zbekiston SSR poytaxti qaysi shahar bo‘lgan?", "Buxoro", "Samarqand", "Toshkent", "Qo‘qon", "Buxoro.")
+t.B("Poytaxt Toshkentga qachon ko‘chirilgan?", "1930-yil 20-sentyabrda", "1925-yil aprelda", "1927-yil 30-martda", "1936-yil 5-dekabrda", "1930-yil 20-sentyabrda.")
+t.B("1925-yil 29-yanvardagi ma’muriy bo‘linishda nechta viloyat tuzilgan?", "7 ta", "10 ta", "9 ta", "23 ta", "7 viloyat va alohida Konimex tumani.")
+t.B("1926-yil 29-sentyabrdagi qarorga ko‘ra nechta okrug tuzilgan?", "10 ta", "7 ta", "23 ta", "87 ta", "10 ta okrug.")
+t.B("O‘zbekiston Kompartiyasining I ta’sis syezdi qachon bo‘lgan?", "1925-yil 6–12-fevralda", "1925-yil 13–17-fevralda", "1925-yil 21-martda", "1925-yil aprelda", "1925-yil 6–12-fevralda eski Buxoroda.")
+t.B("O‘zbekiston Kompartiyasi MK mas’ul sekretarlari qilib kimlar saylangan?", "Vladimir Ivanov va Akmal Ikromov", "F. Xo‘jayev va Y. Oxunboboyev", "M. Kalinin va Y. Rudzutak", "P. Xo‘jayev va R. Islomov", "Vladimir Ivanov va Akmal Ikromov.")
+t.B("O‘zbekiston SSR SSSR tarkibiga qachon qabul qilingan?", "1925-yil 13-mayda", "1925-yil 17-fevralda", "1922-yil 30-dekabrda", "1927-yil 30-martda", "Butunittifoq Sovetlarining III syezdida, 1925-yil 13-mayda.")
+t.B("O‘zbekiston SSRning birinchi Konstitutsiyasi qachon qabul qilingan?", "1927-yil 30-martda", "1925-yil 13-mayda", "1936-yil 5-dekabrda", "1929-yil 16-oktyabrda", "1927-yil 30-martda.")
+t.B("O‘zbekiston kasaba uyushmalarining I ta’sis syezdi qachon bo‘lgan?", "1925-yil 21-martda", "1925-yil 13-fevralda", "1925-yil aprelda", "1926-yil 29-sentyabrda", "1925-yil 21-martda.")
+t.B("O‘zbekiston komsomoliga qayerda asos solingan?", "Samarqandda", "Buxoroda", "Toshkentda", "Dushanbeda", "1925-yil aprelda Samarqandda.")
+t.B("1925-yilda «Qo‘shchi» ittifoqi qancha kishini birlashtirgan?", "200 000", "20 000", "2 000 000", "50 000", "200 000 kishini.")
+t.B("Tojikiston ASSR Sovetlarining I ta’sis syezdi qayerda o‘tgan?", "Dushanbeda", "Xo‘jandda", "Samarqandda", "Buxoroda", "1926-yil 1–12-dekabrda Dushanbeda.")
+t.B("Qoraqalpoq avtonom viloyati Sovetlarining I ta’sis syezdi qayerda o‘tgan?", "To‘rtko‘lda", "Nukusda", "Xivada", "Chimboyda", "1925-yil 12–19-fevralda To‘rtko‘lda.")
+t.NAT("1929-yil 16-oktyabrda Tojikiston ASSR o‘rniga Tojikiston SSR tashkil topdi.", "Xo‘jand okrugi Tojikiston SSRga berildi", "Tojikiston O‘zSSR tarkibida qoldi", "Xo‘jand O‘zbekistonga qo‘shildi", "Dushanbe O‘zbekistonga berildi", "Tojikiston SSR O‘zSSR tarkibidan chiqdi.")
+t.TF("Qoraqalpog‘iston 1932–1936-yillarda RSFSR tarkibida bo‘lgan.", True, "To‘g‘ri.")
+t.TF("SSSR 1922-yil 30-dekabrda 6 ta ittifoqdosh respublika asosida tuzilgan.", False, "Noto‘g‘ri: 4 ta (RSFSR, Ukraina, Belorusiya, ZSFSR).")
+t.MUL([("1925-yilda O‘zSSR hududi 312 394 km² bo‘lgan.", True),
+       ("1924-yil oxirida O‘rta Osiyo aholisining qariyb yarmi O‘zbekistonda yashagan.", True),
+       ("«Qo‘shchi» ittifoqi 1940-yilgacha faoliyat ko‘rsatgan.", False)],
+      "III noto‘g‘ri: u 1920–1933-yillarda faoliyat ko‘rsatgan.")
+t.CHR("Voqealarni xronologik ketma-ketlikda joylashtiring.", ["Ilk ma’muriy-hududiy bo‘linish", "Kompartiyaning I ta’sis syezdi", "Deklaratsiya qabul qilindi", "SSSR tarkibiga qabul qilindi", "Birinchi Konstitutsiya", "Poytaxt Toshkentga ko‘chirildi"],
+      "1925-yil 29-yanvar → 6–12-fevral → 17-fevral → 13-may → 1927-yil 30-mart → 1930-yil 20-sentyabr.")
+t.MAPMATCH('ca', ['Buxoro', 'Samarqand', 'Toshkent', 'Dushanbe'],
+           ["1925-yil fevral–aprelda O‘zSSR poytaxti", "1925–1930-yillarda O‘zSSR poytaxti", "1930-yildan O‘zSSR poytaxti", "Tojikiston ASSR Sovetlarining I ta’sis syezdi o‘tgan shahar"],
+           "1 – Buxoro; 2 – Samarqand; 3 – Toshkent; 4 – Dushanbe.")
+t.VENN("Tojikiston", "Qoraqalpog‘iston",
+       [("1924-yilda O‘zSSR tarkibida ASSR sifatida tuzilgan", 1), ("1929-yilda ittifoqdosh respublika bo‘lgan", 1),
+        ("1925–1932-yillarda Qozog‘iston tarkibida bo‘lgan", 2), ("1936-yilda O‘zSSR tarkibiga kiritilgan", 2),
+        ("1924-yilgi milliy-hududiy chegaralanishda tuzilgan birlashma", 3)],
+       "Tojikiston — ASSR, 1929-yilda SSR; Qoraqalpog‘iston — Qozog‘iston, 1936-yildan O‘zSSR.")

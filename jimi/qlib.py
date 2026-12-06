@@ -394,3 +394,99 @@ PLACES.update({'Iskandariya': (29.92, 31.2), 'Xartum': (32.53, 15.6), 'Keyptaun'
                'Marna daryosi': (3.6, 48.95), 'Ipr': (2.88, 50.85), 'Somma daryosi': (2.3, 49.9), 'Dardanell': (26.4, 40.2)})
 PLACES.update({'Brest': (23.69, 52.1), 'Kompyen': (2.83, 49.42), 'Sen-Gotard': (8.57, 46.56)})
 OVR.update({('africa', 'Tunis'): (296, 52), ('africa', 'Jazoir'): (230, 105)})
+# 10-sinf O‘zbekiston tarixi
+PLACES.update({'Jalolobod': (73.0, 40.93)})
+PLACES.update({'Taxta': (59.85, 41.65), 'Porsu': (59.4, 42.1)})
+PLACES.update({'Vilnyus': (25.28, 54.69), 'Viborg': (28.75, 60.71)})
+PLACES.update({'Bekobod': (69.23, 40.22), 'Gdansk': (18.65, 54.35), 'Gomel': (31.0, 52.43), 'Yelna': (33.18, 54.58), 'Kursk': (36.19, 51.73)})
+PLACES.update({'Guliston': (68.78, 40.49)})
+PLACES.update({'Leningrad': (30.32, 59.94)})
+PLACES.update({'Beynov': (55.2, 45.32), 'Navoiy': (65.38, 40.1), 'Chirchiq': (69.58, 41.47)})
+PLACES.update({'Gazli': (63.45, 40.13), 'Muborak': (65.15, 39.26), 'Uchquduq': (63.55, 42.15)})
+PLACES.update({'Quvasoy': (71.98, 40.3)})
+# Yangi darslik 10-sinf Jahon tarixi
+PLACES.update({'Bryussel': (4.35, 50.85), 'Liverpul': (-2.98, 53.41), 'Nant': (-1.55, 47.22), 'Bristol': (-2.59, 51.45)})
+PLACES.update({'Liviya (Afrika)': (17.5, 27.0)})
+PLACES.update({'Ukraina': (31.5, 49.2), 'Litva': (24.0, 55.3)})
+REG['swasia'] = [30, 19, 60, 39]
+PLACES.update({'Iordaniya': (36.6, 31.0), 'Livan': (35.9, 33.9), 'BAA': (54.3, 23.9), 'Saudiya Arabistoni': (45.0, 24.0), 'Bayrut': (35.5, 33.9)})
+PLACES.update({'Gana (Oltin Qirg‘oq)': (-1.2, 7.9)})
+REG.update({'europeN': [-11, 34, 42, 64.5], 'amerpac': [-178, -5, 150, 72]})
+PLACES.update({'Janubiy Manchjuriya': (123.5, 42.3)})
+
+# ---------- 4 ta hukm: to‘g‘ri / noto‘g‘ri (bitta testda) ----------
+def TF4(self, items, e):
+    """items – 4 ta (hukm, True/False). Javob: «1-T, 2-N, 3-T, 4-N» ko‘rinishida."""
+    assert len(items) == 4 and any(v for _, v in items) and not all(v for _, v in items)
+    f = lambda bits: ', '.join(f'{i+1}-{"T" if b else "N"}' for i, b in enumerate(bits))
+    cor = tuple(v for _, v in items)
+    others = [b for b in itertools.product([True, False], repeat=4) if b != cor]
+    opts = [f(cor)] + [f(b) for b in self.R.sample(others, 3)]
+    q = ('Hukmlarga baho bering: to‘g‘ri (T) yoki noto‘g‘ri (N).\n'
+         + '\n'.join(f'{i+1}) {t}' for i, (t, _) in enumerate(items)))
+    self.Q.append({'q': q, 'a': opts, 'c': 0, 'e': e, 't': 45})
+
+Topic.TF4 = TF4
+# Yangi darslik 7-sinf Jahon tarixi
+PLACES.update({'Suasson': (3.32, 49.38)})
+REG['britain'] = [-11, 48, 13, 60]
+PLACES.update({'Uesseks': (-1.9, 51.1)})
+PLACES.update({'Antioxiya': (36.16, 36.2), 'Moraviya': (17.0, 49.2), 'Yaroslavl': (39.87, 57.63)})
+PLACES.update({'Ko‘niya': (32.49, 37.87), 'Ayn-Jalut': (35.4, 32.55), 'Jand': (64.6, 44.6)})
+PLACES.update({'Rajputana': (73.5, 26.5)})
+REG['korea'] = [123, 33, 132, 43]
+PLACES.update({'Kyondju': (129.2, 35.85), 'Xokkaydo': (142.8, 43.4)})
+REG['asiaE'] = [60, 5, 145, 50]
+# Yangi darslik 8-sinf Jahon tarixi
+PLACES.update({'Bordo': (-0.58, 44.84), 'Domremi': (5.68, 48.44), 'Kompen': (2.83, 49.42), 'Navarra': (-1.65, 42.8), 'Burj': (2.4, 47.08)})
+PLACES.update({'Esseks': (0.55, 51.78), 'Augsburg': (10.9, 48.37), 'Neapol (universitet)': (14.25, 40.85)})
+REG['iberia'] = [-10.5, 35.5, 4.5, 44.5]
+PLACES.update({'Toledo': (-4.02, 39.86), 'Pamplona': (-1.64, 42.81), 'Piza': (10.4, 43.72), 'Kadis': (-6.29, 36.53)})
+PLACES.update({'Kosovo': (21.1, 42.65), 'Konstansa': (9.17, 47.66), 'Krakov': (19.94, 50.06), 'Smolensk': (32.05, 54.78)})
+PLACES.update({'Sabzavor': (57.68, 36.21), 'Eskishahar': (30.52, 39.78)})
+REG['goldh'] = [28, 40, 68, 58]
+REG['japko'] = [123, 30, 142, 41]
+PLACES.update({'Xakata': (130.4, 33.6)})
+REG['amer'] = [-128, -25, -55, 52]
+PLACES.update({'Buyuk Zimbabve': (30.93, -20.27), 'Mayyapan': (-89.45, 20.63), 'Buyuk ko‘llar': (-84.0, 45.0)})
+PLACES.update({'Salerno': (14.77, 40.68), 'Kaffa': (35.38, 45.03), 'Trua': (4.07, 48.30)})
+PLACES.update({'Kumbi Sale': (-7.97, 15.77), 'Jenne': (-4.55, 13.9), 'Salamanka': (-5.66, 40.96), 'Mayns': (8.27, 50.0), 'Osaka': (135.5, 34.69)})
+PLACES.update({'Urbino': (12.64, 43.73), 'Mantua': (10.79, 45.16), 'Peruja': (12.39, 43.11)})
+PLACES.update({'Marog‘a': (46.24, 37.39)})
+REG['tsent'] = [45, 25, 85, 60]
+REG['wasia'] = [18, 22, 88, 60]
+REG['xorsar'] = [55, 35.5, 67, 43.8]
+PLACES.update({'Saraxs': (61.16, 36.53)})
+REG['tshim'] = [64.5, 39.5, 74.5, 45.0]
+REG['xorazm2'] = [56, 39.3, 64, 46.6]
+REG['syr'] = [61, 40, 79, 47.5]
+REG['ww2'] = [5, 43, 50, 62]
+PLACES.update({'Astana': (71.45, 51.17), 'Bishkek': (74.6, 42.87)})
+PLACES.update({'Olmaota': (76.9, 43.25)})
+PLACES.update({'Grozniy': (45.69, 43.32), 'Tbilisi': (44.79, 41.72), 'Yerevan': (44.51, 40.18), 'Kishinyov': (28.86, 47.01), 'Donetsk': (37.8, 48.0)})
+PLACES.update({'Tog‘li Qorabog‘': (46.75, 39.82)})
+PLACES.update({'Kopengagen': (12.57, 55.68)})
+PLACES.update({'Ar-Riyod': (46.72, 24.69)})
+REG.update({'kavkazorti': [37.5, 37.5, 52.5, 44.5]})
+PLACES.update({'Cho‘lponota': (77.08, 42.65), 'Naxichevan': (45.41, 39.21), 'Makao': (113.55, 22.2), 'Urumchi': (87.6, 43.8)})
+PLACES.update({'Kuala-Lumpur': (101.69, 3.14), 'Jakarta': (106.85, -6.2), 'Bangkok': (100.5, 13.75), 'Xanoy': (105.85, 21.03), 'Manila': (120.98, 14.6)})
+PLACES.update({'Mumbay': (72.88, 19.08), 'Bangalor': (77.59, 12.97), 'Chennay': (80.27, 13.08), 'Kashmir': (75.0, 34.3)})
+PLACES.update({'Ko‘nya': (32.48, 37.87), 'Malatya': (38.31, 38.35), 'Marmaris': (28.27, 36.85)})
+REG.update({'turkiya': [24.5, 34.5, 46.5, 43.5]})
+PLACES.update({'Semnon': (53.39, 35.58), 'Islomobod': (73.05, 33.69), 'Lohur': (74.34, 31.55), 'Bomiyon': (67.83, 34.82)})
+PLACES.update({'Halab': (37.16, 36.2), 'Mosul': (43.13, 36.34), 'Abu Dabi': (54.37, 24.45), 'Kuvayt': (47.98, 29.37), 'Maskat': (58.4, 23.6), 'Doha': (51.53, 25.29)})
+REG.update({'suriq': [33, 29.5, 49, 39]})
+PLACES.update({'G‘azo': (34.45, 31.5), 'Amman': (35.93, 31.95), 'Santyago': (-70.67, -33.45), 'Karakas': (-66.9, 10.5)})
+REG.update({'levant': [32.5, 29.8, 38.5, 35.2]})
+PLACES.update({'Ruanda': (29.9, -2.0), 'Zaporojye': (34.6, 47.5), 'Fukusima': (141.03, 37.42), 'Bhopal': (77.41, 23.26), 'Tri Mayl Aylend': (-76.72, 40.15)})
+REG.update({'africa': [-20, -36, 55, 38]})
+PLACES.update({'Minneapolis': (-93.27, 44.98), 'Kolumbiya': (-73.0, 4.0)})
+PLACES.update({'Poykand': (63.85, 39.78), 'Varaxsha': (64.2, 39.95), 'Kat': (60.98, 41.66), 'Suyob': (75.2, 42.8), 'Taroz': (71.37, 42.9), 'Isfijob': (69.6, 42.3), 'Ray': (51.43, 35.6), 'Dandanakan': (61.9, 37.4), 'Qatvon': (66.6, 40.05), 'Yangikent': (62.1, 45.3), 'Oltoy': (88.0, 49.5)})
+PLACES.update({'Bolosog‘un': (75.25, 42.75)})
+REG.update({'saljuq': [27, 28, 66, 44]})
+PLACES.update({'O‘tror': (68.3, 42.85), 'Jurjon': (54.43, 36.84), 'Hamadon': (48.51, 34.8), 'Afshona': (64.2, 39.95)})
+REG.update({'beruniy': [46, 31, 72, 44.5]})
+PLACES.update({'Niso': (58.2, 37.95)})
+PLACES.update({'Kirmon': (57.08, 30.28)})
+PLACES.update({'Astrobod': (54.43, 36.84)})
+PLACES.update({'Rio de Janeyro': (-43.2, -22.9)})
