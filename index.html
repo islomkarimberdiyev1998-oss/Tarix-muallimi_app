@@ -575,20 +575,71 @@ const SECS=[
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1}];
 // "Qiziqarli tarix" ichidagi bo'limlar (savollar questions.json -> sections.qz_*)
-// ===== Pullik xizmatlar =====
-// Narx – so‘mda. 0 – bepul (hamma uchun ochiq). Narx > 0 bo‘lsa, bo‘limga kirishda to‘lov oynasi chiqadi.
-// To‘lov ulangach server foydalanuvchiga 'paid_<k>' belgisini beradi (hozircha faqat localStorage).
+// ===== Pullik xizmatlar (Telegram Stars) =====
+// Narx – Telegram Stars (⭐) da. Narxlarni admin ilovaning o‘zida («Profil → Pullik xizmatlar → Sozlash») belgilaydi,
+// server (bot/server.py) ularni saqlaydi. 0 – bepul (hamma uchun ochiq).
 const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,milliy:0,metodik:0,pedagogika:0,qiziq:0,diag:0};
-const fmtSum=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' so‘m';
-const priceTxt=k=>PRICE[k]>0?fmtSum(PRICE[k]):'0 so‘m · bepul';
+const fmtStar=n=>'⭐ '+n+' Stars';
+const priceTxt=k=>PRICE[k]>0?fmtStar(PRICE[k]):'0 so‘m · bepul';
 function paidOk(k){return !PAY_ON||!(PRICE[k]>0)||!!L('paid_'+k)}
-function payGate(d,go){if(paidOk(d.k))go();else paySheet(d)}
-function paySheet(d){
-  const sh=exSheet(),c=h('div','card paybox');
-  c.append(h('div','big',d.ic),h('b',null,d.t),h('div','sum',fmtSum(PRICE[d.k])),
-    h('div','mute sm','Bu pullik xizmat. Onlayn to‘lov tez orada ulanadi — hozircha faollashtirish uchun admin bilan bog‘laning.'),
-    h('button','btn',"Yopish",()=>sh.remove()));
+function payGate(d,go){if(paidOk(d.k))go();else paySheet(d,go)}
+function payLoad(){
+  if(!apiOn())return Promise.resolve(false);
+  return api('/api/pay').then(d=>{
+    if(!d||!d.prices)return false;let ch=false;
+    Object.keys(PRICE).forEach(k=>{const v=+d.prices[k]||0;if(v!==PRICE[k]){PRICE[k]=v;ch=true}
+      const on=(d.paid||[]).indexOf(k)>=0,was=L('paid_'+k);
+      // yangi to'lov serverga yetib kelguncha (2 daqiqa) belgini o'chirmaymiz
+      if(on&&!was){L('paid_'+k,String(Date.now()));ch=true}
+      else if(!on&&was&&Date.now()-(+was||0)>120000){try{localStorage.removeItem('paid_'+k)}catch(e){}ch=true}});
+    if(d.admin)AMI=true;return ch}).catch(()=>false);
+}
+function paySheet(d,go){
+  const sh=exSheet(),c=h('div','card paybox'),msg=h('div','mute sm','To‘lov Telegram Stars orqali. Bir marta to‘laysiz – bo‘lim doimiy ochiladi.');
+  const b=h('button','btn',`${fmtStar(PRICE[d.k])} bilan to‘lash`,()=>{
+    if(!apiOn()||!tg.openInvoice){msg.textContent='To‘lash uchun ilovani Telegram ichida oching.';return}
+    b.disabled=true;b.textContent='Kuting…';
+    api('/api/pay/invoice',{k:d.k}).then(r=>{
+      if(r&&r.reason==='paid'||r&&r.reason==='free'){payLoad().then(()=>{sh.remove();go()});return}
+      if(!r||!r.link)throw 0;
+      tg.openInvoice(r.link,st=>{b.disabled=false;b.textContent=`${fmtStar(PRICE[d.k])} bilan to‘lash`;
+        if(st==='paid'){L('paid_'+d.k,String(Date.now()));sh.remove();toast('To‘lov qabul qilindi – bo‘lim ochildi!');setTimeout(payLoad,3000);go()}
+        else if(st==='failed')msg.textContent='To‘lov amalga oshmadi. Qaytadan urinib ko‘ring.'});
+    }).catch(()=>{b.disabled=false;b.textContent=`${fmtStar(PRICE[d.k])} bilan to‘lash`;msg.textContent='Server bilan bog‘lanib bo‘lmadi. Birozdan so‘ng urinib ko‘ring.'});
+  });
+  c.append(h('div','big',d.ic),h('b',null,d.t),h('div','sum',fmtStar(PRICE[d.k])),msg,b,h('button','btn alt',"Yopish",()=>sh.remove()));
   sh.append(c);
+}
+// Admin: narxlar, webhook va xaridlar
+function payAdminScreen(){
+  screen(()=>profileScreen(),'profile');
+  app.append(h('h2',null,'⭐ To‘lovlarni sozlash'));
+  // 1) webhook
+  const wc=h('div','card'),ws=h('div','mute sm','Tekshirilmoqda…');
+  wc.append(h('b',null,'1. Botni to‘lovga ulash'),ws,
+    h('div','mute sm','Tugma botning webhook’ini shu serverga ulaydi: bot /start, /paysupport va to‘lov tasdiqlarini shu server orqali qabul qiladi.'));
+  const wb=h('button','btn alt','🔌 Webhook’ni ulash',()=>{wb.disabled=true;api('/api/admin/hook',{}).then(showW).catch(()=>{ws.textContent='Xato: server javob bermadi'}).then(()=>{wb.disabled=false})});
+  wc.append(wb);
+  const showW=r=>{ws.textContent=!r||!r.ok?('Xato: '+((r&&r.error)||'noma’lum')):r.url&&/\/tg\/hook$/.test(r.url)?('✅ Ulangan'+(r.error?' · oxirgi xato: '+r.error:'')):r.url?('⚠️ Bot boshqa manzilga ulangan: '+r.url):'❌ Ulanmagan'};
+  api('/api/admin/hook').then(showW).catch(()=>{ws.textContent='Server bilan aloqa yo‘q'});
+  // 2) narxlar
+  const pc=h('div','card'),ins={};
+  pc.append(h('b',null,'2. Narxlar (⭐ Stars, 0 – bepul)'));
+  SECS.forEach(d=>{const r=h('div','row2'),i=document.createElement('input');i.className='fld';i.type='number';i.min=0;i.max=10000;i.value=PRICE[d.k]||0;i.style.width='90px';i.style.padding='6px 8px';ins[d.k]=i;
+    r.style.alignItems='center';r.append(h('span',null,`${d.ic} ${d.t}`),i);pc.append(r)});
+  const sb=h('button','btn','💾 Saqlash',()=>{const pr={};for(const k in ins){const v=Math.round(+ins[k].value);if(!(v>=0&&v<=10000)){toast('Narx 0–10000 oralig‘ida bo‘lsin');return}pr[k]=v}
+    sb.disabled=true;api('/api/admin/prices',{prices:pr}).then(r=>{Object.assign(PRICE,r.prices);toast('Narxlar saqlandi')}).catch(()=>toast('Saqlanmadi')).then(()=>{sb.disabled=false})});
+  pc.append(sb,h('div','mute sm','Taxminan: 1 ⭐ ≈ 0,013 $ (siz oladigan ulush). Foydalanuvchi uchun Stars narxi Telegram’da biroz qimmatroq.'));
+  // 3) xaridlar
+  const xc=h('div','card');xc.append(h('b',null,'3. Xaridlar'));const xl=h('div','mute sm','Yuklanmoqda…');xc.append(xl);
+  api('/api/admin/purchases').then(r=>{const a=(r&&r.purchases)||[];xl.textContent=a.length?`Jami: ${a.length} ta · ${a.filter(x=>!x.refunded).reduce((s,x)=>s+x.amount,0)} ⭐`:'Hali xarid yo‘q';
+    a.forEach(x=>{const row=h('div','row2'),sc=SECS.find(z=>z.k===x.sec);row.append(h('span',null,`${x.name}${x.username?' @'+x.username:''} · ${sc?sc.t:x.sec} · ${new Date(x.at*1000).toLocaleDateString()}`));
+      if(x.refunded)row.append(h('span','mute','qaytarilgan'));
+      else{const rb=h('button','btn alt',`${x.amount} ⭐ · qaytarish`,()=>{if(!confirm('Pul qaytarilsinmi? Bo‘lim foydalanuvchiga yopiladi.'))return;rb.disabled=true;
+        api('/api/admin/refund',{charge_id:x.charge_id}).then(q=>{if(q.ok){toast('Qaytarildi');payAdminScreen()}else{toast('Xato: '+(q.error||''));rb.disabled=false}}).catch(()=>{rb.disabled=false})});
+        rb.style.width='auto';rb.style.padding='6px 10px';rb.style.margin='0';row.append(rb)}
+      xc.append(row)})}).catch(()=>{xl.textContent='Server bilan aloqa yo‘q'});
+  app.append(wc,pc,xc);
 }
 const QZ=[
 {k:'qz_jumanji',t:'Tarixiy Jumanji',s:'70 katakli o‘yin maydoni: 5–7-sinf savollari, zar tashlang, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
@@ -1204,7 +1255,9 @@ function profileScreen(){
   app.append(ac,mc);
   // pullik xizmatlar
   if(PAY_ON){const pc=h('div','card');pc.append(h('b',null,'💳 Pullik xizmatlar'));
-    SECS.forEach(d=>{const r=h('div','row2');r.append(h('span',null,`${d.ic} ${d.t}`),h('span','gold',PRICE[d.k]>0?(paidOk(d.k)?'Faol ✓':fmtSum(PRICE[d.k])):'0 so‘m · faol ✓'));pc.append(r)});
+    SECS.forEach(d=>{const r=h('div','row2');r.append(h('span',null,`${d.ic} ${d.t}`),h('span','gold',PRICE[d.k]>0?(paidOk(d.k)?'Faol ✓':fmtStar(PRICE[d.k])):'0 so‘m · faol ✓'));pc.append(r)});
+    pc.append(h('div','mute sm','To‘lov Telegram Stars orqali. Savol yoki pulni qaytarish uchun botga /paysupport yozing.'));
+    if(AMI)pc.append(h('button','btn alt','⚙️ Sozlash (admin)',()=>payAdminScreen()));
     app.append(pc)}
   // ko'rinish
   const light=document.documentElement.dataset.theme==='light';
@@ -1707,7 +1760,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 const mg=(a,b)=>{for(const k in b){if(k==='__proto__'||k==='constructor'||k==='prototype'||!Object.prototype.hasOwnProperty.call(b,k))continue;a[k]=(a[k]&&b[k]&&typeof a[k]=='object'&&typeof b[k]=='object'&&!Array.isArray(b[k]))?mg(a[k],b[k]):b[k]}return a};
 const ld=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
 const ldMsg=h('div','loadmsg');ldMsg.append(h('div','spin'),h('p','mute',"Savollar yuklanmoqda…"));app.append(ldMsg);
-ld('questions.json').then(a=>{if(!a)throw 0;DATA=norm(a);home();subInit();loadMsgs();setInterval(loadMsgs,60000);const s=SCRN;
+ld('questions.json').then(a=>{if(!a)throw 0;DATA=norm(a);home();{const s0=SCRN;payLoad().then(c=>{if(c&&SCRN===s0)home()})}subInit();loadMsgs();setInterval(loadMsgs,60000);const s=SCRN;
   ld('questions2.json').then(b=>{if(!b)return;mg(DATA,norm(b));migratePts();if(SCRN===s)home();sendRef().then(syncPts)})})
   .catch(()=>{ldMsg.remove();app.append(h('p',null,"Savollarni yuklab bo'lmadi. Internet aloqasini tekshirib, ilovani qayta oching."))});
 </script>
