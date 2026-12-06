@@ -1719,10 +1719,10 @@ function pick(i){
   if(S.first)setPts(S.t.id,S.pts);
   S.btns.forEach((b,k)=>{b.disabled=true;if(q.o[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no')});
   S.ptsEl.textContent=`${String(S.pts).replace('.',',')} ball`;
-  const msg=right?(S.combo>1?`To'g'ri! ${S.combo} ta ketma-ket.`:"To'g'ri!"):(i<0?'Vaqt tugadi.':"Noto'g'ri.");
+  const msg=right?(S.combo>1?`To‘g‘ri! ${S.combo} ta ketma-ket.`:"To‘g‘ri!"):(i<0?'Vaqt tugadi.':"Noto‘g‘ri.");
   S.box.innerHTML='';
   const n=h('div','note');n.append(h('b',null,msg));
-  if(q.w&&!right){const c=h('div','mute');c.append("To'g'ri javob: ",h('b',null,q.w[0]));n.append(c)}
+  if(q.w&&!right){const c=h('div','mute');c.append("To‘g‘ri javob: ",h('b',null,q.w[0]));n.append(c)}
   if(q.e){n.append(h('div','mute',q.e))}
   const last=S.i+1>=S.qs.length;
   S.box.append(n,h('button','btn',last?"Natijani ko'rish":'Keyingi savol',()=>{S.i++;last?result():ask()}));
@@ -1748,7 +1748,7 @@ function result(){
   app.append(leagueCard(true));
   if(S.miss.length){
     app.append(h('h2',null,'Xatolar tahlili'));
-    S.miss.forEach(q=>{const m=h('div','miss');m.append(h('div','mq',q.q));const c=h('div','mute');c.append("To'g'ri javob: ",h('b',null,q.w?q.w[0]:q.o.find(o=>o.ok).x));m.append(c);app.append(m)});
+    S.miss.forEach(q=>{const m=h('div','miss');m.append(h('div','mq',q.q));const c=h('div','mute');c.append("To‘g‘ri javob: ",h('b',null,q.w?q.w[0]:q.o.find(o=>o.ok).x));m.append(c);app.append(m)});
   }
   app.append(h('button','btn','Qayta urinish (mustahkamlash)',()=>S.t.daily?begin(S.k,null,null,S.t,0):start(S.k,S.g,S.b,S.t)),h('button','btn alt',S.t.daily?'Diagnostika sahifasi':'Mavzular',sBack));
 }
