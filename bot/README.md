@@ -22,7 +22,19 @@ Telegram ID ingizni @userinfobot orqali bilishingiz mumkin.
 
 Server **HTTPS** orqali ochiq bo‘lishi kerak (masalan, nginx yoki Caddy orqasida, yoki Render/Railway kabi xostingda). Tekshirish uchun: `https://<server>/health` → `{"ok": true}`.
 
-Server bot yangilanishlarini o‘qimaydi (getUpdates/webhook ishlatmaydi), faqat xabar yuboradi. Shuning uchun mavjud bot kodi bilan to‘qnashmaydi va u bilan yonma-yon ishlay oladi.
+## Telegram Stars to‘lovlari
+Pullik bo‘limlar **Telegram Stars (⭐)** bilan to‘lanadi. YaTT/MChJ, bank hisobi yoki provider token kerak emas.
+
+1. Serverdagi `server.py` ni yangilang va PythonAnywhere’da **Reload** bosing.
+2. Ilovada (admin sifatida): **Profil → Pullik xizmatlar → ⚙️ Sozlash (admin)**.
+3. **🔌 Webhook’ni ulash** tugmasini bosing — holat «✅ Ulangan» bo‘lishi kerak.
+   Shundan keyin bot yangilanishlarini (/start, /paysupport, to‘lov tasdiqlari) shu server qabul qiladi.
+   Diqqat: agar botni boshqa dastur (polling yoki boshqa webhook) boshqarayotgan bo‘lsa, u yangilanish olmay qoladi.
+4. Narxlarni ⭐ da kiriting va **Saqlash** bosing (0 — bepul).
+5. Xaridlar ro‘yxati va pulni qaytarish ham shu sahifada. Foydalanuvchilar savol uchun botga `/paysupport` yozadi.
+
+To‘lovdan tushgan Stars’ni @BotFather → bot → *Balance* (Fragment orqali) yechib olasiz.
+Agar server boshqa manzilda ishlasa, `PUBLIC_URL` muhit o‘zgaruvchisiga uning `https://` manzilini yozing.
 
 ## Ilovaga ulash
 `index.html` da ikki joyga server manzilini yozing:

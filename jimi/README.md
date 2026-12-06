@@ -33,6 +33,8 @@ Murakkab turlar (MUL, MATCH, CHR, VENN) uchun vaqt ko'proq beriladi (`t`: 40–4
 ## Xaritalar
 - `map_svg` orqali 600×470 SVG yaratiladi (`img/q/<id>-mapN.svg`), dunyo xaritasi
   `mapgen/map.mjs` (d3-geo + world-atlas) bilan chiziladi.
+  Chizilgach albatta yengillashtiring: `python3 jimi/svgmin.py img/q/<yangi>.svg`
+  (ko‘rinish o‘zgarmaydi, hajm ~8 baravar kichrayadi — telefonda tez ochiladi).
 - Hududlar `REG` lug'atida (`europe`, `globe`, `eastasia`, `latam`, ...), joylar `PLACES` da.
 - `asia`, `africa`, `namerica`, `samerica` — foydalanuvchi yuborgan rasm xaritalar
   (`cal/*.jpg`, kalibrlash `cal/*_coef.json`).
