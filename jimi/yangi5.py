@@ -1,4 +1,4 @@
-"""Yangi darslik: 5-sinf «Tarixdan hikoyalar» (2026), 1–13-mavzular — oddiy, qiziqarli testlar.
+"""Yangi darslik: 5-sinf «Tarixdan hikoyalar» (2026), 1–13 va 17–27-mavzular — oddiy, qiziqarli testlar.
 
 Foydalanish (repo ildizidan): python3 jimi/yangi5.py
 questions.json -> sections.yangi.grades['5'].topics ichidagi 5m1-2 … 5m13
@@ -6,7 +6,8 @@ mavzularining savollarini qayta yozadi. Savol formati: {q, a:[to'g'ri, ...], c:0
 """
 import json, os
 
-T = {'5m1-2': [], '5m3-4': [], '5m5': [], '5m6-7': [], '5m8-9': [], '5m10': [], '5m11-12': [], '5m13': []}
+T = {'5m1-2': [], '5m3-4': [], '5m5': [], '5m6-7': [], '5m8-9': [], '5m10': [], '5m11-12': [], '5m13': [],
+     '5m17-18': [], '5m19-20': [], '5m21': [], '5m22-23': [], '5m24': [], '5m25': [], '5m26-27': []}
 
 
 def q(k, s, ok, w1, w2, w3, e):
@@ -233,6 +234,174 @@ q(K, "«Ikki emas, to‘rt til lozim» deb kim da’vat qilgan?", "Mahmudxo‘ja
 q(K, "Navoiy va Boburning ustozi bo‘lgan buyuk shoir kim?", "Lutfiy", "Ali Qushchi", "Shohrux", "Narshaxiy", "Lutfiy (1366–1465) – ko‘plab ijodkorlarning ustozi.")
 q(K, "Lutfiy qaysi shaharda tug‘ilgan?", "Toshkentda", "Hirotda", "Samarqandda", "Andijonda", "Lutfiy 1366-yili Toshkentda tug‘ilgan.")
 q(K, "Lutfiy Amir Temurga bag‘ishlab qanday doston yozgan?", "«Zafarnoma»", "«Xamsa»", "«Alpomish»", "«Kecha va kunduz»", "Lutfiy «Zafarnoma» dostonini yozgan.")
+
+# 17–18-mavzular. Davlat bayrog‘i
+K = '5m17-18'
+q(K, "Davlat ramzlari qaysilar?", "bayroq, gerb va madhiya", "pul, xarita va kitob", "tamg‘a, tug‘ va qilich", "maqbara, madrasa va minora", "Aynan davlat ramzlari – bayroq, gerb va madhiya el-yurtga savlat bag‘ishlaydi.")
+q(K, "«Davlati bor elning …» maqolini davom ettiring.", "savlati bor", "boyligi bor", "bayrog‘i bor", "qo‘shini bor", "Kun maqoli: Davlati bor elning savlati bor.")
+q(K, "Sopollitepadan topilgan 4000 yillik tamg‘alar qanday shaklda bo‘lgan?", "ko‘p yaproqli (to‘pbarggulli)", "uchburchak", "bo‘ri boshi shaklida", "uch aylanali", "Ular 6, 7, 8, 10 va undan ortiq yaproqli – to‘pbarggulli bo‘lgan.")
+q(K, "Jarqo‘tondan topilgan tamg‘alar asosan qanday bo‘lgan?", "yulduzsimon – sakkiz qirrali", "arslon shaklida", "yarim oy shaklida", "uch aylanali", "Jarqo‘ton tamg‘alari ko‘proq yulduzsimon – sakkiz qirrali.")
+q(K, "☀️ To‘pbargulli va yulduzsimon belgilar qadimdan nimani anglatgan?", "quyosh va yulduzni", "daryo va tog‘ni", "bo‘ri va arslonni", "oy va bulutni", "Bu belgilar quyosh va yulduzni anglatgan.")
+q(K, "Turk xoqonlari (ashinaliylar) davrida bayrog‘imizni qaysi hayvon tasviri bezagan?", "bo‘ri", "arslon", "burgut", "yo‘lbars", "Turk xoqonlari bayrog‘ida bo‘ri tasviri bo‘lgan.")
+q(K, "🦁 Amir Temur bayrog‘ining oq bo‘lagida qaysi hayvon tasvirlangan?", "arslon", "bo‘ri", "ot", "burgut", "Oq bo‘lagiga arslon tasviri tushirilgan.")
+q(K, "Amir Temur davridagi bayroq qanday shaklda bo‘lgan?", "uchburchak", "to‘rtburchak", "aylana", "yulduzsimon", "Bayrog‘imiz uchburchak, yarmi oq, yarmi rang-barang bo‘lgan.")
+q(K, "Nima uchun Amir Temur arslonni ardoqlagan?", "arslon botirlik va kuch-qudrat ramzi, hayvonlar sultoni bo‘lgani uchun", "arslon Samarqandda ko‘p bo‘lgani uchun", "arslon go‘shti mazali bo‘lgani uchun", "arslon tez yugurgani uchun", "Arslon eng keksa chog‘lardan hayvonot olamining sultoni sanalgan.")
+q(K, "Amir Temur tamg‘asi nechta aylanadan iborat bo‘lgan?", "uchta", "ikkita", "to‘rtta", "yettita", "Tamg‘a uchta aylanadan iborat bo‘lgan.")
+q(K, "⭕ Amir Temur tamg‘asidagi uch aylana nimani anglatgan?", "saltanatning Osiyo, Yevropa va Afrikagacha yoyilganini", "uchta o‘g‘lini", "uchta poytaxtni", "quyosh, oy va yulduzni", "Saltanatning uch qit’agacha yoyilganini anglatgan.")
+q(K, "1404-yili Samarqandda Amir Temur qabulida bo‘lgan ispaniyalik elchi kim?", "Klavixo", "Syuanzan", "Kurush", "Grigoriy", "Ispaniyalik elchi Klavixo.")
+q(K, "Mol-mulk yoki urug‘ egasini bildirish uchun qo‘llangan belgi nima?", "tamg‘a", "peshtoq", "tug‘", "madhiya", "Tamg‘a – egasini bildiruvchi belgi.")
+q(K, "Qadimda davlat yoki qo‘shin ramzi bo‘lgan belgi nima deyiladi?", "tug‘", "tamg‘a", "peshtoq", "gerb", "Tug‘ – qadimda davlat yoki qo‘shin ramzi.")
+q(K, "Binoning old tomonidagi tepasi yarim aylana shakldagi asosiy kirish qismi nima?", "peshtoq", "gumbaz", "minora", "tamg‘a", "Peshtoq – binoning asosiy kirish qismi.")
+q(K, "Jahon tarixidagi eng qadimgi davlat ramzlaridan biri qaysi?", "«Urush va tinchlik tug‘i»", "Amir Temur tamg‘asi", "Sopollitepa tamg‘asi", "Kushon bayrog‘i", "5000 yil oldin Ikkidaryooralig‘ida yaratilgan.")
+q(K, "Qaysi binolar peshtoqida arslon va quyosh tasvirlari bor?", "Oqsaroy va Sherdor madrasasi", "Ko‘k gumbaz va Kalta Minor", "Ichan qal’a va Ko‘hna Ark", "Jarqo‘rg‘on minorasi va Zurmola", "Oqsaroy va Sherdor madrasasi peshtoqlarida.")
+q(K, "«O‘zbekiston Respublikasining Davlat bayrog‘i to‘g‘risida»gi qonun qachon qabul qilingan?", "1991-yil 18-noyabrda", "1991-yil 1-sentabrda", "1992-yil 8-dekabrda", "1992-yil 10-dekabrda", "1991-yil 18-noyabr – unutilmas kun.")
+q(K, "«Tug‘gan yerda tug‘ing …» maqolini davom ettiring.", "tik", "baland", "oq", "yashil", "Tug‘gan yerda tug‘ing tik.")
+q(K, "Ahmad Farg‘oniy qaysi yili tug‘ilgan?", "797-yili", "865-yili", "973-yili", "783-yili", "Ahmad Farg‘oniy 797-yili Farg‘onada tug‘ilgan.")
+q(K, "Ahmad Farg‘oniyga ko‘ra yilning eng qisqa kuni qaysi sana?", "22-dekabr", "22-iyun", "21-mart", "1-yanvar", "Eng qisqa kun – 22-dekabr, eng uzun kun – 22-iyun.")
+q(K, "Ahmad Farg‘oniy Quyoshda nima borligini aniqlagan?", "dog‘lar", "suv", "tog‘lar", "halqalar", "Quyoshda dog‘lar borligini ilmiy yo‘l bilan aniqlagan.")
+
+# 19–20-mavzular. Qashqadaryo va Surxondaryo viloyatlari
+K = '5m19-20'
+q(K, "Qashqadaryo viloyati qaysi daryolar oralig‘ida joylashgan?", "Amudaryo va Zarafshon", "Amudaryo va Sirdaryo", "Nil va Furot", "Surxon va Sherobod", "Amudaryo va Zarafshon oralig‘ida.")
+q(K, "O‘zbekistondagi 5000 ga yaqin arxeologiya yodgorligidan qanchasi Qashqadaryoda?", "deyarli 1200 tasi", "deyarli 120 tasi", "deyarli 3000 tasi", "faqat 12 tasi", "Deyarli 1200 tasi aynan shu hududda.")
+q(K, "📅 Siypantoshdagi 28–30 ta chiziq olimlar fikricha nimani ifodalaydi?", "Oyning aylanish davrini (taqvim)", "ovchilar sonini", "daryolar sonini", "uylar sonini", "Bu dunyodagi eng qadimgi taqvimlardan biri bo‘lishi mumkin.")
+q(K, "Qarshining ilk poydevori qaysi qadimgi manzil?", "Yerqo‘rg‘on", "Uzunqir", "Sangirtepa", "Sopollitepa", "Yerqo‘rg‘on – Qarshining ilk poydevori.")
+q(K, "Arablar 8-yuzyillikda Naxshabni qanday atay boshlaganlar?", "Nasaf", "Kesh", "Termiz", "Xiva", "Arablar uni Nasaf o‘laroq ataganlar.")
+q(K, "👑 «Qarshi» so‘zi qadimgi turkiy tilda nimani bildiradi?", "«Xoqon saroyi»", "«Yashil shahar»", "«O‘qdon»", "«Qizil suv»", "Qarshi – «Xoqon saroyi».")
+q(K, "Shahrisabzning qadimgi nomi Kesh eski turkiy tilda nimani anglatgan?", "o‘qdonni", "bog‘ni", "daryoni", "saroyni", "Kesh – o‘qdon.")
+q(K, "Nima uchun Shahrisabz «Yashil shahar» deb atalgan?", "tabiati doimo ko‘m-ko‘k yashnab turgani uchun", "binolari yashil bo‘yalgani uchun", "yashil tosh ko‘p bo‘lgani uchun", "bayrog‘i yashil bo‘lgani uchun", "Shoirlar uni Yashil shahar (Shahri sabz) deb olqishlaganlar.")
+q(K, "🌙 Oqsaroy nima uchun shunday atalgan?", "Oy yorug‘ida jilolanib, oqarib ko‘ringani uchun", "faqat oq toshdan qurilgani uchun", "oq kiyimli odamlar yashagani uchun", "qishda qor bilan qoplangani uchun", "Oy yorug‘ida oqarib ko‘rinishi sabab bo‘lgan.")
+q(K, "Oqsaroy bosh peshtoqining balandligi qancha bo‘lgan?", "50 metr", "500 metr", "15 metr", "100 metr", "Bosh peshtoq balandligi 50 metr.")
+q(K, "«Adolat – davlat asosi va hukmdorlarning shioridir» so‘zlari qayerda bitilgan?", "Oqsaroy devorlarida", "Kalta Minorda", "Zurmola minorasida", "Ichan qal’a darvozasida", "Oqsaroy devorlariga shunday hikmatli so‘zlar bitilgan.")
+q(K, "Doruttilovatda kimlar ko‘milgan?", "Amir Temurning otasi Amir Tarag‘ay va ustozi Shamsiddin Kulol", "Jahongir va Umarshayx", "Ulug‘bek va Shohrux", "Hakim Termiziy va Imom Termiziy", "Doruttilovat – Qur’on o‘qiladigan joy.")
+q(K, "Dorussaodatda Amir Temurning qaysi o‘g‘illari qabri bor?", "Jahongir va Umarshayx", "Shohrux va Mironshoh", "Ulug‘bek va Boysung‘ur", "Pirmuhammad va Xalil Sulton", "Dorussaodat – qutlug‘ maskan, avlodlar xilxonasi.")
+q(K, "Binolar sirtini bezash uchun ishlatiladigan yaltiroq sopol qoplama nima?", "koshin", "guvala", "paxsa", "peshtoq", "Koshin – turli rangdagi sopol qoplama.")
+q(K, "«Surxondaryo» nomi qaysi turkiy so‘zning forscha tarjimasidan kelib chiqqan?", "Qizilsuv", "Oqsuv", "Ko‘ksuv", "Qorasuv", "Qizilsuv → Surxob → Surxondaryo.")
+q(K, "🚪 Sopollitepa qo‘rg‘onining sakkizta darvozasidan nechtasi haqiqiy bo‘lgan?", "faqat bittasi", "hammasi", "to‘rttasi", "ikkitasi", "Bittasi haqiqiy, qolganlari aldamchi darvozalar bo‘lgan.")
+q(K, "Sopollitepadan chigit, pilla va ipak topilishi nimadan dalolat beradi?", "paxtachilik va ipakchilikning qadimiyligidan", "baliqchilik rivojlanganidan", "temirchilik boshlanganidan", "dengiz savdosidan", "O‘zbekiston paxtachilik va ipakchilikning eng qadimgi o‘choqlaridan biri.")
+q(K, "Termiz shahri necha yoshda?", "2500 yoshda", "3000 yoshda", "2700 yoshda", "4000 yoshda", "2500 yoshli Termiz.")
+q(K, "💰 Dalvarzintepadan topilgan bilaguzuk necha gramm sof oltindan yasalgan?", "873 gramm", "87 gramm", "8730 gramm", "115 gramm", "873 gramm sof oltindan yasalgan bilaguzuk.")
+q(K, "Termiz yaqinidagi Zurmola minorasi qaysi din tarixi bilan bog‘liq?", "buddaviylik", "zardushtiylik", "nasroniylik", "yahudiylik", "Zurmola – buddaviylikning Turondagi ilk yodgorligi.")
+q(K, "Boysun tog‘laridagi «Temir darvoza» darasining uzunligi qancha?", "3 kilometr", "30 kilometr", "300 metr", "12 kilometr", "Uzunligi 3 km, eni 12–20 metr.")
+q(K, "Jarqo‘rg‘on minorasi qurilgan paytda balandligi qancha bo‘lgan?", "54 metr", "21,6 metr", "16 metr", "100 metr", "1108–1109-yillari qurilganda 54 metr bo‘lgan, hozir 21,6 metr.")
+q(K, "Sulton Saodat majmuasida kimlar dafn etilgan?", "sayyidlar", "xonlar", "jadidlar", "shoirlar", "U yerda sayyidlar dafn etilgan, Amir Temur xonaqoh qurdirgan.")
+q(K, "Abu Muin Nasafiy qaysi shaharda tug‘ilgan?", "Nasafda (Qarshi)", "Termizda", "Shahrisabzda", "Buxoroda", "1027-yili Nasaf (Qarshi) shahrida tug‘ilgan.")
+
+# 21-mavzu. Ushalmagan orzu: Turkiston Muxtoriyati
+K = '5m21'
+q(K, "Bolsheviklar Toshkentni qachon qurolli yo‘l bilan egallagan?", "1917-yil 1-noyabrda", "1917-yil 27-noyabrda", "1918-yil 19-fevralda", "1991-yil 1-sentabrda", "1917-yil 1-noyabr.")
+q(K, "Butunmilliy Qurultoy qaysi shaharda chaqirilgan?", "Qo‘qonda", "Toshkentda", "Samarqandda", "Buxoroda", "Qurultoy Qo‘qon shahrida chaqirilgan.")
+q(K, "Turkiston Muxtoriyati qachon e’lon qilingan?", "1917-yil 27-noyabrda", "1917-yil 1-noyabrda", "1918-yil 22-fevralda", "1991-yil 1-sentabrda", "1917-yil 27-noyabr – ulkan voqea.")
+q(K, "⏳ Turkiston Muxtoriyati hukumati necha kun yashagan?", "72 kun", "27 kun", "100 kun", "7 kun", "Bor-yo‘g‘i 72 kun yashagan.")
+q(K, "Muxtoriyat e’lon qilinguncha rus mustamlakachiligi qancha davom etgan?", "ellik yildan ortiq", "besh yil", "ming yil", "ikki yil", "Ellik yildan ortiq davom etgan rus mustamlakachiligi.")
+q(K, "Muxtoriyat hukumati va Milliy Majlis tarkibida kimlar bo‘lgan?", "yurtda yashagan barcha millat vakillari", "faqat o‘zbeklar", "faqat ruslar", "faqat savdogarlar", "O‘zbeklar, tojiklar, qozoqlar, qirg‘izlar, tatarlar, armanlar, ruslar va boshqalar.")
+q(K, "Turkiston Muxtoriyatining ilk parlamenti qanday atalgan?", "Turkiston Milliy Majlisi", "Oliy Majlis", "Qurultoy", "Devonxona", "Ilk parlament – Turkiston Milliy Majlisi.")
+q(K, "🎵 Muxtoriyatning norasmiy madhiyasiga aylangan «Ozod turk bayrami» she’rini kim yozgan?", "Cho‘lpon", "Behbudiy", "Abdulla Oripov", "Berdaq", "Cho‘lpon yaratgan she’r.")
+q(K, "«Ozod turk bayrami» she’rida «Hurriyat – …»", "bayrog‘imiz", "o‘rtog‘imiz", "jonimiz", "unvonimiz", "Hurriyat – bayrog‘imiz, Adolat – o‘rtog‘imiz.")
+q(K, "She’rga ko‘ra «Turk beshigi» qaysi yurt?", "Turkiston", "Qo‘qon", "Toshkent", "Xorazm", "Turk beshigi – Turkiston! Yeri oltun, tog‘lari kon!")
+q(K, "Qo‘qon to‘plardan o‘qqa tutilgan sana qaysi?", "1918-yil 19–22-fevral", "1917-yil 27-noyabr", "1917-yil 1-noyabr", "1919-yil 1-mart", "1918-yil 19–22-fevralda shahar to‘plardan o‘qqa tutilgan.")
+q(K, "Turkiston Muxtoriyatini kim yo‘q qilgan?", "sovet hokimiyati (bolsheviklar)", "Buxoro amiri", "Chingizxon", "arablar", "Muxtoriyat 1918-yil fevralida bolsheviklar tomonidan yo‘q qilingan.")
+q(K, "Jadidchilik milliy harakatining yo‘lboshchisi kim?", "Mahmudxo‘ja Behbudiy", "Cho‘lpon", "Abdulla Avloniy", "Berdaq", "Behbudiy (1874–1919) – jadidchilik yo‘lboshchisi.")
+q(K, "«Haq olinur, berilmaydur!» chaqirig‘i kimga tegishli?", "Mahmudxo‘ja Behbudiy", "Amir Temur", "Cho‘lpon", "Jaloliddin Manguberdi", "Bu chaqiriq jadidlar shioriga aylangan.")
+q(K, "🎭 Behbudiy o‘zbek milliy teatriga qachon asos solgan?", "1914-yili", "1917-yili", "1874-yili", "1919-yili", "1914-yili o‘zbek milliy teatriga asos solgan.")
+q(K, "Behbudiy qaysi shaharda tug‘ilgan?", "Samarqandda", "Qo‘qonda", "Qarshida", "Toshkentda", "1874-yili Samarqandda tug‘ilgan.")
+q(K, "Muhim masalalarni hal qilish uchun chaqiriladigan umumxalq yig‘ilishi nima?", "Qurultoy", "Muxtoriyat", "Devonxona", "Madrasa", "Qurultoy – umumxalq yig‘ilishi.")
+q(K, "«Muxtoriyat» so‘zining ma’nosi nima?", "xalqning o‘z yurtini o‘zi boshqarish huquqi", "qo‘shni davlatga qo‘shilish", "urush e’lon qilish", "yangi shahar qurish", "Muxtoriyat – o‘z taqdirini o‘zi hal qilish huquqi.")
+q(K, "Bolsheviklar SSSRni qaysi yilgacha boshqargan?", "1991-yilgacha", "1918-yilgacha", "1945-yilgacha", "2000-yilgacha", "SSSRni zo‘ravonlik asosida 1991-yilgacha boshqargan.")
+
+# 22–23-mavzular. Xorazm viloyati va Qoraqalpog‘iston
+K = '5m22-23'
+q(K, "☀️ Ko‘pchilik olimlarga ko‘ra «Xorazm» atamasi qanday ma’noni bildiradi?", "«Quyosh o‘lkasi»", "«Suv o‘lkasi»", "«Tog‘ o‘lkasi»", "«Yashil o‘lka»", "«Quyosh o‘lkasi» talqini to‘g‘ri deb biladilar.")
+q(K, "Turonning keksa yirik shaharlaridan nechtaga yaqini Xorazmda qad ko‘targan?", "20 ga yaqini", "2 tasi", "200 ga yaqini", "5 tasi", "20 ga yaqini aynan shu yerda.")
+q(K, "Dunyodagi eng qadimgi rasadxonalardan biri bo‘lgan deb taxmin qilinadigan qo‘rg‘on qaysi?", "Qo‘yqirilganqal’a", "Aqchaxonqal’a", "Tuproqqal’a", "Yonboshqal’a", "Qo‘yqirilganqal’adagi aylana inshoot rasadxona vazifasini bajargan bo‘lishi mumkin.")
+q(K, "Qaysi shahar Xorazm vohasining janubiy darvozasi sifatida tanilgan?", "Hazorasp", "Xiva", "Ko‘hna Urganch", "Nukus", "Hazorasp 2700 yildan beri yashab kelmoqda.")
+q(K, "Eron shohi Kurushni jangda yengib, o‘ldirgan jasur malika kim?", "Tomir Xotun", "Barchinoy", "Nikkal", "Saroymulkxonim", "Tomir Xotun miloddan oldingi 530-yilda Kurushni yenggan.")
+q(K, "«Tomiris» qaysi ismning yunoncha aytilishi?", "Tomir", "Temur", "To‘maris", "Tumor", "Tomiris – Tomir ismining yunoncha aytilishi.")
+q(K, "«Xotun» unvoni dastlab kimlarga berilgan?", "Alp Er To‘nga qizlari va avlodidagi xotin-qizlarga", "barcha qishloq ayollariga", "shoira ayollarga", "faqat chet ellik malikalarga", "Keyinchalik malikalarga ham qo‘llangan.")
+q(K, "Chingizxon askarlari Ko‘hna Urganchni necha oy qamal qilgan?", "yetti oy", "bir oy", "yetti kun", "bir yil", "Yetti oy qamal qilib, so‘ng shahar ichkarisiga bostirib kirganlar.")
+q(K, "🌊 Dushman Ko‘hna Urganchni qanday qilib vayron qilgan?", "Amudaryodagi to‘g‘onni buzib, shaharni suv ostida qoldirgan", "shaharni yondirib", "devorlarini to‘p bilan otib", "quduqlarni zaharlab", "To‘g‘onni buzib, shaharni suv ostida qoldirgan.")
+q(K, "«Xey vah!» rivoyati qaysi shaharning paydo bo‘lishi haqida?", "Xiva", "Nukus", "Hazorasp", "Urganch", "«Xey vah!» – «Qanday ajoyib suv!»")
+q(K, "Ichan qal’a YUNESKOning Butunjahon merosi ro‘yxatiga qachon kiritilgan?", "1990-yili", "1991-yili", "2022-yili", "1966-yili", "1990-yili kiritilgan.")
+q(K, "Ichan qal’a devorlarining bo‘yi qancha?", "8 metr", "80 metr", "2200 metr", "44,6 metr", "Devorlar 2200 metr uzunlikda, bo‘yi 8 metr.")
+q(K, "Kuragi hech qachon yerga tegmagan polvon va shoir kim?", "Pahlavon Mahmud", "Jaloliddin Manguberdi", "Berdaq", "Islomxo‘ja", "Pahlavon Mahmud maqbarasi Xivada.")
+q(K, "📏 Kalta Minor nima uchun «kalta» deb atalgan?", "100 metr bo‘lishi kerak edi, 29 metrda qurilishi to‘xtagan", "u eng past minora bo‘lishi rejalashtirilgan", "zilzilada yarmi qulagan", "kalta odam qurgani uchun", "Qurilishi 29 metrda to‘xtab qolgan.")
+q(K, "Xivada ilk bor elektr qandillar bilan yoritilgan saroy qaysi?", "Nurillaboy saroyi", "Toshhovli saroyi", "Ko‘hna Ark", "Oqsaroy", "Nurillaboy saroyi.")
+q(K, "Xivadagi eng yuksak inshoot qaysi?", "Islomxo‘ja minorasi", "Kalta Minor", "Juma masjid", "Ko‘hna Ark", "Islomxo‘ja minorasining bo‘yi – 44,6 metr.")
+q(K, "Xiva Juma masjidida nechta yog‘och ustun bor?", "227 ta", "27 ta", "60 ta", "130 ta", "227 ta yog‘och ustunli masjid.")
+q(K, "Jaloliddin Manguberdi qayerda tug‘ilgan?", "Ko‘hna Urganchda", "Xivada", "Samarqandda", "Hazoraspda", "1198-yili Ko‘hna Urganchda tug‘ilgan.")
+q(K, "«Mankburni» laqabi qayerdan kelib chiqqan?", "burnida mank (xol) bo‘lgani uchun", "otining nomidan", "shahar nomidan", "qilichining nomidan", "Burnida mank (xol) bo‘lgani uchun Mankburni laqabini olgan.")
+q(K, "Jaloliddin Manguberdi kimlarga qarshi kurashgan?", "Chingizxon va uning vorislariga", "bolsheviklarga", "Eron shohi Kurushga", "arablarga", "1219–1231-yillari mo‘g‘ullarga qarshi kurashgan.")
+q(K, "Oltin va kumush tangalar zarb qilinadigan muassasa nima?", "zarbxona", "devonxona", "haram", "xonaqoh", "Zarbxona – tanga zarb qilinadigan muassasa.")
+q(K, "Berdaq qaysi xalqlarning buyuk shoiri?", "o‘zbek va qoraqalpoq", "qozoq va qirg‘iz", "turkman va tojik", "tatar va boshqird", "Berdaq (1827–1900) – o‘zbek va qoraqalpoq xalqlarining buyuk shoiri.")
+q(K, "🧱 Yonboshqal’a devorlarining qalinligi qancha bo‘lgan?", "13 metr", "1 metr", "130 metr", "3 metr", "Devorlarining bo‘yi 10 metr, qalinligi 13 metr.")
+q(K, "Qadimgi Xorazm xoqonlarining qarorgohi qayerda bo‘lgan?", "Tuproqqal’ada", "Yonboshqal’ada", "Qo‘yqirilganqal’ada", "Aqchaxonqal’ada", "Tuproqqal’a – xoqonlar qarorgohi.")
+q(K, "Qoraqalpog‘iston davlat san’at muzeyiga kim asos solgan?", "Igor Savitskiy", "Berdaq", "Klavixo", "Islomxo‘ja", "Muzeyga 1966-yili rassom Igor Savitskiy asos solgan.")
+q(K, "1960-yilgacha Orol dengizining maydoni qancha bo‘lgan?", "salkam 70 000 kv. km", "7000 kv. km", "700 kv. km", "700 000 kv. km", "Bugun bor-yo‘g‘i 7000 kv. km atrofida.")
+q(K, "Orol dengizi fojiasining bosh sababi nima?", "suvning paxtaga sarflanishi – erksizlik", "zilzila", "dengizga meteorit tushishi", "baliqlarning ko‘payib ketishi", "Amudaryo va Sirdaryo suvlari paxtaga sarflangan.")
+q(K, "🚢 Mo‘ynoqda dengiz uzoqlashib ketishi oqibatida nima paydo bo‘lgan?", "«Kemalar qabristoni»", "yangi dengiz porti", "baliq zavodi", "yangi orol", "Mo‘ynoq portida «Kemalar qabristoni» paydo bo‘lgan.")
+q(K, "Qo‘shiq va dostonlarni yoddan kuylab, avloddan avlodga yetkazuvchi san’atkor kim?", "baxshi", "zargar", "kulol", "me’mor", "Baxshi – dostonlarni yoddan kuylovchi san’atkor.")
+
+# 24-mavzu. Bosh qonunimiz
+K = '5m24'
+q(K, "«Intizomli qo‘shin yengilmas, tartibli el …» maqolini davom ettiring.", "tarqamas", "yengilmas", "charchamas", "to‘zimas", "Intizomli qo‘shin yengilmas, tartibli el tarqamas.")
+q(K, "Darslikka ko‘ra yomon mutaxassis nimaga o‘xshatilgan?", "hech nimaga yaramaydigan qurolga", "o‘chgan olovga", "quruq daraxtga", "yo‘qolgan xaritaga", "Yomon mutaxassis hech nimaga yaramaydigan qurolga o‘xshaydi.")
+q(K, "Tartib-intizomning asosi nima?", "qonun-qoida", "boylik", "kuch", "qo‘shin", "Tartib-intizomning asosi qonun-qoidadir.")
+q(K, "🔥 Qadimda tunda uxlab qolib, olovni o‘chirib qo‘ygan odamga nima qilingan?", "jazolangan", "mukofotlangan", "boshliq qilib tayinlangan", "e’tibor berilmagan", "Olov hayot-mamot masalasi bo‘lgani uchun u jazolangan.")
+q(K, "Qonun-qoidalarning ilk yozma to‘plami qaysi?", "«Urnammu tuzuklari»", "«Temur tuzuklari»", "«Avesto»", "«Bolalar huquqlari to‘plami»", "4100 yil ilgari loy taxtachalarga yozilgan «Urnammu tuzuklari».")
+q(K, "Urnammu kim bo‘lgan?", "qadimgi Shumer xoqoni", "Misr fir’avni", "Turk xoqoni", "Rim imperatori", "Urnammu – qadimgi Shumer xoqoni.")
+q(K, "«Urnammu tuzuklari» nimaga yozilgan?", "loy taxtachalarga", "qog‘ozga", "teriga", "temir lavhalarga", "Loy taxtachalarga o‘yib yozilgan.")
+q(K, "Turondagi eng qadimgi huquqiy to‘plam sifatida qaysi manba tan olinadi?", "«Avesto»", "«Temur tuzuklari»", "«Qutadg‘u bilig»", "«Turkiy so‘zlar lug‘ati»", "3000 yillik tarixga ega «Avesto».")
+q(K, "«Avesto»ga ko‘ra suvni iflos qilganlik uchun qanday jazo belgilangan?", "bir necha yuz qamchi", "pul jarimasi", "surgun", "hech qanday", "Bir necha yuz qamchi jazosi belgilangan.")
+q(K, "👶 Kishilik tarixida birinchi marta faqat bolalarga bag‘ishlangan asarni kim yaratgan?", "Muhammad Ustrushoniy", "Amir Temur", "Abu Rayhon Beruniy", "Urnammu", "Muhammad Ustrushoniy «Bolalar huquqlari to‘plami»ni yaratgan.")
+q(K, "«Bolalar huquqlari to‘plami» qaysi yili yozib tugatilgan?", "1228-yili", "1992-yili", "1404-yili", "828-yili", "1228-yili yozib tugatilgan.")
+q(K, "Yevropa va AQSHda bolalar huquqlariga oid manbalar Ustrushoniyning asaridan qancha keyin yaratilgan?", "700 yil keyin", "70 yil keyin", "7 yil keyin", "7000 yil keyin", "20-yuzyillikdan, ya’ni 700 yil keyin.")
+q(K, "«Agar davlat qonunlarga tayanmasa, u yalang‘och odamga o‘xshaydi» – kimning so‘zlari?", "Amir Temur", "Abu Nasr Forobiy", "Mahmudxo‘ja Behbudiy", "Urnammu", "Amir Temurning so‘zlari.")
+q(K, "Kelajak avlodlar uchun qo‘llanma sifatida Amir Temur qaysi asarni yozgan?", "«Temur tuzuklari»", "«Zafarnoma»", "«Avesto»", "«Boburnoma»", "«Temur tuzuklari».")
+q(K, "Davlatning bosh qonuni nima deyiladi?", "Konstitutsiya", "madhiya", "tuzuk", "farmon", "Konstitutsiya – davlatning bosh qonuni.")
+q(K, "O‘zbekiston Konstitutsiyasi qachon qabul qilingan?", "1992-yil 8-dekabrda", "1991-yil 1-sentabrda", "1991-yil 18-noyabrda", "1992-yil 10-dekabrda", "1992-yil 8-dekabr – tarixiy kun.")
+q(K, "Bayroq, gerb va madhiya tashqi ramzlar bo‘lsa, Konstitutsiya davlatning qanday belgisi?", "huquqiy belgisi", "harbiy belgisi", "tabiiy belgisi", "iqtisodiy belgisi", "Konstitutsiya – davlatning huquqiy belgisi.")
+
+# 25-mavzu. Vatan madhi
+K = '5m25'
+q(K, "«Madhiya» so‘zi qaysi tildan olingan?", "arabcha", "forscha", "turkcha", "yunoncha", "Madhiya – arabcha so‘z.")
+q(K, "«Madhiya» so‘zi qanday ma’noni bildiradi?", "«maqtov qo‘shig‘i»", "«qayg‘u qo‘shig‘i»", "«ov qo‘shig‘i»", "«bolalar qo‘shig‘i»", "Madhiya – maqtov qo‘shig‘i.")
+q(K, "🎼 Kuyi bizgacha saqlanib qolgan eng qadimgi madhiya qaysi?", "«Nikkal alyori»", "«Ozod turk bayrami»", "«Zafarnoma»", "«Alpomish»", "«Nikkal alyori» – eng qadimgi madhiya.")
+q(K, "«Nikkal alyori» qaysi qadimgi shahardan topilgan?", "Ugaritdan (Suriya)", "Urukdan (Iroq)", "Memfisdan (Misr)", "Sopollitepadan", "Hozirgi Suriya hududidagi qadimgi Ugarit shahridan.")
+q(K, "«Nikkal alyori» necha yil oldin yozilgan?", "3400 yil oldin", "340 yil oldin", "34 000 yil oldin", "1400 yil oldin", "3400 yil oldin loy taxtachaga yozilgan.")
+q(K, "«Nikkal alyori» yozilgan taxtachaning pastki qismida nima bo‘lgan?", "kuy chalishga oid ko‘rsatmalar", "rasmlar", "xarita", "qonunlar", "Yuqorida she’r, pastda kuy chalishga oid ko‘rsatmalar.")
+q(K, "Madhiyada qanday maxsus ko‘rsatmalar yozilgan?", "«yuqori torni chert», «ovozni pasaytir»", "«tez yugur», «sakra»", "«kitob o‘qi», «yoz»", "«olov yoq», «ov qil»", "Hatto «yuqori torni chert», «ovozni pasaytir» degan ko‘rsatmalar bor.")
+q(K, "«Bir bo‘lsak – yagona xalqmiz, birlashsak – …»", "Vatanmiz", "kuchlimiz", "boymiz", "dono", "Bir bo‘lsak – yagona xalqmiz, birlashsak – Vatanmiz!")
+q(K, "Davlat madhiyasi ijro etilganda qayoqqa burilamiz?", "davlat bayrog‘imiz tomon", "sahna tomon", "eshik tomon", "o‘qituvchi tomon", "O‘ng qo‘limizni ko‘ksimizga qo‘yib, bayroq tomon burilamiz.")
+q(K, "O‘zbekiston Davlat madhiyasi so‘zlari muallifi kim?", "Abdulla Oripov", "Cho‘lpon", "Berdaq", "Mutal Burhonov", "Buyuk shoirimiz Abdulla Oripov she’ri.")
+q(K, "O‘zbekiston Davlat madhiyasi kuyini kim yaratgan?", "Mutal Burhonov", "Abdulla Oripov", "Igor Savitskiy", "Behbudiy", "Atoqli bastakor Mutal Burhonov kuyi.")
+q(K, "📜 O‘zbekiston Davlat madhiyasi qachon qabul qilingan?", "1992-yil 10-dekabrda", "1992-yil 8-dekabrda", "1991-yil 18-noyabrda", "1991-yil 1-sentabrda", "1992-yil 10-dekabr kuni qabul qilingan.")
+q(K, "Davlat madhiyasini yaratish uchun nima e’lon qilingan?", "tanlov", "urush", "saylov", "bayram", "Matn va musiqani yaratish bo‘yicha tanlov e’lon qilingan.")
+q(K, "Turkiston Muxtoriyatining madhiyasi qaysi she’r asosida yaratilgan?", "Cho‘lponning «Ozod turk bayrami»", "Abdulla Oripovning she’ri", "«Nikkal alyori»", "Lutfiyning «Zafarnoma»si", "Cho‘lponning «Ozod turk bayrami» she’ri asosida.")
+
+# 26–27-mavzular. Yil, oy va kunlarni sanash
+K = '5m26-27'
+q(K, "«Qutadg‘u bilig» asaridagi «yiloykun» atamasi nimani bildiradi?", "taqvim (yil, oy va kunlar sanog‘i)", "xarita", "qonun", "madhiya", "Yiloykun – taqvim degani.")
+q(K, "«Qutadg‘u bilig» asarining muallifi kim?", "Yusuf Xos Hojib", "Mahmud Koshg‘ariy", "Abu Rayhon Beruniy", "Ahmad Farg‘oniy", "Yusuf Xos Hojib.")
+q(K, "🌗 «Oyning o‘n beshi yorug‘, o‘n beshi …» maqolini davom ettiring.", "qorong‘i", "sovuq", "issiq", "qisqa", "Oyning o‘n beshi yorug‘, o‘n beshi qorong‘i.")
+q(K, "Hozirgi ilmiy ma’lumotlarga ko‘ra Oy Yer atrofini necha kecha-kunduzda aylanib chiqadi?", "29,5", "365", "12", "7", "Oy Yer atrofini 29,5 kecha-kunduzda aylanadi.")
+q(K, "Oy yiloykuni necha kundan iborat?", "354–355 kun", "365 kun", "300 kun", "28 kun", "Oy taqvimi Quyosh taqvimidan 10–11 kun kam – 354–355 kun.")
+q(K, "Yilni 12 oyga bo‘lib, davlat darajasida tartibga solish an’anasi qayerda shakllangan?", "Qadimgi Shumerda", "Qadimgi Rimda", "Turonda", "Qadimgi Xitoyda", "4500 yil oldin Qadimgi Shumerda.")
+q(K, "Misrlik olimlar yil 365 kunga teng ekanini qanday aniqlaganlar?", "baland ustun soyasini kuzatib", "yulduzlarni sanab", "daryo suvini o‘lchab", "qushlar uchishini kuzatib", "Ustun soyasining Quyosh harakatiga qarab o‘zgarishini kuzatganlar.")
+q(K, "Quyosh yiloykuni ilk bor qayerda rasman qo‘llanila boshlangan?", "Qadimgi Misrda", "Qadimgi Shumerda", "Turonda", "Rimda", "Salkam 5000 yil oldin Qadimgi Misrda.")
+q(K, "Yulian taqvimini kim joriy etgan?", "Yuliy Sezar", "Grigoriy", "Urnammu", "Kurush", "Rim hukmdori Yuliy Sezar 365 kunlik taqvimni joriy etgan.")
+q(K, "📆 Bugun biz foydalanadigan taqvim qanday ataladi?", "Grigorian taqvimi", "Yulian taqvimi", "Oy taqvimi", "Shumer taqvimi", "Grigorian taqvimi Quyosh yiloykuniga asoslangan.")
+q(K, "Grigorian taqvimi qaysi yili yaratilgan?", "1582-yili", "1228-yili", "46-yili", "1992-yili", "1582-yili Rim cherkovi boshlig‘i Grigoriy taqvimni aniqlashtirgan.")
+q(K, "«Qadimgi xalqlardan qolgan yodgorliklar» asarini kim yozgan?", "Abu Rayhon Beruniy", "Mahmud Koshg‘ariy", "Yusuf Xos Hojib", "Ahmad Farg‘oniy", "Beruniy – «vaqt ilmining xoqoni».")
+q(K, "Turkiy an’anaga ko‘ra yangi muchal yili qaysi kundan boshlanadi?", "21-mart – Navro‘z", "1-yanvar", "1-sentabr", "22-dekabr", "Yangi muchal yili umumturkiy Yilboshi – 21-mart, Navro‘zdan boshlanadi.")
+q(K, "🐭 Rivoyatga ko‘ra muchal yillariga qanday qilib nom berilgan?", "daryodan birinchi suzib chiqqan 12 ta jonivor nomi bilan", "eng katta 12 hayvon nomi bilan", "yulduzlar nomi bilan", "12 xoqon nomi bilan", "Birinchi bo‘lib suzib chiqqan 12 ta jonivorning nomi berilgan.")
+q(K, "Muchal yillari ro‘yxati qaysi asarda keltirilgan?", "«Turkiy so‘zlar lug‘ati»", "«Qutadg‘u bilig»", "«Temur tuzuklari»", "«Avesto»", "Mahmud Koshg‘ariyning «Turkiy so‘zlar lug‘ati»da.")
+q(K, "Muchal ro‘yxatida birinchi hayvon qaysi?", "Sichqon", "Bars (Yo‘lbars)", "It", "To‘ng‘iz", "1. Sichqon … 12. To‘ng‘iz.")
+q(K, "Muchal ro‘yxatida oxirgi (12-) hayvon qaysi?", "To‘ng‘iz", "It", "Sichqon", "Qo‘y", "12-hayvon – To‘ng‘iz, keyin sanoq Sichqondan qayta boshlanadi.")
+q(K, "«Tovushqon» qaysi hayvonning eski nomi?", "Quyon", "Tovuq", "Ilon", "Ot", "Tovushqon – Quyon.")
+q(K, "«Milod» so‘zi arab tilida nimani bildiradi?", "tug‘ilish", "yil", "tarix", "yangi kun", "Milod – tug‘ilish.")
+q(K, "Milodiy yil hisobida 0 nuqta sifatida nima olinadi?", "Iso payg‘ambar tug‘ilgan davr", "Rim shahrining qurilishi", "Navro‘z bayrami", "Misr taqvimining joriy etilishi", "Iso payg‘ambar tug‘ilgan davr 0 nuqta sifatida olinadi.")
+q(K, "Tarixiy yilbitikchilik faniga kim asos solgan?", "Abu Rayhon Beruniy", "Yuliy Sezar", "Mahmud Koshg‘ariy", "Yusuf Xos Hojib", "Beruniy turli xalqlar yil sanog‘ini taqqoslab, bu fanga poydevor qo‘ygan.")
+q(K, "«Navro‘z» so‘zi qanday ma’noni anglatadi?", "Yangi kun", "Yangi yil", "Bahor bayrami", "Oy chiqishi", "Navro‘z (Yangi kun) – yasharish va yangilanish bayrami.")
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 f = os.path.join(REPO, 'questions.json')
