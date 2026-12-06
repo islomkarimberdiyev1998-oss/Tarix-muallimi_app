@@ -346,7 +346,16 @@ textarea.fld{min-height:110px;resize:vertical}
 .jm-team b{margin-left:auto;font-size:13px;color:var(--mute)}
 .jm-team.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,180,69,.25)}
 .jm-dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);flex:none}
-.jm-map{position:relative;width:100%;aspect-ratio:460/360;border-radius:16px;overflow:hidden;background:#f6cf86 url(img/qz/jm_board.svg) center/100% 100% no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.jm-map{position:relative;width:100%;aspect-ratio:460/360;border-radius:16px;overflow:hidden;background:#f6cf86;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.jm-strip{position:absolute;left:0;top:0;width:100%;height:200%;transition:transform .7s cubic-bezier(.6,.05,.3,1)}
+.jm-strip.p2{transform:translateY(-50%)}
+.jm-pg{position:absolute;left:0;width:100%;height:50%;background:center/100% 100% no-repeat}
+.jm-pgs{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.jm-pgs button{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:20px;padding:4px 12px}
+.jm-pgs button.on{border-color:var(--gold);color:var(--ink)}
+.jm-stk{position:fixed;left:50%;top:42%;z-index:500;font-size:120px;line-height:1;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:jmS 1.3s ease forwards;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+@keyframes jmS{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:0}18%{transform:translate(-50%,-50%) scale(1.25) rotate(8deg);opacity:1}32%{transform:translate(-50%,-50%) scale(1) rotate(0)}78%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-70%) scale(.8);opacity:0}}
+.jm-q small{display:inline-block;font-size:12px;font-weight:700;color:var(--onacc);background:var(--tq);border-radius:8px;padding:2px 8px;margin-bottom:6px}
 .jm-cell{position:absolute;width:7.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 clamp(9px,2.7vw,15px)/1 system-ui,sans-serif;color:#0f3d6e;background:radial-gradient(circle at 35% 30%,#e3f3ff,#7cc0ef 70%);border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.3)}
 .jm-cell.bon{background:radial-gradient(circle at 35% 30%,#bff5d6,#22a06b 70%);color:#fff}
 .jm-cell.trp{background:radial-gradient(circle at 35% 30%,#5b8fd6,#123f87 70%);color:#fff}
@@ -562,7 +571,7 @@ const SECS=[
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1}];
 // "Qiziqarli tarix" ichidagi bo'limlar (savollar questions.json -> sections.qz_*)
 const QZ=[
-{k:'qz_jumanji',t:'Tarixiy Jumanji',s:'Misr o‘yin maydoni: zar tashlang, javob bering, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
+{k:'qz_jumanji',t:'Tarixiy Jumanji',s:'70 katakli o‘yin maydoni: 5–7-sinf savollari, zar tashlang, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
 {k:'qz_davlat',t:'Tarixiy davlat',s:'Ta’rifiga qarab davlatni toping',img:'img/qz/davlat.svg'},
 {k:'qz_tshaxs',t:'Tarixiy shaxs',s:'Ta’rifiga qarab shaxsni toping',img:'img/qz/shaxs.svg'},
 {k:'qz_hayoq',t:'Ha / Yo‘q',s:'Fikr to‘g‘rimi yoki noto‘g‘rimi?',img:'img/qz/hayoq.svg'},
@@ -1316,32 +1325,54 @@ function gradesScreen(k){
 }
 
 // ===== Tarixiy Jumanji (Qiziqarli tarix): Misr o'yin maydoni, zar va jamoalar =====
-const JM_TIME=30,JM_FIN=34,JM_COL=['#ef4444','#2563eb','#16a34a','#f59e0b'],JM_TEAMS=['1-jamoa','2-jamoa','3-jamoa','4-jamoa'];
+const JM_TIME=30,JM_FIN=70,JM_P1=34,JM_COL=['#ef4444','#2563eb','#16a34a','#f59e0b'],JM_TEAMS=['1-jamoa','2-jamoa','3-jamoa','4-jamoa'];
 const JM_PTS=[[30,346],[25,322],[50,293],[85,272],[120,272],[153,280],[187,287],[225,296],[263,307],[297,316],[338,326],[374,323],[407,314],[430,286],[428,251],[408,221],[375,214],[342,214],[308,222],[273,232],[237,232],[203,228],[167,224],[128,224],[92,222],[64,203],[68,166],[95,134],[130,124],[168,132],[205,147],[240,156],[278,153],[314,143],[350,125]];
-const JM_BON={6:2,10:2,19:2,25:2,33:1},JM_TRP={13:3,22:3,30:3},JM_DF=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+// 2-sahifa (34–70): 1-sahifa yo'lining davomi + 3 ta qo'shimcha nuqta (img/qz/jm_board2.svg)
+const JM_PTS2=JM_PTS.slice(1).concat([[386,108],[418,86],[438,52]]);
+const JM_BON={6:2,10:2,19:2,25:2,39:2,45:2,52:2,60:2,65:2},JM_TRP={13:3,22:3,30:3,43:3,49:3,56:3,64:3,68:4},JM_DF=['','⚀','⚁','⚂','⚃','⚄','⚅'];
 var JM={n:1};
 function jmShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function jmXY(k,i){const [x,y]=JM_PTS[Math.max(0,Math.min(JM_FIN,k))],o=JM.n>1?[[-1.4,-1.4],[1.4,-1.4],[-1.4,1.4],[1.4,1.4]][i]:[0,0];return[(x/460*100+o[0])+'%',(y/360*100+o[1]*1.25)+'%']}
+const jmPgOf=k=>k>=JM_P1?1:0;
+function jmPt(k){k=Math.max(0,Math.min(JM_FIN,k));return k>=JM_P1?JM_PTS2[k-JM_P1]:JM_PTS[k]}
+function jmXY(k,i){const [x,y]=jmPt(k),o=JM.n>1?[[-1.4,-1.4],[1.4,-1.4],[-1.4,1.4],[1.4,1.4]][i]:[0,0];return[(x/460*100+o[0])+'%',((jmPgOf(k)*360+y)/720*100+o[1]*.62)+'%']}
+// Savollar: 5, 6, 7-sinf (yangi va eski darsliklar), rasmsiz oddiy testlar
+function jmPool(){
+  const S2=(DATA&&DATA.sections)||{},out=[];
+  ['yangi','eski'].forEach(k=>{const x=S2[k];if(!x||!x.grades)return;['5','6','7'].forEach(g=>{const G=x.grades[g];if(!G)return;
+    const f=t=>{if(t.exam||t.hide||!t.questions)return;t.questions.forEach(q=>{if(!q.img&&!Array.isArray(q.w)&&Array.isArray(q.a)&&q.a.length>=2&&q.a.length<=6&&q.c!=null&&q.a[q.c]!=null)out.push(Object.assign({g},q))})};
+    (G.topics||[]).forEach(f);Object.values(G.books||{}).forEach(b=>(b.topics||[]).forEach(f))})});
+  return out.length?out:(sd('qz_jumanji').topics||[]).flatMap(t=>t.questions||[]);
+}
+// Navbat: sinflar teng aralashadi (5,6,7 navbatma-navbat, tasodifiy tartibda)
+function jmOrder(QS){
+  const by={};QS.forEach((q,i)=>(by[q.g||0]=by[q.g||0]||[]).push(i));const L2=Object.values(by).map(jmShuffle),o=[];
+  while(L2.some(a=>a.length)&&o.length<600)jmShuffle(L2.filter(a=>a.length)).forEach(a=>o.push(a.pop()));
+  return o.reverse();
+}
+function jmSticker(e){const x=h('div','jm-stk',e);document.body.append(x);setTimeout(()=>x.remove(),1350);try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred('light')}catch(_){}}
+function jmView(p){if(!JM.strip)return;JM.page=p;JM.strip.classList.toggle('p2',p===1);if(JM.pgb)JM.pgb.forEach((b,i)=>b.classList.toggle('on',i===p))}
 function jumanjiScreen(n){
   screen(qiziqScreen);
-  const QS=(sd('qz_jumanji').topics||[]).flatMap(t=>t.questions||[]);
-  JM={n:n||JM.n||1,pos:[0,0,0,0],ok:[0,0,0,0],mv:[0,0,0,0],turn:0,busy:false,QS,pool:jmShuffle(QS.map((_,i)=>i))};
+  const QS=jmPool();
+  JM={n:n||JM.n||1,pos:[0,0,0,0],ok:[0,0,0,0],mv:[0,0,0,0],turn:0,busy:false,QS,pool:jmOrder(QS)};
   app.append(h('h2',null,'Tarixiy Jumanji'),h('div','sub','Zar tashlang, savolga to‘g‘ri javob bering va shuncha qadam yuring. Kim birinchi bo‘lib FINISHga yetsa – g‘olib!'));
   const top=h('div','jm-top'),md=h('div','jm-modes');
   [[1,'Yakka'],[2,'2 jamoa'],[3,'3 jamoa'],[4,'4 jamoa']].forEach(([k,t])=>md.append(h('button',k===JM.n?'on':'',t,()=>jumanjiScreen(k))));
   const rs=h('div','jm-modes');rs.append(h('button',null,'🔄 Yangi o‘yin',()=>jumanjiScreen(JM.n)));top.append(md,rs);app.append(top);
   JM.tw=h('div','jm-teams');app.append(JM.tw);
-  const map=h('div','jm-map');JM.map=map;
+  const map=h('div','jm-map'),strip=h('div','jm-strip');JM.map=map;JM.strip=strip;map.append(strip);
+  ['img/qz/jm_board.svg','img/qz/jm_board2.svg'].forEach((u,i)=>{const pg=h('div','jm-pg');pg.style.top=(i*50)+'%';pg.style.backgroundImage=`url(${u})`;strip.append(pg)});
   for(let k=1;k<=JM_FIN;k++){
-    const [x,y]=JM_PTS[k],c=h('div','jm-cell'+(k===JM_FIN?' fin':JM_BON[k]?' bon':JM_TRP[k]?' trp':''),String(k));
-    c.style.left=(x/460*100)+'%';c.style.top=(y/360*100)+'%';
+    const [x,y]=jmPt(k),c=h('div','jm-cell'+(k===JM_FIN?' fin':JM_BON[k]?' bon':JM_TRP[k]?' trp':''),String(k));
+    c.style.left=(x/460*100)+'%';c.style.top=((jmPgOf(k)*360+y)/720*100)+'%';
     if(JM_BON[k])c.append(h('i',null,'🪲'));if(JM_TRP[k])c.append(h('i',null,'🐍'));if(k===JM_FIN)c.firstChild.textContent='🏆';
-    map.append(c);
+    strip.append(c);
   }
-  JM.tk=[];for(let i=0;i<JM.n;i++){const t=h('div','jm-tk');t.style.background=JM_COL[i];map.append(t);JM.tk.push(t)}
+  JM.tk=[];for(let i=0;i<JM.n;i++){const t=h('div','jm-tk');t.style.background=JM_COL[i];strip.append(t);JM.tk.push(t)}
   app.append(map);
+  const pgs=h('div','jm-pgs');JM.pgb=[['⬇ 1–33',0],['⬆ 34–70',1]].map(([t,p])=>{const b=h('button',null,t,()=>jmView(p));pgs.append(b);return b});app.append(pgs);jmView(0);
   const ctl=h('div','jm-ctl');JM.dice=h('div','jm-dice','🎲');JM.rb=h('button','jm-roll','🎲 Zar tashlash',jmRoll);ctl.append(JM.dice,JM.rb);app.append(ctl);
-  const lg=h('div','jm-leg');lg.append(h('span',null,'🪲 – yashil katak: oldinga +2 (33-katakda +1)'),h('span',null,'🐍 – to‘q ko‘k katak: orqaga −3'),h('span',null,'❌ Noto‘g‘ri javob – joyida qoladi'));app.append(lg);
+  const lg=h('div','jm-leg');lg.append(h('span',null,'🪲 – yashil katak: oldinga +2 😅'),h('span',null,'🐍 – to‘q ko‘k katak: orqaga −3 (68-katakda −4) 😒'),h('span',null,'33-katakdan keyin maydon yuqoriga suriladi: 34–70'),h('span',null,'❌ Noto‘g‘ri javob – joyida qoladi'));app.append(lg);
   jmDraw();
 }
 function jmDraw(){
@@ -1352,6 +1383,7 @@ function jmDraw(){
     const [l,tp]=jmXY(JM.pos[i],i);JM.tk[i].style.left=l;JM.tk[i].style.top=tp;JM.tk[i].classList.toggle('on',i===JM.turn);
   }
   JM.rb.textContent=JM.n===1?'🎲 Zar tashlash':`🎲 Zar tashlash · ${JM_TEAMS[JM.turn]}`;
+  const pg=jmPgOf(JM.pos[JM.turn]);if(pg!==JM.page)jmView(pg);
 }
 function jmRoll(){
   if(JM.busy)return;JM.busy=true;JM.rb.disabled=true;
@@ -1360,18 +1392,19 @@ function jmRoll(){
   setTimeout(()=>{clearInterval(it);dc.classList.remove('roll');dc.textContent=JM_DF[d];jmAsk(d)},800);
 }
 function jmAsk(d){
-  if(!JM.pool.length)JM.pool=jmShuffle(JM.QS.map((_,i)=>i));
-  const Q=JM.QS[JM.pool.pop()],ord=jmShuffle([0,1,2,3]),me=JM.turn;
+  if(!JM.pool.length)JM.pool=jmOrder(JM.QS);
+  const Q=JM.QS[JM.pool.pop()],ord=Q.fx?Q.a.map((_,i)=>i):jmShuffle(Q.a.map((_,i)=>i)),me=JM.turn;
   const ov=h('div','jm-ov'),m=h('div','jm-md');ov.append(m);
   const hd=h('h3');hd.append(h('span',null,`${JM_DF[d]} Zar: ${d}`),h('span',null,JM.n>1?JM_TEAMS[me]:`${JM.pos[me]}-katak`));
   const bar=h('div','jm-tm'),bi=h('i');bi.style.width='100%';bar.append(bi);
   const tl=h('div','sub',`To‘g‘ri javob bersangiz ${d} qadam yurasiz · ⏱ ${JM_TIME} soniya`);tl.style.margin='0 0 6px';
-  m.append(hd,tl,bar,h('div','jm-q',Q.q));
+  const qd=h('div','jm-q');if(Q.g)qd.append(h('small',null,Q.g+'-sinf'),h('br'));qd.append(Q.q);m.append(hd,tl,bar,qd);
   const msg=h('div','jm-msg'),bs=[];let left=JM_TIME,fin=false;
   const go=h('button','jm-btn','Davom etish');go.style.display='none';
   const done=pick=>{
     if(fin)return;fin=true;clearInterval(JM.t);bs.forEach(b=>b.disabled=true);
     bs[ord.indexOf(Q.c)].classList.add('right');const ok=pick===Q.c;JM.mv[me]++;
+    jmSticker(ok?'👍':'🤦');
     if(ok){JM.ok[me]++;msg.textContent=`✅ To‘g‘ri! ${d} qadam oldinga.`;msg.style.color='var(--tq)'}
     else{if(pick!=null)bs[ord.indexOf(pick)].classList.add('wrong');msg.textContent=(pick==null?'⏱ Vaqt tugadi. ':'❌ Noto‘g‘ri. ')+'To‘g‘ri javob: '+Q.a[Q.c];msg.style.color='var(--bad)'}
     go.style.display='block';go.onclick=()=>{ov.remove();ok?jmMove(me,d):jmNext()};
@@ -1390,8 +1423,8 @@ function jmMove(i,d){
   jmStep(i,Math.min(JM_FIN,JM.pos[i]+d),()=>{
     const p=JM.pos[i];
     if(p>=JM_FIN)return jmEnd(i);
-    if(JM_BON[p]){toast(`🪲 Omadli katak! +${JM_BON[p]} qadam`);return setTimeout(()=>sid===SCRN&&jmStep(i,Math.min(JM_FIN,p+JM_BON[p]),()=>JM.pos[i]>=JM_FIN?jmEnd(i):jmNext()),500)}
-    if(JM_TRP[p]){toast(`🐍 Ilon! −${JM_TRP[p]} qadam`);return setTimeout(()=>sid===SCRN&&jmStep(i,Math.max(0,p-JM_TRP[p]),jmNext),500)}
+    if(JM_BON[p]){jmSticker('😅');toast(`🪲 Omadli katak! +${JM_BON[p]} qadam`);return setTimeout(()=>sid===SCRN&&jmStep(i,Math.min(JM_FIN,p+JM_BON[p]),()=>JM.pos[i]>=JM_FIN?jmEnd(i):jmNext()),500)}
+    if(JM_TRP[p]){jmSticker('😒');toast(`🐍 Ilon! −${JM_TRP[p]} qadam`);return setTimeout(()=>sid===SCRN&&jmStep(i,Math.max(0,p-JM_TRP[p]),jmNext),500)}
     jmNext();
   });
 }
@@ -1402,7 +1435,7 @@ function jmEnd(w){
   m.append(h('div','jm-q',JM.n===1?'🏆 Siz FINISHga yetdingiz!':`🏆 G‘olib: ${JM_TEAMS[w]}!`));
   if(JM.n===1){
     m.append(h('div','jm-rk',`Yurishlar soni: ${JM.mv[0]}`),h('div','jm-rk',`To‘g‘ri javoblar: ${JM.ok[0]} / ${JM.mv[0]}`),
-      h('div','sub',JM.mv[0]<=12?'Ajoyib! Siz haqiqiy tarixchisiz.':'Yaxshi! Kamroq yurishda yetib borishga harakat qiling.'));
+      h('div','sub',JM.mv[0]<=24?'Ajoyib! Siz haqiqiy tarixchisiz.':'Yaxshi! Kamroq yurishda yetib borishga harakat qiling.'));
   }else{
     const r=[...Array(JM.n).keys()].sort((a,b)=>(b===w)-(a===w)||JM.pos[b]-JM.pos[a]);
     r.forEach((i,k)=>m.append(h('div','jm-rk',`${['🥇','🥈','🥉','4.'][k]} ${JM_TEAMS[i]} — ${JM.pos[i]>=JM_FIN?'FINISH':JM.pos[i]+'-katak'} · ${JM.ok[i]} ta to‘g‘ri`)));
