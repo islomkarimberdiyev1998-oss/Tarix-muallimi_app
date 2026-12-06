@@ -1,12 +1,12 @@
-"""Yangi darslik: 5-sinf «Tarixdan hikoyalar» (2026), 1–7-mavzular — oddiy, qiziqarli testlar.
+"""Yangi darslik: 5-sinf «Tarixdan hikoyalar» (2026), 1–13-mavzular — oddiy, qiziqarli testlar.
 
 Foydalanish (repo ildizidan): python3 jimi/yangi5.py
-questions.json -> sections.yangi.grades['5'].topics ichidagi 5m1-2, 5m3-4, 5m5, 5m6-7
+questions.json -> sections.yangi.grades['5'].topics ichidagi 5m1-2 … 5m13
 mavzularining savollarini qayta yozadi. Savol formati: {q, a:[to'g'ri, ...], c:0, e}.
 """
 import json, os
 
-T = {'5m1-2': [], '5m3-4': [], '5m5': [], '5m6-7': []}
+T = {'5m1-2': [], '5m3-4': [], '5m5': [], '5m6-7': [], '5m8-9': [], '5m10': [], '5m11-12': [], '5m13': []}
 
 
 def q(k, s, ok, w1, w2, w3, e):
@@ -128,6 +128,111 @@ q(K, "Mahmud Chag‘miniy qanday halok bo‘lgan?", "1221-yili Chingizxon qo‘s
 q(K, "O‘zbek milliy matbuoti va yangicha maktablar asoschisi kim?", "Munavvarqori Abdurashidxonov", "Mahmud Chag‘miniy", "Abu Rayhon Beruniy", "Muhammad Xorazmiy", "Munavvarqori (1878–1931), Toshkentda tug‘ilgan.")
 q(K, "Yoshlarning chet elda o‘qishiga yordam beruvchi «Ko‘mak» uyushmasini kim tuzgan?", "Munavvarqori Abdurashidxonov", "Abdulla Avloniy", "Abdulhamid Cho‘lpon", "Amir Temur", "«Ko‘mak» uyushmasini Munavvarqori tuzgan.")
 q(K, "«Ish quroling soz bo‘lsa, …» maqolini davom ettiring.", "mashaqqating oz bo‘lar", "pulining ko‘p bo‘lar", "do‘sting ko‘p bo‘lar", "yo‘ling uzoq bo‘lar", "Kun maqoli: Ish quroling soz bo‘lsa, mashaqqating oz bo‘lar.")
+
+# 8–9-mavzular. Madaniyat
+K = '5m8-9'
+q(K, "Ekin-tikinchilik va chorvachilik taxminan qachon paydo bo‘lgan?", "11 000–12 000 yil burun", "1100–1200 yil burun", "110 000 yil burun", "1 million yil burun", "Ekin-tikinchilik va chorvachilik bor-yo‘g‘i 11 000–12 000 yil burun paydo bo‘lgan.")
+q(K, "Qo‘y, echki, ot, qoramol boqib, go‘sht, sut, jun olish faoliyati nima?", "chorvachilik", "ekin-tikinchilik", "terimchilik", "kulolchilik", "Chorvachilik – hayvonlarni boqib, ulardan mahsulot olish.")
+q(K, "Odamlarning o‘troq turmushga o‘tishi qaysi o‘lkada boshlangan?", "«Unumli yarim oy»da", "Turonda", "Chexiyada", "Tanzaniyada", "O‘troq turmush «Unumli yarim oy» deb atalgan tegrada boshlangan.")
+q(K, "🌙 Nima uchun bu o‘lka «Unumli yarim oy» deb atalgan?", "xaritada shakli yarim oyga o‘xshagani uchun", "u yerda faqat kechasi ishlangani uchun", "u yerda oy yaxshi ko‘ringani uchun", "yerlari oy kabi oq bo‘lgani uchun", "Xaritada hudud shaklan yarim oyga o‘xshaydi.")
+q(K, "«Unumli yarim oy»ning paydo bo‘lishida qaysi daryolar bo‘yidagi yerlarning o‘rni katta?", "Nil, Dajla va Furot", "Amudaryo va Sirdaryo", "Reyn va Dunay", "Zarafshon va Surxon", "Nil, Dajla va Furot daryolari bo‘ylaridagi unumli yerlar.")
+q(K, "Qaysi davlat «Unumli yarim oy» hududiga KIRMAYDI?", "O‘zbekiston", "Misr", "Iroq", "Suriya", "Unga Misr, Falastin, Suriya, Isroil, Iroq, Turkiya va Eron yerlari kiradi.")
+q(K, "Bir joyda turg‘un yashash tarzi yana qanday ataladi?", "o‘troq madaniyat", "ko‘chmanchi madaniyat", "tosh davri", "terimchilik", "O‘troq turmush tarzi – o‘troq madaniyat.")
+q(K, "«Dehqon – yer sultoni, cho‘pon – …» maqolini davom ettiring.", "yaylov sultoni", "tog‘ sultoni", "suv sultoni", "bozor sultoni", "Kun maqoli: Dehqon – yer sultoni, cho‘pon – yaylov sultoni.")
+q(K, "Turonda bug‘doy va arpa yetishtirish qachon boshlangan?", "deyarli 8000 yil oldin", "800 yil oldin", "80 000 yil oldin", "80 yil oldin", "Zukko ajdodlarimiz deyarli 8000 yil oldin bug‘doy va arpa yetishtira boshlaganlar.")
+q(K, "Toshqinlarning oldini olish uchun daryo bo‘yida qurilgan to‘siqlar nima deyiladi?", "to‘g‘onlar", "ariqlar", "hovuzlar", "darvozalar", "Tuproq va toshlardan qurilgan to‘siqlar – to‘g‘onlar.")
+q(K, "Turonda sun’iy sug‘orish ishlari qachon yo‘lga qo‘yilgan?", "6000 yil burun", "600 yil burun", "60 000 yil burun", "60 yil burun", "Turonda sun’iy sug‘orish 6000 yil burun yo‘lga qo‘yilgan.")
+q(K, "💧 Xorazm vohasida qazilgan Ko‘zaliqir arig‘i qancha uzunlikka yetgan?", "50 km gacha", "5 km gacha", "500 km gacha", "100 metrgacha", "Ko‘zaliqir arig‘i 50 km gacha yetgan.")
+q(K, "Surxon vohasidagi qaysi ariqning 100 metri bugun ham bor?", "Jarqo‘ton arig‘i", "Ko‘zaliqir arig‘i", "Qayrag‘och arig‘i", "Bandixon arig‘i", "2700–3500 yil oldin qazilgan Jarqo‘ton arig‘ining 100 metri bor.")
+q(K, "Yomg‘irni kutmasdan ekinlarga o‘z vaqtida suv yetkazish usuli nima deyiladi?", "sug‘orma ekin-tikinchilik", "terimchilik", "lalmikor dehqonchilik", "ovchilik", "Bu usul tarixda sug‘orma ekin-tikinchilik deb ataladi.")
+q(K, "Qadimda suvni iflos qilgan yoki isrof qilgan odamlarga nima qilingan?", "qattiq jazolanganlar", "mukofotlanganlar", "hech narsa qilinmagan", "boshqa yurtga yuborilgan", "Suvni isrof qilganlar qattiq jazolangan.")
+q(K, "Turon eli ipak tayyorlash kabi yuksak yutuqlarga qachon erishgan?", "4000 yil ilgari", "400 yil ilgari", "40 000 yil ilgari", "40 yil ilgari", "Turon eli bunday yutuqlarga 4000 yil ilgari erishgan.")
+q(K, "Ovqat pishirish va don saqlash uchun loydan idish yasash hunari qanday ataladi?", "kulolchilik", "mischilik", "temirchilik", "to‘quvchilik", "Loydan idish tayyorlash – kulolchilik.")
+q(K, "🔄 Mahsulotlarni o‘zaro almashish bosqichi qanday ataladi?", "ayirboshlash", "terimchilik", "chorvachilik", "sug‘orish", "Ayirboshlashdan savdo-sotiq boshlangan.")
+q(K, "Ilk shaharlar Yer yuzida taxminan qachon vujudga kela boshlagan?", "3000–5000 yil oldin", "300–500 yil oldin", "30 000–50 000 yil oldin", "1 million yil oldin", "Ilk shaharlar taxminan 3000–5000 yil oldin paydo bo‘lgan.")
+q(K, "«Yurti tinchning …» maqolini davom ettiring.", "eli tinch", "uyi keng", "boshi omon", "yo‘li ochiq", "Yurti tinchning eli tinch.")
+q(K, "Farg‘ona vodiysidagi qadimgi shahar qaysi?", "Dalvarzin", "Sopollitepa", "Jarqo‘ton", "Iyerixon", "Dalvarzin – Farg‘ona vodiysida.")
+q(K, "🏙 Darslik jadvaliga ko‘ra Samarqand necha yoshda?", "3000 yoshda", "2200 yoshda", "2500 yoshda", "2000 yoshda", "Samarqand – 3000 yoshda.")
+q(K, "Darslikka ko‘ra Toshkent necha yoshda?", "2200 yoshda", "3000 yoshda", "2700 yoshda", "2500 yoshda", "Toshkent – 2200 yoshda.")
+q(K, "Qaysi shaharlar 2500 yoshda?", "Buxoro, Xiva va Termiz", "Marg‘ilon va Qo‘qon", "Qarshi va Shahrisabz", "Samarqand va Jizzax", "Buxoro, Xiva va Termiz – 2500 yoshda.")
+q(K, "Yerning o‘z o‘qi atrofida aylanishini bashorat qilgan olim kim?", "Ali Qushchi", "Muhammad Xorazmiy", "Abu Rayhon Beruniy", "Mahmud Koshg‘ariy", "Ali Qushchi (1403–1474) Ulug‘bek rasadxonasidagi ishlarga bosh-qosh bo‘lgan.")
+
+# 10-mavzu. Tarixda ta’lim
+K = '5m10'
+q(K, "Amir Temur maqbarasida xilxonaning eng to‘rida kim ko‘milgan?", "Amir Temurning ustozi Sayyid Baraka", "Amir Temurning o‘zi", "Mirzo Ulug‘bek", "Shohrux", "Xilxonaning to‘rida ustozi Sayyid Baraka ko‘milgan.")
+q(K, "Amir Temur o‘limidan oldin qanday vasiyat qilgan?", "«Meni ustozimning oyoq tomoniga ko‘minglar»", "«Meni Shahrisabzga ko‘minglar»", "«Menga katta maqbara quringlar»", "«Meni otamning yoniga ko‘minglar»", "U ustoz-shogird an’anasini buzishni istamagan.")
+q(K, "👦 Ulug‘bek necha yoshida Orif Ozariydan saboq olgan?", "to‘rt yoshida", "o‘n yoshida", "yetti yoshida", "yigirma yoshida", "Ulug‘bek to‘rt yoshida Orif Ozariydan saboq olgan.")
+q(K, "Ulug‘bek ustozi Orif Ozariyni necha yildan keyin darrov tanigan?", "roppa-rosa ellik yildan keyin", "besh yildan keyin", "o‘n yildan keyin", "yuz yildan keyin", "50 yil o‘tib ham ustozini unutmagan.")
+q(K, "«Ustoz otangdek …» maqolini davom ettiring.", "ulug‘", "aziz", "dono", "kuchli", "Kun maqoli: Ustoz otangdek ulug‘.")
+q(K, "Alisher Navoiy qanday nom bilan dunyoga tanilgan?", "«G‘azal mulkining sultoni»", "«So‘z mulkining sultoni»", "«Sohibqiron»", "«Yer sultoni»", "Navoiy – «G‘azal mulkining sultoni».")
+q(K, "Navoiy kimni «So‘z mulkining sultoni» deb ulug‘lagan?", "Mavlono Lutfiyni", "Amir Temurni", "Ulug‘bekni", "Imom Buxoriyni", "Navoiy Lutfiyni barcha turkiy shoirlarning ustozi deb bilgan.")
+q(K, "O‘qituvchi va murabbiylar kuni qaysi sana?", "1-oktabr", "1-sentabr", "21-oktabr", "8-dekabr", "1-oktabr – O‘qituvchi va murabbiylar kuni.")
+q(K, "Qabr ustiga qurilgan imorat nima deyiladi?", "maqbara", "madrasa", "xilxona", "rasadxona", "Maqbara – qabr ustiga qurilgan imorat.")
+q(K, "Hozirgi universitetlarga qiyoslanadigan o‘tmishdagi oliy o‘quv yurti qaysi?", "madrasa", "maqbara", "karvonsaroy", "xilxona", "Madrasa – o‘tmishdagi oliy o‘quv yurti.")
+q(K, "«Aslida men sendan ko‘rgan foyda, sen mendan ko‘rgan foydadan ko‘proq» – kim kimga aytgan?", "Imom Buxoriy shogirdi Imom Termiziyga", "Amir Temur Sayyid Barakaga", "Navoiy Lutfiyga", "Ulug‘bek Orif Ozariyga", "Imom Buxoriy shogirdi Termiziyning ilmiga yuksak baho bergan.")
+q(K, "Registon maydonida qaysi madrasalar qad ko‘targan?", "Ulug‘bek, Sherdor va Tillakori", "Forjak, Ulug‘bek va Sherdor", "Kukeldosh, Mir Arab va Tillakori", "Oksford, Kembrij va Forjak", "Registonda Ulug‘bek, Sherdor va Tillakori madrasalari bor.")
+q(K, "📚 6-yuzyillikda bolalar necha yoshdan saboq olishni boshlaganlar?", "besh yoshdan", "o‘n yoshdan", "o‘n besh yoshdan", "uch oyligidan", "Ular hali atigi besh yoshda saboq olishga kirishganlar.")
+q(K, "Bolalarning eng sevimli dostoni qahramonlari kimlar bo‘lgan?", "Alpomish va Barchinoy", "Farhod va Shirin", "Layli va Majnun", "Tohir va Zuhra", "Zukko Alpomish va oqila Barchinoy haqidagi hikoyalar.")
+q(K, "Buxorodagi qaysi madrasa dunyodagi ilk universitetlardan biri sanaladi?", "Forjak madrasasi", "Ulug‘bek madrasasi", "Sherdor madrasasi", "Tillakori madrasasi", "Forjak madrasasi 937-yili yong‘in tufayli vayron bo‘lgan.")
+q(K, "Forjak madrasasi qaysi yili yong‘indan vayron bo‘lgan?", "937-yili", "1096-yili", "1209-yili", "1380-yili", "937-yili kuchli yong‘in oqibatida vayron bo‘lgan.")
+q(K, "11-yuzyillikda birgina Samarqandda nechta madrasa bo‘lgan?", "17 ta", "7 ta", "70 ta", "170 ta", "Samarqandning o‘zida 17 ta madrasa bo‘lgan.")
+q(K, "Angliyadagi Oksford universiteti qaysi yili tashkil etilgan?", "1096-yil", "1209-yil", "937-yil", "1447-yil", "Oksford – 1096-yil, Kembrij – 1209-yil.")
+q(K, "«Jadid» so‘zi o‘zbek tilida qanday ma’noni bildiradi?", "«yangi»", "«eski»", "«ustoz»", "«kitob»", "Jadid – «yangi» degan ma’noni bildiruvchi arabcha so‘z.")
+q(K, "Jadid bobolarimizning yuksak g‘oyasi qaysi?", "«Najot – ta’limda, najot – tarbiyada!»", "«Rostlik qutqaradi»", "«Ikki emas, to‘rt til lozim»", "«Yurti tinchning eli tinch»", "«Rostlik qutqaradi» – Amir Temurniki, jadidlarniki – «Najot – ta’limda!»")
+q(K, "«Rostlik qutqaradi» degan so‘zlar kimga tegishli?", "Amir Temurga", "Mahmudxo‘ja Behbudiyga", "Abdulla Avloniyga", "Alisher Navoiyga", "Amir Temur: «Rostlik qutqaradi».")
+q(K, "🌍 Jadidlar iqtidorli yoshlarni qaysi davlatlarga o‘qishga yuborganlar?", "Germaniya, Turkiya kabi davlatlarga", "faqat Xitoyga", "Amerikaga", "Misrga", "O‘z mablag‘lari hisobidan Germaniya, Turkiya kabi davlatlarga yuborganlar.")
+q(K, "Odamlarni davlat tomonidan nohaq ta’qib qilish, qamash yoki o‘ldirish nima deyiladi?", "qatag‘on", "ayirboshlash", "vasiyat", "islohot", "Qatag‘on – nohaq ta’qib va quvg‘in.")
+q(K, "Quyidagilardan kim jadid ma’rifatparvari EMAS?", "Sayyid Baraka", "Mahmudxo‘ja Behbudiy", "Abdurauf Fitrat", "Abdulla Avloniy", "Sayyid Baraka – Amir Temurning ustozi.")
+
+# 11–12-mavzular. Davlatchilik tarixi
+K = '5m11-12'
+q(K, "O‘zbekiston Respublikasining poytaxti qaysi shahar?", "Toshkent", "Samarqand", "Buxoro", "Xiva", "Poytaxti – Toshkent shahri.")
+q(K, "O‘zbekistonning milliy pul birligi nima?", "so‘m", "tanga", "dinor", "rubl", "Milliy pul birligi – so‘m (UZS).")
+q(K, "2026-yilda O‘zbekiston aholisi qancha?", "39 million", "3,9 million", "390 million", "9 million", "Aholisi – 39 million (2026).")
+q(K, "Darslikda xalq oilaga o‘xshatilsa, davlat nimaga o‘xshatilgan?", "shu oila yashayotgan uyga", "daraxtga", "daryoga", "yulduzga", "Davlatni oila yashaydigan uyga o‘xshatish mumkin.")
+q(K, "🌐 Dunyoda 7000 dan ortiq xalq bor. Davlatlar soni esa nechta?", "195 ta", "7000 ta", "1950 ta", "95 ta", "Bugun davlatlar soni atigi 195 ta.")
+q(K, "O‘zbekiston chegaralarining uzunligi qancha?", "7090 km", "709 km", "70 900 km", "448 978 km", "Chegaralari uzunligi – 7090 km.")
+q(K, "«Davlatning vazifasi insonlarni baxt-saodatga olib borishdir» – kimning fikri?", "Abu Nasr Forobiy", "Amir Temur", "Alisher Navoiy", "Mahmud Koshg‘ariy", "Forobiy 1100 yil burun shunday xulosa qilgan.")
+q(K, "Forobiyga ko‘ra baxt-saodat kaliti nima?", "bilim va yaxshi xulq", "ko‘p boylik", "kuchli qo‘shin", "katta yer", "Baxt-saodat kaliti – bilim va yaxshi xulq.")
+q(K, "Biron shahar doirasida shakllangan qadimgi davlatlar qanday ataladi?", "shahar-davlatlar", "saltanatlar", "xonliklar", "respublikalar", "Ular shahar-davlatlar deb ataladi.")
+q(K, "Eng qadimgi shahar-davlatlar Uruk, Ur, Kish, Lagash hozirgi qaysi davlat hududida?", "Iroq", "Misr", "O‘zbekiston", "Xitoy", "Ular 6000 yil burun hozirgi Iroq hududida barpo bo‘lgan.")
+q(K, "Eng ko‘hna podsholik qayerda paydo bo‘lgan (5100 yil oldin)?", "Misrda", "Xitoyda", "Hindistonda", "Eronda", "5100 yil oldin Misrda paydo bo‘lgan.")
+q(K, "O‘zbekistondagi shahar-davlatlar qachon qad ko‘targan?", "3500–4000 yil oldin", "350–400 yil oldin", "35 000 yil oldin", "6000 yil oldin", "Sopollitepa, Jarqo‘ton, Dalvarzin – 3500–4000 yil oldin.")
+q(K, "Butun yurtimiz bo‘ylab milliy davlatchiligimiz qachon shakllangan?", "3000 yil oldin", "300 yil oldin", "30 000 yil oldin", "1991-yilda", "Milliy davlatchiligimiz 3000 yil oldin shakllangan.")
+q(K, "🐯 «Alp Er To‘nga» ismidagi «to‘nga» so‘zi nimani anglatadi?", "yo‘lbars", "botir", "erkak", "burgut", "Alp – botir, er – erkak, to‘nga – yo‘lbars.")
+q(K, "«Afrosiyob» kimning eronlashgan nomi?", "Alp Er To‘nganing", "Amir Temurning", "Shohruxning", "Forobiyning", "Afrosiyob – Alp Er To‘nganing eronlashgan nomi.")
+q(K, "Buxoroni Afrosiyob qurgani haqidagi rivoyatni qaysi tarixchi keltiradi?", "Muhammad Narshaxiy", "Mahmud Koshg‘ariy", "Abu Rayhon Beruniy", "Muhammad Xorazmiy", "10-yuzyillikda yashagan buxorolik tarixchi Narshaxiy.")
+q(K, "Alp Er To‘nga o‘limiga bag‘ishlangan marsiya qaysi asarda saqlanib qolgan?", "«Turkiy so‘zlar lug‘ati»", "«Yerning surati»", "«Xamsa»", "«Zafarnoma»", "Mahmud Koshg‘ariyning «Turkiy so‘zlar lug‘ati»da.")
+q(K, "Motam qo‘shig‘i qanday ataladi?", "marsiya", "doston", "g‘azal", "maqol", "Motam qo‘shig‘i – marsiya.")
+q(K, "Har tomonlama yuksalish holati zamonaviy ilm-fanda nima deb ataladi?", "sivilizatsiya", "piktografiya", "qatag‘on", "ayirboshlash", "Bu holat sivilizatsiya deb ataladi.")
+q(K, "Shohrux qaysi yillarda davlatimizni boshqargan?", "1409–1447-yillari", "1336–1405-yillari", "1377–1409-yillari", "1447–1474-yillari", "Shohrux 1409–1447-yillari davlatni boshqargan.")
+q(K, "Shohrux qaysi shaharda tug‘ilgan?", "Samarqandda", "Hirotda", "Ray shahrida", "Buxoroda", "Shohrux 1377-yili Samarqandda tug‘ilgan.")
+q(K, "Shohrux qayerda dafn etilgan?", "Amir Temur maqbarasida", "Ray shahrida", "Hirotda", "Shahrisabzda", "Ray shahrida vafot etgan va Amir Temur maqbarasida dafn etilgan.")
+
+# 13-mavzu. O‘zbek tili tarixi
+K = '5m13'
+q(K, "Dunyoda nechtadan ortiq til bor?", "7000 dan ortiq", "700 dan ortiq", "70 dan ortiq", "70 000 dan ortiq", "Dunyoda 7000 dan ortiq til bor.")
+q(K, "Til davlat tili maqomiga erishishi uchun nima kerak?", "o‘sha til egasi bo‘lgan xalq o‘z davlatiga ega bo‘lishi", "tilda ko‘p so‘z bo‘lishi", "tilning qadimgi bo‘lishi", "chet elliklar o‘rganishi", "Til egasi bo‘lgan xalq o‘z davlatchiligiga ega bo‘lishi lozim.")
+q(K, "🗣 Odamlarda so‘zlashuv qobiliyati qachon yuzaga chiqqan?", "50 000 – 70 000 yil oldin", "5000 – 7000 yil oldin", "500 – 700 yil oldin", "5 million yil oldin", "50 000 – 70 000 yillar oldin.")
+q(K, "So‘zlashuv qobiliyati bilan bir davrda yana qaysi qobiliyat paydo bo‘lgan?", "rassomchilik (qoyalarga surat chizish)", "yozuv", "kitob bosish", "musiqa asboblari yasash", "Rassomchilik qobiliyati ham aynan shu davrga to‘g‘ri keladi.")
+q(K, "«Tili birning – …» maqolini davom ettiring.", "dili bir", "yo‘li bir", "uyi bir", "eli bir", "Kun maqoli: Tili birning – dili bir.")
+q(K, "Turkiy tillar oilasiga nechtadan ortiq til kiradi?", "35 dan ortiq", "200 dan ortiq", "7000 dan ortiq", "5 ta", "Turkiy tillar oilasida 35 dan ortiq til bor.")
+q(K, "Quyidagi tillardan qaysi biri turkiy tillar oilasiga KIRADI?", "qozoq tili", "arab tili", "xitoy tili", "ingliz tili", "O‘zbek, qozoq, qirg‘iz, turkman, turk, uyg‘ur, tatar – turkiy tillar.")
+q(K, "Siypantosh qoyalaridagi 824 ta surat qaysi viloyatda?", "Qashqadaryo viloyatida", "Surxondaryo viloyatida", "Toshkent viloyatida", "Xorazm viloyatida", "Chiroqchi tumani, Quruqsoy darasidagi Siypantosh qoyalarida.")
+q(K, "🎨 Siypantosh qoyalarida nechta surat saqlanib qolgan?", "824 ta", "82 ta", "8240 ta", "24 ta", "824 ta surat saqlanib qolgan.")
+q(K, "Qadimgi odamlar qoya va toshlarga chizgan suratlar nima deyiladi?", "petrogliflar", "piktografiya", "marsiya", "xaritalar", "Petroglif – qoya va toshlarga chizilgan suratlar.")
+q(K, "Voqeani ramziy suratlar orqali ifodalaydigan eng qadimgi suratli yozuv qanday ataladi?", "piktografiya", "petroglif", "lotin yozuvi", "arab yozuvi", "Piktografiya – eng qadimgi suratli yozuv.")
+q(K, "Surat va belgilar orqali axborot qoldirishni qaysi xalq boshlab bergan?", "qadimgi shumerlar", "qadimgi rimliklar", "qadimgi xitoyliklar", "jadidlar", "Bu jarayonni qadimgi shumerlar boshlab berganlar.")
+q(K, "😢 Shumerlar «yig‘lamoq» so‘zini qanday suratlar bilan ifodalaganlar?", "«ko‘z» va «suv tomchisi»", "«qush» va «ko‘z»", "«baliq» va «suv»", "«yoy» va «o‘q»", "Yig‘lamoq – ko‘z va suv tomchisi suratlari.")
+q(K, "Yurtimizda birinchi piktografiya belgilari qaysi shaharlarda paydo bo‘lgan?", "Sopollitepa va Jarqo‘tonda", "Samarqand va Buxoroda", "Toshkent va Xivada", "Uruk va Urda", "4000 yil burun Sopollitepa va Jarqo‘tonda.")
+q(K, "Hozirgi alifbomiz qaysi yozuvga asoslangan?", "lotin yozuviga", "arab yozuviga", "piktografiyaga", "shumer yozuviga", "Hozirgi alifbomiz lotin yozuviga asoslangan.")
+q(K, "Dunyo tillari orasida qanchalik tez bir til yo‘qolib bormoqda?", "har ikki haftada bir", "har yuz yilda bir", "har kuni o‘nta", "hech qachon yo‘qolmaydi", "Har ikki haftada bir til yo‘qolib bormoqda.")
+q(K, "«Davlat tili to‘g‘risida»gi qonun qachon qabul qilingan?", "1989-yil 21-oktabrda", "1991-yil 1-sentabrda", "1992-yil 8-dekabrda", "1989-yil 1-oktabrda", "1989-yil 21-oktabrda qabul qilingan.")
+q(K, "O‘zbekistonda nechtadan ortiq millat va elat vakillari yashaydi?", "130 dan ortiq", "13 dan ortiq", "1300 dan ortiq", "35 dan ortiq", "130 dan ortiq millat va elat vakillari.")
+q(K, "«Ikki emas, to‘rt til lozim» deb kim da’vat qilgan?", "Mahmudxo‘ja Behbudiy", "Alisher Navoiy", "Amir Temur", "Lutfiy", "Behbudiy chet tillarni o‘rganishga da’vat qilgan.")
+q(K, "Navoiy va Boburning ustozi bo‘lgan buyuk shoir kim?", "Lutfiy", "Ali Qushchi", "Shohrux", "Narshaxiy", "Lutfiy (1366–1465) – ko‘plab ijodkorlarning ustozi.")
+q(K, "Lutfiy qaysi shaharda tug‘ilgan?", "Toshkentda", "Hirotda", "Samarqandda", "Andijonda", "Lutfiy 1366-yili Toshkentda tug‘ilgan.")
+q(K, "Lutfiy Amir Temurga bag‘ishlab qanday doston yozgan?", "«Zafarnoma»", "«Xamsa»", "«Alpomish»", "«Kecha va kunduz»", "Lutfiy «Zafarnoma» dostonini yozgan.")
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 f = os.path.join(REPO, 'questions.json')
