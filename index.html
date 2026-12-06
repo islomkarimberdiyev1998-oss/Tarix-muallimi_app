@@ -90,6 +90,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .sec .tx{flex:1;min-width:0}
 .sec .tx b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.25}
 .sec .tx small{color:var(--mute);font-size:13px}
+.sec .price{display:table;margin-top:5px;font-size:11px;font-weight:700;color:#34d399;background:color-mix(in srgb,#34d399 14%,transparent);border-radius:8px;padding:1px 8px}
+.sec .price.pay{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.paybox{width:100%;max-width:420px;margin:0;padding:20px;text-align:center}
+.paybox .big{font-size:42px}
+.paybox .sum{font:700 30px Georgia,serif;color:var(--gold);margin:8px 0}
 .sec .pill{flex:none;font-size:12px;font-weight:700;color:color-mix(in srgb,var(--c) 65%,var(--ink));border:1px solid color-mix(in srgb,var(--c) 65%,var(--ink));border-radius:20px;padding:3px 10px;white-space:nowrap}
 .sec.soon{opacity:.62}
 .sec.soon .pill{color:var(--mute);border-color:var(--line)}
@@ -561,6 +566,21 @@ const SECS=[
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1}];
 // "Qiziqarli tarix" ichidagi bo'limlar (savollar questions.json -> sections.qz_*)
+// ===== Pullik xizmatlar =====
+// Narx – so‘mda. 0 – bepul (hamma uchun ochiq). Narx > 0 bo‘lsa, bo‘limga kirishda to‘lov oynasi chiqadi.
+// To‘lov ulangach server foydalanuvchiga 'paid_<k>' belgisini beradi (hozircha faqat localStorage).
+const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,milliy:0,metodik:0,pedagogika:0,qiziq:0,diag:0};
+const fmtSum=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' so‘m';
+const priceTxt=k=>PRICE[k]>0?fmtSum(PRICE[k]):'0 so‘m · bepul';
+function paidOk(k){return !PAY_ON||!(PRICE[k]>0)||!!L('paid_'+k)}
+function payGate(d,go){if(paidOk(d.k))go();else paySheet(d)}
+function paySheet(d){
+  const sh=exSheet(),c=h('div','card paybox');
+  c.append(h('div','big',d.ic),h('b',null,d.t),h('div','sum',fmtSum(PRICE[d.k])),
+    h('div','mute sm','Bu pullik xizmat. Onlayn to‘lov tez orada ulanadi — hozircha faollashtirish uchun admin bilan bog‘laning.'),
+    h('button','btn',"Yopish",()=>sh.remove()));
+  sh.append(c);
+}
 const QZ=[
 {k:'qz_jumanji',t:'Tarixiy Jumanji',s:'Misr o‘yin maydoni: zar tashlang, javob bering, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
 {k:'qz_davlat',t:'Tarixiy davlat',s:'Ta’rifiga qarab davlatni toping',img:'img/qz/davlat.svg'},
@@ -1173,6 +1193,10 @@ function profileScreen(){
   else if(!ms.length)mc.append(h('div','mute sm','Hali milliy sertifikat testi ishlanmagan.'));
   ms.forEach(([t,s2])=>{const lv=msLevel(s2),r=h('div','row2');r.append(h('span',null,t),h('span','gold',`${s2}/${MS_N} · ${msPct(s2)}% · ${lv?lv[1]:'darajasiz'}`));mc.append(r)});
   app.append(ac,mc);
+  // pullik xizmatlar
+  if(PAY_ON){const pc=h('div','card');pc.append(h('b',null,'💳 Pullik xizmatlar'));
+    SECS.forEach(d=>{const r=h('div','row2');r.append(h('span',null,`${d.ic} ${d.t}`),h('span','gold',PRICE[d.k]>0?(paidOk(d.k)?'Faol ✓':fmtSum(PRICE[d.k])):'0 so‘m · faol ✓'));pc.append(r)});
+    app.append(pc)}
   // ko'rinish
   const light=document.documentElement.dataset.theme==='light';
   const l=h('div','list'),th=h('button','item',null,()=>{applyTheme(light?'dark':'light',true);profileScreen()});
@@ -1287,9 +1311,10 @@ function home(){
   const l=h('div','secs');
   SECS.forEach(d=>{
     const f=info(d);
-    const x=h('button','sec'+(f.has?'':' soon'),null,()=>f.has?(d.dx?diagScreen():d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
+    const x=h('button','sec'+(f.has?'':' soon'),null,()=>f.has?payGate(d,()=>d.dx?diagScreen():d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
     x.style.setProperty('--c',d.c);
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
+    if(PAY_ON)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
     x.append(h('div','ic',d.ic),tx,h('span','pill',d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });
