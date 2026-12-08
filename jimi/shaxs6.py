@@ -15,7 +15,11 @@ sys.path.insert(0, HERE)
 from shaxs6_data import P
 
 # Surat shaxsning o'zini ko'rsatmaydigan (sahna, buyum, yozuv) hollar – surat savoli tuzilmaydi
-NO_PHOTO_Q = set()
+NO_PHOTO_Q = {
+    'menes', 'navuxodonosor-ii', 'kiaksar', 'kir-ii', 'kambiz-ii', 'tutmos-ii', 'ashoka', 'chjan-syan',
+    'bess', 'oksiart', 'ravshanak', 'romul', 'miron',  # yozuv, relyef, sahna, asari
+    'antiox-i', 'diodot', 'yevtidem', 'demetriy', 'mitridat-i', 'kudzula-kadfiz', 'vima-kadfiz', 'kanishka',  # tangalar
+}
 
 def uz(s):
     s = re.sub(r"([OoGg])'", r"\1‘", s)
