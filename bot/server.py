@@ -17,9 +17,11 @@ Muhit o'zgaruvchilari:
   PORT        — tinglanadigan port (standart 8080)
   DB_PATH     — baza fayli (standart results.db)
   ALLOW_ORIGIN— Mini App manzili, masalan https://foydalanuvchi.github.io (standart *)
+  PUBLIC_URL  — serverning ochiq manzili (webhook uchun; bo'lmasa so'rovdagi Host olinadi)
 
-Server bot yangilanishlarini (getUpdates/webhook) o'qimaydi, faqat sendMessage chaqiradi,
-shuning uchun mavjud bot kodi bilan to'qnashmaydi.
+Telegram Stars to'lovlari uchun server /tg/hook manzilida bot webhook'ini qabul qiladi
+(admin ilovadagi «Webhook'ni ulash» tugmasi bilan yoqadi). Webhook yoqilgach bot
+yangilanishlarini shu server oladi: /start, /paysupport, to'lovni tasdiqlash.
 """
 import hashlib
 import hmac
@@ -75,6 +77,10 @@ CREATE INDEX IF NOT EXISTS att_user ON attempts(user_id, at);
 CREATE TABLE IF NOT EXISTS refs(
   user_id INTEGER PRIMARY KEY, ref_by INTEGER, at INTEGER);
 CREATE INDEX IF NOT EXISTS refs_by ON refs(ref_by);
+CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS purchases(
+  charge_id TEXT PRIMARY KEY, user_id INTEGER, sec TEXT, amount INTEGER, at INTEGER, refunded INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS pur_user ON purchases(user_id);
 """
 )
 _db.commit()
@@ -250,6 +256,108 @@ def send_message(chat_id, text):
         return {"ok": False, "description": "network"}
 
 
+# ===== Telegram Stars to'lovlari =====
+PAY_SECS = ("eski", "yangi", "attestatsiya", "milliy", "metodik", "pedagogika", "qiziq", "diag")
+PAY_TITLES = {"eski": "Eski darsliklar", "yangi": "Yangilangan darsliklar", "attestatsiya": "Attestatsiya",
+              "milliy": "Milliy sertifikat", "metodik": "Metodik qo'llanma", "pedagogika": "Pedagogika",
+              "qiziq": "Qiziqarli tarix", "diag": "Diagnostik testlar"}
+STAR_MAX = 10000
+PUBLIC_URL = os.environ.get("PUBLIC_URL", "").rstrip("/")
+HOOK_SECRET = hashlib.sha256(b"tm-hook:" + BOT_TOKEN.encode()).hexdigest()[:48]
+_me = {}
+
+
+def get_prices():
+    row = _db.execute("SELECT v FROM settings WHERE k='prices'").fetchone()
+    try:
+        d = json.loads(row[0]) if row else {}
+    except ValueError:
+        d = {}
+    return {k: int(d.get(k, 0)) for k in PAY_SECS}
+
+
+def set_prices(d):
+    cur = get_prices()
+    for k, v in d.items():
+        if k in PAY_SECS and isinstance(v, int) and 0 <= v <= STAR_MAX:
+            cur[k] = v
+    _db.execute("INSERT INTO settings(k,v) VALUES('prices',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v",
+                (json.dumps(cur),))
+    return cur
+
+
+def paid_secs(uid):
+    return sorted({r[0] for r in _db.execute(
+        "SELECT sec FROM purchases WHERE user_id=? AND refunded=0", (uid,))})
+
+
+def bot_username():
+    if "u" not in _me:
+        r = tg_call("getMe", {})
+        if r.get("ok"):
+            _me["u"] = r["result"].get("username")
+    return _me.get("u")
+
+
+def make_invoice(uid, sec):
+    price = get_prices().get(sec, 0)
+    if price <= 0:
+        return None, "free"
+    if sec in paid_secs(uid):
+        return None, "paid"
+    r = tg_call("createInvoiceLink", {
+        "title": PAY_TITLES[sec][:32], "currency": "XTR", "payload": f"{sec}:{uid}",
+        "description": f"«{PAY_TITLES[sec]}» bo'limini Tarix muallim ilovasida doimiy ochish",
+        "prices": [{"label": PAY_TITLES[sec][:32], "amount": price}]})
+    return (r["result"], "ok") if r.get("ok") else (None, r.get("description") or "tg")
+
+
+def _parse_payload(p):
+    sec, _, u = str(p or "").partition(":")
+    return (sec, int(u)) if sec in PAY_SECS and u.isdigit() else (None, None)
+
+
+def handle_update(upd):
+    """Bot webhook'iga kelgan yangilanish: to'lovni tasdiqlash, qabul qilish, /start, /paysupport."""
+    pq = upd.get("pre_checkout_query")
+    if isinstance(pq, dict):
+        sec, uid = _parse_payload(pq.get("invoice_payload"))
+        frm = (pq.get("from") or {}).get("id")
+        ok = (sec and uid == frm and pq.get("currency") == "XTR"
+              and pq.get("total_amount") == get_prices().get(sec) and sec not in paid_secs(uid))
+        p = {"pre_checkout_query_id": pq.get("id"), "ok": bool(ok)}
+        if not ok:
+            p["error_message"] = "Narx o'zgargan yoki bo'lim allaqachon ochilgan. Ilovani qayta oching."
+        tg_call("answerPreCheckoutQuery", p)
+        return
+    msg = upd.get("message")
+    if not isinstance(msg, dict):
+        return
+    chat = (msg.get("chat") or {}).get("id")
+    sp = msg.get("successful_payment")
+    if isinstance(sp, dict):
+        sec, uid = _parse_payload(sp.get("invoice_payload"))
+        cid = sp.get("telegram_payment_charge_id")
+        if sec and isinstance(cid, str):
+            _db.execute("INSERT OR IGNORE INTO purchases(charge_id,user_id,sec,amount,at) VALUES(?,?,?,?,?)",
+                        (cid[:200], uid, sec, int(sp.get("total_amount") or 0), int(time.time())))
+            frm = msg.get("from")
+            if isinstance(frm, dict) and isinstance(frm.get("id"), int):
+                touch_user(frm)
+            send_message(chat, f"✅ To'lov qabul qilindi! «{PAY_TITLES[sec]}» bo'limi ochildi. Rahmat!")
+        return
+    text = msg.get("text") or ""
+    if text.startswith("/paysupport"):
+        send_message(chat, "To'lov bo'yicha savol yoki pulni qaytarish uchun shu yerga yozing: muammoni "
+                           "batafsil yozing, admin javob beradi. To'lov ID sini ham qo'shing.")
+    elif text.startswith("/start"):
+        u = bot_username()
+        p = {"chat_id": chat, "text": "Assalomu alaykum! «Tarix muallim» ilovasini ochish uchun tugmani bosing."}
+        if u:
+            p["reply_markup"] = {"inline_keyboard": [[{"text": "📚 Ilovani ochish", "url": f"https://t.me/{u}?startapp"}]]}
+        tg_call("sendMessage", p)
+
+
 class Core:
     """So'rovlarni qayta ishlash mantig'i; oddiy HTTP server va WSGI (PythonAnywhere) uchun umumiy."""
 
@@ -278,6 +386,17 @@ class Core:
             else:
                 out.update(channel_diag())
             return self._send(200, out)
+        if method == "POST" and u.path == "/tg/hook":
+            if not hmac.compare_digest(self.headers.get("X-Telegram-Bot-Api-Secret-Token") or "", HOOK_SECRET):
+                return self._send(403, {"error": "secret"})
+            upd = self._body()
+            if isinstance(upd, dict):
+                with _lock:
+                    try:
+                        handle_update(upd)
+                    finally:
+                        _db.commit()
+            return self._send(200, {"ok": True})
         user = self._auth()
         if not user:
             return self._send(401, {"error": "auth"})
@@ -333,6 +452,17 @@ class Core:
                 save_points(uid, t, body.get("title"), pts)
             return self._send(200, {"ok": True})
 
+        if method == "GET" and path == "/api/pay":
+            return self._send(200, {"prices": get_prices(), "paid": paid_secs(uid), "admin": admin})
+
+        if method == "POST" and path == "/api/pay/invoice":
+            sec = body.get("k")
+            if sec not in PAY_SECS:
+                return self._send(400, {"error": "k"})
+            touch_user(user)
+            link, why = make_invoice(uid, sec)
+            return self._send(200, {"link": link, "reason": why})
+
         if method == "GET" and path == "/api/top":
             rows = leaderboard()
             me = next((i for i, r in enumerate(rows) if r["id"] == uid), None)
@@ -387,6 +517,43 @@ class Core:
             r = send_message(tid, text.strip())
             return self._send(200, {"ok": bool(r.get("ok")), "error": r.get("description")})
 
+        if method == "POST" and path == "/api/admin/prices":
+            pr = body.get("prices")
+            if not isinstance(pr, dict):
+                return self._send(400, {"error": "data"})
+            return self._send(200, {"prices": set_prices(pr)})
+
+        if path == "/api/admin/hook":
+            if method == "POST":
+                base = PUBLIC_URL or ("https://" + (self.headers.get("Host") or "").strip())
+                r = tg_call("setWebhook", {"url": base + "/tg/hook", "secret_token": HOOK_SECRET,
+                                           "allowed_updates": ["message", "pre_checkout_query"]})
+                if not r.get("ok"):
+                    return self._send(200, {"ok": False, "error": r.get("description")})
+            info = tg_call("getWebhookInfo", {}).get("result") or {}
+            return self._send(200, {"ok": True, "url": info.get("url"), "pending": info.get("pending_update_count"),
+                                    "error": info.get("last_error_message")})
+
+        if method == "GET" and path == "/api/admin/purchases":
+            _db.row_factory = sqlite3.Row
+            rows = [dict(r) for r in _db.execute(
+                """SELECT p.charge_id,p.user_id,p.sec,p.amount,p.at,p.refunded,u.first_name,u.last_name,u.username
+                   FROM purchases p LEFT JOIN users u ON u.id=p.user_id ORDER BY p.at DESC LIMIT 300""")]
+            _db.row_factory = None
+            for r in rows:
+                r["name"] = " ".join(x for x in (r.pop("first_name"), r.pop("last_name")) if x) or "Ishtirokchi"
+            return self._send(200, {"purchases": rows})
+
+        if method == "POST" and path == "/api/admin/refund":
+            cid = body.get("charge_id")
+            row = _db.execute("SELECT user_id,refunded FROM purchases WHERE charge_id=?", (cid,)).fetchone()
+            if not row or row[1]:
+                return self._send(400, {"error": "none"})
+            r = tg_call("refundStarPayment", {"user_id": row[0], "telegram_payment_charge_id": cid})
+            if r.get("ok"):
+                _db.execute("UPDATE purchases SET refunded=1 WHERE charge_id=?", (cid,))
+            return self._send(200, {"ok": bool(r.get("ok")), "error": r.get("description")})
+
         return self._send(404, {"error": "path"})
 
 
@@ -434,6 +601,8 @@ class _WsgiReq(Core):
         self.headers = {
             "Authorization": environ.get("HTTP_AUTHORIZATION", ""),
             "Content-Length": environ.get("CONTENT_LENGTH", "") or "0",
+            "Host": environ.get("HTTP_HOST", ""),
+            "X-Telegram-Bot-Api-Secret-Token": environ.get("HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN", ""),
         }
         self.rfile = environ["wsgi.input"]
         self.result = (500, {"error": "server"})

@@ -10,3 +10,10 @@
 Foydalanuvchi **"Jimi"** desa — bu savollar tuzishning kelishilgan namunasi.
 Qoidalar, savol turlari, tarkibi va asboblar: `jimi/README.md`.
 Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`).
+
+## «Tarix fani metodikasi» bo‘limi (`sections.metodik`)
+- Savollar **maktab darsligidan olinmaydi** — faqat metodik qo‘llanmadagi qo‘shimcha
+  adabiyotlar (tarixiy hujjatlar, xotiralar, tarixchilar asarlari, gazetalar) va
+  darslikda yo‘q yangi ma’lumotlardan.
+- Darslik testlari (`questions2.json`, shu sinf) bilan ustma-ust tushgan savollar olib tashlanadi.
+- Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod10u.py`.
