@@ -53,6 +53,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .opt.no{border-color:var(--bad);background:var(--nobg)}
 .opt.off{opacity:.25}
 .opt:disabled{cursor:default}
+.hy-q{background:#f97316;color:#fff;border-radius:18px;padding:26px 20px;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 22px/1.4 "Times New Roman",Times,"Liberation Serif",serif;white-space:pre-line;box-shadow:0 6px 18px rgba(249,115,22,.35);margin-bottom:22px}
+.hy-row{display:flex;justify-content:center;gap:34px;margin:8px 0}
+.hy-b{width:118px;height:118px;border:0;background:none;padding:0;border-radius:24px;transition:transform .12s}
+.hy-b img{width:100%;height:100%;display:block}
+.hy-b:active{transform:scale(.92)}.hy-b:disabled{cursor:default}.hy-b.dim{opacity:.3}
+.hy-st{font-size:96px;line-height:1;text-align:center;margin:18px 0;animation:hyPop .35s ease-out}
+@keyframes hyPop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 .note{margin:6px 0 14px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0}
 .btn{display:block;width:100%;background:var(--tq);color:var(--onacc);font-weight:700;border-radius:12px;padding:14px;margin-top:10px}
 .btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
@@ -1880,6 +1887,12 @@ function ask(){
   S.timeEl=h('span','tm',T?String(T):'');
   top.append(h('span','mute',`${S.i+1} / ${S.qs.length}`+(S.first?'':' · mashq')),S.ptsEl,S.timeEl);
   const bar=h('div','bar');S.bar=h('i');bar.append(S.bar);if(!T)bar.style.visibility='hidden';
+  if(S.k==='qz_hayoq'&&q.o&&q.o.length===2){ // Ha / Yo'q: to'q sariq savol + ✅/❌ tugmalar
+    app.append(top,bar,h('div','hy-q',q.q.replace(/^Ha yoki Yo‘q\?\s*/,'')));
+    const row=h('div','hy-row');S.btns=q.o.map((o,k)=>{const b=h('button','hy-b',null,()=>pick(k));const im=document.createElement('img');
+      im.src=o.x==='Ha'?'img/qz/ha.png':'img/qz/yoq.png';im.alt=o.x==='Ha'?'To‘g‘ri':'Noto‘g‘ri';b.setAttribute('aria-label',im.alt);b.append(im);row.append(b);return b});
+    S.box=h('div');app.append(row,S.box);S.hy=1;
+  }else{S.hy=0;
   app.append(top,bar,h('div','q'+(q.q.includes('\n')?' long':''),q.q));
   if(safeImg(q.img)){const im=document.createElement('img');im.className='qimg';im.alt='Rasm';im.src=safeImg(q.img);app.append(im)}
   S.box=h('div');
@@ -1896,7 +1909,7 @@ function ask(){
     shuffle(q.o.map((o,k)=>k).filter(k=>!q.o[k].ok)).slice(0,2).forEach(k=>{S.btns[k].disabled=true;S.btns[k].classList.add('off')});
   });
   hint.disabled=!S.hint||q.o.length<3;S.box.append(hint);app.append(S.box);
-  }
+  }}
   if(!T)return;
   S.left=T;
   timer=setInterval(()=>{
@@ -1908,11 +1921,16 @@ function pick(i){
   if(S.locked)return;S.locked=true;clearInterval(timer);
   const q=S.qs[S.i],right=q.w?i===1:(i>=0&&q.o[i].ok);
   if(q.w&&S.wbox)S.wbox.forEach(x=>x.disabled=true);
-  if(right){S.combo++;S.ok++}else{S.combo=0;S.miss.push(q)}
+  if(right){S.combo++;S.ok++;S.wr=0}else{S.combo=0;S.wr=(S.wr||0)+1;S.miss.push(q)}
   S.pts=Math.round(S.ok/S.qs.length*S.pm*10)/10;
   if(S.first)setPts(S.t.id,S.pts);
-  S.btns.forEach((b,k)=>{b.disabled=true;if(q.o[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no')});
   S.ptsEl.textContent=`${String(S.pts).replace('.',',')} ball`;
+  if(S.hy){ // faqat stiker: 👍 to'g'ri, 😒 xato, 👌 ketma-ket to'g'ri, 🤦 ketma-ket xato
+    S.btns.forEach((b,k)=>{b.disabled=true;if(k!==i)b.classList.add('dim')});
+    S.box.innerHTML='';S.box.append(h('div','hy-st',right?(S.combo>1?'👌':'👍'):(S.wr>1?'🤦':'😒')));
+    if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred(right?'success':'error')}catch(e){}
+    const last=S.i+1>=S.qs.length,sc=SCRN;setTimeout(()=>{if(SCRN===sc&&S&&S.qs[S.i]===q){S.i++;last?result():ask()}},1300);return}
+  S.btns.forEach((b,k)=>{b.disabled=true;if(q.o[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('no')});
   const msg=right?(S.combo>1?`To‘g‘ri! ${S.combo} ta ketma-ket.`:"To‘g‘ri!"):(i<0?'Vaqt tugadi.':"Noto‘g‘ri.");
   S.box.innerHTML='';
   const n=h('div','note');n.append(h('b',null,msg));
