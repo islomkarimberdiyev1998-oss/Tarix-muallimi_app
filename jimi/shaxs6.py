@@ -25,6 +25,12 @@ NO_PHOTO_Q = {
 AVOID = [{'kaligula', 'neron'}, {'xeops-xufu', 'xafra'}, {'xeops-xufu', 'menkaura'}, {'xafra', 'menkaura'},
          {'tutmos-ii', 'tutmos-iii'}, {'oksiart', 'xoriyen'}, {'diodot', 'yevtidem'}, {'vima-kadfiz', 'kudzula-kadfiz'}]
 
+# Haqiqiy surati saqlanmagan shaxslar: tasavvuriy portret («TASAVVURIY TASVIR» yozuvi bilan) –
+# galereyada ko'rsatiladi, lekin «Suratdagi shaxs kim?» savoliga olinmaydi
+IMAGINARY = {'kvint-kursiy-ruf', 'arrian', 'poliyen', 'gilgamish', 'shiroq', 'frada', 'skunxa', 'bess',
+             'spitamen', 'xoriyen', 'pontiy-pilat', 'attila'}
+NO_PHOTO_Q |= IMAGINARY | {'alarix'}  # alarix – «Alarix Afinaga kirmoqda» sahnasidan qirqim
+
 def uz(s):
     s = re.sub(r"([OoGg])'", r"\1‘", s)
     return s.replace("'", "’")
