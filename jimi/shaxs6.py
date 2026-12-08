@@ -4,8 +4,9 @@ Foydalanish (repo ildizidan):  python3 jimi/shaxs6.py
 questions.json dagi sections.qz_shaxs.topics ga «6-sinf · N-to‘plam» testlarini
 qo'shadi (avvalgi qz_shaxs6_* to'plamlari almashtiriladi, boshqalari tegilmaydi).
 Manba: jimi/shaxs6_data.py (6-sinf «Qadimgi dunyo tarixi», 2017).
-Har bir shaxsga: surati bo'lsa – «Suratdagi tarixiy shaxs kim?» (img/q/sh6/<slug>.jpg)
-va bitta matnli savol (ta'rif → shaxs yoki shaxs → ta'rif, navbatma-navbat).
+Har bir shaxsga bitta matnli savol (ta'rif → shaxs yoki shaxs → ta'rif, navbatma-navbat) –
+«6-sinf · N-to‘plam»; surati bo'lsa «Suratdagi tarixiy shaxs kim?» (img/q/sh6/<slug>.jpg) –
+alohida «6-sinf · 🖼 Suratdagi shaxs N» to'plamlarida.
 Chalg'ituvchi javoblar avvalo shu bo'limdagi shaxslardan olinadi.
 """
 import json, os, random, re, sys
@@ -17,9 +18,12 @@ from shaxs6_data import P
 # Surat shaxsning o'zini ko'rsatmaydigan (sahna, buyum, yozuv) hollar – surat savoli tuzilmaydi
 NO_PHOTO_Q = {
     'menes', 'navuxodonosor-ii', 'kiaksar', 'kir-ii', 'kambiz-ii', 'tutmos-ii', 'ashoka', 'chjan-syan',
-    'bess', 'oksiart', 'ravshanak', 'romul', 'miron',  # yozuv, relyef, sahna, asari
+    'bess', 'oksiart', 'ravshanak', 'romul', 'miron', 'sargon-i', 'brut', 'spartak',  # yozuv, relyef, sahna, asari, tanga, to'liq haykal
     'antiox-i', 'diodot', 'yevtidem', 'demetriy', 'mitridat-i', 'kudzula-kadfiz', 'vima-kadfiz', 'kanishka',  # tangalar
 }
+
+AVOID = [{'kaligula', 'neron'}, {'xeops-xufu', 'xafra'}, {'xeops-xufu', 'menkaura'}, {'xafra', 'menkaura'},
+         {'tutmos-ii', 'tutmos-iii'}, {'oksiart', 'xoriyen'}, {'diodot', 'yevtidem'}, {'vima-kadfiz', 'kudzula-kadfiz'}]
 
 def uz(s):
     s = re.sub(r"([OoGg])'", r"\1‘", s)
@@ -43,25 +47,30 @@ def build():
     ps = people()
     names = {p['n'] for p in ps}; descs = {p['d'] for p in ps}
     assert len(names) == len(ps) and len(descs) == len(ps)
+    def ok(p, x):  # bir xil ta'rifga to'g'ri keladigan juftlar birga chiqmaydi
+        return x is not p and {p['slug'], x['slug']} not in AVOID
     def distract(p, k=3):
-        same = [x for x in ps if x['sec'] == p['sec'] and x is not p]
-        rest = [x for x in ps if x['sec'] != p['sec']]
+        same = [x for x in ps if x['sec'] == p['sec'] and ok(p, x)]
+        rest = [x for x in ps if x['sec'] != p['sec'] and ok(p, x)]
         R.shuffle(same); R.shuffle(rest)
         return (same + rest)[:k]
-    qs = []
+    qs, ph = [], []
     for i, p in enumerate(ps):
         e = f"{p['n']} — {p['d']}."
         img = f"img/q/sh6/{p['slug']}.jpg"
         if os.path.exists(os.path.join(ROOT, img)) and p['slug'] not in NO_PHOTO_Q:
-            qs.append({'q': 'Suratdagi tarixiy shaxs kim?', 'a': [p['n']] + [x['n'] for x in distract(p)], 'c': 0, 'e': e, 'img': img})
+            ph.append({'q': 'Suratdagi tarixiy shaxs kim?', 'a': [p['n']] + [x['n'] for x in distract(p)], 'c': 0, 'e': e, 'img': img})
         if i % 2 == 0:
             qs.append({'q': f"Ta’rifga mos tarixiy shaxsni toping:\n{p['d']}", 'a': [p['n']] + [x['n'] for x in distract(p)], 'c': 0, 'e': e})
         else:
             qs.append({'q': f"{p['n']} kim bo‘lgan?", 'a': [p['d']] + [x['d'] for x in distract(p)], 'c': 0, 'e': e})
-    R.shuffle(qs)
-    nt = -(-len(qs) // 20); per = -(-len(qs) // nt)
-    return [{'id': f'qz_shaxs6_{k // per + 1}', 'title': f'6-sinf · {k // per + 1}-to‘plam', 'questions': qs[k:k + per]}
-            for k in range(0, len(qs), per)]
+    # matnli va suratli savollar alohida to'plamlarda (biri ikkinchisining javobini ochib qo'ymasin)
+    def split(qs, idp, title):
+        R.shuffle(qs)
+        nt = -(-len(qs) // 20); per = -(-len(qs) // nt)
+        return [{'id': f'{idp}{k // per + 1}', 'title': title.format(k // per + 1), 'questions': qs[k:k + per]}
+                for k in range(0, len(qs), per)]
+    return split(qs, 'qz_shaxs6_', '6-sinf · {}-to‘plam') + split(ph, 'qz_shaxs6_s', '6-sinf · 🖼 Suratdagi shaxs {}')
 
 if __name__ == '__main__':
     f = os.path.join(ROOT, 'questions.json')
