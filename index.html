@@ -53,6 +53,36 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .opt.no{border-color:var(--bad);background:var(--nobg)}
 .opt.off{opacity:.25}
 .opt:disabled{cursor:default}
+.oq{margin:-8px -16px 0;padding:14px 16px 26px;min-height:calc(100vh - 40px);color:#fff;border-radius:18px 18px 0 0;
+  background:radial-gradient(circle at 20% 12%,rgba(168,85,247,.45),transparent 42%),radial-gradient(circle at 85% 30%,rgba(59,130,246,.3),transparent 40%),
+  radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 8%,#fff,transparent),radial-gradient(1px 1px at 40% 55%,#fff,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent),
+  linear-gradient(180deg,#1e1452,#0d0b33 55%,#120a3d)}
+.oq-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.oq-tl{display:flex;gap:6px}
+.oq-t{position:relative;width:52px;height:52px;margin-top:22px;border-radius:10px;display:grid;place-items:center;font:900 34px/1 system-ui,sans-serif;color:#fff;
+  text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.35);animation:oqSw 2.4s ease-in-out infinite alternate;animation-delay:var(--d);transform-origin:50% -22px}
+.oq-t::before{content:"";position:absolute;left:50%;top:-24px;width:3px;height:24px;margin-left:-1.5px;background:repeating-linear-gradient(180deg,#c9a46a 0 3px,#8a6a3a 3px 5px)}
+.oq-t:nth-child(1){background:#8b5cf6}.oq-t:nth-child(2){background:#f59e0b}.oq-t:nth-child(3){background:#0ea5b7}.oq-t:nth-child(4){background:#ec4899}
+@keyframes oqSw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.oq-ck{position:relative;width:62px;height:62px;margin:8px 4px 0 0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 45%,#b8860b);
+  box-shadow:0 0 0 4px #d4a017,0 6px 16px rgba(0,0,0,.4);color:#3b2a00;font:800 20px/1 system-ui,sans-serif}
+.oq-ck::before,.oq-ck::after{content:"";position:absolute;top:-9px;width:18px;height:12px;border-radius:12px 12px 2px 2px;background:#d4a017}
+.oq-ck::before{left:2px;transform:rotate(-30deg)}.oq-ck::after{right:2px;transform:rotate(30deg)}
+.oq-ck .tm{color:inherit;background:none;padding:0;font:inherit}
+.oq-inf{display:flex;justify-content:space-between;gap:8px;margin:14px 2px 6px;font-size:13px;color:#d8ccff}
+.oq-inf .gold{color:#fde047;font-weight:700}
+.oq .bar{background:rgba(255,255,255,.15)}
+.oq-q{margin:10px 0 16px;padding:18px 16px;border-radius:18px;background:#fde047;color:#1e1452;border:7px solid #8b5cf6;box-shadow:0 0 0 2px #6d28d9,0 10px 24px rgba(0,0,0,.35);
+  font:600 18px/1.4 "Times New Roman",Times,"Liberation Serif",serif;white-space:pre-line;min-height:120px}
+.oq-q.long{font-size:16px}
+.oq-img{display:block;max-width:100%;margin:12px auto 0;border-radius:8px;background:#fff}
+.oq-o{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:0;border:0;background:none;color:#1e1452;text-align:left;cursor:pointer}
+.oq-o b{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a78bfa,#6d28d9);color:#fff;font:900 24px/1 system-ui,sans-serif;box-shadow:0 0 0 3px #4c1d95,0 4px 10px rgba(0,0,0,.35)}
+.oq-o span{flex:1;min-height:46px;display:flex;align-items:center;padding:8px 14px;border-radius:12px;background:#fde047;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);font:600 15px/1.3 system-ui,sans-serif}
+.oq-o:disabled{cursor:default}
+.oq-o.ok span{background:#4ade80}.oq-o.ok b{background:#16a34a;box-shadow:0 0 0 3px #14532d}
+.oq-o.no span{background:#f87171}.oq-o.no b{background:#dc2626;box-shadow:0 0 0 3px #7f1d1d}
+.oq-box .note{background:rgba(255,255,255,.08);color:#fff}.oq-box .mute{color:#d8ccff}
 .hy-q{background:#f97316;color:#fff;border-radius:18px;padding:26px 20px;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 22px/1.4 "Times New Roman",Times,"Liberation Serif",serif;white-space:pre-line;box-shadow:0 6px 18px rgba(249,115,22,.35);margin-bottom:22px}
 .hy-row{display:flex;justify-content:center;gap:34px;margin:8px 0}
 .hy-b{width:118px;height:118px;border:0;background:none;padding:0;border-radius:24px;transition:transform .12s}
@@ -643,6 +673,7 @@ const SECS=[
 {k:'attestatsiya',ic:'🎓',c:'#a78bfa',t:'Attestatsiya savollari',s:'O‘qituvchilar uchun'},
 {k:'milliy',ic:'🏅',c:'#6aa7ff',t:'Milliy sertifikat savollari',s:'Tarix fanidan savollar'},
 {k:'metodik',ic:'👩‍🏫',c:'#ff8f6b',t:'Tarix fani metodik qo‘llanma testlari',s:'5–11-sinflar · Pedagoglar uchun',g:1},
+{k:'olimp',ic:'🏆',c:'#facc15',t:'Tarix olimpiadasi testlari',s:'Viloyat va respublika bosqichlari · savollar bali yig‘indisi'},
 {k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat'},
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1}];
@@ -650,7 +681,7 @@ const SECS=[
 // ===== Pullik xizmatlar (Telegram Stars) =====
 // Narx – Telegram Stars (⭐) da. Narxlarni admin ilovaning o‘zida («Profil → Pullik xizmatlar → Sozlash») belgilaydi,
 // server (bot/server.py) ularni saqlaydi. 0 – bepul (hamma uchun ochiq).
-const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,milliy:0,metodik:0,pedagogika:0,qiziq:0,diag:0};
+const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,milliy:0,metodik:0,olimp:0,pedagogika:0,qiziq:0,diag:0};
 const fmtStar=n=>'⭐ '+n+' Stars';
 const priceTxt=k=>PRICE[k]>0?fmtStar(PRICE[k]):'0 so‘m · bepul';
 function paidOk(k){return !PAY_ON||!(PRICE[k]>0)||!!L('paid_'+k)}
@@ -1064,7 +1095,11 @@ const uidK=()=>String((meUser()&&meUser().id)||0);
 function sig(id,v){let x=2166136261;const t='tm|'+uidK()+'|'+id+'|'+v+'|ustoz';for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x.toString(36)}
 function getPts(id){const r=L('tp_'+id);if(r==null||r==='')return null;const p=String(r).split('|'),v=+p[0];
   if(p.length!==2||!(v>=0&&v<=PT_MAX)||sig(id,p[0])!==p[1])return 0;return v} // buzilgan yozuv 0 ball hisoblanadi
-function setPts(id,v){v=Math.max(0,Math.min(PT_MAX,Math.round(v*10)/10));L('tp_'+id,v+'|'+sig(id,String(v)))}
+const ptsOf=(t,v)=>Math.round(v*(t.pm||PT_MAX)/PT_MAX*10)/10; // saqlangan (PT_MAX) -> test tizimi (pm)
+function bandTxt(t){const r=[];(t.questions||[]).forEach((q,i)=>{const l=r[r.length-1];if(l&&l.b===q.b)l.to=i+1;else r.push({b:q.b,fr:i+1,to:i+1})});return r.map(x=>`${x.fr}–${x.to}: ${String(x.b).replace('.',',')}`).join(' · ')}
+const isW=t=>Array.isArray(t.questions)&&t.questions.length>0&&t.questions.every(q=>q.b>0); // har savolga alohida ball
+function setPts(id,v){v=Math.max(0,Math.min(PT_MAX,Math.round(v*100)/100)); // 0,01 aniqlik: 100 ballik testlar 50 ga aylantirilganda yo‘qolmasin
+  L('tp_'+id,v+'|'+sig(id,String(v)))}
 function eachLeagueTopic(cb){
   const S2=(DATA&&DATA.sections)||{};
   Object.keys(S2).forEach(k=>{if(EXS.indexOf(k)>=0)return;const x=S2[k],f=t=>{if(!t.exam&&t.questions&&t.questions.length)cb(t)};
@@ -1835,7 +1870,7 @@ function topicsScreen(k,g,b){
   list.forEach(t=>{
     const n=t.questions.length,fp=t.exam?null:getPts(t.id),bs=t.exam?(+L((t.ms?'tmc_':'tm_')+t.id)||0):(fp||0);
     const i=h('button','item'+(n?'':' soon')+(lock?' lock':''),null,()=>lock?toast(`Avval ${REF_NEED} referal ball to‘plang`):n?(t.exam?examStart(k,t):start(k,g,b,t)):toast('Savollar tez orada'));
-    i.append(h('span',null,t.title),h('span',n?'gold':'mute',n?(t.exam?`${n} ta savol · ${t.min||120} daq`+(bs?(t.ms?` · ${bs}/${MS_N}`:` · ${bs} ball`):''):`${n} ta test`+(fp!=null?` · ✓ ${String(fp).replace('.',',')}/${PT_MAX}`:'')):'tez kunda'));l.append(i);
+    i.append(h('span',null,t.title),h('span',n?'gold':'mute',n?(t.exam?`${n} ta savol · ${t.min||120} daq`+(bs?(t.ms?` · ${bs}/${MS_N}`:` · ${bs} ball`):''):`${n} ta test`+(fp!=null?` · ✓ ${String(ptsOf(t,fp)).replace('.',',')}/${t.pm||PT_MAX}`:'')):'tez kunda'));l.append(i);
   });
   app.append(l);
   if(!list.length)app.append(h('div','mute','Mavzular tez orada qo‘shiladi.'));
@@ -1858,8 +1893,8 @@ function start(k,g,b,t){
   const box=h('div','tset');
   const nq=t.questions.length;
   const fp=getPts(t.id);
-  box.append(h('h3',null,t.title),h('div','gold sm',`${nq} ta savol · har biri ${String(Math.round(PT_MAX*10/nq)/10).replace('.',',')} ball · jami ${PT_MAX} ball`),
-    h('div','mode'+(fp!=null?' pr':''),fp!=null?`Bilimni mustahkamlash rejimi: birinchi urinishda ${String(fp).replace('.',',')} ball olgansiz. Bu safargi natija reytingga ta’sir qilmaydi.`:'Birinchi urinish: to‘plagan ballingiz reytingga yoziladi. Testni boshlaganingizdan so‘ng chiqib ketsangiz ham, shu paytgacha to‘plangan ball hisoblanadi.'),
+  box.append(h('h3',null,t.title),h('div','gold sm',isW(t)?`${nq} ta savol · ball: ${bandTxt(t)} · jami ${t.pm} ball`:`${nq} ta savol · har biri ${String(Math.round(PT_MAX*10/nq)/10).replace('.',',')} ball · jami ${PT_MAX} ball`),
+    h('div','mode'+(fp!=null?' pr':''),fp!=null?`Bilimni mustahkamlash rejimi: birinchi urinishda ${String(ptsOf(t,fp)).replace('.',',')} ball olgansiz. Bu safargi natija reytingga ta’sir qilmaydi.`:'Birinchi urinish: to‘plagan ballingiz reytingga yoziladi. Testni boshlaganingizdan so‘ng chiqib ketsangiz ham, shu paytgacha to‘plangan ball hisoblanadi.'),
     h('div','mute','Har bir savolni vaqtga qo‘yib ishlaysizmi? Soniyani surib tanlang.'));
   const val=h('div','val'),rg=document.createElement('input'),tk=h('div','ticks');
   rg.type='range';rg.min=0;rg.max=TSTEPS.length-1;rg.step=1;rg.value=i;rg.setAttribute('aria-label','Har bir savol uchun vaqt');
@@ -1872,9 +1907,9 @@ function start(k,g,b,t){
   draw();
 }
 function begin(k,g,b,t,sec){
-  const qs=shuffle(t.questions).map(q=>Array.isArray(q.w)?{q:q.q,e:q.e,img:q.img,t:q.t,w:q.w}:({q:q.q,e:q.e,img:q.img,t:q.t,o:(q.fx?(a=>a):shuffle)(q.a.map((x,i)=>({x,ok:i===q.c})))}));
+  const qs=(t.ord?t.questions.slice():shuffle(t.questions)).map(q=>Array.isArray(q.w)?{q:q.q,e:q.e,img:q.img,t:q.t,w:q.w}:({q:q.q,e:q.e,img:q.img,t:q.t,b:q.b,o:(q.fx?(a=>a):shuffle)(q.a.map((x,i)=>({x,ok:i===q.c})))}));
   const first=getPts(t.id)==null,lg0=lgIdx(myPoints());
-  S={k,g,b,t,qs,sec,i:0,pts:0,combo:0,ok:0,hint:true,miss:[],first,lg0,pm:t.pm||PT_MAX};
+  S={k,g,b,t,qs,sec,i:0,pts:0,bs:0,wb:isW(t),combo:0,ok:0,hint:true,miss:[],first,lg0,pm:t.pm||PT_MAX};
   if(first)setPts(t.id,0); // urinish boshlandi: endi qayta boshlash ballni oshirmaydi
   ask();
 }
@@ -1892,6 +1927,16 @@ function ask(){
     const row=h('div','hy-row');S.btns=q.o.map((o,k)=>{const b=h('button','hy-b',null,()=>pick(k));const im=document.createElement('img');
       im.src=o.x==='Ha'?'img/qz/ha.png':'img/qz/yoq.png';im.alt=o.x==='Ha'?'To‘g‘ri':'Noto‘g‘ri';b.setAttribute('aria-label',im.alt);b.append(im);row.append(b);return b});
     S.box=h('div');app.append(row,S.box);S.hy=1;
+  }else if(S.k==='olimp'&&q.o){S.hy=0; // QUIZ dizayni: harflar, sariq savol oynasi, A–D doiralar
+    const w=h('div','oq'),hd=h('div','oq-hd'),tl=h('div','oq-tl');
+    [...'QUIZ'].forEach((c,k)=>{const x=h('span','oq-t',c);x.style.setProperty('--d',k*.12+'s');tl.append(x)});
+    const ck=h('div','oq-ck');S.timeEl.textContent=T?String(T):'∞';ck.append(S.timeEl);hd.append(tl,ck);
+    const inf=h('div','oq-inf');inf.append(h('span',null,`${S.i+1} / ${S.qs.length}`+(S.first?'':' · mashq')),h('span',null,`${String(q.b||0).replace('.',',')} ball`),S.ptsEl);
+    const qb=h('div','oq-q'+(q.q.length>260?' long':''),q.q);
+    if(safeImg(q.img)){const im=document.createElement('img');im.className='oq-img';im.alt='Rasm';im.src=safeImg(q.img);qb.append(im)}
+    w.append(hd,inf,bar,qb);
+    S.btns=q.o.map((o,k)=>{const b=h('button','oq-o',null,()=>pick(k));b.append(h('b',null,'ABCDEF'[k]),h('span',null,o.x));w.append(b);return b});
+    S.box=h('div','oq-box');w.append(S.box);app.append(w);
   }else{S.hy=0;
   app.append(top,bar,h('div','q'+(q.q.includes('\n')?' long':''),q.q));
   if(safeImg(q.img)){const im=document.createElement('img');im.className='qimg';im.alt='Rasm';im.src=safeImg(q.img);app.append(im)}
@@ -1921,9 +1966,9 @@ function pick(i){
   if(S.locked)return;S.locked=true;clearInterval(timer);
   const q=S.qs[S.i],right=q.w?i===1:(i>=0&&q.o[i].ok);
   if(q.w&&S.wbox)S.wbox.forEach(x=>x.disabled=true);
-  if(right){S.combo++;S.ok++;S.wr=0}else{S.combo=0;S.wr=(S.wr||0)+1;S.miss.push(q)}
-  S.pts=Math.round(S.ok/S.qs.length*S.pm*10)/10;
-  if(S.first)setPts(S.t.id,S.pts);
+  if(right){S.combo++;S.ok++;S.wr=0;S.bs+=q.b||0}else{S.combo=0;S.wr=(S.wr||0)+1;S.miss.push(q)}
+  S.pts=S.wb?Math.round(S.bs*10)/10:Math.round(S.ok/S.qs.length*S.pm*10)/10; // olimpiada: to‘g‘ri javoblar ballari yig‘indisi
+  if(S.first)setPts(S.t.id,S.pts*PT_MAX/S.pm);
   S.ptsEl.textContent=`${String(S.pts).replace('.',',')} ball`;
   if(S.hy){ // faqat stiker: 👍 to'g'ri, 😒 xato, 👌 ketma-ket to'g'ri, 🤦 ketma-ket xato
     S.btns.forEach((b,k)=>{b.disabled=true;if(k!==i)b.classList.add('dim')});
@@ -1941,8 +1986,8 @@ function pick(i){
 }
 const sBack=()=>S.t.daily?diagScreen():topicsScreen(S.k,S.g,S.b);
 function result(){
-  const n=S.qs.length,p=S.ok/n,id=S.t.id;
-  if(S.first)setPts(id,S.pts);
+  const n=S.qs.length,p=S.wb?S.pts/S.pm:S.ok/n,id=S.t.id;
+  if(S.first)setPts(id,S.pts*PT_MAX/S.pm);
   if(apiOn()){
     api('/api/result',{id,title:topicLabels()[id]||S.t.title,ok:S.ok,n,pts:S.pts,first:S.first}).catch(()=>{});
     if(S.first&&tg.requestWriteAccess&&!L('wa_tm')){L('wa_tm','1');try{tg.requestWriteAccess()}catch(e){}} // ustoz bot orqali yoza olishi uchun
@@ -1952,8 +1997,8 @@ function result(){
   screen(sBack);
   const sc=h('div','score');
   sc.append(h('div','num',`${S.ok}/${n}`),h('div','gold',`${fmt(S.pts)} ball · ${S.pm} ballik tizim`),
-    h('div','mute',`Har bir to‘g‘ri javob: ${fmt(Math.round(S.pm*10/n)/10)} ball`),
-    h('div','mode'+(S.first?'':' pr'),S.first?`Birinchi urinish: +${fmt(S.pts)} ball reytingga yozildi.`:`Bilimni mustahkamlash: reytingga ta’sir qilmadi. Reytingdagi ball (birinchi urinish): ${fmt(fp||0)}.`),
+    h('div','mute',S.wb?`Savollar bali: ${bandTxt(S.t)}`:`Har bir to‘g‘ri javob: ${fmt(Math.round(S.pm*10/n)/10)} ball`),
+    h('div','mode'+(S.first?'':' pr'),S.first?`Birinchi urinish: +${fmt(S.pts)} ball reytingga yozildi`+(S.pm!==PT_MAX?` (liga hisobida ${PT_MAX} ballik: ${fmt(Math.round(S.pts*PT_MAX/S.pm*10)/10)}).`:'.'):`Bilimni mustahkamlash: reytingga ta’sir qilmadi. Reytingdagi ball (birinchi urinish): ${fmt(ptsOf(S.t,fp||0))}.`),
     h('div',null,p>=.8?'Ajoyib natija!':p>=.5?"Yaxshi, yana urinib ko'ring.":"Mavzuni qayta o'qib chiqing."));
   app.append(sc);
   if(S.first&&lg1>S.lg0){const nt=h('div','note');nt.append(h('b',null,`Tabriklaymiz! Siz «${lgName(lg1)}»ga ko‘tarildingiz 🎉`));app.append(nt);celebrate(lg1)}
