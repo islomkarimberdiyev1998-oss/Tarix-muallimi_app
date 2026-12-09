@@ -45,3 +45,19 @@ Agar server boshqa manzilda ishlasa, `PUBLIC_URL` muhit o‘zgaruvchisiga uning 
 
 ## Xabar yetib borishi uchun
 Bot faqat botni ishga tushirgan (/start) yoki ruxsat bergan foydalanuvchiga yoza oladi. Ilova birinchi test tugagach ishtirokchidan bir marta shunday ruxsat so‘raydi.
+
+## Har juma «Faxriy yorliq»
+Har juma soat 18:00 dan keyin (Toshkent vaqti) server o‘tgan 7 kunning eng faol o‘quvchilarini aniqlaydi
+(eng ko‘p ball to‘plaganlar, kamida 3 ta test ishlaganlar; adminlar hisobga olinmaydi) va har biriga bot orqali
+shaxsiy xabarda **faxriy yorliq** yuboradi: `bot/faxriy.jpg` rasmi + ism, o‘rin, testlar soni va ball.
+
+1. `server.py` bilan birga `faxriy.jpg` faylini ham serverdagi o‘sha papkaga yuklang (bo‘lmasa faqat matn yuboriladi).
+2. Taqdirlash juma kechqurun serverga kelgan birinchi so‘rovda avtomatik boshlanadi.
+   Ishonchliroq bo‘lishi uchun PythonAnywhere → **Tasks** bo‘limida har kuni (masalan 19:00 UTC+5) shu buyruqni qo‘ying:
+   `cd ~/<papka> && BOT_TOKEN=... DB_PATH=... python3 server.py award` — bir hafta uchun ikki marta yuborilmaydi.
+3. Birinchi ishga tushirishda o‘tgan hafta taqdirlanmaydi — hisob keyingi jumadan boshlanadi.
+4. Sozlash (ixtiyoriy): `AWARD_TOP` (necha kishi, standart 10), `AWARD_MIN` (haftada kamida nechta test, 3), `AWARD_HOUR` (soat, 18).
+5. Admin: **Reyting → Ishtirokchilar natijalari** sahifasining yuqorisida joriy hafta yetakchilari, oxirgi taqdirlash
+   natijasi va «Shu haftanikini hozir yuborish» tugmasi bor.
+
+Yorliq faqat botni ishga tushirgan (/start) foydalanuvchiga yetib boradi.

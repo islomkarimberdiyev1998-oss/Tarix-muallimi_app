@@ -457,6 +457,31 @@ textarea.fld{min-height:110px;resize:vertical}
 @keyframes ylPop2{0%{transform:scale(.2)}60%{transform:scale(1.2)}}
 .yl-md>b{display:block;text-align:center;font-size:17px;margin-bottom:6px}.yl-md>.mute{text-align:center}
 .yl-alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+/* Milliy sertifikat (yashil) va attestatsiya (pushti) yo'laklari */
+.ep-map{position:relative;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid var(--epc)}
+.ep-map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ep-rib{position:absolute;left:2.5%;width:19%;display:flex;flex-direction:column;justify-content:space-around;align-items:stretch;gap:4px;padding:6px 0;border-radius:14px;background:rgba(0,0,0,.32);border:1.5px solid var(--epc)}
+.ep-lv{text-align:center;color:#fff;opacity:.6;line-height:1.05;padding:3px 2px;border-radius:10px}
+.ep-lv b{display:block;font:800 clamp(13px,4.2vw,22px)/1.05 Georgia,serif}
+.ep-lv small{display:block;font-size:clamp(7px,2vw,10px);opacity:.9}
+.ep-lv small.u{color:#fde68a;font-weight:700}
+.ep-lv.on{opacity:1;background:var(--epc);color:#111;box-shadow:0 0 12px var(--epc)}
+.ep-cell{position:absolute;width:15.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid rgba(255,255,255,.9);
+  background:radial-gradient(circle at 35% 28%,#fff,var(--epc) 75%);color:#1b1b1b;font:800 clamp(16px,5.4vw,28px)/1 Georgia,serif;box-shadow:0 4px 0 rgba(0,0,0,.35);padding:0;display:flex;align-items:center;justify-content:center}
+.ep-cell.na{background:rgba(20,20,20,.72);color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.35);box-shadow:none;font-size:clamp(13px,4vw,20px)}
+.ep-cell.na::after{content:'🔒';position:absolute;right:-8%;top:-8%;font-size:clamp(9px,2.6vw,13px)}
+.ep-cell.cur{animation:ylP 1.2s ease-in-out infinite;border-color:#fff}
+.ep-cell.fin{font-size:clamp(18px,6vw,30px)}
+.ep-cell.l0{background:radial-gradient(circle at 35% 28%,#fff3c4,#e6a21a 72%)}
+.ep-cell.l1{background:radial-gradient(circle at 35% 28%,#d9f99d,#4d9a1f 72%)}
+.ep-cell.l2{background:radial-gradient(circle at 35% 28%,#bae6fd,#2f7fd0 72%)}
+.ep-cell.l3{background:radial-gradient(circle at 35% 28%,#e5e7eb,#9a6b6b 72%)}
+.ep-b{position:absolute;left:50%;top:100%;transform:translate(-50%,3px);white-space:nowrap;text-align:center;font:800 clamp(8px,2.5vw,12px)/1.15 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.6);border-radius:7px;padding:2px 6px;pointer-events:none}
+.ep-b small{display:block;font-size:clamp(6.5px,1.9vw,9px);font-weight:700;color:#fde68a}
+.ep-tk{position:absolute;transform:translate(-50%,-100%);font-size:clamp(16px,5vw,24px);z-index:3;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.ep-go{background:linear-gradient(135deg,var(--epc),var(--epd));box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ep-md{border-color:var(--epc);box-shadow:0 0 0 3px color-mix(in srgb,var(--epc) 30%,transparent)}
+.ep-tf{font-weight:800;color:var(--gold)}.ep-tf small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
 .jm-rk{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--bg);margin:6px 0;font-weight:700}
 /* Diagnostik testlar sahifasi */
 .dg-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
@@ -591,9 +616,24 @@ function topCard(){
   }).catch(()=>{st.textContent='Umumiy reytingni yuklab bo‘lmadi. Internetni tekshiring.'});
   return c;
 }
+// Har juma: faol o'quvchilarga «Faxriy yorliq» (server avtomatik yuboradi; admin ko'radi va qo'lda yuborishi mumkin)
+function awardCard(){
+  const c=h('div','card');c.append(h('b',null,'🏅 Haftalik faxriy yorliq'),h('div','mute sm','Har juma soat 18:00 dan keyin (Toshkent) hafta davomida eng faol o‘quvchilarga bot orqali shaxsiy xabarda faxriy yorliq yuboriladi.'));
+  const body=h('div','mute sm','Yuklanmoqda…');c.append(body);
+  const load=()=>api('/api/admin/award').then(d=>{body.innerHTML='';
+    body.append(h('div',null,`Keyingi taqdirlash: ${d.next} · ${d.top} kishigacha · haftada kamida ${d.min} ta test`+(d.img?'':' · ⚠️ bot/faxriy.jpg topilmadi (faqat matn yuboriladi)')));
+    body.append(h('div',null,d.preview.length?'Hozircha yetakchilar:':'Bu hafta hali faol o‘quvchilar yo‘q.'));
+    d.preview.forEach((u,i)=>{const r=h('div','row2');r.append(h('span',null,`${i+1}. ${u.name}`),h('span','gold',`${u.tests} ta test · ${u.score} ball`));body.append(r)});
+    if(d.last&&d.last.length){body.append(h('div',null,`Oxirgi taqdirlash (${d.week}):`));
+      d.last.forEach(u=>{const r=h('div','row2');r.append(h('span',null,`${u.place}. ${u.name||u.user_id}`),h('span',u.sent?'gold':'mute',u.sent?'✅ yuborildi':'✖ yetmadi'));body.append(r)})}
+    const b=h('button','btn alt','📨 Shu haftanikini hozir yuborish',()=>{if(!confirm('Oxirgi juma bo‘yicha taqdirlash xabarlari yuborilsinmi? (Avval yuborilganlarga qayta yuborilmaydi.)'))return;
+      b.disabled=true;api('/api/admin/award',{force:true}).then(r=>{const x=r.result||{};toast(x.sent!=null?`Yuborildi: ${x.sent} · yetmadi: ${x.failed}`:'Bajarildi');load()}).catch(()=>{toast('Xato');b.disabled=false})});
+    body.append(b)}).catch(()=>{body.textContent='Server bilan aloqa yo‘q (server.py yangilanganmi?)'});
+  load();return c;
+}
 function adminScreen(){
   screen(ratingScreen,'rating');
-  app.append(h('h2',null,'Ishtirokchilar natijalari'));
+  app.append(h('h2',null,'Ishtirokchilar natijalari'),awardCard());
   const q=document.createElement('input');q.className='fld';q.placeholder='Ism yoki @username bo‘yicha qidirish';
   const st=h('div','mute sm','Yuklanmoqda…'),box=h('div','card');app.append(q,st,box);
   const s=SCRN;
@@ -671,9 +711,9 @@ const SECS=[
 {k:'eski',ic:'📚',c:'#e6b445',t:'Eski darslik asosida testlar',s:'2017–2019 yillar',g:1},
 {k:'yangi',ic:'📖',c:'#34b8a6',t:'Yangilangan darslik asosida testlar',s:'2022–2025 yillar',g:1},
 {k:'attestatsiya',ic:'🎓',c:'#a78bfa',t:'Attestatsiya savollari',s:'O‘qituvchilar uchun'},
+{k:'olimpiada',ic:'🏆',c:'#facc15',t:'Tarix fani Olimpiadasi testlari',s:'9, 10, 11-sinf o‘quvchilari uchun'},
 {k:'milliy',ic:'🏅',c:'#6aa7ff',t:'Milliy sertifikat savollari',s:'Tarix fanidan savollar'},
 {k:'metodik',ic:'👩‍🏫',c:'#ff8f6b',t:'Tarix fani metodik qo‘llanma testlari',s:'5–11-sinflar · Pedagoglar uchun',g:1},
-{k:'olimp',ic:'🏆',c:'#facc15',t:'Tarix olimpiadasi testlari',s:'Viloyat va respublika bosqichlari · savollar bali yig‘indisi'},
 {k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat'},
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1}];
@@ -681,7 +721,7 @@ const SECS=[
 // ===== Pullik xizmatlar (Telegram Stars) =====
 // Narx – Telegram Stars (⭐) da. Narxlarni admin ilovaning o‘zida («Profil → Pullik xizmatlar → Sozlash») belgilaydi,
 // server (bot/server.py) ularni saqlaydi. 0 – bepul (hamma uchun ochiq).
-const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,milliy:0,metodik:0,olimp:0,pedagogika:0,qiziq:0,diag:0};
+const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,olimpiada:0,milliy:0,metodik:0,pedagogika:0,qiziq:0,diag:0};
 const fmtStar=n=>'⭐ '+n+' Stars';
 const priceTxt=k=>PRICE[k]>0?fmtStar(PRICE[k]):'0 so‘m · bepul';
 function paidOk(k){return !PAY_ON||!(PRICE[k]>0)||!!L('paid_'+k)}
@@ -753,6 +793,8 @@ const QZ=[
 {k:'qz_flesh',t:'Fleshkard',s:'Tarixiy iqtiboslar: kim aytgan?',img:'img/qz/flesh.svg'},
 {k:'qz_yil',t:'Yillar – voqealar',s:'Qaysi yilda qanday voqea bo‘lgan?',img:'img/qz/yil.svg'},
 {k:'qz_obida',t:'Tarixiy obidalar – ma’lumotlari',s:'Obida va u haqidagi ma’lumot',img:'img/qz/obida.svg'},
+{k:'qz_msyl',t:'Milliy sertifikat yo‘lagi',s:'Variantlar yashil yo‘lakda · daraja: A+, A, B+, B, C+, C',img:'img/qz/ms_yolak.svg',ep:'milliy'},
+{k:'qz_attyl',t:'Attestatsiya yo‘lagi',s:'Variantlar pushti yo‘lakda · toifa: 2-toifa, 1-toifa, oliy',img:'img/qz/att_yolak.svg',ep:'attestatsiya'},
 {k:'qz_xarita',t:'Tarixiy xarita',s:'Xaritadan joyni toping',img:'img/qz/xarita.svg'},
 {k:'qz_shaxs',t:'Tarixiy shaxslar – qilgan ishlari',s:'Shaxs va uning qilgan ishi',img:'img/qz/shaxs.svg'},
 {k:'qz_yolak',t:'Shaxslar yo‘lagi',s:'70 katakli yo‘l: har katakda 3 ta savol, uchalasi to‘g‘ri bo‘lsa – ⭐⭐⭐',img:'img/qz/yolak.svg',yl:1},
@@ -1045,7 +1087,8 @@ function exFinish(timeout){
   screen(()=>topicsScreen(k,null));
   if(timeout){const nt=h('div','note');nt.append(h('b',null,'Vaqt tugadi. Test avtomatik yakunlandi.'));app.append(nt)}
   const sc=h('div','score');
-  sc.append(h('div','num',`${ok}/${n}`),h('div','gold',`${pts} ball · ${pts}%`),
+  const tf=k==='attestatsiya'?attToifa(pts):null,tfe=h('div','ep-tf',tf?`Toifa: ${tf[1]}`:'');if(tf&&pts>=ATT_UST)tfe.append(h('small',null,'70% ustama'));
+  sc.append(h('div','num',`${ok}/${n}`),h('div','gold',`${pts} ball · ${pts}%`),tfe,
     h('div','mute',`Sarflangan vaqt: ${used} daqiqa`),
     h('div','mute',pts>prev&&prev?'Yangi rekord!':`Eng yaxshi natija: ${Math.max(prev,pts)} ball`));
   app.append(sc);
@@ -1217,7 +1260,7 @@ function ratingScreen(){
   if(!best.length)st.append(h('div','mute sm','Hali test yechilmagan. Birinchi testni boshlang!'));
   best.slice(0,5).forEach(([t,v])=>{const r=h('div','row2');r.append(h('span',null,t),h('span','gold',String(v).replace('.',',')+' ball'));st.append(r)});
   if(AMI)app.append(h('button','btn','👥 Ishtirokchilar natijalari (admin)',adminScreen));
-  app.append(topCard(),st,leagueList(),h('div','mute sm','Milliy sertifikat va attestatsiya natijalari ligalarga qo‘shilmaydi.'));
+  app.append(topCard(),st,leagueList(),h('div','mute sm','Milliy sertifikat va attestatsiya natijalari ligalarga qo‘shilmaydi.'),h('div','card','🏅 Har juma hafta davomida eng faol o‘quvchilar «Faxriy yorliq» bilan taqdirlanadi – yorliq Telegram’dagi shaxsiy xabaringizga bot orqali yuboriladi.'));
 }
 // ===== Referal ball: Milliy sertifikat uchun 10 ball kerak (1 taklif = 5 ball) =====
 const REF_PT=5,REF_NEED=10;
@@ -1353,7 +1396,7 @@ function profileScreen(){
   const at=(sd('attestatsiya').topics||[]).map(t=>[t.title,+L('tm_'+t.id)||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   const ac=h('div','card');ac.append(h('b',null,'🎓 Attestatsiya — eng yuqori natijalar'));
   if(!at.length)ac.append(h('div','mute sm','Hali attestatsiya testi ishlanmagan.'));
-  at.slice(0,5).forEach(([t,v],i)=>{const r=h('div','row2');r.append(h('span',null,`${i+1}. ${t}`),h('span','gold',`${v} / 100`));ac.append(r)});
+  at.slice(0,5).forEach(([t,v],i)=>{const r=h('div','row2');r.append(h('span',null,`${i+1}. ${t}`),h('span','gold',`${v} / 100 · ${attToifa(v)[1]}${v>=ATT_UST?' · 70% ustama':''}`));ac.append(r)});
   // milliy sertifikat
   const ms=(sd('milliy').topics||[]).map(t=>[t.title,+L('tmc_'+t.id)||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   const mc=h('div','card');mc.append(h('b',null,'🏅 Milliy sertifikat natijalari'));
@@ -1481,7 +1524,7 @@ function home(){
   const l=h('div','secs');
   SECS.forEach(d=>{
     const f=info(d);
-    const x=h('button','sec'+(f.has?'':' soon'),null,()=>f.has?payGate(d,()=>d.dx?diagScreen():d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
+    const x=h('button','sec'+(f.has?'':' soon'),null,()=>f.has?payGate(d,()=>d.dx?diagScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
     x.style.setProperty('--c',d.c);
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
     if(PAY_ON)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
@@ -1845,14 +1888,91 @@ function qiziqScreen(){
   const l=h('div','bks');
   QZ.forEach(x=>{
     const q=qcount(sd(x.k).topics||[]),nc=(sd(x.k).cards||[]).length;
-    const b=h('button','bk',null,()=>x.yl?ylScreen():x.ref?sulolaScreen():x.game&&q?jumanjiScreen():q||nc?topicsScreen(x.k,null):toast('Tez kunda'));
+    const b=h('button','bk',null,()=>x.ep?epScreen(x.ep,qiziqScreen):x.yl?ylScreen():x.ref?sulolaScreen():x.game&&q?jumanjiScreen():q||nc?topicsScreen(x.k,null):toast('Tez kunda'));
     const th=h('div','th'),im=document.createElement('img');im.alt='';im.src=x.img;th.append(im);
     const tx=h('div','tx');tx.append(h('b',null,x.t),h('small',null,x.s));
-    b.append(th,tx,x.yl?h('span','pill2','🛤 o‘yin'):x.ref?h('span','pill2',`👑 ${SUL.reduce((n,d)=>n+d.r.length,0)} ta hukmdor`):h('span','pill2'+(q?'':' z'),q?(x.game?'🎲 o‘yin':`${q} ta savol`):'tez kunda'));l.append(b);
+    b.append(th,tx,x.ep?h('span','pill2','🛤 yo‘lak'):x.yl?h('span','pill2','🛤 o‘yin'):x.ref?h('span','pill2',`👑 ${SUL.reduce((n,d)=>n+d.r.length,0)} ta hukmdor`):h('span','pill2'+(q?'':' z'),q?(x.game?'🎲 o‘yin':`${q} ta savol`):'tez kunda'));l.append(b);
   });
   app.append(l);
 }
+// ===== Milliy sertifikat (yashil) va attestatsiya (pushti) yo'laklari =====
+// Har bir variant – yo'lakdagi raqamli katak. Yo'lak chetida: milliyda A+…C darajalar, attestatsiyada toifalar.
+const EP={
+  milliy:{t:'Milliy sertifikat yo‘lagi',ic:'🏅',c:'#4ade80',d:'#15803d',bg:['#166534','#04220f'],rd:['#bbf7d0','#22c55e'],ban:'MILLIY SERTIFIKAT'},
+  attestatsiya:{t:'Attestatsiya yo‘lagi',ic:'🎓',c:'#f472b6',d:'#be185d',bg:['#9d174d','#2e0619'],rd:['#fbcfe8','#ec4899'],ban:'ATTESTATSIYA'}};
+const ATT_T=[[80,'Oliy toifa'],[70,'1-toifa'],[60,'2-toifa'],[0,'O‘tmagan']],ATT_UST=86;
+const attToifa=p=>ATT_T.find(x=>p>=x[0]);
+const EP_W=460,EP_X=[160,272,384],EP_TOP=150,EP_RH=104;
+const EP_BACK={};
+const epXY=i=>{const r=Math.floor(i/3),c=i%3;return[EP_X[r%2?2-c:c],EP_TOP+r*EP_RH]};
+function epBest(k,t){return +L((k==='milliy'?'tmc_':'tm_')+t.id)||0}
+// natija -> [daraja nomi, rang sinfi (l0..l3), ustama?]
+function epGrade(k,v){
+  if(k==='milliy'){const l=msLevel(v);if(!l)return['Sertifikatsiz','l3'];const i=MS_LEVELS.indexOf(l);return[l[1],i<2?'l0':i<4?'l1':'l2']}
+  const a=attToifa(v),i=ATT_T.indexOf(a);return[a[1],'l'+i,v>=ATT_UST];
+}
+function epBoard(k,n,H){
+  const e=EP[k],pts=[];for(let i=0;i<n;i++)pts.push(epXY(i));
+  let d=`M${pts[0][0]-44} ${pts[0][1]}L${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<n;i++){const [x0,y0]=pts[i-1],[x,y]=pts[i];if(y!==y0){const o=x0>270?60:-60;d+=`C${x0+o} ${y0} ${x+o} ${y} ${x} ${y}`}else d+=`L${x} ${y}`}
+  let st='';for(let i=0;i<40;i++){const x=(i*97)%EP_W,y=(i*173+31)%H;st+=`<circle cx="${x}" cy="${y}" r="${i%5?1.1:2}" opacity="${.3+(i%3)*.18}"/>`}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${EP_W} ${H}" preserveAspectRatio="none"><defs>`+
+    `<linearGradient id="eb${k}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${e.bg[0]}"/><stop offset="1" stop-color="${e.bg[1]}"/></linearGradient>`+
+    `<linearGradient id="er${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${e.rd[0]}"/><stop offset="1" stop-color="${e.rd[1]}"/></linearGradient></defs>`+
+    `<rect width="${EP_W}" height="${H}" fill="url(#eb${k})"/><g fill="#fff">${st}</g>`+
+    `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 5)"/>`+
+    `<path d="${d}" fill="none" stroke="url(#er${k})" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 9" opacity=".75"/>`+
+    `<rect x="${EP_W/2-150}" y="28" width="300" height="48" rx="24" fill="#000" fill-opacity=".35" stroke="${e.c}" stroke-width="2"/>`+
+    `<text x="${EP_W/2}" y="60" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="21" fill="#fff">${e.ic} ${e.ban}</text></svg>`;
+}
+function epScreen(k,back){
+  if(back)EP_BACK[k]=back;
+  screen(EP_BACK[k]||home);
+  const e=EP[k],ts=(sd(k).topics||[]).filter(t=>!t.hide&&t.exam&&t.questions.length),ms=k==='milliy';
+  const n=Math.max(12,Math.ceil((ts.length+1)/3)*3),rows=n/3,H=EP_TOP+(rows-1)*EP_RH+90;
+  app.style.setProperty('--epc',e.c);app.style.setProperty('--epd',e.d);
+  app.append(h('h2',null,e.t),h('div','sub',ms?'Har bir katak – bitta variant (55 ballik). Natijangizga qarab katak ostida sertifikat darajasi chiqadi.':'Har bir katak – bitta variant (100 ballik). Natijangizga qarab katak ostida toifa chiqadi.'));
+  const best=ts.map(t=>epBest(k,t)),done=best.filter(v=>v>0).length,top=Math.max(0,...best);
+  const st=h('div','yl-top'),sx=h('div','yl-stat');
+  sx.append(h('b',null,`${done}/${ts.length}`),h('span',null,' variant yechildi'+(top?` · eng yaxshi: ${ms?`${epGrade(k,top)[0]} (${top}/${MS_N})`:`${top} ball`}`:'')));
+  st.append(sx);app.append(st);
+  const map=h('div','ep-map');map.style.aspectRatio=`${EP_W}/${H}`;map.innerHTML=epBoard(k,n,H);
+  // yo'lak cheti: darajalar
+  const rib=h('div','ep-rib');rib.style.top=((EP_TOP-46)/H*100)+'%';rib.style.bottom=(40/H*100)+'%';
+  const g0=top?epGrade(k,top)[0]:null;
+  if(ms)MS_LEVELS.forEach((l,i)=>{const hi=i?MS_LEVELS[i-1][0]-1:MS_N,x=h('div','ep-lv'+(g0===l[1]?' on':''));x.append(h('b',null,l[1]),h('small',null,`${l[0]}–${hi}`));rib.append(x)});
+  else ATT_T.forEach((l,i)=>{const hi=i?ATT_T[i-1][0]-1:100,x=h('div','ep-lv'+(g0===l[1]?' on':''));
+    x.append(h('b',null,i===0?'Oliy':i===3?'✕':l[1].replace('-toifa','')),h('small',null,i===3?'o‘tmagan':i===0?'toifa':'toifa'),h('small',null,`${l[0]}–${hi}`));
+    if(i===0)x.append(h('small','u',`${ATT_UST}+ · 70% ustama`));rib.append(x)});
+  map.append(rib);
+  const cur=best.findIndex(v=>!v);
+  for(let i=0;i<n;i++){const [x,y]=epXY(i),t=ts[i],last=i===n-1;
+    const c=h('button','ep-cell',last&&!t?'🏁':String(i+1),()=>t?epOpen(k,t,i+1):toast(last?'Marra – barcha variantlarni yeching!':'Bu variant tez kunda qo‘shiladi'));
+    c.style.left=(x/EP_W*100)+'%';c.style.top=(y/H*100)+'%';c.setAttribute('aria-label',(i+1)+'-variant');
+    if(!t)c.classList.add(last?'fin':'na');
+    else{const v=best[i];if(i===cur)c.classList.add('cur');
+      if(v){const [g,cl,u]=epGrade(k,v);c.classList.add(cl);const bd=h('div','ep-b',ms?`${g} · ${v}/${MS_N}`:`${v} ball · ${g}`);if(u)bd.append(h('small',null,'70% ustama'));c.append(bd)}}
+    map.append(c)}
+  if(cur>=0){const [x,y]=epXY(cur),tk=h('div','ep-tk',e.ic);tk.style.left=(x/EP_W*100)+'%';tk.style.top=((y-30)/H*100)+'%';map.append(tk)}
+  app.append(map);
+  const nx=cur>=0?cur:0;
+  if(ts.length)app.append(h('button','yl-go ep-go',cur>=0?`▶ ${nx+1}-variantni boshlash`:'🔁 Variantni qayta ishlash',()=>epOpen(k,ts[nx],nx+1)));
+  const lg=h('div','jm-leg');
+  if(ms)lg.append(h('span',null,'Katak raqami – variant raqami'),h('span',null,`Daraja: A+ ≥ 48 · A ≥ 44 · B+ ≥ 40 · B ≥ 36 · C+ ≥ 32 · C ≥ 28 (${MS_N} balldan)`),h('span',null,'🔒 – tez kunda qo‘shiladi'));
+  else lg.append(h('span',null,'Katak raqami – variant raqami'),h('span',null,'60 dan past – o‘tmagan · 60–69 – 2-toifa · 70–79 – 1-toifa · 80+ – oliy toifa'),h('span',null,`${ATT_UST} va undan yuqori – 70% ustama`),h('span',null,'🔒 – tez kunda qo‘shiladi'));
+  app.append(lg);
+}
+function epOpen(k,t,no){
+  const e=EP[k],v=epBest(k,t),ov=h('div','jm-ov'),m=h('div','jm-md ep-md');m.style.setProperty('--epc',e.c);
+  m.append(h('h3',null,`${e.ic} ${no}-katak`),h('b',null,t.title),h('div','mute',`${t.questions.length} ta savol · ${t.min||120} daqiqa`));
+  if(v){const [g,,u]=epGrade(k,v),r=h('div','ep-tf',k==='milliy'?`Eng yaxshi natija: ${v}/${MS_N} · ${g}`:`Eng yaxshi natija: ${v} ball · ${g}`);if(u)r.append(h('small',null,'70% ustama'));m.append(r)}
+  else m.append(h('div','mute sm','Hali ishlanmagan.'));
+  m.append(h('button','jm-btn',v?'🔁 Qayta ishlash':'▶ Boshlash',()=>{ov.remove();examStart(k,t)}),h('button','jm-btn yl-alt','Yopish',()=>ov.remove()));
+  ov.append(m);ov.onclick=x=>{if(x.target===ov)ov.remove()};document.body.append(ov);
+}
 function topicsScreen(k,g,b){
+  if(!g&&EP[k])return epScreen(k);
   const d=SECS.find(x=>x.k===k)||QZ.find(x=>x.k===k);
   screen(g?()=>gradesScreen(k):(QZ.some(x=>x.k===k)?qiziqScreen:home));
   const list=(g?gt(k,g,b):(sd(k).topics||[])).filter(t=>!t.hide);
@@ -1927,7 +2047,7 @@ function ask(){
     const row=h('div','hy-row');S.btns=q.o.map((o,k)=>{const b=h('button','hy-b',null,()=>pick(k));const im=document.createElement('img');
       im.src=o.x==='Ha'?'img/qz/ha.png':'img/qz/yoq.png';im.alt=o.x==='Ha'?'To‘g‘ri':'Noto‘g‘ri';b.setAttribute('aria-label',im.alt);b.append(im);row.append(b);return b});
     S.box=h('div');app.append(row,S.box);S.hy=1;
-  }else if(S.k==='olimp'&&q.o){S.hy=0; // QUIZ dizayni: harflar, sariq savol oynasi, A–D doiralar
+  }else if(S.k==='olimpiada'&&q.o){S.hy=0; // QUIZ dizayni: harflar, sariq savol oynasi, A–D doiralar
     const w=h('div','oq'),hd=h('div','oq-hd'),tl=h('div','oq-tl');
     [...'QUIZ'].forEach((c,k)=>{const x=h('span','oq-t',c);x.style.setProperty('--d',k*.12+'s');tl.append(x)});
     const ck=h('div','oq-ck');S.timeEl.textContent=T?String(T):'∞';ck.append(S.timeEl);hd.append(tl,ck);

@@ -1,4 +1,4 @@
-"""«Tarix olimpiadasi» bo‘limi (questions.json -> sections.olimp.topics).
+"""«Tarix fani Olimpiadasi testlari» bo‘limi (questions.json -> sections.olimpiada.topics).
 
 ANDOZA (keyingi olimpiadalar uchun asos):
   * Har bir olimpiada testi – TESTS ro‘yxatidagi bitta yozuv: id, title, BALL (savollar
@@ -16,7 +16,7 @@ import os
 TESTS = []
 
 
-def test(id, title, ball, key, qs):
+def test(id, g, title, ball, key, qs):
     key = key.split()  # «1A 2C ...» – savol raqami + to‘g‘ri harf
     assert [int(k[:-1]) for k in key] == list(range(1, len(qs) + 1)), id
     key = [k[-1] for k in key]
@@ -32,11 +32,11 @@ def test(id, title, ball, key, qs):
             q['img'] = x[2]
         out.append(q)
     pm = round(sum(q['b'] for q in out), 1)
-    TESTS.append({'id': id, 'title': title, 'pm': pm, 'ord': 1, 'questions': out})
+    TESTS.append({'id': id, 'g': g, 'title': title, 'pm': pm, 'ord': 1, 'questions': out})
 
 
 # ===== 11-sinf, viloyat bosqichi =====
-test('ol11v1', '11-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4},
+test('ol11v1', 11, '11-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4},
      '1A 2C 3A 4D 5D 6B 7C 8C 9D 10A 11B 12B 13C 14B 15B 16D 17D 18B 19A 20D '
      '21C 22D 23A 24C 25A 26B 27A 28B 29D 30D 31C 32B 33A 34B 35A 36A 37D 38A 39B 40A', [
     ("Quyidagi qaysi organ 1990-yilgacha yurtimizda ijro hokimiyati vazifasini bajargan?",
@@ -239,7 +239,20 @@ assert TESTS[-1]['pm'] == 100, TESTS[-1]['pm']
 def main():
     p = 'questions.json'
     d = json.load(open(p, encoding='utf-8'))
-    d['sections']['olimp'] = {'topics': TESTS}
+    # «ol-<sinf>» – bo‘sh joy (tez kunda); shu sinfga test qo‘shilsa, bo‘sh joy olib tashlanadi
+    old = d['sections'].get('olimpiada', {}).get('topics', [])
+    ph = {f"ol-{g}": {'id': f"ol-{g}", 'title': f"{g}-sinf testlari", 'questions': []} for g in (9, 10, 11)}
+    for t in old:
+        if t['id'] in ph:
+            ph[t['id']] = t
+    gs = {t['g'] for t in TESTS}
+    top = []
+    for g in (9, 10, 11):
+        top += [t for t in TESTS if t['g'] == g]
+        if g not in gs:
+            top.append(ph[f"ol-{g}"])
+    d['sections'].pop('olimp', None)
+    d['sections']['olimpiada'] = {'topics': top}
     with open(p, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')

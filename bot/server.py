@@ -256,9 +256,176 @@ def send_message(chat_id, text):
         return {"ok": False, "description": "network"}
 
 
+# ===== Har juma: faol o'quvchilarni «Faxriy yorliq» bilan taqdirlash =====
+# Juma kuni (Toshkent vaqti) AWARD_HOUR dan keyin birinchi kelgan so'rovda (yoki `python3 server.py award`
+# buyrug'i bilan) o'tgan 7 kunning eng faol o'quvchilari aniqlanadi va har biriga bot orqali shaxsiy xabar
+# (bot/faxriy.jpg bo'lsa – rasm bilan) yuboriladi. Bir hafta uchun faqat bir marta.
+TZ_SEC = 5 * 3600  # Toshkent: UTC+5
+AWARD_HOUR = int(os.environ.get("AWARD_HOUR", "18"))
+AWARD_TOP = int(os.environ.get("AWARD_TOP", "10"))  # nechta o'quvchi taqdirlanadi
+AWARD_MIN = int(os.environ.get("AWARD_MIN", "3"))  # haftada kamida nechta test ishlagan bo'lishi kerak
+AWARD_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "faxriy.jpg")
+_db.executescript(
+    """CREATE TABLE IF NOT EXISTS awards(
+  week TEXT, user_id INTEGER, place INTEGER, score REAL, tests INTEGER, sent INTEGER DEFAULT 0, at INTEGER,
+  PRIMARY KEY(week, user_id));"""
+)
+_db.commit()
+_award_busy = threading.Lock()
+
+
+def award_boundary(now=None):
+    """Eng so'nggi «juma AWARD_HOUR:00» (Toshkent) vaqti – UTC soniyalarda."""
+    now = int(now if now is not None else time.time())
+    loc = now + TZ_SEC
+    day = loc // 86400  # 1970-01-01 – payshanba (weekday 3); juma = 4
+    wd = (day + 3) % 7
+    b = (day - (wd - 4) % 7) * 86400 + AWARD_HOUR * 3600
+    if b > loc:
+        b -= 7 * 86400
+    return b - TZ_SEC
+
+
+def week_key(b):
+    return time.strftime("%Y-%m-%d", time.gmtime(b + TZ_SEC))
+
+
+def _setting(k, v=None):
+    if v is None:
+        r = _db.execute("SELECT v FROM settings WHERE k=?", (k,)).fetchone()
+        return r[0] if r else None
+    _db.execute("INSERT INTO settings(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", (k, v))
+
+
+def award_candidates(b):
+    """[(user_id, ism, testlar, ball)] – [b-7 kun, b) oralig'ida eng faol o'quvchilar."""
+    rows = _db.execute(
+        """SELECT a.user_id, u.first_name, u.last_name, COUNT(*) c, COALESCE(SUM(a.pts),0) s
+           FROM attempts a JOIN users u ON u.id=a.user_id
+           WHERE a.at>=? AND a.at<? GROUP BY a.user_id HAVING c>=?
+           ORDER BY s DESC, c DESC LIMIT ?""",
+        (b - 7 * 86400, b, AWARD_MIN, AWARD_TOP + len(ADMIN_IDS))).fetchall()
+    out = []
+    for uid, fn, ln, c, s in rows:
+        if uid in ADMIN_IDS:
+            continue
+        out.append((uid, " ".join(x for x in (fn, ln) if x) or "O'quvchi", c, round(s, 1)))
+    return out[:AWARD_TOP]
+
+
+def award_text(name, place, tests, score, b):
+    d = time.strftime("%d.%m.%Y", time.gmtime(b + TZ_SEC))
+    medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(place, "🏅")
+    return (f"🏅 FAXRIY YORLIQ 🏅\n\n"
+            f"Hurmatli {name}!\n\n"
+            f"«Tarix muallim» ilovasi sizni {d} gacha bo'lgan haftaning eng faol o'quvchilaridan biri "
+            f"sifatida FAXRIY YORLIQ bilan taqdirlaydi!\n\n"
+            f"{medal} Haftalik o'rin: {place}\n"
+            f"📝 Ishlangan testlar: {tests} ta\n"
+            f"⭐ To'plangan ball: {format(score, 'g').replace('.', ',')}\n\n"
+            f"Tarixni o'rganishda davom eting – keyingi juma yana sizni kutamiz! 📚")
+
+
+def send_photo_file(chat_id, path, caption):
+    """Rasmni fayl sifatida yuklab yuboradi (multipart). Birinchi yuklashdagi file_id keyingi safar ishlatiladi."""
+    fid = _setting("award_file_id")
+    if fid:
+        r = tg_call("sendPhoto", {"chat_id": chat_id, "photo": fid, "caption": caption})
+        if r.get("ok"):
+            return r
+    bnd = "----tm" + hashlib.md5(str(time.time()).encode()).hexdigest()
+    parts = []
+    for k, v in (("chat_id", str(chat_id)), ("caption", caption)):
+        parts.append(f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    with open(path, "rb") as f:
+        img = f.read()
+    parts.append(f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="faxriy.jpg"\r\n'
+                 f'Content-Type: image/jpeg\r\n\r\n'.encode() + img + b"\r\n")
+    parts.append(f"--{bnd}--\r\n".encode())
+    req = urllib.request.Request(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            r = json.load(resp)
+    except urllib.error.HTTPError as e:
+        try:
+            r = json.load(e)
+        except ValueError:
+            r = {"ok": False, "description": f"HTTP {e.code}"}
+    except OSError:
+        r = {"ok": False, "description": "network"}
+    if r.get("ok"):
+        ph = (r.get("result") or {}).get("photo") or []
+        if ph:
+            with _lock:
+                _setting("award_file_id", ph[-1].get("file_id"))
+                _db.commit()
+    return r
+
+
+def send_award(uid, text):
+    if os.path.isfile(AWARD_IMG):
+        r = send_photo_file(uid, AWARD_IMG, text)
+        if r.get("ok"):
+            return r
+    return send_message(uid, text)
+
+
+def run_award(force=False):
+    """Shu hafta uchun taqdirlashni o'tkazadi. Natija: {'week', 'sent', 'failed', 'skipped'}."""
+    if not BOT_TOKEN or not _award_busy.acquire(blocking=False):
+        return {"skipped": "busy"}
+    try:
+        b = award_boundary()
+        wk = week_key(b)
+        with _lock:
+            last = _setting("award_week")
+            if last is None and not force:
+                # birinchi ishga tushirish: o'tgan haftani taqdirlamaymiz, keyingi jumadan boshlanadi
+                _setting("award_week", wk)
+                _db.commit()
+                return {"week": wk, "skipped": "init"}
+            if last == wk and not force:
+                return {"week": wk, "skipped": "done"}
+            _setting("award_week", wk)
+            done = {r[0] for r in _db.execute("SELECT user_id FROM awards WHERE week=? AND sent=1", (wk,))}
+            cand = award_candidates(b)
+            now = int(time.time())
+            for i, (uid, _n, c, s) in enumerate(cand, 1):
+                _db.execute("INSERT OR IGNORE INTO awards(week,user_id,place,score,tests,at) VALUES(?,?,?,?,?,?)",
+                            (wk, uid, i, s, c, now))
+            _db.commit()
+        sent = failed = 0
+        for i, (uid, name, c, s) in enumerate(cand, 1):
+            if uid in done:
+                continue
+            r = send_award(uid, award_text(name, i, c, s, b))
+            with _lock:
+                if r.get("ok"):
+                    sent += 1
+                    _db.execute("UPDATE awards SET sent=1 WHERE week=? AND user_id=?", (wk, uid))
+                else:
+                    failed += 1
+                _db.commit()
+            time.sleep(0.05)
+        return {"week": wk, "sent": sent, "failed": failed, "total": len(cand)}
+    finally:
+        _award_busy.release()
+
+
+def maybe_award():
+    """Har so'rovda tez tekshiruv: juma vaqti kelgan bo'lsa – taqdirlashni fon oqimida boshlaydi."""
+    wk = week_key(award_boundary())
+    with _lock:
+        last = _setting("award_week")
+    if last == wk or _award_busy.locked():
+        return
+    threading.Thread(target=run_award, daemon=True).start()
+
+
 # ===== Telegram Stars to'lovlari =====
-PAY_SECS = ("eski", "yangi", "attestatsiya", "milliy", "metodik", "pedagogika", "qiziq", "diag")
-PAY_TITLES = {"eski": "Eski darsliklar", "yangi": "Yangilangan darsliklar", "attestatsiya": "Attestatsiya",
+PAY_SECS = ("eski", "yangi", "attestatsiya", "olimpiada", "milliy", "metodik", "pedagogika", "qiziq", "diag")
+PAY_TITLES = {"eski": "Eski darsliklar", "yangi": "Yangilangan darsliklar", "attestatsiya": "Attestatsiya", "olimpiada": "Tarix olimpiadasi",
               "milliy": "Milliy sertifikat", "metodik": "Metodik qo'llanma", "pedagogika": "Pedagogika",
               "qiziq": "Qiziqarli tarix", "diag": "Diagnostik testlar"}
 STAR_MAX = 10000
@@ -397,6 +564,10 @@ class Core:
                     finally:
                         _db.commit()
             return self._send(200, {"ok": True})
+        try:
+            maybe_award()
+        except Exception:  # taqdirlash xatosi asosiy so'rovga ta'sir qilmasin
+            pass
         user = self._auth()
         if not user:
             return self._send(401, {"error": "auth"})
@@ -534,6 +705,28 @@ class Core:
             return self._send(200, {"ok": True, "url": info.get("url"), "pending": info.get("pending_update_count"),
                                     "error": info.get("last_error_message")})
 
+        if path == "/api/admin/award":
+            b = award_boundary()
+            wk = week_key(b)
+            if method == "POST":
+                _lock.release()  # yuborish uzoq davom etadi – qulfni vaqtincha bo'shatamiz
+                try:
+                    res = run_award(force=bool(body.get("force")))
+                finally:
+                    _lock.acquire()
+                return self._send(200, {"ok": True, "result": res})
+            last = [{"user_id": r[0], "place": r[1], "score": r[2], "tests": r[3], "sent": r[4], "name": r[5]}
+                    for r in _db.execute(
+                        """SELECT a.user_id,a.place,a.score,a.tests,a.sent,
+                           TRIM(COALESCE(u.first_name,'')||' '||COALESCE(u.last_name,''))
+                           FROM awards a LEFT JOIN users u ON u.id=a.user_id WHERE a.week=? ORDER BY a.place""",
+                        (_setting("award_week") or "",))]
+            nxt = award_boundary(time.time() + 7 * 86400)
+            return self._send(200, {"week": _setting("award_week"), "last": last, "next": week_key(nxt),
+                                    "preview": [{"user_id": u, "name": n, "tests": c, "score": s}
+                                                for u, n, c, s in award_candidates(nxt)],
+                                    "top": AWARD_TOP, "min": AWARD_MIN, "img": os.path.isfile(AWARD_IMG)})
+
         if method == "GET" and path == "/api/admin/purchases":
             _db.row_factory = sqlite3.Row
             rows = [dict(r) for r in _db.execute(
@@ -644,4 +837,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:2] == ["award"]:  # PythonAnywhere «Tasks»: har kuni `python3 server.py award`
+        print(run_award(force="--force" in sys.argv))
+    else:
+        main()
