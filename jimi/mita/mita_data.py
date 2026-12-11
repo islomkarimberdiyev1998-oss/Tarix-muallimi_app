@@ -1,0 +1,37 @@
+# «Mita» – har kuni 10 ta like-savol (Telegram kanal uchun rasm + nusxa olinadigan matn).
+# Har savol: (heshteg, sarlavha, savol, [🔥, ❤️‍🔥, ❤️, ⚡️ variantlari], to'g'ri javob indeksi 0..3, izoh)
+# Yangi kun – DAYS ro'yxatiga yangi (sana, [10 savol]) qo'shiladi; avvalgi savollar takrorlanmaydi.
+DAYS = [
+("2026-12-11", [
+("xitoy", "Yuan sulolasi (1279-1368)", "Bu sulola qaysi qo'zg'alon natijasida ag'darilgan❓",
+ ["Sariq ro'mollilar", "Qizil qoshlilar", "Qizil peshonabog'lilar", "Qizil ko'ylaklilar"], 2,
+ "1351–1368-yillardagi Qizil peshonabog'lilar (Qizil sallalilar) qo'zg'aloni Yuanni ag'darib, Min sulolasini boshlab berdi."),
+("xitoy", "Xitoyning birlashuvi (mil. avv. 221-yil)", "Xitoyni ilk bor yagona davlatga birlashtirgan hukmdor kim❓",
+ ["Lyu Ban", "Sin Shixuandi", "Xubilay", "Chju Yuanchjan"], 1,
+ "Sin Shixuandi mil. avv. 221-yilda Xitoyni birlashtirib, o'zini birinchi imperator deb e'lon qildi."),
+("xitoy", "Min sulolasi (1368-1644)", "Min sulolasiga kim asos solgan❓",
+ ["Xubilay", "Lyu Ban", "Yan Szyan", "Chju Yuanchjan"], 3,
+ "Qizil peshonabog'lilar qo'zg'alonining yetakchilaridan Chju Yuanchjan 1368-yilda Min sulolasini tuzdi."),
+("xitoy", "Yuan sulolasi (1279-1368)", "Yuan sulolasiga asos solgan mo'g'ul hukmdori kim❓",
+ ["Xubilay", "Chingizxon", "O'gedey", "Munke"], 0,
+ "Chingizxonning nabirasi Xubilay 1271-yilda Yuan nomini qabul qildi, 1279-yilda butun Xitoyni egalladi."),
+("xitoy", "Xan sulolasi (mil. avv. 206 – mil. 220)", "Sariq ro'mollilar qo'zg'aloni qachon boshlangan❓",
+ ["Mil. 9-yilda", "Mil. 184-yilda", "Mil. 618-yilda", "Mil. 1351-yilda"], 1,
+ "184-yilda boshlangan Sariq ro'mollilar qo'zg'aloni Xan sulolasining zaiflashuviga olib keldi."),
+("xitoy", "Buyuk ipak yo'li", "Xan imperatori G'arbiy o'lkaga (O'rta Osiyoga) yuborgan mashhur elchi kim❓",
+ ["Konfutsiy", "Lao Szi", "Chjan Szyan", "Say Lun"], 2,
+ "Chjan Szyan mil. avv. II asrda Farg'ona (Davan) va Baqtriyaga borib, Buyuk ipak yo'li ochilishiga hissa qo'shdi."),
+("xitoy", "Tan sulolasi (618-907)", "Tan sulolasining poytaxti qaysi shahar bo'lgan❓",
+ ["Pekin", "Nankin", "Kayfin", "Chanan"], 3,
+ "Tan sulolasi poytaxti Chanan (hozirgi Sian) o'z davrining eng yirik shaharlaridan edi."),
+("xitoy", "Xitoy ixtirolari", "Qog'oz ishlab chiqarish usulini takomillashtirgan amaldor kim❓",
+ ["Say Lun", "Bi Shen", "Chjan Xen", "Szu Chunchji"], 0,
+ "Mil. 105-yilda Xan saroyi amaldori Say Lun qog'oz tayyorlash usulini takomillashtirdi."),
+("xitoy", "Chin (Sin) sulolasi (1644-1911)", "Bu sulolaga qaysi xalq asos solgan❓",
+ ["Mo'g'ullar", "Manchjurlar", "Kidanlar", "Tangutlar"], 1,
+ "1644-yilda manchjurlar Pekinni egallab, Chin (Sin) sulolasini o'rnatdi."),
+("xitoy", "Talas jangi (751-yil)", "Talas jangida Tan qo'shini kimga yengildi❓",
+ ["Turk xoqonligiga", "Tibet davlatiga", "Arab xalifaligiga", "Uyg'ur xoqonligiga"], 2,
+ "751-yilda Talas daryosi bo'yida Abbosiylar qo'shini Tan sarkardasi Gao Syanchji qo'shinini yengdi."),
+]),
+]
