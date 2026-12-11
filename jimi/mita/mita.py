@@ -8,7 +8,7 @@ E = ['🔥', '❤️‍🔥', '❤️', '⚡️']
 
 def caption(it):
     tag, t, q, a, c, e = it
-    return f"#{tag} {t}\n\n{q}\n\n" + "\n".join(f"{E[i]} {x}" for i, x in enumerate(a)) + "\n\nLike orqali javob bering 👇\n@tarix_muallimi"
+    return f"#{tag} {t}\n\n{q}\n\n" + "\n".join(f"{E[i]} {x}" for i, x in enumerate(a)) + "\n\nJavobingizni izohda qoldiring 👇\n@tarix_muallimi"
 
 def main():
     day = sys.argv[1] if len(sys.argv) > 1 else DAYS[-1][0]
@@ -22,7 +22,7 @@ def main():
             assert len(it[3]) == 4 and 0 <= it[4] < 4
     os.makedirs(out, exist_ok=True)
     n0 = sum(len(x) for d, x in DAYS if d < day)
-    js = [{'tag': it[0], 't': it[1], 'q': it[2], 'a': it[3], 'no': f"№ {n0 + i + 1} · {day[8:]}.{day[5:7]}.{day[:4]}",
+    js = [{'tag': it[0], 't': it[1], 'q': it[2], 'a': it[3], 'no': f"№ {n0 + i + 1} · {day[8:10]}.{day[5:7]}.{day[:4]}",
            'file': f"mita_{day}_{i + 1:02d}.jpg"} for i, it in enumerate(items)]
     jp = os.path.join(out, 'items.json')
     json.dump(js, open(jp, 'w'), ensure_ascii=False)
