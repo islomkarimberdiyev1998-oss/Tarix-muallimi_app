@@ -22,6 +22,10 @@ let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
 for (const m of s.marks) {
   const [x, y] = proj([m.lon, m.lat]);
   if (x < 0 || y < 0 || x > W || y > H) throw new Error('mark outside map: ' + JSON.stringify(m));
+  if (m.n === '*') {
+    const pts = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 9 : 23, a = Math.PI * i / 5 - Math.PI / 2; pts.push((x + r * Math.cos(a)).toFixed(1) + ',' + (y + r * Math.sin(a)).toFixed(1)); }
+    svg += `<polygon points="${pts.join(' ')}" fill="#111" stroke="#fff" stroke-width="1.5"/>`; continue;
+  }
   svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="#fff" stroke="#c0392b" stroke-width="3"/><text x="${x.toFixed(1)}" y="${(y + 9).toFixed(1)}" fill="#c0392b">${m.n}</text>`;
 }
 svg += '</g></svg>\n';
