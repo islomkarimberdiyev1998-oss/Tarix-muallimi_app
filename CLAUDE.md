@@ -25,6 +25,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   `testc()` variantlarni barqaror aralashtiradi, kalitni tuzadi, Venn (`('venn',I,II)`) va yulduzchali xaritani (`('map',hudud,lon,lat)`) chizadi.
 - Ilova to‘g‘ri javoblar ballini qo‘shadi; ligaga `PT_MAX` (50) ballikka aylantirib yoziladi. Savol ekrani – QUIZ dizayni (`.oq*`).
 
+## Eski darslik — 5-sinf «Tarixdan hikoyalar»
+- Generator: `jimi/eski5.py` (savollar `eski5_1..4.py`, yordamchi `eski5_q.py`, `tf()` – To‘g‘ri/Noto‘g‘ri) → `sections.eski.grades['5'].topics` (e5p0…e5p52). Savollar sodda.
+
 ## «Yangilangan darsliklar» — 6-sinf (2022, Qadimgi dunyo tarixi)
 - Generator: `jimi/yangi6.py` (savollar `yangi6_1..4.py`, yordamchi `yangi6_q.py`) → `sections.yangi.grades['6'].topics`.
 - Ligalar (`LG`, index.html): 60 ta, 5000 ballgacha, 4 davra (`LG_R1/R2/R3`); har liga uchun `LGG` da ikonka bo‘lishi shart.
