@@ -16,7 +16,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   adabiyotlar (tarixiy hujjatlar, xotiralar, tarixchilar asarlari, gazetalar) va
   darslikda yo‘q yangi ma’lumotlardan.
 - Darslik testlari (`questions2.json`, shu sinf) bilan ustma-ust tushgan savollar olib tashlanadi.
-- Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod10u.py`.
+- Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod7u.py`, `jimi/metod10u.py`.
 
 ## «Tarix fani Olimpiadasi testlari» bo‘limi (`sections.olimpiada.topics`)
 - Generator va andoza: `jimi/olimp.py` (`TESTS` ga yangi olimpiada qo‘shiladi: ball oraliqlari + kalit).
