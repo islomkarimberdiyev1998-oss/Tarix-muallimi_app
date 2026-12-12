@@ -1,3 +1,4 @@
 *.db
 __pycache__/
 mita_out/
+jimi/insta/out/
