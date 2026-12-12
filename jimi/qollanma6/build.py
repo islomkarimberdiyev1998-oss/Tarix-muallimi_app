@@ -1,10 +1,17 @@
 """6-sinf qisqartirilgan qo‘llanma → HTML → PDF (orqa fonda kanal belgisi xira).
-Ishlatish: python3 jimi/qollanma6/build.py chiqish.pdf [b1 b2 ...]"""
+Ishlatish: python3 jimi/qollanma6/build.py chiqish.pdf [--src DIR] [b1 b2 ...]
+DIR — bN.py ma'lumotlari va ixtiyoriy meta.py (TITLE, SUB, RNG) joylashgan papka."""
 import sys, os, re, html, importlib, subprocess, json
 D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(D))
-sys.path.insert(0, D)
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(D, 'qollanma6.pdf')
-mods = sys.argv[2:] or sorted(f[:-3] for f in os.listdir(D) if re.fullmatch(r'b\d+\.py', f))
+A = sys.argv[1:]
+SRC = D
+if '--src' in A:
+    i = A.index('--src'); SRC = os.path.abspath(A[i + 1]); del A[i:i + 2]
+sys.path.insert(0, SRC)
+out = os.path.abspath(A[0]) if A else os.path.join(D, 'qollanma6.pdf')
+mods = A[1:] or sorted(f[:-3] for f in os.listdir(SRC) if re.fullmatch(r'b\d+\.py', f))
+META = importlib.import_module('meta') if os.path.exists(os.path.join(SRC, 'meta.py')) else None
+TITLE = getattr(META, 'TITLE', 'Qadimgi dunyo tarixi'); SUB = getattr(META, 'SUB', '6-sinf · qisqartirilgan qo‘llanma')
 mods = sorted(mods, key=lambda m: int(m[1:]))
 TOP = [t for m in mods for t in importlib.import_module(m).T]
 e = html.escape
@@ -27,7 +34,7 @@ body = ''.join(topic(i + 1, x) for i, x in enumerate(TOP))
 toc = ''.join(f'<div class="tc"><span>{i+1}.</span> {e(x["t"])}</div>' for i, x in enumerate(TOP))
 import re as _r
 _n=[int(x) for t in TOP for x in _r.findall(r'(\d+)(?=[–-]?\d*-§)|(?<=[–-])(\d+)(?=-§)', t['t']) for x in x if x]
-rng = ('Kirish va ' if TOP[0]['t'].startswith('Kirish') else '') + (f"{min(_n)}–{max(_n)}-§" if _n else '')
+rng = getattr(META, 'RNG', None) or ('Kirish va ' if TOP[0]['t'].startswith('Kirish') else '') + (f"{min(_n)}–{max(_n)}-§" if _n else '')
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @page{{size:A4;margin:16mm 14mm 16mm 14mm}}
 *{{box-sizing:border-box}}
@@ -54,7 +61,7 @@ ul{{margin:0 0 2mm;padding-left:5mm}}li{{margin:.8mm 0;break-inside:avoid}}.g,.b
 </style></head><body>
 <div class="wm">{mark}</div>
 <div class="wt"></div>
-<div class="cover">{logo}<h1>Qadimgi dunyo tarixi</h1><div class="s1">6-sinf · qisqartirilgan qo‘llanma</div>
+<div class="cover">{logo}<h1>{e(TITLE)}</h1><div class="s1">{e(SUB)}</div>
 <div class="s2">{e(rng)} · {len(TOP)} ta mavzu<br>Asosiy g‘oya, muhim faktlar, sanalar va atamalar</div><div class="ch">@tarix_muallimi</div></div>
 <div class="toc"><h3>Mundarija</h3>{toc}</div>
 {body}</body></html>'''
