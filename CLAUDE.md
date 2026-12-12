@@ -26,3 +26,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Yangilangan darsliklar» — 6-sinf (2022, Qadimgi dunyo tarixi)
 - Generator: `jimi/yangi6.py` (savollar `yangi6_1..4.py`, yordamchi `yangi6_q.py`) → `sections.yangi.grades['6'].topics`.
 - Ligalar (`LG`, index.html): 60 ta, 5000 ballgacha, 4 davra (`LG_R1/R2/R3`); har liga uchun `LGG` da ikonka bo‘lishi shart.
+
+## «Qiziqarli tarix» → «Tarixiy mantiq» (`sections.qz_mantiq`)
+- Generator: `jimi/mantiq.py` (5 to‘plam: xronologik tartib, ortiqchasini toping, sabab – oqibat, o‘xshashlik, «uchrashishi mumkinmidi?»).
+- Ikonka: `img/qz/mantiq.svg`; `QZ` ro‘yxatida (index.html) `qz_mantiq`.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#g)"/>
+<g fill="#fff" opacity=".12"><circle cx="40" cy="60" r="30"/><circle cx="270" cy="340" r="50"/><circle cx="260" cy="40" r="14"/></g>
+<g stroke="#1e1b4b" stroke-width="5" stroke-linejoin="round">
+<path d="M150 95 C110 70 60 95 66 140 C40 152 42 195 68 205 C58 240 92 268 122 255 C130 280 150 285 150 285Z" fill="#fde68a"/>
+<path d="M150 95 C190 70 240 95 234 140 C260 152 258 195 232 205 C242 240 208 268 178 255 C170 280 150 285 150 285Z" fill="#fcd34d"/>
+</g>
+<g fill="none" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round">
+<path d="M150 98 V282"/><path d="M95 130 Q115 140 108 162"/><path d="M80 195 Q108 190 118 214"/><path d="M205 130 Q185 140 192 162"/><path d="M220 195 Q192 190 182 214"/></g>
+<g fill="#4338ca"><circle cx="108" cy="162" r="7"/><circle cx="118" cy="214" r="7"/><circle cx="192" cy="162" r="7"/><circle cx="182" cy="214" r="7"/></g>
+<g font-family="Arial,sans-serif" font-weight="900" fill="#fff" text-anchor="middle">
+<text x="150" y="340" font-size="34">? → !</text></g>
+<g fill="#fde68a" font-family="Arial,sans-serif" font-weight="900" font-size="22"><text x="34" y="300">1</text><text x="252" y="110">2</text><text x="40" y="96">3</text><text x="252" y="300">4</text></g>
+</svg>
