@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs>
+<linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a7a"/><stop offset="1" stop-color="#081233"/></linearGradient>
+<linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ffc93c"/><stop offset="1" stop-color="#f0a500"/></linearGradient>
+<linearGradient id="tealG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef0d0"/><stop offset="1" stop-color="#14a58a"/></linearGradient>
+</defs><rect width="200" height="200" rx="44" fill="url(#bgG)"/><rect x="38" y="30" width="124" height="142" rx="6" fill="none" stroke="url(#goldG)" stroke-width="8"/><path d="M56 166V98Q56 58 100 42Q144 58 144 98V166Z" fill="url(#tealG)"/><path d="M70 166V102Q70 72 100 60Q130 72 130 102V166Z" fill="#0f1d44"/><polygon points="100.00,67.00 101.89,71.43 106.36,69.64 104.57,74.11 109.00,76.00 104.57,77.89 106.36,82.36 101.89,80.57 100.00,85.00 98.11,80.57 93.64,82.36 95.43,77.89 91.00,76.00 95.43,74.11 93.64,69.64 98.11,71.43" fill="url(#goldG)"/>
+<path d="M80 98H120L116 108H105V152H95V108H84Z" fill="url(#goldG)"/><path d="M100 152L76 133Q66 136 58 140V168Q80 162 100 173Z" fill="#fff6e0"/>
+<path d="M100 152L124 133Q134 136 142 140V168Q120 162 100 173Z" fill="#ffe7b0"/>
+<path d="M58 168V140Q66 136 76 133L100 152L124 133Q134 136 142 140V168" fill="none" stroke="url(#goldG)" stroke-width="4" stroke-linejoin="round"/></svg>
