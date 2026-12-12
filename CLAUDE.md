@@ -46,3 +46,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## Sulolalar va 6-sinf «Shaxsni top»
 - Sulolalar (`SUL`, `sulolaScreen`) – Kurslar → 📚 Qo‘llanma → 👑 Sulolalar (Qiziqarli tarixda emas).
 - `jimi/shaxs6.py`: suratli savollar ta’rif bo‘yicha beriladi, surat `ri` maydonida – faqat to‘g‘ri javobdan keyin ko‘rsatiladi.
+
+## «So‘z qidiruv» o‘yini (`sections.qz_soz.puzzles`)
+- Generator: `jimi/soz.py` (mavzu → so‘z + izoh) → 12×12 harflar to‘ri, so‘zlar faqat o‘ngga/pastga; ch, sh, g‘, o‘ – bitta katak; har so‘z to‘rda bir marta uchraydi.
+- Ilovada `sozList()`/`sozPlay()`: surib yoki birinchi va oxirgi harfni bosib belgilanadi, to‘g‘ri bo‘lsa 👍 va izoh; natija `localStorage` `sz_<id>`.
