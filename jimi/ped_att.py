@@ -1,5 +1,5 @@
 """«Pedagogika + Kasb standarti» bo‘limi: attestatsiya namunasidagi 5 variantning 36–50-testlari (75 ta).
-Manba: «Attestatsiya namunasidagi test topshiriqlari» (Z. Jumanazarov, B. Hikmatov, H. Xoldorov) –
+Manba: attestatsiya namunasidagi test topshiriqlari to‘plami –
 faqat savol, variantlar va kalit (tahlillarsiz) → jimi/ped_att_data.json.
 Bo‘limdagi eski testlar o‘rniga yoziladi: ped-at1 … ped-at5 (har biri 15 savol).
 Ishlatish: python3 jimi/ped_att.py
