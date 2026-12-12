@@ -219,6 +219,192 @@ test('ol9v1', 9, '9-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26
 assert TESTS[-1]['pm'] == 100, TESTS[-1]['pm']
 
 
+# ===== 10-sinf, viloyat (hududiy) bosqichi =====
+test('ol10v1', 10, '10-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4},
+     '1A 2C 3A 4B 5B 6D 7B 8B 9D 10D 11C 12B 13B 14C 15C 16C 17A 18C 19C 20A '
+     '21B 22D 23C 24D 25C 26C 27A 28B 29D 30A 31B 32C 33B 34C 35D 36A 37C 38C 39D 40D', [
+    ("Quyidagi qaysi qal’a Makedoniyalik Aleksandrning Sug‘diyonaga yurishlari davrida Oksdan o‘tish joyida qurilib, unda g‘alla ombori mavjud bo‘lgan?",
+     ["Kampirtepa qal’asi", "Aleksandriya Esxata", "Oqchaxon qal’a", "Uzundara qal’asi"]),
+    ("Qaysi hudud Qoraxoniylar davlati g‘arbiy va sharqiy qismlarga bo‘lingach, uning sharqiy qismi tarkibiga kirgan?",
+     ["Xuttalon", "Samarqand", "Yettisuv", "Choch-Iloq"]),
+    ("Chingizxonning Xorazmshohlar davlatiga yurishi vaqtida Tog‘ayxon qaysi shahar mudofaasiga mas’ul bo‘lgan?",
+     ["Samarqand", "Buxoro", "Urganch", "Xo‘jand"]),
+    ("Quyidagi qaysi elchi «Ost-Indiya» kompaniyasining maxfiy topshiriqlarini bajarish maqsadida Buxoroga kelgan?",
+     ["A. Vamberi", "D. Trebek", "F. Beneveni", "Pazuxin"]),
+    ("XIX asr o‘rtalarida Buxoro amirligidagi qaysi lavozim egasiga tashqi aloqalarni yuritish vazifasi ham yuklatilgan?",
+     ["mirzaboshi", "devonbegi", "dodxoh", "shig‘ovul"]),
+    ("Franklar hukmdori Karlga «Buyuk» nomi berilishi sababi NOTO‘G‘RI izohlangan javobni toping.",
+     ["harbiy yurishlarga boshchilik qilganligi uchun", "yirik saltanat tuzganligi uchun",
+      "maorif va madaniyatga homiylik qilgani uchun", "sulolaning eng yoshi katta vakili bo‘lganligi uchun"]),
+    ("IX asrda quyidagi qaysi hududda shifokorlar tayyorlaydigan Salerno tibbiyot maktabi ochilgan?",
+     ["Ispaniya", "Italiya", "Germaniya", "Fransiya"]),
+    ("«Nal va Daman» poemasi muallifi kim?",
+     ["Nilakanta", "Abul Fayziy", "Ramakrishna Paramahamsa", "Svami Vivekananda"]),
+    ("Quyidagilardan qaysi biri 1913-yili Turkiyada hokimiyatga kelgan uchlik tarkibiga kirmagan?",
+     ["Tal’at posho", "Anvar posho", "Jamol posho", "Nadim posho"]),
+    ("Qaysi tarixchi o‘z asarida Chig‘atoy ulusida Amir Qazag‘onning hukmronlik davrini «oddiy odamlar … dilida ro‘zg‘or tashvishidan shikoyat qolmadi va Anushervon adolati haqidagi hikoyalar xalq xotirasidan unutildi» deya izohlagan?",
+     ["Ibn Battuta", "Shihobiddin Nasaviy", "Abulg‘oziy Bahodirxon", "Muiniddin Natanziy"]),
+    # ---- 11–25: 2,4 ball ----
+    ("Quyidagilardan qaysilari O‘rta Osiyoga bostirib kelgan yunon-makedon sarkardalari hisoblanadi?\n"
+     "1. Krater; 2. Ranosbat; 3. Enkidu; 4. Karan; 5. Farasman; 6. Krez.",
+     ["1, 2, 4, 6", "2, 4, 5", "1, 4", "3, 5, 6"]),
+    ("Mirzo Ulug‘bek tashqi savdodan davlat xazinasiga tushadigan daromadni ko‘paytirish maqsadida qanday tadbir qo‘llagan?",
+     ["Termiz, Andijon va Toshkentdagi zarbxonalar faoliyatini cheklagan", "tamg‘a solig‘i miqdorini oshirgan",
+      "chet el savdogarlaridan olinadigan soliqni bekor qilgan", "Xuroson va Iroq savdogarlarini ayrim to‘lovlaridan ozod qilgan"]),
+    ("Ko‘kxon jasorati quyidagi qaysi voqea bilan bog‘liq?",
+     ["Chingizxonning Samarqandni egallashi", "Chingizxonning Buxoroga hujumi",
+      "Irg‘iz jangida mo‘g‘ullarning g‘alabasi", "Urganch shahrining suvga bostirilishi"]),
+    ("Qoraqalpoqlarning to‘g‘ridan to‘g‘ri Rossiyaga o‘lpon to‘lay boshlashi qaysi voqea bilan bog‘liq?",
+     ["Eron shohi Nodirshohning vafot etishi", "Abulxayrxon tomonidan qoraqalpoqlarning bo‘ysundirilishi",
+      "Mamanbiy boshchiligidagi elchilarning Peterburgga borishi", "Qoraqalpoqlarning Xiva xonligidan mustaqil bo‘lishi"]),
+    ("Quyidagi qaysi omil Xiva xonligi xo‘jaligining paxta yetishtirishga ixtisoslashuvi jadallashishiga sabab bo‘lgan?",
+     ["Birinchi jahon urushining boshlanishi", "Anushaxonning hokimiyatni egallashi",
+      "Rossiya bilan savdo-sotiqning rivojlanishi", "Buyuk ipak yo‘li ahamiyatining pasayishi"]),
+    ("Berilgan ma’lumotlar qaysi javobga aloqador ekanligini aniqlang.\n"
+     "– Yevropaning yengilmasligi haqidagi afsonaning yo‘qqa chiqishi;\n"
+     "– saljuqiylar tomonidan nemis salibchilarining tor-mor etilishi;\n"
+     "– fransiyalik salibchilarning Damashqni egallay olmay, Yevropaga qaytishi.",
+     ["Sakkizinchi salib yurishlari", "To‘rtinchi salib yurishlari", "Ikkinchi salib yurishlari", "Birinchi salib yurishlari"]),
+    ("O‘rta asrlarda mavsumiy bayramlar davomida tomosha qo‘yuvchi kishilar turli mamlakatlarda turlicha nomlangan. Quyida ularni o‘z davlati bilan moslashtiring.\n"
+     "1. Menestrel; 2. Shpilman; 3. Jonglyor.\n"
+     "a) Germaniya; b) Angliya; c) Fransiya.",
+     ["1-b, 2-a, 3-c", "1-b, 2-c, 3-a", "1-a, 2-b, 3-c", "1-a, 2-c, 3-b"]),
+    ("Angliya hukmdori Karl I davriga xos bo‘lgan ma’lumotlarni belgilang.\n"
+     "1. Parlament tarqatib yuborildi;\n"
+     "2. Mamlakatda reformatsiya o‘z nihoyasiga yetdi;\n"
+     "3. Uning shaxsiy hukmronligi o‘rnatildi;\n"
+     "4. Shimoliy grafliklar va Uels ilk bor qirol hokimiyatini tan oldi;\n"
+     "5. Savdogarlar, yangi dvoryanlar, hurfikr dindorlar davlat ishlaridan chetlatildi;\n"
+     "6. Angliya «dunyo ustaxonasi» deb atala boshlandi.",
+     ["1, 3, 4", "2, 5, 6", "1, 3, 5", "2, 3, 6"]),
+    ("«1905–1907-yillarda Rossiyada inqilob sodir bo‘ldi. Inqilobdan so‘ng podsho hokimiyatda qoldi, hukmron qatlam o‘zgarmadi, byurokratiya yo‘q bo‘lmadi, korrupsiya yanada kuchaydi, odamlarning yashash darajasi tushib ketdi. Lekin inqilobgacha ishchilarni ekspluatatsiya qilish yuqori darajada bo‘lgan bo‘lsa, inqilobdan so‘ng ish haqi oshirilib, ish vaqti 9–10 soatgacha qisqartirildi».\n"
+     "Berilgan ma’lumotlarni o‘qing va to‘g‘ri xulosani toping.",
+     ["inqilob natijasida Davlat Dumasi faoliyati tugatildi",
+      "inqilob ish vaqtini qisqartirdi, lekin siyosiy erkinliklar va shaxs daxlsizligini bekor qildi",
+      "inqilob o‘z oldiga qo‘ygan jiddiy muammolarni hal qilmadi",
+      "u Rossiyada 1917-yili yana bir bor inqilob sodir bo‘lishining oldini oldi"]),
+    ("Haylboshi lavozimi egasi Somoniylar davlatida (a) va Qoraxoniylar davlatida (b) qanday vazifalarni bajargan?",
+     ["a – kichik qo‘shin boshlig‘i, b – otliqlar sardori", "a – to‘rt kishidan iborat guruh boshlig‘i, b – xazinachi",
+      "a – mehmonlarni qabul qilish xizmati boshlig‘i, b – kichik qo‘shin boshlig‘i", "a – kichik zobit, b – oliy hukmdor hujjatlari yurituvchisi"]),
+    ("Chig‘atoy ulusi hukmdori Ali Sulton tomonidan buddaviylik va nasroniy dinidagi ruhoniylarning quvg‘in qilinishi qaysi voqea sababli yuz bergan?",
+     ["Xulakiylar davlatining tashkil topishi", "Chig‘atoy ulusining sharqiy qismida vabo tarqalishi",
+      "Muborakshoh va Baroqxonlarning Movarounnahrga kelishi", "Guyukxonning «ulug‘ xon» deb e’lon qilinishi"]),
+    ("She’r va uning muallifi to‘g‘ri berilgan javobni toping.",
+     ["Berdaq – «O‘roqchilar»", "Oybek – «Qo‘lingga qurol ol!»", "Hamid Olimjon – «Yovga o‘lim!»", "Kunxo‘ja Ibrohim – «Cho‘ponlar»"]),
+    ("Quyidagilarni moslashtiring.\n"
+     "1. German qabilalari tomonidan rimliklarga yetkazib berilgan mahsulotlar;\n"
+     "2. Rimliklar tomonidan german qabilalariga yetkazib berilgan mahsulotlar.\n"
+     "a) qullar; b) qurollar; c) oltin idishlar; d) porox.",
+     ["1-b; 2-a", "1-c; 2-d", "1-a; 2-b", "1-d; 2-c"]),
+    ("Quyidagilardan aleutlar haqidagi ma’lumotni belgilang.",
+     ["bu xalqlarni ba’zan «Yangi dunyo yunonlari» degan nom bilan ham atashadi",
+      "bu xalqlar bosib olgan qabilalarini kechua tilini o‘rganishga majbur qilishgan",
+      "Chukotkaning sharqiy chekkasigacha bo‘lgan hududda yashovchi tub yerli aholi hisoblanadi",
+      "suv o‘tmaydigan yopinchig‘i va bosh kiyimlari bilan boshqa qabilalardan ajralib turadi"]),
+    ("Berilgan ma’lumotlar xos bo‘lgan shaxsni belgilang.\n"
+     "«U «Amerika otalari»dan biri hisoblanib, XVIII asrning 50-yillaridan boshlab siyosat bilan jiddiy shug‘ullana boshladi. Uning faol ishtiroki natijasida Amerika mustamlakalari Angliyadan ajralib chiqdi. Keyinchalik Fransiyaga Qo‘shma shtatlarning birinchi diplomatik vakili sifatida keldi. Fan bilan shug‘ullanib, yashinqaytargichni ixtiro qildi va elektr sohasida kashfiyotlar amalga oshirdi. Qullikning bekor qilinishi haqidagi petitsiyaga qo‘l qo‘yishi uning eng so‘nggi siyosiy harakati bo‘ldi».",
+     ["Jorj Vashington", "Jon Jey", "Benjamin Franklin", "Avraam Linkoln"]),
+    # ---- 26–40: 3,4 ball ----
+    ("Misr tarixiga oid quyidagi ma’lumotlarni tahlil qilib, Eyler–Venn diagrammasiga mos keladigan javobni toping.\n"
+     "a) asoschisi Yaxmos;\n"
+     "b) Sinay yarim oroli bosib olindi;\n"
+     "c) davlat hukmdorlari fir’avnlar bo‘lib, ular yurishlarga boshchilik qilgan;\n"
+     "d) giksoslar Misrni bosib oldi;\n"
+     "e) Tutmos II davrida Falastin, Finikiya va Suriyani istilo qilish boshlandi;\n"
+     "f) Sinay yarim orolidagi mahalliy qabilalar Misrga soliq to‘lay boshladi.",
+     ["I-a,f; II-b,e; III-d", "I-a,e; II-b,f; III-c", "I-b,f; II-a,e; III-c", "I-e,f; II-a,b; III-d"],
+     'img/q/ol10v1-26.svg'),
+    ("Asar va uning muallifi o‘zaro mos berilgan javobni toping.\n"
+     "1. «At-Ta’rix» («Tarix»); 2. «Kitob masolik va-l-mamolik»; 3. «Mo ba’da at-tabia»; 4. «Risolatun fi taqsim al-mavjudot».\n"
+     "a) Abu Ali ibn Sino; b) Aristotel; c) Imom Termiziy; d) Istaxriy; e) Narshaxiy.",
+     ["1-c, 2-d, 3-b, 4-a", "1-a, 2-d, 3-b, 4-e", "1-e, 2-b, 3-d, 4-a", "1-c, 2-d, 3-a, 4-e"]),
+    ("Quyidagi shaxslardan qaysilari Amir Temur faoliyatiga oid tarixiy, badiiy yoki musiqiy asarlar yozgan?\n"
+     "1. Grinlo; 2. Nizomiddin Shomiy; 3. Alouddin Juvayniy; 4. G‘iyosiddin Ali; 5. Xristofor Kolumb; 6. Perondino; 7. Pero Meksika; 8. Frensis Berton; 9. Georg Hendel; 10. Jan-Pol Ru.",
+     ["1, 2, 3, 6, 7, 10", "1, 2, 4, 6, 7, 9, 10", "2, 3, 5, 6, 8, 9, 10", "2, 3, 4, 7, 8, 9"]),
+    ("Voqea va uning natijasi to‘g‘ri yoki noto‘g‘ri ekanligini aniqlang.\n"
+     "1. Abdullaxon II pul islohoti o‘tkazdi → Tarkibining to‘rtdan bir qismini kumush tashkil qilgan va bozorda muomalada bo‘lgan asosiy tanga zarb etildi;\n"
+     "2. 1576-yilda Eronda siyosiy inqiroz yuzaga keldi → Usmonli sultoni Murod III siyosiy inqirozni bartaraf etishda safaviylarga yordam berdi;\n"
+     "3. Anushaxon turkmanlar, Ashtarxon ruslari bilan aloqalarni tikladi → Turkmaniston hududi orqali Kaspiy dengizi va Xiva o‘rtasidagi savdo yo‘li qayta ochildi.",
+     ["1-to‘g‘ri, 2-noto‘g‘ri, 3-to‘g‘ri", "1-noto‘g‘ri, 2-to‘g‘ri, 3-noto‘g‘ri",
+      "1-to‘g‘ri, 2-to‘g‘ri, 3-noto‘g‘ri", "1-noto‘g‘ri, 2-noto‘g‘ri, 3-to‘g‘ri"]),
+    ("Nuqtalar o‘rniga mos keluvchi javoblarni toping.\n"
+     "«1886-yil …1… tomonidan «Turkiston o‘lkasini boshqarish haqidagi Nizom» tasdiqlandi. Unga muvofiq Qurama uyezdining nomi …2… deb o‘zgartirildi va Turkiston general-gubernatorligining ma’muriy boshqaruvi yangi idora – …3… bilan to‘ldirildi».",
+     ["1 – Aleksandr III; 2 – Toshkent uyezdi; 3 – Turkiston general-gubernatori Kengashi",
+      "1 – Aleksandr III; 2 – Toshkent uyezdi; 3 – Viloyat boshqaruvining sud bo‘limlari",
+      "1 – Aleksandr III; 2 – Samarqand uyezdi; 3 – Turkiston general-gubernatori Kengashi",
+      "1 – Aleksandr II; 2 – Samarqand uyezdi; 3 – Viloyat boshqaruvining sud bo‘limlari"]),
+    ("Mayya davlatiga xos bo‘lgan ma’lumotlarni belgilang.\n"
+     "1) Yer taqchil bo‘lganidan sollarda «suzuvchi dalalar» yaratganlar;\n"
+     "2) Hukmron qabila vakillaridan tlatoani saylangan: lashkarboshi, oliy hukmdor va bosh kohin bo‘lgan;\n"
+     "3) Shahar-davlatlarni «buyuk kishi» – hukmdor boshqargan, hokimiyati merosiy bo‘lgan;\n"
+     "4) Hunarmandlari qush patlaridan tovus kabi tovlanadigan kashtalar tikishda mohir bo‘lgan;\n"
+     "5) Kohinlar sayyoralarning quyosh tevaragida aylanish vaqtini hisoblab chiqqan;\n"
+     "6) Saroy va ibodatxonalarning derazalari bo‘lmagan: eshiklar orqali yoritilgan;\n"
+     "7) Har yili madhiya, qissalar yozadigan shoir-qo‘shiqchilar musobaqalari o‘tkazilgan;\n"
+     "8) Iqtisodiy-madaniy taraqqiyoti yozuvni yaratishga imkon bergan.",
+     ["1, 2, 5, 8", "3, 5, 6, 8", "1, 3, 5, 7", "2, 4, 6, 7"]),
+    ("«Davlat – hukmdor – ma’lumot» mos berilgan javobni toping.\n"
+     "1. Fransiya – Filipp II – Inglizlarga qarshi urushib, Men, Tyuren kabi hududlarni qo‘shib oldi;\n"
+     "2. Angliya – Ioann – «Erkinlikning buyuk xartiyasi»ni imzolamadi, lekin uning shartlarini bajarishga majbur bo‘ldi;\n"
+     "3. Granada – Sancho Garsiya – Uning birinchi qiroli hisoblanadi;\n"
+     "4. Portugaliya – Dinish – Koimbra universitetiga asos soldi;\n"
+     "5. Novgorod knyazligi – Ivan III – Veche siyosiy muassasa sifatida yo‘q qilindi.",
+     ["2, 3", "2, 4, 5", "1, 4", "1, 4, 5"]),
+    ("Shartnomalar va ularning natijasi mos berilgan javobni belgilang.\n"
+     "1. Fransiya va Shimoliy Amerika shtatlari o‘rtasida tuzilgan ittifoqchilik shartnomasi (1778);\n"
+     "2. Rossiya–Shvetsiya tinchlik shartnomasi (1721);\n"
+     "3. Koreya va manchjurlar o‘rtasida imzolangan shartnoma (1637);\n"
+     "4. Buxarestda imzolangan Rossiya–Usmonli turklar tinchlik shartnomasi (1812).\n"
+     "a) Vengriya hududlari Turkiya va Avstriya o‘rtasida bo‘lib olindi;\n"
+     "b) Fransiya va Angliya o‘rtasida urush boshlandi;\n"
+     "c) Moldaviyaning sharqiy qismi Rossiyaga qo‘shib olindi;\n"
+     "d) Koreya minlar bilan munosabatlarni to‘xtatish va Xitoyga qarshi urushda manchjurlarga yordam berish majburiyatini oldi;\n"
+     "e) Rossiya Boltiq dengiziga chiqish huquqiga ega bo‘ldi.",
+     ["1-c, 2-e, 3-d, 4-a", "1-b, 2-e, 3-d, 4-c", "1-b, 2-e, 3-d, 4-a", "1-d, 2-b, 3-a, 4-c"]),
+    ("Tarixiy ma’lumotga berilgan baho to‘g‘ri ko‘rsatilgan variantni toping.",
+     ["Sidney Tomas kashf etgan suyuq cho‘yanni tozalash usuli fosfatlarga boy temir rudalaridan foydalanish imkonini yaratdi – noto‘g‘ri",
+      "Angliya dunyoning birinchi sanoat mamlakati maqomini yo‘qotishi natijasida «Pax Britanica» («Britaniya dunyosi») davri boshlandi – to‘g‘ri",
+      "1871-yil bahorida qabul qilingan konstitutsiya Prussiyaning Germaniya imperiyasidagi yetakchilik roliga barham berdi – noto‘g‘ri",
+      "XIX asr boshiga kelib Angliyada barqaror fuqarolik jamiyati to‘liq shakllandi – to‘g‘ri"]),
+    ("Quyidagi davlatlarni ularga xos ma’lumotlar asosida moslashtiring.\n"
+     "1. G‘arbiy Turk xoqonligi; 2. Somoniylar davlati; 3. G‘aznaviylar davlati; 4. Qoraxoniylar davlati.\n"
+     "a) Elchilar oldiga shaxmat va nardni raqiblaridan ustun darajada o‘ynash talabi ham qo‘yilgan;\n"
+     "b) Samjuriy, Alptegin, Tosh, Foyiq kabi turkiy qullardan viloyat hokimlari, harbiylar, hatto davlat boshliqlari yetishib chiqqan;\n"
+     "c) Davlatda tarkibida oltindan tashqari qo‘shimcha metall aralashmasi bo‘lgan dinor rukniy deyilgan;\n"
+     "d) Ulug‘ hojib nafaqat hojiblar orasida, balki butun mamlakat hayotida katta mavqega ega bo‘lgan;\n"
+     "e) Farg‘ona, Sug‘d, Choch, Toxariston, Xorazm va boshqa mulklardagi boshqaruv tartibi asosan mahalliy sulolalar qo‘lida bo‘lgan.",
+     ["1-e, 2-d, 3-c, 4-b", "1-c, 2-b, 3-e, 4-a", "1-a, 2-b, 3-d, 4-e", "1-e, 2-b, 3-d, 4-a"]),
+    ("Berilgan har bir ma’lumotning to‘g‘ri yoki noto‘g‘ri ekanligini aniqlang.\n"
+     "1. O‘rta asrlar savdogarlari va hunarmandlari o‘zlarining umumiy manfaatlarini himoya qilishda gildiyalardan foydalanishgan.\n"
+     "2. Yevropada X–XII asrlarga kelib ulgurji hamda chakana savdoni amalga oshirish uchun yarmarkalar vujudga keldi.\n"
+     "3. Dunyodagi ilk birja Bryuggeda (hozirgi Fransiyada joylashgan) Van der Burse oilasining uyi yonidagi maydonda bo‘lib o‘tgan.",
+     ["to‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, noto‘g‘ri, to‘g‘ri", "noto‘g‘ri, noto‘g‘ri, to‘g‘ri", "noto‘g‘ri, to‘g‘ri, noto‘g‘ri"]),
+    ("Quyidagilardan «Chaqaloq ko‘targan Madonna» (a) va «Mona Liza» (b) asarlari haqida berilgan ma’lumotlarni toping.\n"
+     "1. Yorug‘lik va soyaning yumshoq oqimlarida ona o‘z go‘dagini bag‘riga bosib turibdi;\n"
+     "2. Tomoshabinga tik boqib turibdi, lablarida sezilar-sezilmas tabassum mavjud;\n"
+     "3. Oyoqyalang Bibi Maryam go‘yo bulutlarni bosmayotganday, o‘z qismatiga peshvoz chiqmoqda;\n"
+     "4. Yirtiq kiyim va sochsiz bosh o‘tgan umr kulfatlaridan dalolat beradi.",
+     ["a-3, b-1", "a-1, b-4", "a-1, b-2", "a-3, b-2"]),
+    ("Buxoro xoni Abdullaxon II davrida quyidagi qaysi shaharlarda tanga zarb etiluvchi zarbxonalar mavjud bo‘lgan?\n"
+     "1. Andijon; 2. Buxoro; 3. G‘azna; 4. Hisor; 5. Balx; 6. Samarqand; 7. Tabriz; 8. Toshkent.",
+     ["1, 3, 5, 8", "1, 3, 5, 7", "2, 5, 6, 8", "2, 4, 6, 7"]),
+    ("Quyidagi voqealarni sodir bo‘lgan yillariga ko‘ra xronologik ketma-ketlikda joylashtiring.\n"
+     "1. Aleksandr II «Turkiston viloyatini idora qilish to‘g‘risidagi Muvaqqat Nizom»ni tasdiqladi.\n"
+     "2. Nasriddinbek Qo‘qon xonligi taslim bo‘lganligi haqidagi shartnomani imzoladi.\n"
+     "3. Buxoro amirligi va Eron o‘rtasidagi chegara masalasida Eron shohi va Rossiya elchisi maxfiy shartnoma imzolashdi.\n"
+     "4. Toshkentda «Shahar nizomi» joriy etilib, shahar boshqaruvi Dumaga o‘tdi.\n"
+     "5. Turkistonda mustamlakachilar ma’murlarga qarshilik ko‘rsatgan oddiy fuqarolarni bevosita harbiy dala sudiga bera boshladi.",
+     ["1, 2, 3, 4, 5", "1, 4, 3, 2, 5", "2, 5, 4, 1, 3", "1, 2, 4, 3, 5"]),
+    ("Xaritada yulduzcha bilan belgilangan davlat tarixiga xos bo‘lgan to‘g‘ri ma’lumotni toping.",
+     ["XIX asrda «o‘z-o‘zini kuchaytirish» nomli taraqqiyotning yangicha yo‘li ishlab chiqildi",
+      "1889-yili qabul qilingan konstitutsiyasiga binoan mamlakat konstitutsion monarxiyaga aylandi",
+      "1879-yili rus ofitserlari boshchiligida tuzilgan kazaklar polki keyinchalik brigadaga aylantirildi",
+      "XIX asrning ikkinchi yarmidan mamlakatga ingliz kapitali kirib kela boshladi"],
+     'img/q/ol10v1-40.jpg'),
+])
+assert TESTS[-1]['pm'] == 100, TESTS[-1]['pm']
+
+
 # ===== 11-sinf, viloyat bosqichi =====
 test('ol11v1', 11, '11-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4},
      '1A 2C 3A 4D 5D 6B 7C 8C 9D 10A 11B 12B 13C 14B 15B 16D 17D 18B 19A 20D '
