@@ -35,6 +35,190 @@ def test(id, g, title, ball, key, qs):
     TESTS.append({'id': id, 'g': g, 'title': title, 'pm': pm, 'ord': 1, 'questions': out})
 
 
+# ===== 9-sinf, viloyat (hududiy) bosqichi =====
+test('ol9v1', 9, '9-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4},
+     '1D 2D 3A 4A 5B 6B 7D 8C 9C 10C 11C 12B 13A 14D 15A 16B 17D 18A 19B 20B '
+     '21D 22C 23D 24A 25B 26B 27A 28B 29D 30A 31A 32D 33B 34B 35B 36B 37D 38B 39C 40C', [
+    ("Qarluqlarning arablarga qarshi kurashdan bosh tortishi quyidagi qaysi jangda sodir bo‘lgan?",
+     ["Sind yaqinidagi jang", "Isfahon yaqinidagi jang", "Sheroz yaqinidagi jang", "Talas yaqinidagi jang"]),
+    ("Amir Temur tomonidan Husayn So‘fi huzuriga elchi sifatida kim yuborilgan?",
+     ["Hoji Sayfiddin", "Malik G‘iyosiddin", "Xizirxo‘ja", "Alafa tavochi"]),
+    ("Quyidagi qaysi jangda yunon qo‘shinlariga Sparta podshosi Leonid boshchilik qilgan?",
+     ["Fermopil jangi", "Marafon jangi", "Xeroniya jangi", "Plateya jangi"]),
+    ("Quyidagi qaysi shaxs 1524-yilda boshlangan «Xalq Reformatsiyasi» deb atalgan qo‘zg‘olonga boshchilik qilgan?",
+     ["Tomas Myunser", "Oliver Kromvel", "Jon Lilbern", "Onore de Mirabo"]),
+    ("Shayboniylar davrida qo‘shin ta’minoti uchun undirilgan soliq qanday atalgan?",
+     ["alaf puli", "tog‘ar", "tanobona", "xiroj"]),
+    ("Yapon alifbosi qachon kashf qilingan?",
+     ["VIII asr boshi", "IX asr o‘rtalari", "X asr oxiri", "XI asr o‘rtalari"]),
+    ("Quyidagi qaysi xalqlar «mojorlar» deb ham atalgan?",
+     ["mo‘g‘ullar", "franklar", "tatarlar", "vengerlar"]),
+    ("«Kitob al-tafhim» asarining muallifi kim?",
+     ["Abu Ali ibn Sino", "Muhammad Xorazmiy", "Abu Rayhon Beruniy", "Abu Nasr Forobiy"]),
+    ("Qaysi tarixiy voqea (jarayon) davrida yahudiylarning o‘z sinagogasida yoqib yuborilishi hodisasi sodir bo‘lgan?",
+     ["Mansikert jangida", "Yuz yillik urush davrida", "Birinchi salib yurishlarida", "Buyuk Karlning sakslarga hujumida"]),
+    ("Somoniylar maqbarasining qumga ko‘milishi qaysi voqea bilan bog‘liq?",
+     ["Urganch shahrining suvga bostirilishi", "Irg‘iz jangida mo‘g‘ullarning g‘alabasi",
+      "Chingizxonning Buxoroga hujumi", "Sulton Muhammadning Ashura oroliga borishi"]),
+    # ---- 11–25: 2,4 ball ----
+    ("Quyidagi qaysi voqea miloddan avvalgi IV asrda sodir bo‘lgan?",
+     ["Perikl 15 marotaba strateg lavozimiga saylandi", "Imperator Konstantin xristianlik diniga oid farmon chiqardi",
+      "saklar ahamoniylar zulmidan ozod bo‘ldi", "Baqtriyada buddaviylik dini yoyildi"]),
+    ("Ilk o‘rta asrlarda Turon hayotiga oid NOTO‘G‘RI ma’lumotni belgilang.",
+     ["Eftaliylar davlatida shaharlar juda ko‘p bo‘lgan",
+      "Zartepa IV–V asrlarga kelib maydoni 21 gektar bo‘lgan yirik shaharga aylangan",
+      "V asrda Panjikentda umumiy maydoni 18 gektar bo‘lgan yangi shahar barpo etilgan",
+      "Buxoro Sug‘dida o‘ng tomonida hukmdor tasviri tushirilgan kumush va mis tangalar zarb etilgan"]),
+    ("Chig‘atoy ulusi xonligining haqiqiy asoschisi Olg‘uxonning Xorazmning bir qismi, Turkiston va Afg‘onistonni qo‘lga kiritishi qaysi voqea natijasida yuz bergan?",
+     ["Xubilayxon va Oriqbuqa o‘rtasidagi o‘zaro urushlar", "Guyukxonning «ulug‘ xon» deb e’lon qilinishi",
+      "Muborakshoh va Baroqxonlarning Movarounnahrga kelishi", "Chig‘atoy ulusida Qayduxonning hokimiyatga kelishi"]),
+    ("Quyidagi qaysi javobda shaxs va ma’lumot juftligi mos berilgan?",
+     ["Abulxayrxon – 1446-yilda poytaxtni Sig‘noqdan Turaga ko‘chirgan",
+      "Shayboniyxon – Ko‘li Malik jangida Bobur qo‘shinlarini mag‘lub etgan",
+      "Ubaydullaxon – 1513-yili poytaxtni Samarqanddan Buxoroga ko‘chirgan",
+      "Abdulmo‘min – shayboniylar davlatida olti oy hukmronlik qilgan"]),
+    ("O‘rta asrlarda qaysi davlatda amaldorlarni saralash uchun o‘tkazilgan imtihonda quyidagi talablar mavjud bo‘lgan?\n"
+     "– Davlat boshqaruvi san’ati bo‘yicha insho yozish;\n"
+     "– donishmandlar asarlaridan parchalarni yoddan aytib berish;\n"
+     "– insoniylik burchini ko‘rsata olish.",
+     ["Xitoy", "Inklar davlati", "Franklar davlati", "Hindiston"]),
+    ("Berilgan ma’lumotlar xos bo‘lgan javobni aniqlang.\n"
+     "– Nemanya sulolasi vakillarining hukmronligi;\n"
+     "– Stefan Dushan davrida maxsus qonunlar to‘plamining qabul qilinishi;\n"
+     "– Kosovo maydonida turklar bilan bo‘lgan jang.",
+     ["o‘rta asrlarda Polsha tarixiga oid", "o‘rta asrlarda Serbiya davlati tarixiga oid",
+      "o‘rta asrlarda Bolgariya davlati tarixiga oid", "o‘rta asrlarda Vengriya tarixiga oid"]),
+    ("Quyidagi qaysi javobda asar va uning muallifi XATO berilgan?",
+     ["Rafael Santi – «Sikstin madonnasi»", "Rembrandt – «Adashgan o‘g‘ilning qaytishi»",
+      "Mikelanjelo Buonarroti – «David»", "Jon Lokk – «Utopiya»"]),
+    ("Saljuqiylar hukmdori Sulton Sanjar hokimiyatini zaiflashtirgan voqeani belgilang.",
+     ["qoraxitoylarning Movarounnahrga hujumi", "Eronning sharqiy saljuqiylar siyosiy ta’siriga o‘tishi",
+      "G‘aznaviylar davlatida Mas’ud G‘aznaviyning hokimiyatga kelishi", "Somoniylar davlatining inqirozi"]),
+    ("Amir Qazag‘on joriy etgan Chig‘atoy xonlarini nomigagina taxtga ko‘tarish an’anasi natijasida davlatchiligimiz tarixiga qanday yangi tushuncha kirib kelgan?",
+     ["«kichik xon»", "«qo‘g‘irchoq xon»", "«valiahd»", "«amiri mas’um»"]),
+    ("«Ushbu me’moriy yodgorlik Minorayi kalonning qarshisida joylashgan. Madrasa ikki ulkan gumbazi bilan boshqa tarixiy binolardan ajralib turadi. Uning kirish qismi kunbotar tomonda joylashgan. Madrasa binosi qurilishi 1530-yillarda boshlangan. U O‘zbekiston musulmonlari idorasi tasarrufida bo‘lib, sho‘rolar davrida diniy o‘quv yurti faoliyati vaqtincha to‘xtatilgan».\n"
+     "Yuqorida berilgan ma’lumotlar qaysi me’moriy obidaga xos?",
+     ["Baroqxon madrasasi (Toshkent)", "Mir Arab madrasasi (Buxoro)",
+      "Ko‘kaldosh madrasasi (Toshkent)", "Modarixon madrasasi (Buxoro)"]),
+    ("Quyidagilarning qaysi biri bronza davrida O‘rta Osiyo janubida dehqonchilik va hunarmandchilik rivojlanishi natijasi hisoblanadi?",
+     ["O‘rta Osiyoda ilk diniy tasavvurlar vujudga kelishi", "Teshiktosh manzilgohining paydo bo‘lishi",
+      "sopol buyumlardan foydalanishga o‘tilishi", "ilk shaharlar va davlatlarning vujudga kelishi"]),
+    ("Quyidagi asarlarni ularning mualliflari asosida muvofiqlashtiring.\n"
+     "1. Hofiz Tanish Buxoriy; 2. Amin Ahmad Roziy; 3. Zahiriddin Muhammad Bobur.\n"
+     "a) «Boburnoma»; b) «Haft iqlim»; c) «Abdullanoma».",
+     ["1-a, 2-b, 3-c", "1-c, 2-a, 3-b", "1-c, 2-b, 3-a", "1-b, 2-c, 3-a"]),
+    ("Daniya qiroli Kanut quyidagi qaysi hududlarni o‘z ichiga olgan yirik davlat barpo etgan?\n"
+     "1. Angliya; 2. Normandiya; 3. Bolgariya; 4. Norvegiya; 5. Shvetsiya; 6. Vengriya.",
+     ["1, 3, 5", "2, 4, 6", "2, 3, 6", "1, 4, 5"]),
+    ("Quyidagilardan qaysilari G‘ozonxon islohoti bilan bog‘liq?\n"
+     "1. Mamlakat ahvolini yaxshilash maqsadida o‘tkazilgan;\n"
+     "2. Pul islohoti Chig‘atoy ulusida mavjud pul tizimini takomillashtirish maqsadida o‘tkazilgan;\n"
+     "3. Asosiy e’tibor davlatni markazlashtirishga, soliq tizimini tartibga solishga qaratilgan;\n"
+     "4. 12,9 grammli kumush dirham, 2,15 grammli oltin dinor tangalar zarb qildirgan;\n"
+     "5. Islohotlar natijasida mamlakat xo‘jaligi birmuncha yaxshilanadi.",
+     ["1, 3, 5", "1, 2, 5", "2, 3, 4", "3, 4, 5"]),
+    ("«Davlat – hukmdor – ma’lumot» mos berilgan javobni toping.",
+     ["Midiya – Kambiz II – davlat o‘z qudratining cho‘qqisiga chiqdi",
+      "Prussiya – Fridrix Vilgelm I – uni «qirol–askar» deb atashgan",
+      "Franklar davlati – Xlodvig – Puate jangida arablar qo‘shinini tor-mor etdi",
+      "Vengriya – Layosh – «Oltin bulla» nomli huquqiy hujjat muallifi hisoblanadi"]),
+    # ---- 26–40: 3,4 ball ----
+    ("Quyidagi yodgorliklarni ularga xos ma’lumotlar asosida moslashtiring.\n"
+     "1. Oqchaxon qal’a; 2. Tuproqqal’a; 3. Oybo‘yirqal’a; 4. Kampirtepa.\n"
+     "a) aksariyati qush shaklidagi toj kiydirilgan 30 ta qahramon portreti mavjud;\n"
+     "b) yunon alifbosidagi kushon bitiklari topilgan;\n"
+     "c) mil. avv. V–IV asrlarga xos yodgorlik hisoblanadi;\n"
+     "d) 115 ta bo‘lgan bo‘yalgan loy haykallar topilgan.",
+     ["1-c, 2-b, 3-a, 4-d", "1-a, 2-d, 3-c, 4-b", "1-b, 2-d, 3-a, 4-c", "1-a, 2-c, 3-d, 4-b"]),
+    ("Quyidagilardan «Utopiya» (a) va «Don Kixot» (b) asarlari haqidagi berilgan ma’lumotlarni toping.\n"
+     "1. Burjuaziya jamiyatida beva qolgan ayol qismati haqidagi asar;\n"
+     "2. Mavjud bo‘lmagan, xayoliy jamiyat tasvirlangan asar;\n"
+     "3. Adolatsizlik olamidagi so‘nggi oliyjanob ritsar haqidagi asar;\n"
+     "4. Feodal davridagi saroy hayoti hamda oddiy xalq turmushi taqqoslangan asar.",
+     ["a-2, b-3", "a-2, b-4", "a-1, b-2", "a-1, b-3"]),
+    ("Shaxslarni ularga oid ma’lumotlar asosida moslashtiring.\n"
+     "1. Foma Akvinskiy; 2. Buyuk Albert; 3. Luka Pacholi; 4. Dante Aligyeri.\n"
+     "a) Ilk Uyg‘onish davrining birinchi rassomi bo‘ldi;\n"
+     "b) Arastu falsafasi va xristianlik ta’limotini tadqiq qilib, ilohiyot asoslarini mustahkamladi;\n"
+     "c) o‘z asarlarini cherkov tili bo‘lmish lotin tilida emas, balki italyan tilida yozdi;\n"
+     "d) uning «Ilohiy nisbat to‘g‘risida» asari rassom va me’morlar uchun amaliy qo‘llanma bo‘lib xizmat qildi;\n"
+     "e) Yevropada kimyo sohasiga oid dastlabki asarlardan birini yozdi.",
+     ["1-b, 2-a, 3-e, 4-c", "1-b, 2-e, 3-d, 4-c", "1-c, 2-e, 3-d, 4-a", "1-e, 2-b, 3-d, 4-c"]),
+    ("Jang va uning natijasi to‘g‘ri berilgan javobni toping.",
+     ["Puate jangi (732-yil) – Buyuk Karlga «Bolg‘a» laqabi berildi",
+      "Gastings jangi (1066-yil) – Kanut Angliya qiroli deb e’lon qilindi",
+      "Antioxiya jangi (1097-yil) – Nuriddin Zangiy qo‘shini Damashqni egalladi",
+      "Lenyano jangi (1176-yil) – Fridrix I qo‘shini italiyaliklardan mag‘lub bo‘ldi"]),
+    ("Quyidagi voqealarni xronologik ketma-ketlikda joylashtiring.\n"
+     "1. Sirdaryo bo‘yida Shayboniyxon tomonidan Mahmudxon, Bobur va qalmoqlar qo‘shini tor-mor etildi.\n"
+     "2. Sulton Ali Mirzo kaltabinlik bilan Samarqandni Shayboniyxonga jangsiz topshirdi.\n"
+     "3. Zahiriddin Muhammad Bobur Ko‘li Malik jangida mag‘lubiyatga uchradi.\n"
+     "4. Dashti Qipchoqlik Abulxayrxon Xorazmni egalladi.",
+     ["4, 2, 1, 3", "4, 2, 3, 1", "4, 3, 2, 1", "2, 3, 4, 1"]),
+    ("Quyidagi qaysi qatorda asar va uning muallifi XATO berilgan?",
+     ["Rashiduddin Fazlulloh – «Tarixi jahongusho»", "Xusrav Dehlaviy – «Xizrxon va Duvalra»",
+      "Zayniddin Vosifiy – «Badoye ul-vaqoye»", "Ahmad Fasih Havofiy – «Mujmali Fasihiy»"]),
+    ("«Xorazm qovunlari, Jurjon xurmolari, shakarqamishi, limonlari, Niso uzumlari, behisi, baqlajoni, Marv bug‘doyi nafaqat mintaqada, balki undan tashqarida ham shuhrat qozongan».\n"
+     "Ushbu ma’lumotga xos eng to‘g‘ri javobni belgilang.",
+     ["Xiva xonligida sun’iy sug‘orish va dehqonchilik sohasi rivoj topgan",
+      "Amir Temurning Xorazmni bosib olishi natijasida dehqonchilik rivojlangan",
+      "Ilk o‘rta asrlarda Xorazm davlati tarkibiga Niso, Jurjon kabi hududlar ham kirgan",
+      "Saljuqiylar davrida dehqonchilik rivojlanib, sug‘orish tizimi mukammallashgan"]),
+    ("Qaysi variantda tarixiy ma’lumotga berilgan baho to‘g‘ri qo‘yilgan?",
+     ["Alfonso X tomonidan yaratilgan «Huquqning yetti bo‘limi» Angliyadagi «Erkinlikning buyuk xartiyasi»ga qiyoslangan – to‘g‘ri",
+      "Avislar sulolasidan Sancho I hukmronligi davridan boshlab, Portugaliyaning mustamlaka siyosati boshlanadi – noto‘g‘ri",
+      "1380-yildagi g‘alabadan so‘ng Genuya floti va savdo kemalari Qora dengizga ham kirish huquqiga ega bo‘ldi – to‘g‘ri",
+      "O‘rta asrlarda Kastiliyada ham qirol markazlashgan hokimiyat uchun boshqa Yevropa mamlakatlaridagi kabi zodagonlarga qarshi kurash olib bordi – noto‘g‘ri"]),
+    ("Quyidagi qaysi shaharlarning jadal rivojlanishi va gullab-yashnashiga XV–XIX asrlardagi qul savdosi sabab bo‘lgan?\n"
+     "1. Bristol; 2. Rim; 3. Tula; 4. Nant; 5. Ruan; 6. Vena.",
+     ["1, 3, 5", "1, 4, 5", "2, 4, 6", "2, 3, 6"]),
+    ("Quyidagi qaysi ma’lumotlar kidariylar tarixiga oid?\n"
+     "1. Dastlab Sosoniylar davlatining janubiy qismida hukmronlik qilishgan;\n"
+     "2. Balx davlat poytaxtiga aylantirilgan;\n"
+     "3. Eftaliylar bilan to‘qnashishi natijasida Shimoliy Xitoyga chekingan;\n"
+     "4. 456-yilda sodir bo‘lgan jangda g‘alaba qozonishgan;\n"
+     "5. Xitoyga elchilar yuborishgan;\n"
+     "6. Ularning dastlabki vatani Orol dengizi bo‘yi hisoblanadi;\n"
+     "7. Hindistondagi Gupta davlatini egallashgan.",
+     ["1, 2, 6, 7", "2, 5, 7", "2, 3, 4, 7", "1, 3, 5"]),
+    ("Amir Temur bog‘lariga oid ma’lumotlarni moslashtiring.\n"
+     "1. Bog‘i Baland; 2. Bog‘i Behisht; 3. Bog‘i Davlatobod; 4. Bog‘i Dilkusho.\n"
+     "a) Amir Temurning xotinlaridan biri Tukal xonim sharafiga qurilgan;\n"
+     "b) bog‘ning bir tarafida hayvonot bog‘i bo‘lib, turli xil hayvonlar saqlangan;\n"
+     "c) bog‘ning hududi juda ham katta bo‘lib, yo‘qolib qolgan ot 6 oydan so‘ng topilgan ekan;\n"
+     "d) Amir Temur bu bog‘da zafarli yurishlardan qaytgach, dam olgan, xorijiy elchilarni qabul qilgan;\n"
+     "e) Samarqand shimolidagi Cho‘ponota maqbarasi yaqinida (hozirgi aeroport atrofi) Mironshohning qiziga atab qurilgan.",
+     ["1-e, 2-d, 3-b, 4-c", "1-e, 2-b, 3-d, 4-a", "1-a, 2-b, 3-d, 4-c", "1-e, 2-d, 3-c, 4-a"]),
+    ("Quyidagi ma’lumotlarni tahlil qilib, Eyler–Venn diagrammasiga mos keladigan javobni toping.\n"
+     "a) 1512-yilning kuzida sodir bo‘lgan;\n"
+     "b) jangdan so‘ng Zahiriddin Muhammad Bobur Kobulga qaytgan;\n"
+     "c) 1512-yilning bahorida sodir bo‘lgan;\n"
+     "d) jangdan so‘ng Zahiriddin Muhammad Bobur Hisor tomonga ketgan;\n"
+     "e) jangda Shayboniyxon mag‘lub bo‘lishi natijasida o‘zi ham halok bo‘lgan;\n"
+     "f) shayboniylar va Bobur o‘rtasida sodir bo‘lib, unda Bobur mag‘lubiyatga uchragan.",
+     ["I-b,e; II-c,d; III-f", "I-a,d; II-b,f; III-c", "I-b,f; II-d,e; III-c", "I-a,b; II-c,d; III-f"],
+     'img/q/ol9v1-37.svg'),
+    ("O‘rta asrlarda Amerika xalqlari hayotiga oid to‘g‘ri ma’lumotni belgilang.",
+     ["ot, sigir, qo‘y xonakilashtirilib, Yevropaga olib kelib sotilgan",
+      "mehnat va ov qurollari tosh, jez va yog‘ochdan yasalgan",
+      "shimolda, asosan, tuyasimon lamani, janubda itni boqishgan",
+      "g‘ildirak, o‘tochar qurollarni amerikalik hindular bilishgan"]),
+    ("Quyidagilardan voqea va uning natijasi to‘g‘ri berilgan javoblarni aniqlang.\n"
+     "1. Kresi jangi sodir bo‘ldi (1346) → Fransuz qo‘shinlari mag‘lubiyatga uchradi;\n"
+     "2. «Muz ustidagi jang» sodir bo‘ldi (1242) → Knyaz Dmitriy Ivanovich boshchiligidagi rus qo‘shinlari g‘alaba qozondi;\n"
+     "3. Azenkur yaqinida jang bo‘lib o‘tdi (1415) → Ingliz qo‘shini qaqshatqich mag‘lubiyatga uchradi;\n"
+     "4. Anbuk qal’asida hal qiluvchi jang bo‘ldi (1231) → Koryo qo‘shinlari yengilib, sulh tuzishga majbur bo‘ldi.",
+     ["1, 2", "2, 4", "1, 4", "1, 3"]),
+    ("Xaritada yulduzcha bilan belgilangan davlat tarixiga oid to‘g‘ri ma’lumotni toping.",
+     ["1701-yilda qirollik deb e’lon qilingan",
+      "1731-yilda «Hunarmandchilik ustavi» qabul qilinib, ayollar mehnatiga ruxsat bergan",
+      "Yetti yillik urush oqibatida Shimoliy Amerika va Hindistondagi mustamlakalaridan ayrilgan",
+      "parlament faoliyatidan norozilarning Jon Lilbern boshchiligidagi qo‘zg‘oloni sodir bo‘lgan"],
+     'img/q/ol9v1-40.jpg'),
+])
+assert TESTS[-1]['pm'] == 100, TESTS[-1]['pm']
+
+
 # ===== 11-sinf, viloyat bosqichi =====
 test('ol11v1', 11, '11-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4},
      '1A 2C 3A 4D 5D 6B 7C 8C 9D 10A 11B 12B 13C 14B 15B 16D 17D 18B 19A 20D '
