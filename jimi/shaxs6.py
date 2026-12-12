@@ -5,8 +5,8 @@ questions.json dagi sections.qz_shaxs.topics ga «6-sinf · N-to‘plam» testla
 qo'shadi (avvalgi qz_shaxs6_* to'plamlari almashtiriladi, boshqalari tegilmaydi).
 Manba: jimi/shaxs6_data.py (6-sinf «Qadimgi dunyo tarixi», 2017).
 Har bir shaxsga bitta matnli savol (ta'rif → shaxs yoki shaxs → ta'rif, navbatma-navbat) –
-«6-sinf · N-to‘plam»; surati bo'lsa «Suratdagi tarixiy shaxs kim?» (img/q/sh6/<slug>.jpg) –
-alohida «6-sinf · 🖼 Suratdagi shaxs N» to'plamlarida.
+«6-sinf · N-to‘plam»; surati bo'lsa – ta'rifga qarab shaxsni topish savoli; surat (img/q/sh6/<slug>.jpg) savolda emas,
+to'g'ri javobdan keyin ochiladi (`ri`) – alohida «6-sinf · 🖼 Shaxsni top – surati ochiladi N» to'plamlarida.
 Chalg'ituvchi javoblar avvalo shu bo'limdagi shaxslardan olinadi.
 """
 import json, os, random, re, sys
@@ -65,7 +65,9 @@ def build():
         e = f"{p['n']} — {p['d']}."
         img = f"img/q/sh6/{p['slug']}.jpg"
         if os.path.exists(os.path.join(ROOT, img)) and p['slug'] not in NO_PHOTO_Q:
-            ph.append({'q': 'Suratdagi tarixiy shaxs kim?', 'a': [p['n']] + [x['n'] for x in distract(p)], 'c': 0, 'e': e, 'img': img})
+            # surat savolda ko'rsatilmaydi: to'g'ri javob berilgandan keyin ochiladi (ri – «reveal image»)
+            ph.append({'q': f"Ta’rifga qarab shaxsni toping – to‘g‘ri topsangiz, uning surati ochiladi:\n{p['d']}",
+                       'a': [p['n']] + [x['n'] for x in distract(p)], 'c': 0, 'e': e, 'ri': img})
         if i % 2 == 0:
             qs.append({'q': f"Ta’rifga mos tarixiy shaxsni toping:\n{p['d']}", 'a': [p['n']] + [x['n'] for x in distract(p)], 'c': 0, 'e': e})
         else:
@@ -76,7 +78,7 @@ def build():
         nt = -(-len(qs) // 20); per = -(-len(qs) // nt)
         return [{'id': f'{idp}{k // per + 1}', 'title': title.format(k // per + 1), 'questions': qs[k:k + per]}
                 for k in range(0, len(qs), per)]
-    return split(qs, 'qz_shaxs6_', '6-sinf · {}-to‘plam') + split(ph, 'qz_shaxs6_s', '6-sinf · 🖼 Suratdagi shaxs {}')
+    return split(qs, 'qz_shaxs6_', '6-sinf · {}-to‘plam') + split(ph, 'qz_shaxs6_s', '6-sinf · 🖼 Shaxsni top – surati ochiladi {}')
 
 if __name__ == '__main__':
     f = os.path.join(ROOT, 'questions.json')
@@ -85,4 +87,4 @@ if __name__ == '__main__':
     new = build()
     sec['topics'] = [t for t in sec['topics'] if not t['id'].startswith('qz_shaxs6_')] + new
     open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')
-    print(len(new), 'to‘plam:', [len(t['questions']) for t in new], '| suratli:', sum(1 for t in new for q in t['questions'] if q.get('img')))
+    print(len(new), 'to‘plam:', [len(t['questions']) for t in new], '| suratli:', sum(1 for t in new for q in t['questions'] if q.get('ri')))

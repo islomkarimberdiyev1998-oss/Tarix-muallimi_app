@@ -606,6 +606,60 @@ test('ol11v1', 11, '11-sinf · Viloyat bosqichi', {(1, 10): 1.3, (11, 25): 2.4, 
 assert TESTS[-1]['pm'] == 100, TESTS[-1]['pm']
 
 
+# ===== Mashq variantlari (olimp_m9/m10/m11.py) – viloyat bosqichi qolipida =====
+# Savolda to‘g‘ri javob birinchi yoziladi; variantlar barqaror (seed) aralashtirilib, kalit avtomatik tuziladi.
+import random
+import subprocess
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_VENN = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250">\n<rect width="540" height="250" fill="#fff"/>\n'
+         '<text x="170" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="{fs}" fill="#111">{a}</text>\n'
+         '<text x="370" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="{fs}" fill="#111">{b}</text>\n'
+         '<clipPath id="c"><ellipse cx="200" cy="148" rx="150" ry="85"/></clipPath>\n'
+         '<ellipse cx="340" cy="148" rx="150" ry="85" fill="#d9d9d9" clip-path="url(#c)"/>\n'
+         '<g fill="none" stroke="#111" stroke-width="4"><ellipse cx="200" cy="148" rx="150" ry="85"/><ellipse cx="340" cy="148" rx="150" ry="85"/></g>\n'
+         '<g font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="#111"><text x="125" y="160">I</text><text x="270" y="160">III</text><text x="415" y="160">II</text></g>\n</svg>\n')
+_REG = {'europe': [-11, 32.5, 42, 61], 'mideast': [-10, 8, 81, 48], 'eastasia': [95, 8, 145, 46]}
+
+
+def _img(id, n, spec):
+    if spec[0] == 'venn':
+        path = f'img/q/{id}-{n}.svg'
+        fs = 19 if max(len(spec[1]), len(spec[2])) <= 16 else 16
+        open(path, 'w', encoding='utf-8').write(_VENN.format(a=spec[1], b=spec[2], fs=fs))
+        return path
+    _, reg, lon, lat = spec
+    path = f'img/q/{id}-{n}.svg'
+    fn = f'{_HERE}/mapgen/spec.json'
+    json.dump({'out': os.path.abspath(path), 'bbox': _REG[reg], 'marks': [{'n': '*', 'lon': lon, 'lat': lat}]}, open(fn, 'w'))
+    subprocess.run(['node', f'{_HERE}/mapgen/map.mjs', fn], check=True)
+    subprocess.run(['python3', f'{_HERE}/svgmin.py', path], check=True, stdout=subprocess.DEVNULL)
+    return path
+
+
+def testc(id, g, title, qs, ball={(1, 10): 1.3, (11, 25): 2.4, (26, 40): 3.4}):
+    key, out = [], []
+    for n, x in enumerate(qs, 1):
+        a = list(x[1])
+        idx = [0, 1, 2, 3]
+        random.Random(f'{id}-{n}').shuffle(idx)
+        key.append(f'{n}' + 'ABCD'[idx.index(0)])
+        y = (x[0], [a[i] for i in idx])
+        if len(x) > 2:
+            y += (_img(id, n, x[2]),)
+        out.append(y)
+    test(id, g, title, ball, ' '.join(key), out)
+    assert TESTS[-1]['pm'] == 100, (id, TESTS[-1]['pm'])
+
+
+if __name__ == '__main__':
+    import sys
+    sys.path.insert(0, _HERE)
+    import olimp_m9, olimp_m10, olimp_m11
+    for _v in olimp_m9.V + olimp_m10.V + olimp_m11.V:
+        testc(*_v)
+
+
 def main():
     p = 'questions.json'
     d = json.load(open(p, encoding='utf-8'))

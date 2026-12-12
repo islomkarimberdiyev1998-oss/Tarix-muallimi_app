@@ -62,6 +62,7 @@ t.B("Eduard III qaysi portni 1347-yilda bosib olgan?", "Kale", "Bordo", "Ruan", 
 t.B("1356-yilgi Puatye jangida qaysi fransuz qiroli asir tushgan?", "Ioann Saxiy", "Karl V", "Karl VII", "Filipp VI", "Qirol Ioann Saxiy va o‘g‘li Filipp.")
 t.B("Jakeriya qo‘zg‘oloni qachon boshlangan?", "1358-yilda", "1356-yilda", "1360-yilda", "1429-yilda", "1358-yil Bove viloyatida.")
 t.B("Jakeriya qo‘zg‘oloniga kim boshchilik qilgan?", "Gilyom Kal", "Uot Tayler", "Janna d’Ark", "Karl V", "Dehqon Gilyom Kal.")
+t.Q[-1]['img'] = 'img/q/jakeriya.svg'  # Jakeriya rasmi
 t.B("Qo‘zg‘olonchilar bayrog‘ida qanday tasvir bo‘lgan?", "qirol gerbi – oq nilufar", "qizil xoch", "burgut", "sher", "Qirol gerbi – oq nilufar.")
 t.B("1420-yilda imzolangan, Fransiya uchun haqoratomuz shartnoma qaysi?", "Trua shartnomasi", "Verden shartnomasi", "Bretinyi sulhi", "Arras shartnomasi", "Trua shartnomasi.")
 t.B("Orlean qamali necha kun davom etgan?", "ikki yuz kun", "yuz kun", "bir yil", "o‘ttiz kun", "Ikki yuz kun.")

@@ -21,7 +21,12 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Tarix fani Olimpiadasi testlari» bo‘limi (`sections.olimpiada.topics`)
 - Generator va andoza: `jimi/olimp.py` (`TESTS` ga yangi olimpiada qo‘shiladi: ball oraliqlari + kalit).
 - Har savolda `b` (ball), testda `pm` = ballar yig‘indisi, `ord:1` (asl tartib), `fx:1` (variantlar A–D tartibida).
+- Mashq variantlari (har sinfga 2 ta, `ol{G}v2`, `ol{G}v3`): `jimi/olimp_m9.py`, `olimp_m10.py`, `olimp_m11.py` – to‘g‘ri javob birinchi yoziladi,
+  `testc()` variantlarni barqaror aralashtiradi, kalitni tuzadi, Venn (`('venn',I,II)`) va yulduzchali xaritani (`('map',hudud,lon,lat)`) chizadi.
 - Ilova to‘g‘ri javoblar ballini qo‘shadi; ligaga `PT_MAX` (50) ballikka aylantirib yoziladi. Savol ekrani – QUIZ dizayni (`.oq*`).
+
+## Eski darslik — 5-sinf «Tarixdan hikoyalar»
+- Generator: `jimi/eski5.py` (savollar `eski5_1..4.py`, yordamchi `eski5_q.py`, `tf()` – To‘g‘ri/Noto‘g‘ri) → `sections.eski.grades['5'].topics` (e5p0…e5p52). Savollar sodda.
 
 ## «Yangilangan darsliklar» — 6-sinf (2022, Qadimgi dunyo tarixi)
 - Generator: `jimi/yangi6.py` (savollar `yangi6_1..4.py`, yordamchi `yangi6_q.py`) → `sections.yangi.grades['6'].topics`.
@@ -30,3 +35,22 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Qiziqarli tarix» → «Tarixiy mantiq» (`sections.qz_mantiq`)
 - Generator: `jimi/mantiq.py` (5 to‘plam: xronologik tartib, ortiqchasini toping, sabab – oqibat, o‘xshashlik, «uchrashishi mumkinmidi?»).
 - Ikonka: `img/qz/mantiq.svg`; `QZ` ro‘yxatida (index.html) `qz_mantiq`.
+
+## Instagram kartochkalari
+- `node jimi/insta/cards.js [kun] [soni]` → `jimi/insta/out/kun-N/` (gitignore): har savolga `NNN-savol.png`, `NNN-javob.png` (1080×1080) va `matnlar.txt` (post matni, xeshteglar, kalit).
+- Savollar ikkala JSON dan, qat’iy tartibda; har kun keyingilari olinadi (takrorlanmaydi).
+
+## «Pedagogika + Kasb standarti» bo‘limi (`sections.pedagogika`)
+- Generator: `jimi/ped_att.py` ← `jimi/ped_att_data.json` (attestatsiya namunasidagi 5 variantning 36–50-testlari, tahlilsiz) → `ped-at1…ped-at5` (15 tadan). Bo‘lim to‘liq qayta yoziladi.
+
+## «Attestatsiya» bo‘limi – namunaviy variantlar
+- Generator: `jimi/att_y.py` → `att-y1`, `att-y2` (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
+  To‘g‘ri javob birinchi yoziladi, variantlar barqaror aralashtiriladi; Venn, xarita (raqamli belgilar) va ustunli diagramma rasmlari `img/q/att-y*-N.svg`.
+
+## Sulolalar va 6-sinf «Shaxsni top»
+- Sulolalar (`SUL`, `sulolaScreen`) – Kurslar → 📚 Qo‘llanma → 👑 Sulolalar (Qiziqarli tarixda emas).
+- `jimi/shaxs6.py`: suratli savollar ta’rif bo‘yicha beriladi, surat `ri` maydonida – faqat to‘g‘ri javobdan keyin ko‘rsatiladi.
+
+## «Cheynvord» o‘yini (`sections.qz_soz.puzzles`)
+- Generator: `jimi/soz.py` (mavzu → so‘z + izoh) → 12×12 harflar to‘ri, so‘zlar faqat o‘ngga/pastga; ch, sh, g‘, o‘ – bitta katak; har so‘z to‘rda bir marta uchraydi.
+- Ilovada `sozList()`/`sozPlay()`: surib yoki birinchi va oxirgi harfni bosib belgilanadi, to‘g‘ri bo‘lsa 👍 va izoh; natija `localStorage` `sz_<id>`.
