@@ -1,4 +1,4 @@
-"""«So‘z qidiruv» o‘yini (Qiziqarli tarix → sections.qz_soz.puzzles).
+"""«Cheynvord» o‘yini (Qiziqarli tarix → sections.qz_soz.puzzles).
 Har jumboq: harflar to‘ri (ROWS×COLS) ichida so‘zlar faqat o‘ngga yoki pastga yashirilgan.
 ch, sh, g‘, o‘ – bitta katak. To‘r barqaror (seed = jumboq id) tuziladi.
 Ishga tushirish: python3 jimi/soz.py"""
