@@ -35,3 +35,10 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## Instagram kartochkalari
 - `node jimi/insta/cards.js [kun] [soni]` → `jimi/insta/out/kun-N/` (gitignore): har savolga `NNN-savol.png`, `NNN-javob.png` (1080×1080) va `matnlar.txt` (post matni, xeshteglar, kalit).
 - Savollar ikkala JSON dan, qat’iy tartibda; har kun keyingilari olinadi (takrorlanmaydi).
+
+## «Pedagogika + Kasb standarti» bo‘limi (`sections.pedagogika`)
+- Generator: `jimi/ped_att.py` ← `jimi/ped_att_data.json` (attestatsiya namunasidagi 5 variantning 36–50-testlari, tahlilsiz) → `ped-at1…ped-at5` (15 tadan). Bo‘lim to‘liq qayta yoziladi.
+
+## «Attestatsiya» bo‘limi – namunaviy variantlar
+- Generator: `jimi/att_y.py` → `att-y1`, `att-y2` (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
+  To‘g‘ri javob birinchi yoziladi, variantlar barqaror aralashtiriladi; Venn, xarita (raqamli belgilar) va ustunli diagramma rasmlari `img/q/att-y*-N.svg`.
