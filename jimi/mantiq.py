@@ -2,7 +2,8 @@
 
 Foydalanish (repo ildizidan):  python3 jimi/mantiq.py
 Har savol – rasm (img/qz/mantiq/mN.jpg) + savol; javob yoziladi (`w` – qabul qilinadigan javoblar,
-birinchisi ko‘rsatiladigan to‘g‘ri javob). Bo‘lim to‘liq qayta yoziladi.
+birinchisi ko‘rsatiladigan to‘g‘ri javob). Savol matni hammasida bir xil – «Ushbu suratda nima tasvirlangan?»;
+Q dagi matn – muallif uchun eslatma. Har to‘g‘ri javob 1 ball (b:1, pm = savollar soni). Bo‘lim to‘liq qayta yoziladi.
 """
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -12,7 +13,7 @@ Q = [
   ["Bog‘i Chinor", "Chinor bog‘i", "Bogi chinor", "Chinorbog"],
   "Bog‘i Chinor – Amir Temur Samarqand atrofida barpo ettirgan bog‘lardan biri; Klavixo Temur bog‘larini ta’riflab yozgan."),
  (2, "Hamma narsa vaqtdan qo‘rqadi. Vaqt esa ...?",
-  ["Piramidalardan", "piramida", "ehromlardan", "ehrom", "Misr piramidalaridan"],
+  ["Piramidalar", "Piramidalardan", "piramida", "vaqt va piramidalar", "ehromlardan", "ehrom", "Misr piramidalaridan"],
   "Arab maqoli: «Dunyodagi hamma narsa vaqtdan qo‘rqadi, vaqt esa piramidalardan qo‘rqadi»."),
  (3, "Tarixda XIV asrda bo‘lib o‘tgan ushbu jangni toping.",
   ["Loy jangi", "loy"],
@@ -30,10 +31,10 @@ Q = [
   ["O‘zbekistonning jahon chempionatiga chiqqani", "jahon chempionati", "jahon chempionatiga chiqqanligi", "jahon chempionatiga chiqdi", "chempionat", "world cup", "mundial"],
   "O‘zbekiston futbol terma jamoasi («Oq bo‘rilar») tarixda birinchi marta 2026-yilgi jahon chempionatiga yo‘llanma oldi."),
  (8, "Rivoyatga ko‘ra, bu maqbara mo‘g‘ullar bosqini paytida tuproq bilan ko‘mib yashirilgan. U qaysi viloyatda joylashgan?",
-  ["Buxoro", "Buxoroda", "Buxoro viloyati"],
+  ["Ismoil Somoniy maqbarasi", "Somoniylar maqbarasi", "Ismoil Somoniy", "Buxoro", "Buxoroda"],
   "Ismoil Somoniy maqbarasi (IX–X asrlar) Buxoro shahrida; asrlar davomida tuproq ostida qolib, XX asrda qazib ochilgan."),
  (9, "Xristian dinini qabul qilmagan, «Ispanlar boradigan jannatga bormayman» degan Kuba milliy qahramoni kim?",
-  ["Atuey", "Atoy", "Xatuey", "Hatuey", "Atuei"],
+  ["Atuey (Kuba milliy qahramoni)", "Atuey", "Atoy", "Xatuey", "Hatuey", "Atuei"],
   "Atuey 1512-yilda ispan konkistadorlari tomonidan gulxanda yoqilgan; Kubada milliy qahramon sifatida e’zozlanadi."),
  (10, "Quyidagi ixtirolarni qilgan shaxsning ismi nima?",
   ["Leonardo da Vinchi", "Leonardo", "da Vinchi", "Leonardo da Vinci"],
@@ -48,8 +49,8 @@ if __name__ == "__main__":
     for n, q, w, e in Q:
         img = f"img/qz/mantiq/m{n}.jpg"
         assert os.path.exists(os.path.join(ROOT, img)), img
-        qs.append({"q": q, "w": w, "e": e, "img": img})
+        qs.append({"q": "Ushbu suratda nima tasvirlangan?", "w": w, "e": e, "img": img, "b": 1})
     p = os.path.join(ROOT, "questions.json"); d = json.load(open(p))
-    d["sections"]["qz_mantiq"] = {"topics": [{"id": "qz_mantiq1", "title": "Rasmga qarab toping · yozma javob", "questions": qs}]}
+    d["sections"]["qz_mantiq"] = {"topics": [{"id": "qz_mantiq1", "title": "Ushbu suratda nima tasvirlangan?", "pm": len(qs), "questions": qs}]}
     open(p, "w").write(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n")
     print("qz_mantiq:", len(qs), "savol")

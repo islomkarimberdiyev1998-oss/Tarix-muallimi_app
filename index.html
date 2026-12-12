@@ -2126,7 +2126,7 @@ function start(k,g,b,t){
   draw();
 }
 function begin(k,g,b,t,sec){
-  const qs=(t.ord?t.questions.slice():shuffle(t.questions)).map(q=>Array.isArray(q.w)?{q:q.q,e:q.e,img:q.img,t:q.t,w:q.w}:({q:q.q,e:q.e,img:q.img,ri:q.ri,t:q.t,b:q.b,o:(q.fx?(a=>a):shuffle)(q.a.map((x,i)=>({x,ok:i===q.c})))}));
+  const qs=(t.ord?t.questions.slice():shuffle(t.questions)).map(q=>Array.isArray(q.w)?{q:q.q,e:q.e,img:q.img,t:q.t,w:q.w,b:q.b}:({q:q.q,e:q.e,img:q.img,ri:q.ri,t:q.t,b:q.b,o:(q.fx?(a=>a):shuffle)(q.a.map((x,i)=>({x,ok:i===q.c})))}));
   const first=getPts(t.id)==null,lg0=lgIdx(myPoints());
   S={k,g,b,t,qs,sec,i:0,pts:0,bs:0,wb:isW(t),combo:0,ok:0,hint:true,miss:[],first,lg0,pm:t.pm||PT_MAX};
   if(first)setPts(t.id,0); // urinish boshlandi: endi qayta boshlash ballni oshirmaydi
@@ -2199,6 +2199,7 @@ function pick(i){
   S.box.innerHTML='';
   const n=h('div','note');n.append(h('b',null,msg));
   if(q.w&&!right){const c=h('div','mute');c.append("To‘g‘ri javob: ",h('b',null,q.w[0]));n.append(c)}
+  if(q.w&&right){const c=h('div','gold');c.append(h('b',null,q.w[0]),q.b?` · +${q.b} ball`:'');n.append(c)}
   if(right&&safeImg(q.ri)){const im=document.createElement('img');im.className='qimg ri';im.alt=q.o.find(o=>o.ok).x;im.src=safeImg(q.ri);n.append(im)} // to‘g‘ri javobda surat ochiladi
   if(q.e){n.append(h('div','mute',q.e))}
   const last=S.i+1>=S.qs.length;
