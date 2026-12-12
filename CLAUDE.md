@@ -22,3 +22,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Generator va andoza: `jimi/olimp.py` (`TESTS` ga yangi olimpiada qo‘shiladi: ball oraliqlari + kalit).
 - Har savolda `b` (ball), testda `pm` = ballar yig‘indisi, `ord:1` (asl tartib), `fx:1` (variantlar A–D tartibida).
 - Ilova to‘g‘ri javoblar ballini qo‘shadi; ligaga `PT_MAX` (50) ballikka aylantirib yoziladi. Savol ekrani – QUIZ dizayni (`.oq*`).
+
+## «Yangilangan darsliklar» — 6-sinf (2022, Qadimgi dunyo tarixi)
+- Generator: `jimi/yangi6.py` (savollar `yangi6_1..4.py`, yordamchi `yangi6_q.py`) → `sections.yangi.grades['6'].topics`.
+- Ligalar (`LG`, index.html): 60 ta, 5000 ballgacha, 4 davra (`LG_R1/R2/R3`); har liga uchun `LGG` da ikonka bo‘lishi shart.

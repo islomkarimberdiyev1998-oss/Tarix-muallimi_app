@@ -1154,9 +1154,10 @@ function migratePts(){if(L('tp_mig')==='2')return;eachLeagueTopic(t=>{const o=L(
 function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});return Math.round(s*10)/10}
 const LG=[[50,'Ibtidoiy'],[100,'Yunonlar'],[150,'Badaviylar'],[200,'Rim'],[250,'Salibchilar'],[300,'Karolinglar'],[350,'Guschilar'],[400,'Xorazmshohlar'],[450,'Temuriylar'],[500,'Gyozlar'],[550,'Elxoniylar'],
 [600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS'],
-[1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT']];
-const LG_R1=11,LG_R2=20,LGC=['#e6b445','#a78bfa','#34d399'];
-const lgRound=i=>i<LG_R1?0:i<LG_R2?1:2;
+[1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT'],
+[3100,'Shumerlar'],[3200,'Bobilliklar'],[3300,'Fir’avnlar'],[3400,'Finikiyaliklar'],[3500,'Spartaliklar'],[3600,'Afinaliklar'],[3700,'Makedonlar'],[3800,'Parfiyaliklar'],[3900,'Sosoniylar'],[4000,'Xan sulolasi'],[4100,'Abbosiylar'],[4200,'Vikinglar'],[4300,'Mo‘g‘ullar'],[4400,'Chig‘atoy ulusi'],[4500,'Oltin O‘rda'],[4600,'Safaviylar'],[4700,'Kashfiyotchilar'],[4800,'Gumanistlar'],[4900,'Mustaqillik'],[5000,'Yangi O‘zbekiston']];
+const LG_R1=11,LG_R2=20,LG_R3=40,LGC=['#e6b445','#a78bfa','#34d399','#38bdf8'];
+const lgRound=i=>i<LG_R1?0:i<LG_R2?1:i<LG_R3?2:3;
 const lgName=i=>LG[i][1]+' ligasi';
 function lgIdx(p){let r=-1;LG.forEach((l,i)=>{if(p>=l[0])r=i});return r}
 const LGG=[
@@ -1199,7 +1200,27 @@ const LGG=[
 '<path d="M35 11c-11 2-17 10-19 23M35 11c0 8-6 15-15 16M16 34l-3 3M24 20l-4 4"/>',
 '<path d="M11 28h21c0 4-4 7-10.5 7S11 32 11 28zM32 28c3 0 5-2 5-5M22 28v-4M22 24c-3-3 0-7 0-10 3 3 3 7 0 10"/>',
 '<path d="M24 11a9 9 0 1 0 .1 0M15 20h18M24 11c-3 3-3 15 0 18M24 29v7M18 36h12M34 13c4 4 4 11 0 15"/>',
-'<path d="M17 12h14v6c0 5-3 8-7 8s-7-3-7-8zM17 15h-4c0 4 2 6 4 6M31 15h4c0 4-2 6-4 6M24 26v5M18 36h12M20 31h8v5h-8z"/>'];
+'<path d="M17 12h14v6c0 5-3 8-7 8s-7-3-7-8zM17 15h-4c0 4 2 6 4 6M31 15h4c0 4-2 6-4 6M24 26v5M18 36h12M20 31h8v5h-8z"/>',
+'<path d="M12 36h24M15 36v-6h18v6M18 30v-6h12v6M21 24v-6h6v6M24 18v-5"/>',
+'<path d="M17 36V16a7 7 0 0 1 14 0v20zM14 36h20M20 20h8M20 25h8M20 30h8"/>',
+'<path d="M10 35L24 13l14 22zM24 13l-4 22M17 35l7-11"/>',
+'<path d="M10 29h28l-4 6H14zM24 29V11M24 12l9 13h-9M24 15l-7 10h7"/>',
+'<path d="M24 11l11 4v8c0 7-5 11-11 14-6-3-11-7-11-14v-8zM24 16v16M18 23h12"/>',
+'<path d="M12 17l12-6 12 6zM14 17h20M16 20v13M21 20v13M27 20v13M32 20v13M12 35h24"/>',
+'<path d="M24 12v24M12 24h24M16 16l16 16M32 16L16 32M24 20a4 4 0 1 1-.1 0"/>',
+'<path d="M16 12c10 4 10 20 0 24M16 12v24M14 24h22M32 21l4 3-4 3"/>',
+'<path d="M13 30l2-14 5 6 4-9 4 9 5-6 2 14zM13 34h22M24 13v-2"/>',
+'<path d="M10 34h28M13 34V22h22v12M10 22l14-9 14 9M19 34v-6h10v6"/>',
+'<path d="M28 12a12 12 0 1 0 8 18 10 10 0 1 1-8-18zM33 17l1 3h3l-2 2 1 3-3-2-3 2 1-3-2-2h3z"/>',
+'<path d="M11 28h26l-4 7H15zM24 28V11M24 11c7 2 9 8 9 14H24M11 28l-2-4M37 28l2-4"/>',
+'<path d="M11 34c0-12 6-19 13-19s13 7 13 19zM24 15v-4M19 34v-8h10v8M15 24h18"/>',
+'<path d="M13 35l6-10 5 3 4-8 7 4-3 11zM28 20c1-4 4-7 8-8M33 15l3-3"/>',
+'<path d="M24 15a9 9 0 1 0 .1 0M24 9v3M24 36v3M12 24H9M39 24h-3M16 16l-2-2M32 16l2-2M16 32l-2 2M32 32l2 2"/>',
+'<path d="M14 34V23c0-6 5-11 10-12 5 1 10 6 10 12v11zM11 34h26M24 11V8M20 34v-6a4 4 0 0 1 8 0v6"/>',
+'<path d="M24 10a14 14 0 1 0 .1 0M24 15l3 9-3 9-3-9zM24 10v3M24 35v3M10 24h3M35 24h3"/>',
+'<path d="M11 14c5-2 9-1 13 2 4-3 8-4 13-2v20c-5-2-9-1-13 2-4-3-8-4-13-2zM24 16v20"/>',
+'<path d="M15 36V11M15 12h20l-4 6 4 6H15"/>',
+'<path d="M24 10l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>'];
 function lgIcon(i,lock){
   if(i<0)return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="#9fb0cf" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 15v10M24 31h.01" stroke="#9fb0cf" stroke-width="3" stroke-linecap="round"/></svg>';
   const c=LGC[lgRound(i)];
@@ -1214,14 +1235,14 @@ function leagueCard(click){
   tx.append(h('b',null,i<0?'Hali ligada emassiz':lgName(i)),h('div','mute sm',`${String(p).replace('.',',')} ball`+(i>=0?` · ${lgRound(i)+1}-davra`:'')));
   const lv=h('div','lvl'),li=h('i');const lo=i<0?0:LG[i][0],hi=nx?nx[0]:LG[i][0];
   li.style.width=(nx?Math.min(100,(p-lo)/(hi-lo)*100):100)+'%';li.style.background=i<0?'var(--gold)':LGC[lgRound(i)];lv.append(li);
-  tx.append(lv,h('div','mute sm',nx?`${lgName(i+1)}gacha ${String(Math.round((nx[0]-p)*10)/10).replace('.',',')} ball`:'Eng yuqori liga – ShHT!'));
+  tx.append(lv,h('div','mute sm',nx?`${lgName(i+1)}gacha ${String(Math.round((nx[0]-p)*10)/10).replace('.',',')} ball`:'Eng yuqori liga – '+LG[LG.length-1][1]+'!'));
   c.append(em(i),tx);return c;
 }
 function leagueList(){
   const p=myPoints(),cur=lgIdx(p),box=h('div','card');
   box.append(h('b',null,'Ligalar'),h('div','mute sm','Har bir test birinchi urinishda ko‘pi bilan 50 ball beradi. Qayta urinishlar bilimni mustahkamlash uchun, ballga ta’sir qilmaydi.'));
   LG.forEach((l,i)=>{
-    if(i===0||i===LG_R1||i===LG_R2){const d=h('div','dv',(lgRound(i)+1)+'-davra');d.style.setProperty('--lc',LGC[lgRound(i)]);box.append(d)}
+    if(i===0||i===LG_R1||i===LG_R2||i===LG_R3){const d=h('div','dv',(lgRound(i)+1)+'-davra');d.style.setProperty('--lc',LGC[lgRound(i)]);box.append(d)}
     const r=h('div','lgrow'+(i===cur?' cur':'')+(p<l[0]?' lock':''));r.style.setProperty('--lc',LGC[lgRound(i)]);
     r.append(em(i,p<l[0]),h('span','nm',lgName(i)),h('span','pt',`${l[0]} ball`+(p>=l[0]?' ✓':'')));box.append(r);
   });
@@ -1341,7 +1362,8 @@ function achList(){
     ['🏆','Liga a’zosi','Birinchi ligaga kiring',lg>=0],
     ['⚔️','2-davra','Dekabristlar ligasiga yeting',lg>=LG_R1],
     ['🌍','3-davra','Ahamoniylar ligasiga yeting',lg>=LG_R2],
-    ['👑','Cho‘qqi','Eng yuqori – ShHT ligasi',lg>=LG.length-1],
+    ['🌟','4-davra','Shumerlar ligasiga yeting',lg>=LG_R3],
+    ['👑','Cho‘qqi','Eng yuqori – '+lgName(LG.length-1),lg>=LG.length-1],
     ['☀️','Diagnostika','Kunlik diagnostikani bajaring',dxn>=1],
     ['🔥','Olov seriya','7 kun ketma-ket diagnostika',best>=7],
     ['🤝','Taklifchi','1 ta do‘stni taklif qiling',rf>=1],
