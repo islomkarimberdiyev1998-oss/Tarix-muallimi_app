@@ -42,3 +42,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Attestatsiya» bo‘limi – namunaviy variantlar
 - Generator: `jimi/att_y.py` → `att-y1`, `att-y2` (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
   To‘g‘ri javob birinchi yoziladi, variantlar barqaror aralashtiriladi; Venn, xarita (raqamli belgilar) va ustunli diagramma rasmlari `img/q/att-y*-N.svg`.
+
+## Sulolalar va 6-sinf «Shaxsni top»
+- Sulolalar (`SUL`, `sulolaScreen`) – Kurslar → 📚 Qo‘llanma → 👑 Sulolalar (Qiziqarli tarixda emas).
+- `jimi/shaxs6.py`: suratli savollar ta’rif bo‘yicha beriladi, surat `ri` maydonida – faqat to‘g‘ri javobdan keyin ko‘rsatiladi.
