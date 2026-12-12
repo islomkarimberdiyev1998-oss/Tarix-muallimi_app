@@ -33,7 +33,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Ligalar (`LG`, index.html): 60 ta, 5000 ballgacha, 4 davra (`LG_R1/R2/R3`); har liga uchun `LGG` da ikonka bo‘lishi shart.
 
 ## «Qiziqarli tarix» → «Tarixiy mantiq» (`sections.qz_mantiq`)
-- Generator: `jimi/mantiq.py` (5 to‘plam: xronologik tartib, ortiqchasini toping, sabab – oqibat, o‘xshashlik, «uchrashishi mumkinmidi?»).
+- Generator: `jimi/mantiq.py` – rasmli savollar (`img/qz/mantiq/mN.jpg`), javob yoziladi (`w`).
 - Ikonka: `img/qz/mantiq.svg`; `QZ` ro‘yxatida (index.html) `qz_mantiq`.
 
 ## Instagram kartochkalari
