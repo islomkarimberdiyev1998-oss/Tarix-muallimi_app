@@ -54,3 +54,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Cheynvord» o‘yini (`sections.qz_soz.puzzles`)
 - Generator: `jimi/soz.py` (mavzu → so‘z + izoh) → 12×12 harflar to‘ri, so‘zlar faqat o‘ngga/pastga; ch, sh, g‘, o‘ – bitta katak; har so‘z to‘rda bir marta uchraydi.
 - Ilovada `sozList()`/`sozPlay()`: surib yoki birinchi va oxirgi harfni bosib belgilanadi, to‘g‘ri bo‘lsa 👍 va izoh; natija `localStorage` `sz_<id>`.
+
+## «Anagramma» (Qiziqarli tarix, `anagram.json`)
+- Generator: `jimi/anagram.py` → `anagram.json` (alohida fayl, ilova bo‘limni ochganda yuklaydi): yangi darsliklar 5–11-sinf, har mavzuga 5 ta.
+- So‘z – mavzu savolining to‘g‘ri javobi (son, kelishik qo‘shimchasi, «va» bo‘lganlar tashlanadi), shart – savol; yetmaganlari `jimi/anagram_qo.py` (`QO[mavzu_id]`).
+- Harflar barqaror aralashtiriladi; o‘, g‘ – bitta harf. Ilovada `anList()`/`anPlay()`, natija `localStorage` `an_<id>`.

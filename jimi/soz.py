@@ -138,6 +138,32 @@ P = [
   ('Otaliq', 'Buxoro xonligida xonning eng yaqin maslahatchisi – yuqori mansab'),
   ('Ming', 'Qo‘qon xonligini boshqargan sulola'),
  ]),
+ ('soz-jahon9', '9-sinf · Jahon tarixi (XIX – XX asr boshi)', [
+  ('Napoleon', '1804-yilda Fransiya imperatori deb e’lon qilingan sarkarda'),
+  ('Vaterloo', '1815-yilda Napoleon uzil-kesil yengilgan jang'),
+  ('Bismark', '«Temir kansler» – Germaniyani «temir va qon» bilan birlashtirgan'),
+  ('Garibaldi', '«Qizil ko‘ylaklilar» yetakchisi, Italiyani birlashtirish qahramoni'),
+  ('Linkoln', 'Fuqarolar urushi davrida qullikni bekor qilgan AQSh prezidenti'),
+  ('Meydzi', '1868-yildan boshlangan Yaponiyadagi islohotlar davri'),
+  ('Sipoy', 'Ingliz armiyasidagi hind askari – 1857–1859-yillar qo‘zg‘oloni ishtirokchisi'),
+  ('Antanta', 'Angliya, Fransiya va Rossiya harbiy-siyosiy ittifoqi'),
+  ('Luddit', 'Mashinalarni sindirgan ingliz ishchilari harakati qatnashchisi'),
+  ('Kommuna', '1871-yilda Parijda tuzilgan ishchilar hukumati – Parij kommunasi'),
+  ('Sarayevo', '1914-yilda Frans Ferdinand o‘ldirilgan shahar – Birinchi jahon urushiga bahona'),
+ ]),
+ ('soz-uz9', '9-sinf · O‘zbekiston tarixi (XIX – XX asr boshi)', [
+  ('Jadid', '«Yangi» – usuli jadid maktablari va ma’rifatparvarlik harakati'),
+  ('Behbudiy', 'Mahmudxo‘ja Behbudiy – «Padarkush» dramasi muallifi, jadidlar yetakchisi'),
+  ('Avloniy', 'Abdulla Avloniy – «Turkiy guliston yoxud axloq» muallifi'),
+  ('Fitrat', 'Abdurauf Fitrat – «Munozara» va «Hind sayyohi qissasi» muallifi'),
+  ('Chernyayev', '1865-yilda Toshkentni bosib olgan rus generali'),
+  ('Kaufman', 'Turkiston general-gubernatorligining birinchi general-gubernatori'),
+  ('Turkiston', '1867-yilda tuzilgan general-gubernatorlik'),
+  ('Dukchi', 'Dukchi Eshon – 1898-yilgi Andijon qo‘zg‘oloni rahbari'),
+  ('Mardikor', '1916-yil farmoni bilan front orti ishlariga olinganlar – qo‘zg‘olonga sabab bo‘lgan'),
+  ('Xudoyorxon', '1875-yilgi qo‘zg‘olondan keyin taxtdan ketgan Qo‘qon xoni'),
+  ('Oyina', 'Behbudiy 1913–1915-yillarda chiqargan jurnal'),
+ ]),
 ]
 
 def tok(s):
