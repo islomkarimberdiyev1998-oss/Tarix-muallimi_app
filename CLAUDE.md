@@ -59,3 +59,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Generator: `jimi/anagram.py` → `anagram.json` (alohida fayl, ilova bo‘limni ochganda yuklaydi): yangi darsliklar 5–11-sinf, har mavzuga 5 ta.
 - So‘z – mavzu savolining to‘g‘ri javobi (son, kelishik qo‘shimchasi, «va» bo‘lganlar tashlanadi), shart – savol; yetmaganlari `jimi/anagram_qo.py` (`QO[mavzu_id]`).
 - Harflar barqaror aralashtiriladi; o‘, g‘ – bitta harf. Ilovada `anList()`/`anPlay()`, natija `localStorage` `an_<id>`.
+
+## «Atamalar» (Qiziqarli tarix, `sections.qz_atama`)
+- Generator: `jimi/atama.py` ← `jimi/atama_data.json` (tarix atamalari lug‘ati, 4 qism: 6–11-sinf, 11 kitob, 2763 atama). Bo‘lim to‘liq qayta yoziladi.
+- Savol – izoh (atama «……» bilan yashiriladi), javob – atama, 3 ta variant shu kitobdan; har kitob ~25 talik testlar, `grp` – ro‘yxatdagi sarlavha.
+- Savol ekrani – rasmdagi dizayn (`.aq*`: katakli binafsha fon, sariq–pushti hoshiyali savol oynasi, a–d tugmalar). `jimi/qiziq.py` endi qz_atama ni yozmaydi.
