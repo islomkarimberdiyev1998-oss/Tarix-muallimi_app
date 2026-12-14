@@ -619,7 +619,7 @@ _VENN = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250">\n<rect 
          '<ellipse cx="340" cy="148" rx="150" ry="85" fill="#d9d9d9" clip-path="url(#c)"/>\n'
          '<g fill="none" stroke="#111" stroke-width="4"><ellipse cx="200" cy="148" rx="150" ry="85"/><ellipse cx="340" cy="148" rx="150" ry="85"/></g>\n'
          '<g font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="#111"><text x="125" y="160">I</text><text x="270" y="160">III</text><text x="415" y="160">II</text></g>\n</svg>\n')
-_REG = {'europe': [-11, 32.5, 42, 61], 'mideast': [-10, 8, 81, 48], 'eastasia': [95, 8, 145, 46]}
+_REG = {'europe': [-11, 32.5, 42, 61], 'mideast': [-10, 8, 81, 48], 'eastasia': [95, 8, 145, 46], 'casia': [55, 36, 75, 46.5]}
 
 
 def _img(id, n, spec):
