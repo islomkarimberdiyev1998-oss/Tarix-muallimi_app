@@ -66,9 +66,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Savol – izoh (atama «……» bilan yashiriladi), javob – atama, 3 ta variant shu kitobdan; har kitob ~25 talik testlar, `grp` – ro‘yxatdagi sarlavha.
 - Savol ekrani – rasmdagi dizayn (`.aq*`: katakli binafsha fon, sariq–pushti hoshiyali savol oynasi, a–d tugmalar). `jimi/qiziq.py` endi qz_atama ni yozmaydi.
 
-## Bosh sahifa – «Kun aforizmi» va shohsupa
+## Bosh sahifa – «Kun aforizmi»; Reyting – shohsupa
 - `APH` (index.html) – `[aforizm, muallif]` ro‘yxati, har kuni bittasi (`day % APH.length`); muallif qavs ichida.
-- `podium()` – 1-2-3 o‘rinlar shohsupasi, ismlar va ballar `/api/top` dan (`TOP3`, sessiyada bir marta yuklanadi).
+- `podium(top)` – 1-2-3 o‘rinlar shohsupasi Reyting sahifasida («Umumiy reyting» kartasi, `topCard`), ism va ballar `/api/top` dan.
 
 ## Milliy sertifikat variantlari
 - `jimi/ms_variant2..6.py` – har biri `ms-N` (35 test + 10 yozma); 6-variant mavjud bo‘lsa almashtiradi.
