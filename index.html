@@ -1117,7 +1117,7 @@ function msResult(R){
       const r=h('div','wr'+(ok?' ok':''));
       r.append(h('div',null,`${p.l}) ${p.q}`));
       const y=h('div','mute');y.append('Sizning javobingiz: ',h('span',ok?'yes':'no',v.trim()||'javob berilmagan'));
-      const c=h('div','mute');c.append('To‘g‘ri javob: ',h('b',null,p.n?p.ok.slice(0,p.n).join(', ')+` (yana: ${p.ok.slice(p.n).join(', ')})`:p.ok[0]));
+      const c=h('div','mute');c.append('To‘g‘ri javob: ',h('b',null,p.n?p.ok.slice(0,p.n).join(', ')+(p.ok.length>p.n?` (yana: ${p.ok.slice(p.n).join(', ')})`:''):p.ok[0]));
       const tgl=h('button','wt',ok?'✓ Hisoblandi — bekor qilish':'✗ Hisoblanmadi — to‘g‘ri deb belgilash',()=>{R.ovr[key]=!ok;msResult(R)});
       r.append(y,c,tgl);m.append(r);
     });
