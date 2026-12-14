@@ -21,7 +21,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Tarix fani Olimpiadasi testlari» bo‘limi (`sections.olimpiada.topics`)
 - Generator va andoza: `jimi/olimp.py` (`TESTS` ga yangi olimpiada qo‘shiladi: ball oraliqlari + kalit).
 - Har savolda `b` (ball), testda `pm` = ballar yig‘indisi, `ord:1` (asl tartib), `fx:1` (variantlar A–D tartibida).
-- Mashq variantlari (har sinfga 2 ta, `ol{G}v2`, `ol{G}v3`): `jimi/olimp_m9.py`, `olimp_m10.py`, `olimp_m11.py` – to‘g‘ri javob birinchi yoziladi,
+- Mashq variantlari (har sinfga 2 ta, `ol{G}v2`, `ol{G}v3`): `jimi/olimp_m9.py`, `olimp_m10.py`, `olimp_m11.py` – **faqat yangi darsliklar** mazmunidan
+  (9: XVI–XIX asr, 10: XIX oxiri–1991, 11: 1991–hozir); to‘g‘ri javob birinchi yoziladi,
   `testc()` variantlarni barqaror aralashtiradi, kalitni tuzadi, Venn (`('venn',I,II)`) va yulduzchali xaritani (`('map',hudud,lon,lat)`) chizadi.
 - Ilova to‘g‘ri javoblar ballini qo‘shadi; ligaga `PT_MAX` (50) ballikka aylantirib yoziladi. Savol ekrani – QUIZ dizayni (`.oq*`).
 
@@ -44,7 +45,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Generator: `jimi/ped_att.py` ← `jimi/ped_att_data.json` (attestatsiya namunasidagi 5 variantning 36–50-testlari, tahlilsiz) → `ped-at1…ped-at5` (15 tadan). Bo‘lim to‘liq qayta yoziladi.
 
 ## «Attestatsiya» bo‘limi – namunaviy variantlar
-- Generator: `jimi/att_y.py` → `att-y1`, `att-y2` (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
+- Generator: `jimi/att_y.py` → `att-y1`, `att-y2`, `att-y3` (`att_y3.py`) (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
   To‘g‘ri javob birinchi yoziladi, variantlar barqaror aralashtiriladi; Venn, xarita (raqamli belgilar) va ustunli diagramma rasmlari `img/q/att-y*-N.svg`.
 
 ## Sulolalar va 6-sinf «Shaxsni top»
@@ -64,3 +65,10 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Generator: `jimi/atama.py` ← `jimi/atama_data.json` (tarix atamalari lug‘ati, 4 qism: 6–11-sinf, 11 kitob, 2763 atama). Bo‘lim to‘liq qayta yoziladi.
 - Savol – izoh (atama «……» bilan yashiriladi), javob – atama, 3 ta variant shu kitobdan; har kitob ~25 talik testlar, `grp` – ro‘yxatdagi sarlavha.
 - Savol ekrani – rasmdagi dizayn (`.aq*`: katakli binafsha fon, sariq–pushti hoshiyali savol oynasi, a–d tugmalar). `jimi/qiziq.py` endi qz_atama ni yozmaydi.
+
+## Bosh sahifa – «Kun aforizmi» va shohsupa
+- `APH` (index.html) – `[aforizm, muallif]` ro‘yxati, har kuni bittasi (`day % APH.length`); muallif qavs ichida.
+- `podium()` – 1-2-3 o‘rinlar shohsupasi, ismlar va ballar `/api/top` dan (`TOP3`, sessiyada bir marta yuklanadi).
+
+## Milliy sertifikat variantlari
+- `jimi/ms_variant2..6.py` – har biri `ms-N` (35 test + 10 yozma); 6-variant mavjud bo‘lsa almashtiradi.

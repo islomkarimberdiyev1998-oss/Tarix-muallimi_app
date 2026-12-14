@@ -1,271 +1,276 @@
-"""Olimpiada mashq variantlari – 11-sinf (viloyat bosqichi qolipida). Tuzilishi: olimp_m9.py."""
+"""Olimpiada mashq variantlari – 11-sinf, faqat YANGI darsliklar asosida:
+Jahon tarixi (XX asr oxiri – XXI asrning birinchi choragi) va O‘zbekiston tarixi (1991-yildan hozirgi kungacha).
+Har savol: (matn, [TO‘G‘RI, xato, xato, xato]) – variantlar olimp.py da aralashtiriladi.
+Ball: 1–10 – 1,3; 11–25 – 2,4; 26–40 – 3,4 (jami 100).
+"""
 
 V = []
 
 # ===================== 11-sinf · Mashq varianti 1 =====================
-V.append(('ol11v2', 11, '11-sinf · Mashq varianti 1', [
-    ("O‘zbekiston Respublikasi Oliy Kengashi «O‘zbekiston Respublikasining davlat mustaqilligi asoslari to‘g‘risida»gi qonunni qachon qabul qilgan?",
-     ["1991-yil 31-avgustda", "1990-yil 20-iyunda", "1991-yil 1-sentabrda", "1992-yil 8-dekabrda"]),
+V.append(('ol11v2', 11, '11-sinf · Mashq varianti 1 (yangi darslik)', [
+    ("O‘zbekiston Respublikasining davlat mustaqilligi qachon e’lon qilingan?",
+     ["1991-yil 31-avgustda", "1991-yil 1-sentabrda", "1991-yil 18-noyabrda", "1992-yil 8-dekabrda"]),
     ("O‘zbekiston Respublikasi Konstitutsiyasi qachon qabul qilingan?",
-     ["1992-yil 8-dekabrda", "1991-yil 31-avgustda", "1991-yil 29-dekabrda", "1993-yil 2-martda"]),
-    ("Turkiston muxtoriyati qaysi shaharda e’lon qilingan?",
-     ["Qo‘qon", "Toshkent", "Samarqand", "Buxoro"]),
-    ("«Padarkush» dramasining muallifi kim?",
-     ["Mahmudxo‘ja Behbudiy", "Abdulla Avloniy", "Abdurauf Fitrat", "Hamza Hakimzoda"]),
-    ("Birinchi jahon urushi boshlanishiga bahona bo‘lgan voqea qaysi shaharda sodir bo‘lgan?",
-     ["Sarayevo", "Vena", "Belgrad", "Berlin"]),
-    ("Birlashgan Millatlar Tashkiloti qaysi yili tuzilgan?",
-     ["1945-yilda", "1919-yilda", "1949-yilda", "1955-yilda"]),
-    ("Berlin devori qaysi yili qulagan?",
-     ["1989-yilda", "1961-yilda", "1990-yilda", "1991-yilda"]),
-    ("O‘zbekiston BMTga qachon a’zo bo‘lgan?",
-     ["1992-yil 2-martda", "1991-yil 31-avgustda", "1992-yil 8-dekabrda", "1993-yil 1-iyulda"]),
-    ("Ikkinchi jahon urushi qachon boshlangan?",
-     ["1939-yil 1-sentabrda", "1941-yil 22-iyunda", "1938-yil 30-sentabrda", "1941-yil 7-dekabrda"]),
-    ("«O‘tkan kunlar» romanining muallifi kim?",
-     ["Abdulla Qodiriy", "Cho‘lpon", "Oybek", "Abdulla Qahhor"]),
-    # ---- 11–25: 2,4 ball ----
-    ("1916-yilgi Turkiston qo‘zg‘oloniga nima sabab bo‘lgan?",
-     ["mahalliy aholini mardikorlikka olish to‘g‘risidagi podsho farmoni", "Turkiston muxtoriyatining tugatilishi",
-      "Buxoro amirligining Rossiyaga qo‘shib olinishi", "yer-suv islohotining o‘tkazilishi"]),
-    ("1920-yil sentabrda Buxoro amirligi o‘rnida qanday davlat tuzilgan?",
-     ["Buxoro Xalq Sovet Respublikasi", "Turkiston ASSR", "O‘zbekiston SSR", "Xorazm Xalq Sovet Respublikasi"]),
-    ("Turkistonda milliy-hududiy chegaralanish qaysi yili o‘tkazilgan?",
-     ["1924-yilda", "1918-yilda", "1920-yilda", "1936-yilda"]),
-    ("1925–1930-yillarda O‘zbekiston SSRning poytaxti qaysi shahar bo‘lgan?",
-     ["Samarqand", "Toshkent", "Buxoro", "Qo‘qon"]),
-    ("1927-yilda boshlangan, xotin-qizlarni paranjidan voz kechishga undagan kampaniya qanday nomlangan?",
-     ["«Hujum»", "«Qizil karvon»", "«Ilm-ma’rifat»", "«Yangi hayot»"]),
-    ("Ikkinchi jahon urushida tub burilishni boshlab bergan jang qaysi?",
-     ["Stalingrad jangi", "Moskva ostidagi jang", "Berlin operatsiyasi", "Normandiya desanti"]),
-    ("Jadidlarni ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. Mahmudxo‘ja Behbudiy; 2. Abdurauf Fitrat; 3. Munavvarqori Abdurashidxonov; 4. Abdulla Avloniy.\n"
-     "a) «Turkiy guliston yoxud axloq» asari muallifi; b) «Padarkush» dramasi muallifi;\n"
-     "c) «Munozara» asari muallifi; d) Toshkentda jadid maktablarining tashkilotchisi.",
-     ["1-b, 2-c, 3-d, 4-a", "1-c, 2-b, 3-d, 4-a", "1-b, 2-d, 3-c, 4-a", "1-b, 2-c, 3-a, 4-d"]),
-    ("Shimoliy Atlantika shartnomasi tashkiloti (NATO) qaysi yili tuzilgan?",
-     ["1949-yilda", "1945-yilda", "1955-yilda", "1991-yilda"]),
-    ("1962-yilgi «Karib inqirozi» qaysi davlat bilan bog‘liq?",
-     ["Kuba", "Vyetnam", "Koreya", "Chili"]),
-    ("Hindiston va Pokiston mustaqillikka erishgan yil qaysi?",
-     ["1947-yil", "1945-yil", "1950-yil", "1962-yil"]),
-    ("Xitoy Xalq Respublikasi qachon e’lon qilingan?",
-     ["1949-yil 1-oktabrda", "1911-yil 10-oktabrda", "1945-yil 2-sentabrda", "1966-yil 16-mayda"]),
-    ("Mustaqil Davlatlar Hamdo‘stligi qaysi yili tashkil topgan?",
-     ["1991-yilda", "1990-yilda", "1992-yilda", "1993-yilda"]),
-    ("Shanxay hamkorlik tashkiloti qaysi yili tuzilgan?",
-     ["2001-yilda", "1996-yilda", "2005-yilda", "1999-yilda"]),
+     ["1992-yil 8-dekabrda", "1991-yil 31-avgustda", "1992-yil 2-iyulda", "1994-yil 1-iyulda"]),
+    ("O‘zbekiston qachon Birlashgan Millatlar Tashkilotiga a’zo bo‘lgan?",
+     ["1992-yil 2-martda", "1991-yil 21-dekabrda", "1993-yil 29-oktabrda", "1995-yil 12-dekabrda"]),
+    ("O‘zbekiston Respublikasi Davlat bayrog‘i qaysi yili qabul qilingan?",
+     ["1991-yilda", "1992-yilda", "1993-yilda", "1990-yilda"]),
+    ("O‘zbekiston Respublikasi Davlat madhiyasi so‘zlarining muallifi kim?",
+     ["Abdulla Oripov", "Erkin Vohidov", "Muhammad Yusuf", "Mutal Burhonov"]),
+    ("Mustaqil Davlatlar Hamdo‘stligi (MDH) qaysi yili tuzilgan?",
+     ["1991-yilda", "1992-yilda", "1993-yilda", "1989-yilda"]),
     ("Germaniya qaysi yili qayta birlashgan?",
-     ["1990-yilda", "1989-yilda", "1991-yilda", "1949-yilda"]),
-    ("AQShning Ikkinchi jahon urushiga kirishiga sabab bo‘lgan voqea qaysi?",
-     ["Yaponiyaning Pyorl-Xarborga hujumi", "Germaniyaning Polshaga hujumi", "Stalingrad jangi", "Ittifoqchilarning Normandiyaga tushishi"]),
+     ["1990-yilda", "1989-yilda", "1991-yilda", "1993-yilda"]),
+    ("AQSHda 2001-yil 11-sentabrda qaysi shaharda terrorchilik hujumi natijasida «egizak minoralar» qulagan?",
+     ["Nyu-Yorkda", "Vashingtonda", "Chikagoda", "Bostonda"]),
+    ("2016-yil dekabrda O‘zbekiston Respublikasi Prezidenti etib saylangan shaxs kim?",
+     ["Shavkat Mirziyoyev", "Islom Karimov", "Nigmatilla Yo‘ldoshev", "Abdulla Aripov"]),
+    ("2020-yil 31-yanvarda Yevropa Ittifoqi tarkibidan chiqqan davlat qaysi?",
+     ["Buyuk Britaniya", "Gretsiya", "Norvegiya", "Shveytsariya"]),
+    # ---- 11–25: 2,4 ball ----
+    ("O‘zbekiston Respublikasi Qurolli Kuchlari qachon tashkil etilgan?",
+     ["1992-yil 14-yanvarda", "1991-yil 31-avgustda", "1993-yil 23-fevralda", "1992-yil 9-mayda"]),
+    ("Milliy valyuta – so‘m qachon muomalaga kiritilgan?",
+     ["1994-yil 1-iyulda", "1993-yil 15-noyabrda", "1992-yil 8-dekabrda", "1995-yil 1-yanvarda"]),
+    ("2017–2021-yillarda O‘zbekiston Respublikasini rivojlantirishning nechta ustuvor yo‘nalishi bo‘yicha Harakatlar strategiyasi qabul qilingan?",
+     ["5 ta", "7 ta", "3 ta", "10 ta"]),
+    ("2022–2026-yillarga mo‘ljallangan Yangi O‘zbekistonning taraqqiyot strategiyasi nechta ustuvor yo‘nalishdan iborat?",
+     ["7 ta", "5 ta", "4 ta", "100 ta"]),
+    ("Oliy Majlisning ikki palatali tizimga o‘tishi qaysi yildagi referendumda ma’qullangan?",
+     ["2002-yilda", "1995-yilda", "2005-yilda", "2023-yilda"]),
+    ("Shanxay hamkorlik tashkilotiga O‘zbekiston qaysi yili a’zo bo‘lgan?",
+     ["2001-yilda", "1996-yilda", "2005-yilda", "2017-yilda"]),
+    ("Turkiy kengashga (hozirgi Turkiy davlatlar tashkilotiga) O‘zbekiston qaysi yili a’zo bo‘lgan?",
+     ["2019-yilda", "2009-yilda", "2021-yilda", "2014-yilda"]),
+    ("Yangi tahrirdagi O‘zbekiston Respublikasi Konstitutsiyasi qaysi yili umumxalq referendumida qabul qilingan?",
+     ["2023-yilda", "2021-yilda", "2019-yilda", "2024-yilda"]),
+    ("Yevropa Ittifoqini tashkil etish haqidagi shartnoma 1992-yilda qaysi shaharda imzolangan?",
+     ["Maastrixtda", "Rimda", "Lissabonda", "Bryusselda"]),
+    ("1997-yilda Buyuk Britaniya tomonidan Xitoyga qaytarilgan hudud qaysi?",
+     ["Gonkong", "Makao", "Tayvan", "Singapur"]),
+    ("Janubiy Afrika Respublikasining birinchi qora tanli prezidenti kim bo‘lgan?",
+     ["Nelson Mandela", "Kofi Annan", "Patris Lumumba", "Desmond Tutu"]),
+    ("Rossiya Federatsiyasining birinchi prezidenti kim bo‘lgan?",
+     ["Boris Yelsin", "Mixail Gorbachyov", "Vladimir Putin", "Dmitriy Medvedev"]),
+    ("2010–2011-yillarda arab mamlakatlarida boshlangan norozilik to‘lqini qanday nom bilan atalgan?",
+     ["«Arab bahori»", "«Rangli inqiloblar»", "«Bag‘dod shartnomasi»", "«Sahrodagi bo‘ron»"]),
+    ("2003-yilda Gruziyada sodir bo‘lgan siyosiy o‘zgarishlar qanday nom bilan mashhur?",
+     ["«Atirgullar inqilobi»", "«Lola inqilobi»", "«To‘q sariq inqilob»", "«Baxmal inqilob»"]),
+    ("Isroil va Falastin ozodlik tashkiloti o‘rtasidagi Oslo kelishuvlari qaysi yili imzolangan?",
+     ["1993-yilda", "1978-yilda", "1948-yilda", "2005-yilda"]),
     # ---- 26–40: 3,4 ball ----
+    ("Davlat ramzlarini ular qabul qilingan sanalar bilan moslashtiring.\n"
+     "1. Davlat bayrog‘i; 2. Davlat gerbi; 3. Davlat madhiyasi.\n"
+     "a) 1991-yil 18-noyabr; b) 1992-yil 2-iyul; c) 1992-yil 10-dekabr; d) 1994-yil 1-iyul.",
+     ["1-a, 2-b, 3-c", "1-b, 2-a, 3-c", "1-a, 2-c, 3-b", "1-a, 2-b, 3-d"]),
     ("Voqealarni xronologik ketma-ketlikda joylashtiring.\n"
-     "1. «Hujum» harakati boshlandi;\n2. Turkiston muxtoriyati e’lon qilindi;\n"
-     "3. Ikkinchi jahon urushi boshlandi;\n4. Milliy-hududiy chegaralanish o‘tkazildi.",
-     ["2, 4, 1, 3", "4, 2, 1, 3", "2, 1, 4, 3", "2, 4, 3, 1"]),
-    ("Xalqaro tashkilotlarni ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. BMT; 2. NATO; 3. Yevropa Ittifoqi; 4. Shanxay hamkorlik tashkiloti.\n"
-     "a) Maastrixt shartnomasi asosida tuzilgan; b) 1945-yilda San-Fransisko konferensiyasida tuzilgan;\n"
-     "c) 2001-yilda Shanxayda tuzilgan; d) 1949-yilda Vashingtonda tuzilgan.",
-     ["1-b, 2-d, 3-a, 4-c", "1-d, 2-b, 3-a, 4-c", "1-b, 2-a, 3-d, 4-c", "1-b, 2-d, 3-c, 4-a"]),
-    ("Quyidagilardan qaysilari 1992-yilda qabul qilingan?\n"
-     "1. O‘zbekiston Respublikasi Konstitutsiyasi; 2. O‘zbekiston Respublikasi Davlat gerbi; 3. O‘zbekiston Respublikasi Davlat bayrog‘i;\n"
-     "4. O‘zbekiston Respublikasi Davlat madhiyasi; 5. «Davlat mustaqilligi asoslari to‘g‘risida»gi qonun; 6. Mustaqillik deklaratsiyasi.",
-     ["1, 2, 4", "1, 3, 5", "2, 4, 6", "3, 5, 6"]),
-    ("Har bir ma’lumotning to‘g‘ri yoki noto‘g‘ri ekanligini aniqlang.\n"
-     "1. Turkiston muxtoriyati 1918-yil fevralda bolsheviklar tomonidan tugatildi.\n"
-     "2. Turkiston ASSR 1918-yil aprelda tuzildi.\n"
-     "3. Buxoro amirligi 1918-yilda tugatildi.",
-     ["to‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, noto‘g‘ri, to‘g‘ri", "noto‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, to‘g‘ri, to‘g‘ri"]),
-    ("Davlat arboblarini ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. Fayzulla Xo‘jayev; 2. Akmal Ikromov; 3. Sharof Rashidov; 4. Islom Karimov.\n"
-     "a) 1959–1983-yillarda O‘zbekiston KP MK birinchi kotibi; b) O‘zbekiston SSR Xalq Komissarlari Soveti raisi, 1938-yilda qatag‘on qilingan;\n"
-     "c) 1990-yil 24-martda Prezident etib saylangan; d) O‘zbekiston KP MK birinchi kotibi bo‘lgan, 1938-yilda otib tashlangan.",
-     ["1-b, 2-d, 3-a, 4-c", "1-d, 2-b, 3-a, 4-c", "1-b, 2-a, 3-d, 4-c", "1-b, 2-d, 3-c, 4-a"]),
-    ("Voqea va uning natijasi to‘g‘ri berilgan qatorlarni aniqlang.\n"
-     "1. Versal tinchlik shartnomasi (1919) → Germaniya Elzas va Lotaringiyani Fransiyaga qaytardi;\n"
-     "2. Myunxen kelishuvi (1938) → Chexoslovakiyaning Sudet viloyati Germaniyaga berildi;\n"
-     "3. Yalta konferensiyasi (1945) → Millatlar Ligasi tuzildi;\n"
-     "4. Brest tinchligi (1918) → Rossiya Birinchi jahon urushidan chiqdi.",
-     ["1, 2, 4", "1, 3", "2, 3, 4", "1, 2, 3"]),
-    ("Mustaqil O‘zbekiston tarixiga oid to‘g‘ri ma’lumotni belgilang.",
-     ["1994-yil iyulda milliy valyuta – so‘m muomalaga kiritildi",
-      "O‘zbekiston 1995-yilda NATOga a’zo bo‘ldi",
-      "Prezidentlikka birinchi umumxalq saylovi 1995-yilda o‘tkazildi",
-      "O‘zbekiston Respublikasi Konstitutsiyasi 1991-yilda qabul qilingan"]),
-    ("Urushlarni ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. Koreya urushi; 2. Vyetnam urushi; 3. Afg‘oniston urushi (1979–1989); 4. Fors ko‘rfazi urushi (1991).\n"
-     "a) «Sahrodagi bo‘ron» operatsiyasi; b) yarimorol 38-parallel bo‘ylab bo‘lingan holda qoldi;\n"
-     "c) sovet qo‘shinlari 1989-yilda olib chiqildi; d) AQSh 1973-yilgi Parij kelishuvidan so‘ng qo‘shinlarini olib chiqdi.",
-     ["1-b, 2-d, 3-c, 4-a", "1-d, 2-b, 3-c, 4-a", "1-b, 2-c, 3-d, 4-a", "1-b, 2-d, 3-a, 4-c"]),
-    ("Voqealarni xronologik ketma-ketlikda joylashtiring.\n"
-     "1. Karib inqirozi;\n2. Xelsinki Yakuniy akti imzolandi;\n"
-     "3. Kubada inqilob g‘alaba qozondi;\n4. Berlin devori qurildi.",
-     ["3, 4, 1, 2", "4, 3, 1, 2", "3, 1, 4, 2", "3, 4, 2, 1"]),
-    ("Qaysi variantda tarixiy ma’lumotga berilgan baho to‘g‘ri qo‘yilgan?",
-     ["Marshall rejasi Yevropa davlatlarini urushdan keyin tiklashga qaratilgan Amerika yordami dasturi edi – to‘g‘ri",
-      "Varshava shartnomasi tashkiloti 1955-yilda tuzilgan – noto‘g‘ri",
-      "SSSR 1989-yilda tarqatib yuborilgan – to‘g‘ri",
-      "Yagona Yevropa valyutasi – yevro 1975-yilda naqd muomalaga kiritilgan – to‘g‘ri"]),
-    ("Voqealarni ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. 1916-yilgi Jizzax qo‘zg‘oloni; 2. Turkiston muxtoriyati; 3. 1918–1920-yillarda Xivadagi hokimiyat uchun kurash.\n"
-     "a) Mustafo Cho‘qay hukumat raisi bo‘lgan; b) mardikorlikka olish farmoniga qarshi ko‘tarilgan; c) Junaidxon faol ishtirok etgan.",
-     ["1-b, 2-a, 3-c", "1-a, 2-b, 3-c", "1-c, 2-a, 3-b", "1-b, 2-c, 3-a"]),
+     "1. O‘zbekistonning BMTga a’zo bo‘lishi;\n2. Konstitutsiyaning qabul qilinishi;\n"
+     "3. Mustaqillik e’lon qilinishi;\n4. Milliy valyuta – so‘mning muomalaga kiritilishi.",
+     ["3, 1, 2, 4", "3, 2, 1, 4", "1, 3, 2, 4", "3, 1, 4, 2"]),
+    ("Harakatlar strategiyasining (2017–2021) ustuvor yo‘nalishlariga oid to‘g‘ri javoblarni aniqlang.\n"
+     "1. Davlat va jamiyat qurilishi tizimini takomillashtirish;\n"
+     "2. Qonun ustuvorligini ta’minlash va sud-huquq tizimini isloh qilish;\n"
+     "3. Iqtisodiyotni rivojlantirish va liberallashtirish;\n"
+     "4. Kosmik dasturni amalga oshirish;\n"
+     "5. Xavfsizlik, millatlararo totuvlik va diniy bag‘rikenglik, chuqur o‘ylangan tashqi siyosat.",
+     ["1, 2, 3, 5", "1, 2, 4", "2, 3, 4, 5", "1, 3, 4"]),
     ("Quyidagi ma’lumotlarni tahlil qilib, Eyler–Venn diagrammasiga mos keladigan javobni toping.\n"
-     "a) atom bombasi qo‘llanilgan;\n"
-     "b) natijasida Millatlar Ligasi tuzilgan;\n"
-     "c) natijasida BMT tuzilgan;\n"
-     "d) 1914-yilda boshlangan;\n"
-     "e) Germaniya mag‘lubiyatga uchragan.",
-     ["I-b,d; II-a,c; III-e", "I-a,c; II-b,d; III-e", "I-b,d; II-a,e; III-c", "I-b,c; II-a,d; III-e"],
-     ('venn', 'Birinchi jahon urushi', 'Ikkinchi jahon urushi')),
-    ("Quyidagilardan qaysilari jadidchilik harakati namoyandalari hisoblanadi?\n"
-     "1. Sharof Rashidov; 2. Mahmudxo‘ja Behbudiy; 3. Muqimiy; 4. Abdulla Avloniy; 5. G‘afur G‘ulom; 6. Ishoqxon Ibrat.",
-     ["2, 4, 6", "1, 3, 5", "2, 3, 4", "1, 5, 6"]),
+     "a) 1949-yilda tuzilgan;\n"
+     "b) 2001-yilda hozirgi nomi bilan tashkil topgan;\n"
+     "c) shtab-kvartirasi Bryusselda joylashgan;\n"
+     "d) O‘zbekiston uning to‘la huquqli a’zosi;\n"
+     "e) xalqaro tashkilot hisoblanadi.",
+     ["I-a,c; II-b,d; III-e", "I-a,d; II-b,c; III-e", "I-a,c; II-d,e; III-b", "I-c,e; II-b,d; III-a"],
+     ('venn', 'NATO', 'ShHT')),
+    ("Shaharlarni ularning yubileylari nishonlangan yillar bilan moslashtiring.\n"
+     "1. Buxoro va Xiva – 2500 yillik; 2. Termiz – 2500 yillik; 3. Samarqand – 2750 yillik; 4. Toshkent – 2200 yillik.\n"
+     "a) 1997-yil; b) 2002-yil; c) 2007-yil; d) 2009-yil.",
+     ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-a, 2-c, 3-b, 4-d", "1-a, 2-b, 3-d, 4-c"]),
+    ("Davlatlarni ularda sodir bo‘lgan «rangli inqiloblar» bilan moslashtiring.\n"
+     "1. Gruziya (2003); 2. Ukraina (2004); 3. Qirg‘iziston (2005).\n"
+     "a) «Atirgullar inqilobi»; b) «To‘q sariq inqilob»; c) «Lola inqilobi»; d) «Baxmal inqilob».",
+     ["1-a, 2-b, 3-c", "1-b, 2-a, 3-c", "1-a, 2-c, 3-b", "1-d, 2-b, 3-c"]),
     ("Har bir ma’lumotning to‘g‘ri yoki noto‘g‘ri ekanligini aniqlang.\n"
-     "1. Vyetnam 1976-yilda yagona davlatga birlashdi.\n"
-     "2. Koreya urushi Koreyaning birlashuvi bilan yakunlandi.\n"
-     "3. Xitoyda «Madaniy inqilob» 1966-yilda boshlangan.",
-     ["to‘g‘ri, noto‘g‘ri, to‘g‘ri", "to‘g‘ri, to‘g‘ri, noto‘g‘ri", "noto‘g‘ri, noto‘g‘ri, to‘g‘ri", "noto‘g‘ri, to‘g‘ri, to‘g‘ri"]),
-    ("Xaritada yulduzcha bilan belgilangan davlat tarixiga oid to‘g‘ri ma’lumotni toping.",
-     ["1979–1989-yillarda hududida sovet qo‘shinlari bo‘lgan",
-      "1991-yil 31-avgustda mustaqilligini e’lon qilgan",
-      "1979-yilda islom inqilobi natijasida shoh hokimiyati ag‘darilgan",
-      "1980–1988-yillarda Eron bilan urush olib borgan"],
-     ('map', 'mideast', 66.5, 33.8)),
+     "1. 1991-yil 29-dekabrda O‘zbekistonda Prezident saylovi va mustaqillik bo‘yicha referendum o‘tkazilgan.\n"
+     "2. O‘zbekiston Respublikasining birinchi Prezidenti Islom Karimov bo‘lgan.\n"
+     "3. 1995-yilda O‘zbekiston BMT tomonidan doimiy betaraf davlat sifatida tan olingan.",
+     ["to‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, noto‘g‘ri, to‘g‘ri", "noto‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, to‘g‘ri, to‘g‘ri"]),
+    ("Markaziy Osiyo davlatlariga oid to‘g‘ri ma’lumotni toping.",
+     ["1995-yilda Turkmaniston BMT tomonidan doimiy betaraf davlat sifatida tan olingan",
+      "1997-yilda Qirg‘iziston poytaxti O‘shga ko‘chirilgan",
+      "1991-yilda Tojikiston MDHga a’zo bo‘lmagan yagona Markaziy Osiyo davlati bo‘lgan",
+      "2005-yilda Qozog‘istonda «Lola inqilobi» sodir bo‘lgan"]),
+    ("XX asr oxiri – XXI asr boshidagi voqealarni xronologik ketma-ketlikda joylashtiring.\n"
+     "1. Brexit – Buyuk Britaniyaning YeIdan chiqishi;\n2. Yevro naqd pullarining muomalaga kiritilishi;\n"
+     "3. Berlin devorining qulashi;\n4. «Arab bahori»ning boshlanishi.",
+     ["3, 2, 4, 1", "3, 4, 2, 1", "2, 3, 4, 1", "3, 2, 1, 4"]),
+    ("O‘zbekistondagi islohotlarga oid to‘g‘ri ma’lumotlarni aniqlang.\n"
+     "1. 2017-yil sentabrda milliy valyutaning erkin konvertatsiyasi joriy etilgan;\n"
+     "2. Oliy Majlis 2005-yildan ikki palatali parlament sifatida ish boshlagan;\n"
+     "3. 2017-yil «Xalq bilan muloqot va inson manfaatlari yili» deb e’lon qilingan;\n"
+     "4. 2023-yilgi Konstitutsiyada O‘zbekiston «ijtimoiy davlat» ekani belgilangan;\n"
+     "5. Milliy valyuta so‘m 1991-yilda muomalaga kiritilgan.",
+     ["1, 2, 3, 4", "1, 2, 5", "2, 3, 5", "1, 4, 5"]),
+    ("Davlat rahbarlarini ular boshqargan mamlakatlar bilan moslashtiring.\n"
+     "1. Rajab Toyyib Erdo‘g‘an; 2. Angela Merkel; 3. Barak Obama; 4. Si Szinpin.\n"
+     "a) Turkiya; b) Germaniya; c) AQSH; d) Xitoy.",
+     ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-a, 2-b, 3-d, 4-c", "1-c, 2-b, 3-a, 4-d"]),
+    ("«Mamlakat – yil – voqea» mos berilgan javobni toping.",
+     ["Chexoslovakiya – 1993 – Chexiya va Slovakiyaga bo‘lindi",
+      "Germaniya – 1995 – GFR va GDR birlashdi",
+      "Xitoy – 1990 – Makao Portugaliyadan qaytarib olindi",
+      "SSSR – 1985 – Belovej kelishuvi imzolandi"]),
+    ("O‘zbekiston tashqi siyosatiga oid voqealarni xronologik ketma-ketlikda joylashtiring.\n"
+     "1. ShHTga a’zo bo‘lish;\n2. Turkiy kengashga a’zo bo‘lish;\n3. BMTga a’zo bo‘lish;\n4. MDHga a’zo bo‘lish.",
+     ["4, 3, 1, 2", "3, 4, 1, 2", "4, 1, 3, 2", "4, 3, 2, 1"]),
+    ("Yaqin Sharqqa oid to‘g‘ri ma’lumotlarni aniqlang.\n"
+     "1. 1991-yilda «Sahrodagi bo‘ron» operatsiyasi natijasida Quvayt ozod qilingan;\n"
+     "2. 2003-yilda AQSH va ittifoqchilari Iroqqa qo‘shin kiritgan;\n"
+     "3. 1993-yilda Oslo kelishuvlari imzolangan;\n"
+     "4. 1979-yilda Iroqda islom inqilobi sodir bo‘lgan;\n"
+     "5. Suriyada 1990-yilda «Arab bahori» boshlangan.",
+     ["1, 2, 3", "1, 4, 5", "2, 3, 4", "1, 3, 5"]),
+    ("Xaritada yulduzcha bilan belgilangan shahar tarixiga oid to‘g‘ri ma’lumotni toping.",
+     ["2022-yil sentabrda bu shaharda ShHT davlat rahbarlari kengashining sammiti bo‘lib o‘tgan",
+      "1997-yilda bu shahar mustaqil davlat poytaxtiga aylantirilgan",
+      "2002-yilda bu shaharning 2500 yillik yubileyi nishonlangan",
+      "1991-yil dekabrda bu yerda MDHni tuzish haqidagi bayonnoma imzolangan"],
+     ('map', 'casia', 66.96, 39.65)),
 ]))
 
 # ===================== 11-sinf · Mashq varianti 2 =====================
-V.append(('ol11v3', 11, '11-sinf · Mashq varianti 2', [
-    ("Toshkentda kuchli zilzila qaysi yili sodir bo‘lgan?",
-     ["1966-yilda", "1956-yilda", "1976-yilda", "1986-yilda"]),
-    ("«Kecha va kunduz» romanining muallifi kim?",
-     ["Cho‘lpon", "Abdulla Qodiriy", "Oybek", "Fitrat"]),
-    ("Namanganda bosmaxona tashkil etgan va «Lug‘ati sitta alsina» asarini yozgan ma’rifatparvar kim?",
-     ["Ishoqxon Ibrat", "Mahmudxo‘ja Behbudiy", "Abdulla Avloniy", "Munavvarqori Abdurashidxonov"]),
-    ("Rossiyada bolsheviklar hokimiyatni qaysi yili egallagan?",
-     ["1917-yilda", "1905-yilda", "1918-yilda", "1922-yilda"]),
-    ("Ikkinchi jahon urushi qaysi davlatning taslim bo‘lishi bilan yakunlangan?",
-     ["Yaponiya", "Germaniya", "Italiya", "Ruminiya"]),
-    ("1945-yil 6-avgustda atom bombasi tashlangan shahar qaysi?",
-     ["Xirosima", "Nagasaki", "Tokio", "Osaka"]),
-    ("SSSR qaysi yili tarqalib ketgan?",
-     ["1991-yilda", "1989-yilda", "1990-yilda", "1993-yilda"]),
-    ("Millatlar Ligasi qaysi urushdan so‘ng tuzilgan?",
-     ["Birinchi jahon urushidan", "Ikkinchi jahon urushidan", "Qrim urushidan", "Rus-yapon urushidan"]),
-    ("O‘zbekiston Respublikasi Konstitutsiyasining yangi tahriri bo‘yicha referendum qaysi yili o‘tkazilgan?",
-     ["2023-yilda", "2021-yilda", "2017-yilda", "2019-yilda"]),
-    ("Janubiy Afrika Respublikasining aparteidga qarshi kurashgan birinchi qora tanli prezidenti kim?",
-     ["Nelson Mandela", "Kofi Annan", "Patris Lumumba", "Kvame Nkruma"]),
+V.append(('ol11v3', 11, '11-sinf · Mashq varianti 2 (yangi darslik)', [
+    ("O‘zbekiston Respublikasi Davlat gerbi qachon qabul qilingan?",
+     ["1992-yil 2-iyulda", "1991-yil 18-noyabrda", "1992-yil 10-dekabrda", "1993-yil 1-sentabrda"]),
+    ("O‘zbekistonda Mustaqillik kuni qaysi sanada nishonlanadi?",
+     ["1-sentabrda", "31-avgustda", "8-dekabrda", "21-martda"]),
+    ("Yangi tahrirdagi Konstitutsiya bo‘yicha umumxalq referendumi qachon bo‘lib o‘tgan?",
+     ["2023-yil 30-aprelda", "2022-yil 8-dekabrda", "2023-yil 1-sentabrda", "2021-yil 24-oktabrda"]),
+    ("O‘zbekiston Respublikasining birinchi Prezidenti kim bo‘lgan?",
+     ["Islom Karimov", "Shavkat Mirziyoyev", "Shukrullo Mirsaidov", "Rafiq Nishonov"]),
+    ("Varshava Shartnomasi Tashkiloti qaysi yili tarqatib yuborilgan?",
+     ["1991-yilda", "1989-yilda", "1993-yilda", "1999-yilda"]),
+    ("Yevropa Ittifoqining yagona valyutasi qanday nomlanadi?",
+     ["yevro", "ekyu", "dollar", "frank"]),
+    ("2000-yilda Rossiya Federatsiyasi prezidenti etib saylangan shaxs kim?",
+     ["Vladimir Putin", "Boris Yelsin", "Dmitriy Medvedev", "Yevgeniy Primakov"]),
+    ("AQSHning birinchi afroamerikalik prezidenti kim?",
+     ["Barak Obama", "Jorj Bush", "Bill Klinton", "Donald Tramp"]),
+    ("2020-yilda butun dunyoni qamrab olgan pandemiya qanday kasallik bilan bog‘liq?",
+     ["koronavirus (COVID-19)", "vabo", "ispan grippi", "chechak"]),
+    ("Qozog‘iston poytaxti 1997-yilda Olmaotadan qaysi shaharga ko‘chirilgan?",
+     ["Astana (o‘sha paytdagi Akmola)", "Shimkent", "Qarag‘anda", "Aqto‘be"]),
     # ---- 11–25: 2,4 ball ----
-    ("Turkiston ASSR qachon tuzilgan?",
-     ["1918-yil aprelda", "1917-yil noyabrda", "1920-yil sentabrda", "1924-yil oktabrda"]),
-    ("Farg‘ona vodiysidagi istiqlolchilik harakatining qo‘rboshilaridan biri kim bo‘lgan?",
-     ["Madaminbek", "Fayzulla Xo‘jayev", "Mustafo Cho‘qay", "Akmal Ikromov"]),
-    ("Cho‘lpon, Fitrat va Abdulla Qodiriy qaysi yili qatag‘on qilinib, otib tashlangan?",
-     ["1938-yilda", "1929-yilda", "1941-yilda", "1953-yilda"]),
-    ("Ikkinchi jahon urushida ittifoqchilar Normandiyaga qachon desant tushirgan?",
-     ["1944-yil 6-iyunda", "1943-yil 5-iyulda", "1945-yil 8-mayda", "1942-yil 19-noyabrda"]),
-    ("1945-yil fevralda bo‘lib o‘tgan Yalta konferensiyasida qaysi rahbar ishtirok etmagan?",
-     ["Sharl de Goll", "Iosif Stalin", "Franklin Ruzvelt", "Uinston Cherchill"]),
-    ("«Temir parda» iborasi ishlatilgan Fulton nutqini so‘zlagan siyosatchi kim?",
-     ["Uinston Cherchill", "Garri Trumen", "Jorj Marshall", "Franklin Ruzvelt"]),
-    ("Sovet rahbarlarini ular davriga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. Mixail Gorbachyov; 2. Nikita Xrushchyov; 3. Leonid Brejnev; 4. Iosif Stalin.\n"
-     "a) «turg‘unlik» davri; b) «qayta qurish» siyosati;\n"
-     "c) XX s’yezdda shaxsga sig‘inishning fosh etilishi; d) majburiy kollektivlashtirish.",
-     ["1-b, 2-c, 3-a, 4-d", "1-c, 2-b, 3-a, 4-d", "1-b, 2-a, 3-c, 4-d", "1-b, 2-c, 3-d, 4-a"]),
-    ("O‘zbekistonda Prezident lavozimi qachon ta’sis etilgan?",
-     ["1990-yil 24-martda", "1991-yil 31-avgustda", "1991-yil 29-dekabrda", "1992-yil 8-dekabrda"]),
-    ("1991-yil 29-dekabrda O‘zbekistonda qanday voqea bo‘lib o‘tgan?",
-     ["mustaqillik bo‘yicha referendum va Prezident saylovi", "Konstitutsiya qabul qilindi",
-      "O‘zbekiston BMTga a’zo bo‘ldi", "milliy valyuta muomalaga kiritildi"]),
-    ("17 ta mustamlaka mustaqillikka erishgani uchun «Afrika yili» deb atalgan yil qaysi?",
-     ["1960-yil", "1945-yil", "1957-yil", "1975-yil"]),
-    ("Eronda islom inqilobi qaysi yili sodir bo‘lgan?",
-     ["1979-yilda", "1953-yilda", "1989-yilda", "1967-yilda"]),
-    ("Isroil davlati qaysi yili tashkil topgan?",
-     ["1948-yilda", "1945-yilda", "1956-yilda", "1967-yilda"]),
-    ("Yagona Yevropa valyutasi – yevro qaysi yili naqd pul sifatida muomalaga kiritilgan?",
-     ["2002-yilda", "1992-yilda", "1999-yilda", "2007-yilda"]),
-    ("2001-yil 11-sentabr voqealaridan keyin AQSh boshlagan harbiy operatsiya qaysi davlat hududida bo‘lgan?",
-     ["Afg‘oniston", "Iroq", "Liviya", "Suriya"]),
-    ("Xitoyda 1978-yildan iqtisodiy islohotlarni boshlagan rahbar kim?",
-     ["Den Syaopin", "Mao Szedun", "Szyan Szemin", "Si Szinpin"]),
+    ("1993-yil 15-noyabrda O‘zbekistonda muomalaga kiritilgan vaqtinchalik pul birligi qanday nomlangan?",
+     ["so‘m-kupon", "rubl", "tanga", "manat"]),
+    ("O‘zbekiston Respublikasi Konstitutsiyaviy sudi qaysi yili tashkil etilgan?",
+     ["1995-yilda", "1991-yilda", "2002-yilda", "2017-yilda"]),
+    ("2016–2017-yillarda tashkil etilgan, fuqarolar Prezidentga murojaat yo‘llaydigan tizim qanday nomlanadi?",
+     ["Virtual qabulxona va Xalq qabulxonalari", "Oliy Majlis Senati", "Ombudsman instituti", "Mahalla instituti"]),
+    ("Toshkentda tashkil etilgan Imom Buxoriy, Imom Termiziy kabi allomalar merosini o‘rganuvchi markaz qaysi?",
+     ["O‘zbekistondagi Islom sivilizatsiyasi markazi", "Temuriylar tarixi davlat muzeyi",
+      "Fanlar akademiyasi Sharqshunoslik instituti", "Xalqaro Karvonsaroy markazi"]),
+    ("O‘zbekistonda 1996-yilda tashkil etilgan Temuriylar tarixi davlat muzeyi kimning tavalludining 660 yilligiga bag‘ishlangan?",
+     ["Amir Temur", "Mirzo Ulug‘bek", "Alisher Navoiy", "Zahiriddin Muhammad Bobur"]),
+    ("2024-yilgi Parij Olimpiada o‘yinlarida O‘zbekiston terma jamoasi nechta oltin medal qo‘lga kiritgan?",
+     ["8 ta", "5 ta", "3 ta", "10 ta"]),
+    ("Shanxay hamkorlik tashkilotining Mintaqaviy aksilterror tuzilmasi (MATT) ijroiya qo‘mitasi qaysi shaharda joylashgan?",
+     ["Toshkentda", "Pekinda", "Moskvada", "Ostonada"]),
+    ("Markaziy Osiyo davlatlari rahbarlarining maslahat uchrashuvlari 2018-yildan qayerda boshlangan?",
+     ["Ostonada (Astanada)", "Toshkentda", "Bishkekda", "Ashxobodda"]),
+    ("Yevropa Ittifoqida yevro naqd pullari qaysi yildan muomalaga kiritilgan?",
+     ["2002-yildan", "1992-yildan", "1999-yildan", "2008-yildan"]),
+    ("1992-yilda Yugoslaviyadan ajralib chiqqan va 1992–1995-yillarda urush bo‘lgan respublika qaysi?",
+     ["Bosniya va Gersegovina", "Sloveniya", "Chernogoriya", "Makedoniya"]),
+    ("Xitoyda «bir mamlakat – ikki tizim» tamoyilini ilgari surgan islohotchi rahbar kim?",
+     ["Den Syaoping", "Mao Szedun", "Si Szinpin", "Chjou Enlay"]),
+    ("Hindiston va Pokiston qaysi yili yadro quroli sinovlarini o‘tkazgan?",
+     ["1998-yilda", "1985-yilda", "1991-yilda", "2005-yilda"]),
+    ("1991-yilda «Sahrodagi bo‘ron» operatsiyasi natijasida Iroq bosqinidan ozod qilingan davlat qaysi?",
+     ["Quvayt", "Saudiya Arabistoni", "Qatar", "Bahrayn"]),
+    ("Ozarbayjon 2020-yilgi «44 kunlik urush» natijasida qaysi hududdagi yerlarini qaytarib olgan?",
+     ["Tog‘li Qorabog‘ va uning atrofi", "Abxaziya", "Janubiy Osetiya", "Naxichevan"]),
+    ("Turkiyada 2023-yilda nishonlangan sana – Turkiya Respublikasi tashkil topganiga necha yil to‘lgani?",
+     ["100 yil", "75 yil", "50 yil", "125 yil"]),
     # ---- 26–40: 3,4 ball ----
+    ("O‘zbekistondagi yubiley tadbirlarini ular nishonlangan yillar bilan moslashtiring.\n"
+     "1. Amir Temur tavalludining 660 yilligi; 2. «Alpomish» dostonining 1000 yilligi; 3. Imom al-Buxoriy tavalludining 1225 yilligi.\n"
+     "a) 1996-yil; b) 1999-yil; c) 1998-yil; d) 2007-yil.",
+     ["1-a, 2-b, 3-c", "1-b, 2-a, 3-c", "1-a, 2-c, 3-b", "1-a, 2-b, 3-d"]),
     ("Voqealarni xronologik ketma-ketlikda joylashtiring.\n"
-     "1. O‘zbekiston mustaqilligi e’lon qilindi;\n2. O‘zbekiston Konstitutsiyasi qabul qilindi;\n"
-     "3. O‘zbekistonda Prezident lavozimi ta’sis etildi;\n4. Mustaqillik deklaratsiyasi qabul qilindi.",
-     ["3, 4, 1, 2", "4, 3, 1, 2", "3, 1, 4, 2", "3, 4, 2, 1"]),
-    ("Konferensiyalarni ularda qabul qilingan qarorlar bilan moslashtiring.\n"
-     "1. Tehron konferensiyasi (1943); 2. Yalta konferensiyasi (1945-yil fevral); 3. Potsdam konferensiyasi (1945-yil iyul–avgust); 4. Myunxen kelishuvi (1938).\n"
-     "a) Sudet viloyati Germaniyaga berildi; b) ikkinchi frontni ochish to‘g‘risida kelishildi;\n"
-     "c) Germaniyani demilitarizatsiya va denatsifikatsiya qilish tamoyillari belgilandi; d) BMTni tuzish va Germaniyani okkupatsiya zonalariga bo‘lish kelishildi.",
-     ["1-b, 2-d, 3-c, 4-a", "1-d, 2-b, 3-c, 4-a", "1-b, 2-c, 3-d, 4-a", "1-b, 2-d, 3-a, 4-c"]),
-    ("Quyidagilardan qaysilari 1949-yilda NATOga asos solgan davlatlar hisoblanadi?\n"
-     "1. Turkiya; 2. AQSh; 3. Germaniya Federativ Respublikasi; 4. Buyuk Britaniya; 5. Ispaniya; 6. Fransiya.",
-     ["2, 4, 6", "1, 3, 5", "1, 2, 4", "3, 5, 6"]),
-    ("Har bir ma’lumotning to‘g‘ri yoki noto‘g‘ri ekanligini aniqlang.\n"
-     "1. O‘zbekiston 1992-yil 2-martda BMT a’zosi bo‘ldi.\n"
-     "2. 2022-yilda ShHT davlat rahbarlari sammiti Toshkentda o‘tkazildi.\n"
-     "3. O‘zbekistonning birinchi Prezidenti Islom Karimov bo‘lgan.",
-     ["to‘g‘ri, noto‘g‘ri, to‘g‘ri", "to‘g‘ri, to‘g‘ri, noto‘g‘ri", "noto‘g‘ri, noto‘g‘ri, to‘g‘ri", "to‘g‘ri, to‘g‘ri, to‘g‘ri"]),
-    ("Yozuvchilarni ularning asarlari bilan moslashtiring.\n"
-     "1. G‘afur G‘ulom; 2. Oybek; 3. Abdulla Qahhor; 4. Hamid Olimjon.\n"
-     "a) «Navoiy»; b) «Shum bola»; c) «Oygul bilan Baxtiyor»; d) «Sarob».",
-     ["1-b, 2-a, 3-d, 4-c", "1-a, 2-b, 3-d, 4-c", "1-b, 2-d, 3-a, 4-c", "1-b, 2-a, 3-c, 4-d"]),
-    ("Voqea va uning natijasi to‘g‘ri berilgan qatorlarni aniqlang.\n"
-     "1. Kursk jangi (1943) → nemis qo‘shinlari Leningradni egalladi;\n"
-     "2. Normandiyaga desant (1944) → Ikkinchi front ochildi;\n"
-     "3. Berlin operatsiyasi (1945) → Yaponiya taslim bo‘ldi;\n"
-     "4. Moskva ostidagi jang (1941–1942) → «blitskrig» rejasi barbod bo‘ldi.",
-     ["2, 4", "1, 3", "1, 2", "3, 4"]),
-    ("Sovuq urush davriga oid to‘g‘ri ma’lumotni belgilang.",
-     ["SSSR 1979-yil dekabrda Afg‘onistonga qo‘shin kiritdi",
-      "Varshava shartnomasi tashkiloti 1949-yilda tuzilgan",
-      "Berlin devori 1961-yilda buzib tashlangan",
-      "«Karib inqirozi» 1956-yilda Vengriyadagi voqealar bilan bog‘liq"]),
-    ("Milliy ozodlik harakati yetakchilarini ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. Mahatma Gandi; 2. Jamol Abdul Nosir; 3. Ahmad Sukarno; 4. Xo Shi Min.\n"
-     "a) Suvaysh kanalini milliylashtirgan; b) Vyetnam Demokratik Respublikasini e’lon qilgan;\n"
-     "c) zo‘ravonliksiz qarshilik g‘oyasini ilgari surgan; d) Indoneziya mustaqilligini e’lon qilgan.",
-     ["1-c, 2-a, 3-d, 4-b", "1-a, 2-c, 3-d, 4-b", "1-c, 2-d, 3-a, 4-b", "1-c, 2-a, 3-b, 4-d"]),
-    ("Voqealarni xronologik ketma-ketlikda joylashtiring.\n"
-     "1. Germaniya qayta birlashdi;\n2. Yevro naqd muomalaga kiritildi;\n"
-     "3. SSSR tarqaldi;\n4. Berlin devori quladi.",
-     ["4, 1, 3, 2", "1, 4, 3, 2", "4, 3, 1, 2", "4, 1, 2, 3"]),
-    ("Qaysi variantda tarixiy ma’lumotga berilgan baho to‘g‘ri qo‘yilgan?",
-     ["Yangi iqtisodiy siyosat (NEP) 1921-yilda «harbiy kommunizm» o‘rniga joriy etilgan – to‘g‘ri",
-      "SSSR 1922-yil dekabrda tuzilgan – noto‘g‘ri",
-      "O‘zbekiston SSR 1936-yilda tuzilgan – to‘g‘ri",
-      "SSSRda industrlashtirish siyosati 1985-yilda boshlangan – to‘g‘ri"]),
-    ("Yangi O‘zbekiston tarixiga oid voqealarni ularga oid ma’lumotlar bilan moslashtiring.\n"
-     "1. Harakatlar strategiyasi; 2. Yangi O‘zbekistonning taraqqiyot strategiyasi; 3. Konstitutsiyaviy referendum; 4. ShHT sammiti.\n"
-     "a) 2023-yil 30-aprelda o‘tkazilgan; b) 2022-yil sentabrda Samarqandda bo‘lib o‘tgan;\n"
-     "c) 2017–2021-yillarga mo‘ljallangan beshta ustuvor yo‘nalish; d) 2022–2026-yillarga mo‘ljallangan yettita ustuvor yo‘nalish.",
-     ["1-c, 2-d, 3-a, 4-b", "1-d, 2-c, 3-a, 4-b", "1-c, 2-a, 3-d, 4-b", "1-c, 2-d, 3-b, 4-a"]),
+     "1. Harakatlar strategiyasining qabul qilinishi;\n2. Oliy Majlisning ikki palatali tizimga o‘tishi;\n"
+     "3. Yangi tahrirdagi Konstitutsiyaning qabul qilinishi;\n4. so‘mning muomalaga kiritilishi.",
+     ["4, 2, 1, 3", "2, 4, 1, 3", "4, 1, 2, 3", "4, 2, 3, 1"]),
+    ("Taraqqiyot strategiyasiga (2022–2026) oid to‘g‘ri ma’lumotlarni aniqlang.\n"
+     "1. 7 ta ustuvor yo‘nalish va 100 ta maqsaddan iborat;\n"
+     "2. Inson qadrini yuksaltirish asosiy g‘oyalardan biri hisoblanadi;\n"
+     "3. 2017-yilda qabul qilingan;\n"
+     "4. Harakatlar strategiyasining mantiqiy davomi hisoblanadi;\n"
+     "5. 5 ta ustuvor yo‘nalishdan iborat.",
+     ["1, 2, 4", "1, 3, 5", "2, 3, 5", "3, 4, 5"]),
     ("Quyidagi ma’lumotlarni tahlil qilib, Eyler–Venn diagrammasiga mos keladigan javobni toping.\n"
-     "a) 1955-yilda tuzilgan;\n"
-     "b) harbiy-siyosiy blok hisoblanadi;\n"
-     "c) AQSh yetakchilik qiladi;\n"
-     "d) 1991-yilda tarqatib yuborilgan;\n"
-     "e) 1949-yilda Vashingtonda tuzilgan.",
-     ["I-c,e; II-a,d; III-b", "I-a,d; II-c,e; III-b", "I-c,e; II-b,d; III-a", "I-b,c; II-a,d; III-e"],
-     ('venn', 'NATO', 'Varshava shartnomasi')),
-    ("Quyidagilardan qaysilari «qayta qurish» davri (1985–1991) voqealari hisoblanadi?\n"
-     "1. Karib inqirozi; 2. Chernobil AESidagi halokat; 3. Majburiy kollektivlashtirish;\n"
-     "4. «Oshkoralik» siyosati; 5. Sovet qo‘shinlarining Afg‘onistondan olib chiqilishi; 6. «Hujum» harakati.",
-     ["2, 4, 5", "1, 3, 6", "2, 3, 5", "1, 4, 6"]),
+     "a) 1949-yilda tashkil topgan;\n"
+     "b) Mustaqil Davlatlar Hamdo‘stligi tarkibidagi davlat;\n"
+     "c) Den Syaoping islohotlari amalga oshirilgan;\n"
+     "d) 1991-yilgacha SSSR tarkibida bo‘lgan;\n"
+     "e) BMT Xavfsizlik Kengashining doimiy a’zosi.",
+     ["I-a,c; II-b,d; III-e", "I-a,b; II-c,d; III-e", "I-a,c; II-d,e; III-b", "I-c,e; II-b,d; III-a"],
+     ('venn', 'Xitoy', 'Rossiya')),
+    ("Xalqaro tashkilotlarni ular tuzilgan yillar bilan moslashtiring.\n"
+     "1. Yevropa Ittifoqi (Maastrixt shartnomasi); 2. Shanxay hamkorlik tashkiloti; 3. Mustaqil Davlatlar Hamdo‘stligi; 4. ASEAN.\n"
+     "a) 1992-yil; b) 2001-yil; c) 1991-yil; d) 1967-yil.",
+     ["1-a, 2-b, 3-c, 4-d", "1-c, 2-b, 3-a, 4-d", "1-a, 2-d, 3-c, 4-b", "1-a, 2-b, 3-d, 4-c"]),
+    ("O‘zbekiston sportchilariga oid to‘g‘ri juftlikni toping.",
+     ["Artur Taymazov – erkin kurash bo‘yicha Olimpiada chempioni",
+      "Ruslan Chagayev – figurali uchish bo‘yicha jahon chempioni",
+      "Oksana Chusovitina – shaxmat bo‘yicha jahon chempioni",
+      "Rishod Sobirov – boks bo‘yicha Olimpiada chempioni"]),
     ("Har bir ma’lumotning to‘g‘ri yoki noto‘g‘ri ekanligini aniqlang.\n"
-     "1. Xitoy Xalq Respublikasi 1949-yilda e’lon qilingan.\n"
-     "2. Gonkong 1997-yilda Xitoyga qaytarilgan.\n"
-     "3. Koreya urushi 1960–1963-yillarda bo‘lgan.",
+     "1. 1991-yil dekabrda Belovej kelishuvi Rossiya, Ukraina va Belarus rahbarlari tomonidan imzolangan.\n"
+     "2. 1991-yil 21-dekabrda Olmaotada 11 ta davlat MDHga qo‘shilganini tasdiqlagan.\n"
+     "3. O‘zbekiston MDHga a’zo bo‘lmagan.",
      ["to‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, noto‘g‘ri, to‘g‘ri", "noto‘g‘ri, to‘g‘ri, noto‘g‘ri", "to‘g‘ri, to‘g‘ri, to‘g‘ri"]),
-    ("Xaritada yulduzcha bilan belgilangan davlat tarixiga oid to‘g‘ri ma’lumotni toping.",
-     ["1956-yilda Suvaysh kanali milliylashtirildi",
-      "1948-yilda mustaqil davlat sifatida tashkil topgan",
-      "1979-yilda islom inqilobi sodir bo‘lgan",
-      "1947-yilda ikki davlatga bo‘linib mustaqillikka erishgan"],
-     ('map', 'mideast', 30.5, 26.5)),
+    ("Sharqiy Yevropa mamlakatlaridagi o‘zgarishlarga oid to‘g‘ri ma’lumotni toping.",
+     ["1989-yilda Chexoslovakiyada «baxmal inqilob» sodir bo‘lgan",
+      "1989-yilda Polshada «To‘q sariq inqilob» sodir bo‘lgan",
+      "1999-yilda GFR va GDR birlashgan",
+      "1985-yilda Yugoslaviya parchalanib ketgan"]),
+    ("Davlatlarni ularning poytaxtlari bilan moslashtiring.\n"
+     "1. Qozog‘iston; 2. Qirg‘iziston; 3. Tojikiston; 4. Turkmaniston.\n"
+     "a) Astana; b) Bishkek; c) Dushanbe; d) Ashxobod.",
+     ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-a, 2-b, 3-d, 4-c", "1-a, 2-c, 3-b, 4-d"]),
+    ("Jahon tarixidagi voqealarni xronologik ketma-ketlikda joylashtiring.\n"
+     "1. Varshava Shartnomasi Tashkilotining tarqatilishi;\n2. AQSHdagi 11-sentabr terrorchilik hujumlari;\n"
+     "3. COVID-19 pandemiyasining e’lon qilinishi;\n4. Gonkongning Xitoyga qaytarilishi.",
+     ["1, 4, 2, 3", "4, 1, 2, 3", "1, 2, 4, 3", "1, 4, 3, 2"]),
+    ("O‘zbekistonning qo‘shni davlatlar bilan munosabatlariga oid to‘g‘ri ma’lumotlarni aniqlang.\n"
+     "1. 2017-yildan keyin Markaziy Osiyo davlatlari bilan chegara masalalari faol hal etila boshlangan;\n"
+     "2. Termiz – Hayraton – Mozori Sharif temir yo‘li O‘zbekiston tomonidan qurilgan;\n"
+     "3. 2018-yilda Markaziy Osiyo rahbarlarining birinchi maslahat uchrashuvi o‘tkazilgan;\n"
+     "4. O‘zbekiston Turkiy davlatlar tashkilotining asoschisi sifatida 2009-yilda unga a’zo bo‘lgan;\n"
+     "5. O‘zbekiston ShHTning yagona asoschi bo‘lmagan a’zosi hisoblanadi.",
+     ["1, 2, 3", "1, 4, 5", "2, 3, 4", "1, 3, 5"]),
+    ("«Mamlakat – rahbar – ma’lumot» mos berilgan javobni toping.",
+     ["Germaniya – Angela Merkel – 2005–2021-yillarda federal kansler bo‘lgan",
+      "Buyuk Britaniya – Margaret Tetcher – Brexit referendumini o‘tkazgan",
+      "Fransiya – Sharl de Goll – 2017-yilda prezident etib saylangan",
+      "AQSH – Barak Obama – 2001-yilda prezident bo‘lgan"]),
+    ("O‘zbekiston ijtimoiy-iqtisodiy hayotiga oid voqealarni xronologik ketma-ketlikda joylashtiring.\n"
+     "1. so‘mning erkin konvertatsiyasi joriy etilishi;\n2. so‘m-kuponning muomalaga kiritilishi;\n"
+     "3. Taraqqiyot strategiyasining qabul qilinishi;\n4. so‘mning muomalaga kiritilishi.",
+     ["2, 4, 1, 3", "4, 2, 1, 3", "2, 1, 4, 3", "2, 4, 3, 1"]),
+    ("Osiyo mamlakatlariga oid to‘g‘ri ma’lumotlarni aniqlang.\n"
+     "1. 1999-yilda Makao Xitoyga qaytarilgan;\n"
+     "2. Janubiy Koreya «Osiyo yo‘lbarslari» qatoriga kiradi;\n"
+     "3. 1998-yilda Hindiston va Pokiston yadro sinovlarini o‘tkazgan;\n"
+     "4. Yaponiya 1991-yilda BMTga a’zo bo‘lgan;\n"
+     "5. Afg‘onistonda 1992-yilda Tolibon harakati hokimiyatni egallagan.",
+     ["1, 2, 3", "1, 4, 5", "2, 3, 4", "2, 4, 5"]),
+    ("Xaritada yulduzcha bilan belgilangan shahar tarixiga oid to‘g‘ri ma’lumotni toping.",
+     ["2002-yilda bu shaharning 2500 yillik yubileyi nishonlangan; bu yerdan Afg‘onistonga temir yo‘l o‘tadi",
+      "2007-yilda bu shaharning 2750 yillik yubileyi nishonlangan",
+      "2009-yilda bu shaharning 2200 yillik yubileyi nishonlangan",
+      "2022-yilda bu yerda ShHT sammiti bo‘lib o‘tgan"],
+     ('map', 'casia', 67.28, 37.22)),
 ]))
