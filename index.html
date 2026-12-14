@@ -673,6 +673,7 @@ function topCard(){
   api('/api/top').then(d=>{
     st.textContent=d.me?`Sizning o‘rningiz: ${d.me.rank} / ${d.count} · ${fmtP(d.me.pts)} ball`:`Ishtirokchilar: ${d.count}`;
     if(!d.top.length)c.append(h('div','mute sm','Hali natijalar yo‘q.'));
+    else{const pd=podium(d.top.slice(0,3));pd.style.margin='14px 0 6px';c.append(pd)}
     d.top.forEach((u,i)=>{
       const r=h('button','urow'+(u.me?' me':''),null,()=>openUser(u));
       const nm=h('span','nm');nm.append(h('b',null,u.name),h('div','mute sm',(u.username?'@'+u.username+' · ':'')+u.topics+' ta mavzu'));
@@ -1641,17 +1642,13 @@ function subGate(checking,res){
     h('div','mute','«Tarix muallim» ilovasidan foydalanish uchun rasmiy kanalimizga a’zo bo‘ling va a’zolikni tasdiqlang.'),ch,row,st);
   w.append(c);document.body.append(w);
 }
-// Bosh sahifa: 1-2-3 o'rinlar shohsupasi (umumiy reytingdan, /api/top)
-let TOP3=null;
-function podium(){
+// Reyting: 1-2-3 o'rinlar shohsupasi (umumiy reyting ma'lumotidan)
+function podium(top){
   const w=h('div','pod');
-  const draw=top=>{w.innerHTML='';[1,0,2].forEach(i=>{const u=top[i],c=h('div','pc p'+(i+1));
+  [1,0,2].forEach(i=>{const u=top[i],c=h('div','pc p'+(i+1));
     const nm=h('div','pn');nm.append(h('b',null,u?u.name:'—'),h('span',null,u?fmtP(u.pts)+' ball':''));
     const cy=h('div','cy');cy.append(h('i'),h('span',null,String(i+1)));
-    c.append(nm,cy);w.append(c)})};
-  w.onclick=ratingScreen;w.setAttribute('role','button');w.setAttribute('aria-label','Reytingni ochish');
-  draw(TOP3||[]);
-  if(!TOP3&&apiOn())api('/api/top').then(d=>{TOP3=(d.top||[]).slice(0,3);draw(TOP3)}).catch(()=>{});
+    c.append(nm,cy);if(u)c.onclick=()=>openUser(u);w.append(c)});
   return w;
 }
 function home(){
@@ -1683,7 +1680,7 @@ function home(){
   const q=h('div','quote'),qb=h('div','qb'),[at,au]=APH[day%APH.length];
   qb.append(h('div','mute','📜 Kun aforizmi'),h('div','qt','“'+at+'”'),h('div','qa','('+au+')'));
   const qr=h('div','qrow'),qi=document.createElement('img');qi.alt='';qi.src=SAGE;
-  qr.append(qb,qi);q.append(qr,podium());
+  qr.append(qb,qi);q.append(qr);
   app.append(b,me,dxCard(),q,h('h2',null,'Bo‘limni tanlang'),fab);
   const l=h('div','secs');
   SECS.forEach(d=>{
