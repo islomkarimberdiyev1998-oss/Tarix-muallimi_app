@@ -72,3 +72,4 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Milliy sertifikat variantlari
 - `jimi/ms_variant2..6.py` – har biri `ms-N` (35 test + 10 yozma); 6-variant mavjud bo‘lsa almashtiradi.
+- `jimi/ms_pdf.py` ← `jimi/ms_pdf_data.json` → `ms-7`…`ms-10` (2025-yil may sinovlari: 23-may, 24-may va 2 ta namunaviy variant); xarita `img/q/msN-map1.jpg`, Venn `msN-venn1.svg` (skript chizadi). Muallif ismlari va havolalar yozilmaydi.
