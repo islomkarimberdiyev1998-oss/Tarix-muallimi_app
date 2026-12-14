@@ -1644,7 +1644,8 @@ function podium(){
   const draw=top=>{w.innerHTML='';[1,0,2].forEach(i=>{const u=top[i],c=h('div','pc p'+(i+1));
     const nm=h('div','pn');nm.append(h('b',null,u?u.name:'—'),h('span',null,u?fmtP(u.pts)+' ball':''));
     const cy=h('div','cy');cy.append(h('i'),h('span',null,String(i+1)));
-    c.append(nm,cy);if(u)c.onclick=()=>openUser(u);w.append(c)})};
+    c.append(nm,cy);w.append(c)})};
+  w.onclick=ratingScreen;w.setAttribute('role','button');w.setAttribute('aria-label','Reytingni ochish');
   draw(TOP3||[]);
   if(!TOP3&&apiOn())api('/api/top').then(d=>{TOP3=(d.top||[]).slice(0,3);draw(TOP3)}).catch(()=>{});
   return w;
