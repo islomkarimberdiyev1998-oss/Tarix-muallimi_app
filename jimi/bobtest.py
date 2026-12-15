@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Boblar bo‘yicha PDF testlar (yangi darsliklar savollar bankidan).
 
-Ishlatish: python3 jimi/bobtest.py 6 7j 7u   → mita_out/bobtest/<kitob>/<Nom>-N-test.pdf (+ kalit .txt)
+Ishlatish: python3 jimi/bobtest.py 6 7j 7u 8j 8u   → mita_out/bobtest/<kitob>/<Nom>-N-test.pdf (+ kalit .txt)
 Har kitob mavzulari ketma-ket 10 ta bobga (savollar soni bo‘yicha teng) bo‘linadi; har bobga 30 ta test,
 mavzulardan teng tanlanadi; variantlar va tanlov barqaror (seed). Uslub – «Zanjir» PDF.
 """
@@ -15,6 +15,8 @@ BOOKS = {
     '6': ('6-sinf · Tarix (Qadimgi dunyo)', '6-sinf-Tarix', Q1['yangi']['grades']['6']['topics']),
     '7j': ('7-sinf · Jahon tarixi', '7-sinf-Jahon', Q2['yangi']['grades']['7']['books']['jahon']['topics']),
     '7u': ('7-sinf · O‘zbekiston tarixi', '7-sinf-Uzbek', Q2['yangi']['grades']['7']['books']['uz']['topics']),
+    '8j': ('8-sinf · Jahon tarixi', '8-sinf-Jahon', Q2['yangi']['grades']['8']['books']['jahon']['topics']),
+    '8u': ('8-sinf · O‘zbekiston tarixi', '8-sinf-Uzbek', Q2['yangi']['grades']['8']['books']['uz']['topics']),
 }
 
 
