@@ -26,8 +26,8 @@ td.j{width:300px;text-align:center;background:var(--ans);font:700 33px/1.2 'Deja
 </div><script>
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // yillar (3–4 xonali son + "-yil…") qizil rangda
-const hl=s=>esc(s).replace(/(\d{3,4})([–-]?(?:yil|asr)\S*)/g,'<span class="nw"><span class="y">$1</span>$2</span>');
+const hl=s=>esc(s).replace(/(\d{3,4}(?:–\d{3,4})?)([–-]?(?:yil|asr)\S*)/g,'<span class="nw"><span class="y">$1</span>$2</span>');
 window.fill=d=>{document.getElementById('t').textContent=d.t;
- document.getElementById('tb').innerHTML=d.rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td class="m">${hl(r[0])}</td><td class="j">${esc(r[1]).replace(' (','<br>(')}</td></tr>`).join('');
+ document.getElementById('tb').innerHTML=d.rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td class="m">${hl(r[0])}</td><td class="j">${esc(r[1]).replace(/ \((.*)\)$/,'<br><span class="nw">($1)</span>')}</td></tr>`).join('');
  return document.getElementById('card').getBoundingClientRect().height};
 </script></body></html>
