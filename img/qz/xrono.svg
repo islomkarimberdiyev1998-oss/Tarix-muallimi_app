@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15803d"/><stop offset="1" stop-color="#052e1a"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#g)"/>
+<rect x="70" y="26" width="160" height="50" rx="10" fill="#fdf7ff" stroke="#444" stroke-width="3"/>
+<text x="150" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" letter-spacing="1" fill="#222">XRONO</text>
+<path d="M150 76V96H34V350" fill="none" stroke="#e5e7eb" stroke-width="4"/>
+<g font-family="Georgia,serif" font-weight="bold" font-size="20" fill="#14532d" stroke="#444" stroke-width="3">
+<g><path d="M34 140H52" fill="none" stroke="#e5e7eb" stroke-width="4"/><rect x="54" y="118" width="82" height="44" rx="9" fill="#dcf5d6"/><rect x="160" y="112" width="116" height="56" rx="9" fill="#fff3c4"/></g>
+<g><path d="M34 230H52" fill="none" stroke="#e5e7eb" stroke-width="4"/><rect x="54" y="208" width="82" height="44" rx="9" fill="#86efac"/><rect x="160" y="202" width="116" height="56" rx="9" fill="#fff3c4"/></g>
+<g><path d="M34 320H52" fill="none" stroke="#e5e7eb" stroke-width="4"/><rect x="54" y="298" width="82" height="44" rx="9" fill="#dcf5d6"/><rect x="160" y="292" width="116" height="56" rx="9" fill="#fff3c4"/></g>
+</g>
+<g font-family="Georgia,serif" font-weight="bold" font-size="20" fill="#14532d" text-anchor="middle"><text x="95" y="147">1370</text><text x="95" y="237">1776</text><text x="95" y="327">1991</text></g>
+<g stroke="#a16207" stroke-width="5" stroke-linecap="round"><path d="M180 132H256M180 148H236"/><path d="M180 222H256M180 238H246"/><path d="M180 312H250M180 328H230"/></g>
+<text x="262" y="222" font-size="34">👍</text>
+<text x="200" y="388" text-anchor="middle" font-size="26">❤️❤️❤️</text>
+</svg>
