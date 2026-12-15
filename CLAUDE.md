@@ -77,3 +77,4 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Mita» qo‘llanma kartalari
 - `python3 jimi/mita/qollanma.py [id|all]` ← `jimi/mita/qollanma_data.py` (`QOL`: id, sarlavha, [(ma’lumot, javob)]) → `mita_out/qollanma/`:
   jadval-rasm `qollanma_ID.jpg` (№ | Savol / Ma’lumot | Javob, yillar qizil, pastda @tarix_muallimi) va nusxa olinadigan matn `qollanma_ID.txt` («✅ ma’lumot» / «➖ javob»).
+- Qator 3-elementi – o‘z stikeri (✅ o‘rniga); mavzu 4-elementi `{'font':'cinzel','txt':'bold'}` – rasmda javob Cinzel shriftida, matnda Unicode qalin harflarda (namuna: `yunon_xudolari`).
