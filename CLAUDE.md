@@ -77,3 +77,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Mita» qo‘llanma kartalari
 - `python3 jimi/mita/qollanma.py [id|all]` ← `jimi/mita/qollanma_data.py` (`QOL`: id, sarlavha, [(ma’lumot, javob)]) → `mita_out/qollanma/`:
   jadval-rasm `qollanma_ID.jpg` (№ | Savol / Ma’lumot | Javob, yillar qizil, pastda @tarix_muallimi) va nusxa olinadigan matn `qollanma_ID.txt` («✅ ma’lumot» / «➖ javob»).
+
+## «Zanjir» – kunlik 30 talik test PDF
+- `python3 jimi/zanjir/zanjir.py N` ← `jimi/zanjir/zanjir_data.py` (`DAYS[N] = (sana, 30 savol)`; savol: (tur, sinf, matn, [to‘g‘ri, xato×3])) → `mita_out/zanjir/Zanjir-N.pdf` + `-kalit.txt`.
+- Faqat yangi darsliklar (5–11-sinf), turli test turlari (oddiy, moslash, xron, tn, ortiqcha, nuqta, sabab, hisob, tanlash); oxirgi sahifa – javoblar kaliti. Har kuni N bittaga oshadi (№1 – 15.12.2026).
