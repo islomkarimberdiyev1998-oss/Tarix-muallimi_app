@@ -38,4 +38,14 @@ QOL = [
         ('Uzumchilik va vinochilik xudosi', 'Dionis', '🍇'),
         ('Xonadon o‘chog‘i ilohasi', 'Gestiya', '🔥'),
     ], {'font': 'cinzel', 'txt': 'bold'}),
+    ('podsho_laqablari', 'PODSHOLAR LAQABLARI!', [
+        ('Samarqand podsholari', 'Tarxun', '👑'),
+        ('Shosh (Choch) podsholari', 'Tudun', '👑'),
+        ('Kesh (Kash) podsholari', 'Nidun', '👑'),
+        ('Marv podsholari', 'Mohu', '👑'),
+        ('Naysobur (Nishopur) podsholari', 'Kanabor', '👑'),
+        ('Bomiyon podsholari', 'Shiri bomiyon', '👑'),
+        ('O‘g‘uz turklari podsholari', 'Xonuvta', '👑'),
+        ('Xitoy podsholari', 'Bag‘pur', '👑'),
+    ], {'font': 'cinzel', 'txt': 'bold'}),
 ]
