@@ -26,7 +26,7 @@ def main():
     sel = QOL if arg == 'all' else [q for q in QOL if q[0] == arg]
     assert sel, arg
     os.makedirs(out, exist_ok=True)
-    js = [{'t': q[1], 'rows': q[2], 'jf': (q[3] if len(q) > 3 else {}).get('font'), 'file': f'qollanma_{q[0]}.jpg'} for q in sel]
+    js = [{'t': q[1], 'rows': q[2], 'jf': (q[3] if len(q) > 3 else {}).get('font'), 'jw': (q[3] if len(q) > 3 else {}).get('jw'), 'file': f'qollanma_{q[0]}.jpg'} for q in sel]
     jp = os.path.join(out, 'items.json')
     json.dump(js, open(jp, 'w'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qollanma.js'), jp, out], check=True)

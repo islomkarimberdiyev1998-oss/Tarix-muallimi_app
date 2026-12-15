@@ -30,6 +30,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // yillar (3–4 xonali son + "-yil…") qizil rangda
 const hl=s=>esc(s).replace(/(\d{3,4}(?:–\d{3,4})?)([–-]?(?:yil|asr)\S*)/g,'<span class="nw"><span class="y">$1</span>$2</span>');
 window.fill=d=>{const T=document.getElementById('t');T.textContent=d.t;let fs=64;T.style.fontSize=fs+'px';while(T.offsetWidth>880&&fs>34){fs-=2;T.style.fontSize=fs+'px'}
+ const tb=document.querySelector('table');tb.style.tableLayout=d.jw?'fixed':'';document.querySelectorAll('th').forEach((h,i)=>h.style.width=d.jw?['86px','',d.jw+'px'][i]:'');
  document.getElementById('tb').innerHTML=d.rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td class="m">${r[2]?`<span class="st">${r[2]}</span>`:''}${hl(r[0])}</td><td class="j${d.jf?' f-'+d.jf:''}">${esc(r[1]).replace(/ \((.*)\)$/,'<br><span class="nw">($1)</span>')}</td></tr>`).join('');
  return document.getElementById('card').getBoundingClientRect().height};
 </script></body></html>
