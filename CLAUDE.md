@@ -90,3 +90,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## «Bob testi» – boblar bo‘yicha PDF testlar
 - `python3 jimi/bobtest.py [6 7j 7u 8j 8u]` → `mita_out/bobtest/<kitob>/<kitob>-NN-test.pdf` (+ `-kalit.txt`): yangi darslik mavzulari ketma-ket 10 bobga (savollar soni bo‘yicha) bo‘linadi, har bobga 30 test bankdan (mavzulardan teng, barqaror seed); kalit oxirgi sahifada. Uslub – «Zanjir».
+
+## «Krossvord» (Qiziqarli tarix, `sections.qz_kross.puzzles`)
+- Generator: `jimi/kross.py` (so‘zlar ro‘yxati `P`: 6-sinf, 7j, 7u, 8j, 8u – atama / joy / shaxs) → gorizontal va vertikal kesishgan to‘r (≤15×15, o‘/g‘ – bitta katak).
+- Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); to‘liq yechilsa reytingga 10 ball (`kr-<id>`, bir marta). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
+- `jvBadge()` – 2026-yil 21-dekabrgacha test sahifalarida (`start`, `ask`) past burchakda `img/javohir.jpg` va «Javohir bizning faxrimiz».
