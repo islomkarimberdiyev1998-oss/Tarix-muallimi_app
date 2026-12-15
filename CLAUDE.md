@@ -82,7 +82,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «tarix_muallimi Xronologiya Kitob» va «Xronogame»
 - `python3 jimi/xrono.py <PDF...>` ← xronologiya PDF’lari (6–11-sinf, yangi darsliklar) → `xrono.json` (faqat sana va voqea; mualliflar yozilmaydi), ilova ochganda yuklaydi.
 - Kurslar → 📚 Qo‘llanma → «tarix_muallimi Xronologiya Kitob» (`xrList`/`xrBook`: bo‘limlar, qidiruv).
-- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich 3 ball. Holat `localStorage` `xg_st`.
+- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich reytingga 3 ball (`xg-K` yozuvi, `xgRate`, bir marta; «Yangi o‘yin» o‘chirmaydi). Holat `localStorage` `xg_st`.
 
 ## «Zanjir» – kunlik 30 talik test PDF
 - `python3 jimi/zanjir/zanjir.py N` ← `jimi/zanjir/zanjir_data.py` (`DAYS[N] = (sana, 30 savol)`; savol: (tur, sinf, matn, [to‘g‘ri, xato×3])) → `mita_out/zanjir/Zanjir-N.pdf` + `-kalit.txt`.

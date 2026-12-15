@@ -678,6 +678,7 @@ function syncPts(){
   if(!apiOn())return Promise.resolve();
   const lb=topicLabels(),it=[];eachLeagueTopic(t=>{const v=getPts(t.id);if(v!=null)it.push([t.id,lb[t.id]||t.title,v])});
   dxIds().forEach(id=>{const v=getPts(id);if(v!=null)it.push([id,'Kunlik diagnostika · '+id.slice(4),v])});
+  xgIds().forEach(id=>it.push([id,'Xronogame · '+id.slice(3)+'-bosqich',getPts(id)]));
   return api('/api/sync',{items:it}).then(d=>{AMI=!!(d&&d.admin);setRefs(d)}).catch(()=>{});
 }
 function openUser(u){
@@ -1304,7 +1305,7 @@ function eachLeagueTopic(cb){
 }
 // Eski (100 ballik, eng yaxshi natija) yozuvlarni bir marta ko'chirish
 function migratePts(){if(L('tp_mig')==='2')return;eachLeagueTopic(t=>{const o=L('tm_'+t.id);if(o!=null&&getPts(t.id)==null)setPts(t.id,(+o||0)/2)});L('tp_mig','2')}
-function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});return Math.round(s*10)/10}
+function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});xgIds().forEach(id=>{s+=getPts(id)||0});return Math.round(s*10)/10}
 const LG=[[50,'Ibtidoiy'],[100,'Yunonlar'],[150,'Badaviylar'],[200,'Rim'],[250,'Salibchilar'],[300,'Karolinglar'],[350,'Guschilar'],[400,'Xorazmshohlar'],[450,'Temuriylar'],[500,'Gyozlar'],[550,'Elxoniylar'],
 [600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS'],
 [1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT'],
@@ -2214,6 +2215,10 @@ function xrBook(k){
     if(!n)box.append(h('p','mute','Hech narsa topilmadi.'))};
   s.oninput=draw;app.append(tabs,s,box);draw();
 }
+// Reyting: har o‘tilgan bosqich – alohida yozuv «xg-K» (3 ball); «Yangi o‘yin» reytingdagi ballni o‘chirmaydi
+function xgIds(){const o=[];for(let k=1;k<=70;k++)if(getPts('xg-'+k)!=null)o.push('xg-'+k);return o}
+function xgRate(k){const id='xg-'+k;if(getPts(id)!=null)return false;setPts(id,3);
+  if(apiOn())api('/api/result',{id,title:`Xronogame · ${k}-bosqich`,ok:XG_P,n:XG_P,pts:3,first:true}).catch(()=>{});return true}
 const XG_N=70,XG_P=6,XG_NUMS=[[['622',3,2,-8],['1370',72,4,7],['1501',4,88,6]],[['1776',3,2,-7],['1991',72,4,8]]];
 let XG={};
 function xgPool(){ // aniq yil ko‘rsatilgan sanalar: [kitob, yil, voqea]
@@ -2229,7 +2234,7 @@ function xgNew(){
 }
 function xgSave(){L('xg_st',JSON.stringify({lv:XG.lv,best:XG.best,cur:XG.cur}))}
 function xgLoadSt(){try{const s=JSON.parse(L('xg_st')||'null');if(s&&Array.isArray(s.lv)&&s.lv.length&&Array.isArray(s.best)&&s.best.length===s.lv.length)return s}catch(e){}return null}
-const xgBall=()=>XG.best.filter(x=>x>0).length*3,xgStars=()=>XG.best.reduce((n,x)=>n+Math.max(0,x),0);
+const xgStars=()=>XG.best.reduce((n,x)=>n+Math.max(0,x),0);
 function xgBoard(pg){
   const pts=[];for(let k=pg*YL_HALF+1;k<=(pg+1)*YL_HALF;k++)pts.push(ylXY(k));
   let d=`M${pts[0][0]-40} ${pts[0][1]}L${pts[0][0]} ${pts[0][1]}`;
@@ -2252,6 +2257,7 @@ function xgScreen(){
   app.append(h('h2',null,'Xronogame'),h('div','sub','Yashil tomondagi yilni bosing, so‘ng uning juftini – sariq tomondagi voqeani toping. 3 ta yurakcha – 3 ta urinish.'));
   xrLoad(()=>{
     const s=xgLoadSt();if(s){XG.lv=s.lv;XG.best=s.best;XG.cur=Math.min(Math.max(1,+s.cur||1),s.lv.length+1)}else xgNew();
+    let mv=0;XG.best.forEach((b,i)=>{if(b>0&&getPts('xg-'+(i+1))==null){setPts('xg-'+(i+1),3);mv++}});if(mv)syncPts(); // avval o‘tilgan bosqichlar reytingga
     const N=XG.lv.length,top=h('div','yl-top');XG.stat=h('div','yl-stat');
     top.append(XG.stat,h('button','yl-new','🔄 Yangi o‘yin',()=>{if(confirm('Yangi o‘yin boshlansinmi? Yulduzlar va ballar o‘chadi, savollar yangilanadi.')){xgNew();xgScreen()}}));app.append(top);
     const map=h('div','yl-map xg-map'),strip=h('div','yl-strip');map.append(strip);XG.strip=strip;XG.cellEl=[];
@@ -2262,7 +2268,7 @@ function xgScreen(){
     XG.tk=h('div','yl-tk','⏳');strip.append(XG.tk);app.append(map);
     const pgs=h('div','jm-pgs');XG.pgb=[['1-qism · 1–35',0],['2-qism · 36–70',1]].map(([t,p])=>{const b=h('button',null,t,()=>xgView(p));pgs.append(b);return b});app.append(pgs);
     XG.go=h('button','yl-go xg-go','',()=>XG.cur<=N?xgPlay(XG.cur):toast('🏆 Barcha bosqichlar o‘tildi!'));app.append(XG.go);
-    app.append(h('div','jm-leg',null));app.lastChild.append(h('span',null,'👍 – to‘g‘ri juft'),h('span',null,'✋ – xato (bitta yurakcha ketadi)'),h('span',null,'⭐⭐⭐ – xatosiz, ⭐⭐ – 1 xato, ⭐ – 2 xato'),h('span',null,'Har o‘tilgan bosqich – 3 ball'));
+    app.append(h('div','jm-leg',null));app.lastChild.append(h('span',null,'👍 – to‘g‘ri juft'),h('span',null,'✋ – xato (bitta yurakcha ketadi)'),h('span',null,'⭐⭐⭐ – xatosiz, ⭐⭐ – 1 xato, ⭐ – 2 xato'),h('span',null,'Har o‘tilgan bosqich – reytingga 3 ball (bir marta)'));
     xgDraw(true)});
 }
 function xgView(p){XG.page=p;XG.strip.classList.toggle('p2',p===1);XG.pgb.forEach((b,i)=>b.classList.toggle('on',i===p))}
@@ -2272,7 +2278,7 @@ function xgDraw(jump){
     c.className='yl-cell xg-cell'+(b===3?' gold':b>0?' done':'')+(k===XG.cur?' cur':'')+(k>XG.cur?' lock':'')+(k===N?' fin':'');
     c.textContent=k===N&&b<=0?'🏆':String(k);if(b>0)c.append(h('i',null,'⭐'.repeat(b)))}
   const k=Math.min(XG.cur,N),[x,y]=ylXY(k);XG.tk.style.left=(x/YL_W*100)+'%';XG.tk.style.top=((ylPg(k)*YL_H+y-34)/(2*YL_H)*100)+'%';
-  XG.stat.innerHTML='';XG.stat.append(h('b',null,`🏅 ${xgBall()} ball`),h('span',null,` · ⭐ ${xgStars()} · ${Math.min(XG.cur-1,N)}/${N}`));
+  XG.stat.innerHTML='';XG.stat.append(h('b',null,`🏅 ${xgIds().length*3} ball`),h('span',null,` · ⭐ ${xgStars()} · ${Math.min(XG.cur-1,N)}/${N}`));
   XG.go.textContent=XG.cur<=N?`▶ ${XG.cur}-bosqich: ${XG_P} ta yil – ${XG_P} ta voqea`:'🏆 Barcha bosqichlar o‘tildi';
   if(jump)xgView(ylPg(k));
 }
@@ -2301,8 +2307,8 @@ function xgPlay(k){
       try{Telegram.WebApp.HapticFeedback.notificationOccurred('error')}catch(e){}
       if(hp<=0)setTimeout(()=>fin(false),700)}};
   const fin=win=>{
-    const st=win?3-err:0,fwd=k===XG.cur;m.innerHTML='';
-    m.append(h('div','xg-res',win?'⭐'.repeat(st):'💔'),h('b',null,win?`${k}-bosqich o‘tildi! +3 ball`:'Yurakchalar tugadi'),
+    const st=win?3-err:0,fwd=k===XG.cur,nw=win&&xgRate(k);m.innerHTML='';
+    m.append(h('div','xg-res',win?'⭐'.repeat(st):'💔'),h('b',null,win?`${k}-bosqich o‘tildi!`+(nw?' +3 ball reytingga':''):'Yurakchalar tugadi'),
       h('div','mute sm',win?(err?`${err} ta xato – ${st} ta yulduz. Xatosiz o‘tsangiz – ⭐⭐⭐.`:'Bironta ham xato qilmadingiz!'):'Bosqichni qaytadan urinib ko‘ring.'));
     if(win){XG.best[k-1]=Math.max(XG.best[k-1],st);if(fwd)XG.cur=k+1;xgSave()}
     if(win&&k<XG.lv.length)m.append(h('button','jm-btn',`➡ ${k+1}-bosqich`,()=>{ov.remove();xgDraw(true);xgPlay(k+1)}));
