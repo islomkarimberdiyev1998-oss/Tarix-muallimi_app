@@ -263,7 +263,7 @@ def send_message(chat_id, text):
 TZ_SEC = 5 * 3600  # Toshkent: UTC+5
 AWARD_HOUR = int(os.environ.get("AWARD_HOUR", "18"))
 AWARD_TOP = int(os.environ.get("AWARD_TOP", "10"))  # nechta o'quvchi taqdirlanadi
-AWARD_MIN = int(os.environ.get("AWARD_MIN", "3"))  # haftada kamida nechta test ishlagan bo'lishi kerak
+AWARD_MIN = int(os.environ.get("AWARD_MIN", "2"))  # haftada kamida nechta test ishlagan bo'lishi kerak
 AWARD_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "faxriy.jpg")
 _db.executescript(
     """CREATE TABLE IF NOT EXISTS awards(
