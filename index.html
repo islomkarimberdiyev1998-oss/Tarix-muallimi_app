@@ -518,6 +518,26 @@ textarea.fld{min-height:110px;resize:vertical}
 .yl-go{display:block;width:100%;margin:12px 0 4px;font:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:15px 12px;background:linear-gradient(135deg,#a78bfa,#6d4fc2);color:#fff;box-shadow:0 3px 0 #3b2580}
 .yl-md{border-color:#6d4fc2;box-shadow:0 0 0 3px rgba(167,139,250,.25)}
 .yl-q{white-space:pre-line}
+/* Krossvord (qz_kross) va «Javohir – bizning faxrimiz» nishoni */
+.kr-wrap{margin:0 -16px;padding:12px 12px 140px;min-height:100vh;background:url(img/qz/kross_bg.svg) center top/cover no-repeat fixed,#3f9152}
+.kr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(10,40,22,.72);color:#fff;border-radius:14px;padding:8px 12px;margin-bottom:10px}
+.kr-top b{font-size:16px}.kr-hp{font-size:18px;letter-spacing:1px;white-space:nowrap}.kr-hp i{font-style:normal}.kr-hp i.off{opacity:.25;filter:grayscale(1)}
+.kr-g{display:grid;gap:2px;margin:0 auto 10px;max-width:440px;background:transparent}
+.kr-c{position:relative;aspect-ratio:1;background:#fffdf2;border:1.5px solid #173a24;border-radius:3px;display:flex;align-items:center;justify-content:center;font:800 clamp(9px,3.4vw,17px)/1 system-ui,sans-serif;color:#173a24;padding:0;text-transform:uppercase}
+.kr-c.x{visibility:hidden}.kr-c.on{background:#fde68a}.kr-c.ok{background:#bbf7d0;color:#14532d}.kr-c.no{animation:xgNo .45s;background:#fecaca}
+.kr-c sup{position:absolute;left:1px;top:0;font:700 clamp(6px,1.8vw,9px)/1 system-ui,sans-serif;color:#555}
+.kr-q{background:rgba(255,253,242,.94);color:#1c2a1f;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.kr-q h4{margin:2px 0 6px;font-size:15px}
+.kr-l{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.35;background:none;border:0;border-bottom:1px dashed #c9c2a8;padding:7px 2px;color:inherit}
+.kr-l b{flex:0 0 auto;min-width:22px}.kr-l.ok{opacity:.55;text-decoration:line-through}.kr-l.on{background:#fef3c7}
+.kr-k{flex:0 0 auto;margin-left:auto;font-size:11px;font-weight:700;border-radius:8px;padding:1px 6px;background:#e6efe8;color:#1d5e33}
+.kr-in{position:fixed;left:0;right:0;bottom:0;z-index:300;background:#0f3d22;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(0,0,0,.35)}
+.kr-in .cl{color:#e7f7d9;font-size:13px;margin-bottom:6px}
+.kr-in .rw{display:flex;gap:8px}.kr-in input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #fde68a;background:#fffdf2;color:#173a24;text-transform:uppercase}
+.kr-in button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:0 14px;background:#fde68a;color:#3b2a00}
+.jv{position:fixed;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:250;width:82px;text-align:center;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.jv img{width:64px;height:64px;border-radius:50%;border:3px solid #ffd36b;object-fit:cover;display:block;margin:0 auto}
+.jv span{display:block;margin-top:3px;font:800 10.5px/1.15 system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#0e7a4f,#1d3a7a);border-radius:8px;padding:3px 4px}
 /* Xronologiya kitobi va Xronogame */
 .xr-bk{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.xr-bk button{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.xr-bk button.on{background:var(--tq);color:var(--onacc);border-color:var(--tq)}
 .xr-s{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:10px}
@@ -679,6 +699,7 @@ function syncPts(){
   const lb=topicLabels(),it=[];eachLeagueTopic(t=>{const v=getPts(t.id);if(v!=null)it.push([t.id,lb[t.id]||t.title,v])});
   dxIds().forEach(id=>{const v=getPts(id);if(v!=null)it.push([id,'Kunlik diagnostika · '+id.slice(4),v])});
   xgIds().forEach(id=>it.push([id,'Xronogame · '+id.slice(3)+'-bosqich',getPts(id)]));
+  krIds().forEach(id=>{const p=(sd('qz_kross').puzzles||[]).find(x=>'kr-'+x.id===id);it.push([id,'Krossvord · '+(p?p.t:id),getPts(id)])});
   return api('/api/sync',{items:it}).then(d=>{AMI=!!(d&&d.admin);setRefs(d)}).catch(()=>{});
 }
 function openUser(u){
@@ -892,6 +913,7 @@ const QZ=[
 {k:'qz_shaxs',t:'Tarixiy shaxslar – qilgan ishlari',s:'Shaxs va uning qilgan ishi',img:'img/qz/shaxs.svg'},
 {k:'qz_yolak',t:'Shaxslar yo‘lagi',s:'70 katakli yo‘l: har katakda 3 ta savol, uchalasi to‘g‘ri bo‘lsa – ⭐⭐⭐',img:'img/qz/yolak.svg',yl:1},
 {k:'qz_xrono',t:'Xronogame',s:'Yillarni voqealar bilan juftlang: 70 bosqichli yo‘l, 3 ta yurakcha, ⭐⭐⭐ gacha',img:'img/qz/xrono.svg',xg:1},
+{k:'qz_kross',t:'Krossvord',s:'Gorizontal va vertikal: 6–8-sinf atamalari, joylar va shaxslar · 5 ta jon · 10 ball',img:'img/qz/kross.svg',kr:1},
 {k:'qz_atama',t:'Atamalar',s:'Izohiga qarab atamani toping: 6–11-sinf tarix atamalari lug‘ati',img:'img/qz/atama.svg'},
 {k:'qz_anag',t:'Anagramma',s:'Harflari aralashib ketgan tarixiy so‘zni toping: yangi darsliklar, 5–11-sinf',img:'img/qz/anagram.svg',an:1},
 {k:'qz_soz',t:'Cheynvord',s:'Harflar orasidan tarixiy so‘zlarni toping: o‘ngga yoki pastga suring',img:'img/qz/soz.svg',soz:1}];
@@ -1305,7 +1327,7 @@ function eachLeagueTopic(cb){
 }
 // Eski (100 ballik, eng yaxshi natija) yozuvlarni bir marta ko'chirish
 function migratePts(){if(L('tp_mig')==='2')return;eachLeagueTopic(t=>{const o=L('tm_'+t.id);if(o!=null&&getPts(t.id)==null)setPts(t.id,(+o||0)/2)});L('tp_mig','2')}
-function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});xgIds().forEach(id=>{s+=getPts(id)||0});return Math.round(s*10)/10}
+function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});xgIds().forEach(id=>{s+=getPts(id)||0});krIds().forEach(id=>{s+=getPts(id)||0});return Math.round(s*10)/10}
 const LG=[[50,'Ibtidoiy'],[100,'Yunonlar'],[150,'Badaviylar'],[200,'Rim'],[250,'Salibchilar'],[300,'Karolinglar'],[350,'Guschilar'],[400,'Xorazmshohlar'],[450,'Temuriylar'],[500,'Gyozlar'],[550,'Elxoniylar'],
 [600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS'],
 [1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT'],
@@ -2315,6 +2337,54 @@ function xgPlay(k){
     m.append(h('button','jm-btn yl-alt','🔁 Qayta o‘ynash',()=>{ov.remove();xgDraw(false);xgPlay(k)}),h('button','jm-btn yl-alt','Yo‘lakka qaytish',()=>{ov.remove();xgDraw(true)}));
   };
 }
+// ===== Krossvord (Qiziqarli tarix, sections.qz_kross ← jimi/kross.py): 5 ta jon, to‘liq yechilsa reytingga 10 ball =====
+function krIds(){const o=[];((sd('qz_kross').puzzles)||[]).forEach(p=>{if(getPts('kr-'+p.id)!=null)o.push('kr-'+p.id)});return o}
+const krNorm=s=>String(s).toLowerCase().replace(/[ʻʼ’'`‘]/g,'‘').replace(/[^a-z‘]/g,'');
+function krSt(id){try{const s=JSON.parse(L('kr_'+id)||'null');if(s&&Array.isArray(s.s)&&s.hp>=0&&s.hp<=5)return s}catch(e){}return{s:[],hp:5}}
+function krList(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'Krossvord'),h('div','sub','6–8-sinf yangi darsliklari: atamalar, joy nomlari va tarixiy shaxslar. So‘zlar gorizontal (→) va vertikal (↓) kesishadi. 5 ta jon, to‘liq yechilsa – reytingga 10 ball.'));
+  const l=h('div','list');(sd('qz_kross').puzzles||[]).forEach(p=>{const s=krSt(p.id),done=getPts('kr-'+p.id)!=null,it=h('button','item',null,()=>krPlay(p));
+    it.append(h('span',null,'🧩 '+p.t),h('span',done?'gold':'mute',done?'✓ 10 ball':`${s.s.length}/${p.words.length} so‘z`));it.lastChild.style.whiteSpace='nowrap';l.append(it)});
+  app.append(l);
+}
+function krPlay(p){
+  screen(krList);
+  let st=krSt(p.id),sel=null;
+  const save=()=>L('kr_'+p.id,JSON.stringify(st));
+  const wrap=h('div','kr-wrap'),top=h('div','kr-top'),hpE=h('span','kr-hp');top.append(h('b',null,'🧩 '+p.t),hpE);
+  const g=h('div','kr-g');g.style.gridTemplateColumns=`repeat(${p.w},1fr)`;
+  const cell=[],own={};
+  for(let r=0;r<p.h;r++){cell.push([]);for(let c=0;c<p.w;c++){const e=h('button','kr-c x');g.append(e);cell[r].push(e)}}
+  const cs=w=>w.t.map((_,i)=>w.d==='a'?[w.r,w.c+i]:[w.r+i,w.c]);
+  p.words.forEach((w,wi)=>cs(w).forEach(([r,c],i)=>{const e=cell[r][c];e.classList.remove('x');(own[r+','+c]=own[r+','+c]||[]).push(wi);if(i===0&&!e.querySelector('sup'))e.append(h('sup',null,String(w.n)));e.onclick=()=>{const o=own[r+','+c];pick(o.length>1&&sel===o[0]?o[1]:o.find(x=>st.s.indexOf(x)<0)??o[0])}}));
+  const qb=h('div','kr-q'),lE=[];
+  [['a','→ Gorizontal'],['d','↓ Vertikal']].forEach(([d,t])=>{qb.append(h('h4',null,t));p.words.forEach((w,wi)=>{if(w.d!==d)return;const b=h('button','kr-l',null,()=>pick(wi));b.append(h('b',null,w.n+'.'),h('span',null,`${w.q} (${w.t.length} harf)`),h('span','kr-k',{atama:'atama',joy:'joy nomi',shaxs:'shaxs'}[w.k]||w.k));lE[wi]=b;qb.append(b)})});
+  const bar=h('div','kr-in');bar.hidden=true;const cl=h('div','cl'),rw=h('div','rw'),inp=document.createElement('input');inp.autocomplete='off';inp.placeholder='Javobni yozing…';
+  const go=h('button',null,'Tekshirish',()=>check());rw.append(inp,go);bar.append(cl,rw);inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  wrap.append(top,g,qb);app.append(wrap,bar);
+  const draw=()=>{hpE.innerHTML='';for(let i=0;i<5;i++)hpE.append(h('i',i<st.hp?'':'off','❤️'));
+    for(let r=0;r<p.h;r++)for(let c=0;c<p.w;c++){const e=cell[r][c];e.classList.remove('on','ok');[...e.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()})}
+    st.s.forEach(wi=>cs(p.words[wi]).forEach(([r,c],i)=>{const e=cell[r][c];e.classList.add('ok');if(![...e.childNodes].some(n=>n.nodeType===3))e.append(p.words[wi].t[i])}));
+    if(sel!=null)cs(p.words[sel]).forEach(([r,c])=>cell[r][c].classList.add('on'));
+    lE.forEach((b,wi)=>{if(b){b.classList.toggle('ok',st.s.indexOf(wi)>=0);b.classList.toggle('on',wi===sel)}})};
+  const pick=wi=>{if(st.hp<=0){over();return}if(st.s.indexOf(wi)>=0){toast('Bu so‘z topilgan');return}sel=wi;const w=p.words[wi];
+    cl.textContent=`${w.n} ${w.d==='a'?'→':'↓'} ${w.q} (${w.t.length} harf)`;inp.value='';bar.hidden=false;draw();setTimeout(()=>inp.focus(),50)};
+  const check=()=>{if(sel==null)return;const w=p.words[sel],a=krNorm(inp.value);if(!a)return;
+    if(a===krNorm(w.t.join(''))){st.s.push(sel);sel=null;bar.hidden=true;save();draw();jmSticker('👍');try{Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}
+      if(st.s.length===p.words.length)setTimeout(win,500)}
+    else{st.hp--;save();draw();cs(w).forEach(([r,c])=>{const e=cell[r][c];e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});jmSticker('✋');
+      try{Telegram.WebApp.HapticFeedback.notificationOccurred('error')}catch(e){}
+      if(st.hp<=0){bar.hidden=true;setTimeout(over,600)}else toast(`Xato! ${st.hp} ta jon qoldi`)}};
+  const over=()=>{const sh=exSheet(),c=h('div','card paybox');c.append(h('div','big','💔'),h('b',null,'Jonlar tugadi'),h('div','mute sm','Krossvordni qaytadan boshlang – topilgan so‘zlar o‘chadi.'),
+      h('button','btn','🔄 Qaytadan',()=>{sh.remove();st={s:[],hp:5};save();krPlay(p)}),h('button','btn alt','Yopish',()=>sh.remove()));sh.append(c)};
+  const win=()=>{const id='kr-'+p.id,nw=getPts(id)==null;if(nw){setPts(id,10);if(apiOn())api('/api/result',{id,title:`Krossvord · ${p.t}`,ok:p.words.length,n:p.words.length,pts:10,first:true}).catch(()=>{})}
+    const sh=exSheet(),c=h('div','card paybox');c.append(h('div','big','🏆'),h('b',null,'Krossvord yechildi!'),h('div','sum',nw?'+10 ball':'✓'),
+      h('div','mute sm',nw?'Barcha so‘zlar topildi – reytingga 10 ball qo‘shildi.':'Bu krossvord uchun ball avval olingan.'),h('button','btn','Krossvordlar ro‘yxati',()=>{sh.remove();krList()}),h('button','btn alt','Yopish',()=>sh.remove()));sh.append(c)};
+  draw();
+}
+// «Javohir – bizning faxrimiz»: 2026-yil 21-dekabrgacha test sahifalarida past burchakda
+function jvBadge(){if(Date.now()>new Date(2026,11,22).getTime())return;const b=h('div','jv'),im=document.createElement('img');im.alt='Javohir';im.src='img/javohir.jpg';b.append(im,h('span',null,'Javohir bizning faxrimiz'));if(typeof tabbar!=='undefined'&&!tabbar.hidden)b.style.bottom='calc(80px + env(safe-area-inset-bottom,0px))';app.append(b)}
 function qiziqScreen(){
   const d=SECS.find(x=>x.k==='qiziq');
   screen(home);
@@ -2322,10 +2392,10 @@ function qiziqScreen(){
   const l=h('div','bks');
   QZ.forEach(x=>{
     const q=qcount(sd(x.k).topics||[]),nc=(sd(x.k).cards||[]).length;
-    const b=h('button','bk',null,()=>x.ep?epScreen(x.ep,qiziqScreen):x.an?anList():x.soz?sozList():x.yl?ylScreen():x.xg?xgScreen():x.ref?sulolaScreen():x.game&&q?jumanjiScreen():q||nc?topicsScreen(x.k,null):toast('Tez kunda'));
+    const b=h('button','bk',null,()=>x.ep?epScreen(x.ep,qiziqScreen):x.an?anList():x.soz?sozList():x.yl?ylScreen():x.xg?xgScreen():x.kr?krList():x.ref?sulolaScreen():x.game&&q?jumanjiScreen():q||nc?topicsScreen(x.k,null):toast('Tez kunda'));
     const th=h('div','th'),im=document.createElement('img');im.alt='';im.src=x.img;th.append(im);
     const tx=h('div','tx');tx.append(h('b',null,x.t),h('small',null,x.s));
-    b.append(th,tx,x.an?h('span','pill2','🔀 5–11-sinf'):x.soz?h('span','pill2',`🔤 ${(sd('qz_soz').puzzles||[]).length} ta jumboq`):x.ep?h('span','pill2','🛤 yo‘lak'):x.yl||x.xg?h('span','pill2','🛤 o‘yin'):x.ref?h('span','pill2',`👑 ${SUL.reduce((n,d)=>n+d.r.length,0)} ta hukmdor`):h('span','pill2'+(q?'':' z'),q?(x.game?'🎲 o‘yin':`${q} ta savol`):'tez kunda'));l.append(b);
+    b.append(th,tx,x.an?h('span','pill2','🔀 5–11-sinf'):x.soz?h('span','pill2',`🔤 ${(sd('qz_soz').puzzles||[]).length} ta jumboq`):x.ep?h('span','pill2','🛤 yo‘lak'):x.yl||x.xg?h('span','pill2','🛤 o‘yin'):x.kr?h('span','pill2',`🧩 ${(sd('qz_kross').puzzles||[]).length} ta`):x.ref?h('span','pill2',`👑 ${SUL.reduce((n,d)=>n+d.r.length,0)} ta hukmdor`):h('span','pill2'+(q?'':' z'),q?(x.game?'🎲 o‘yin':`${q} ta savol`):'tez kunda'));l.append(b);
   });
   app.append(l);
 }
@@ -2459,7 +2529,7 @@ function start(k,g,b,t){
   TSTEPS.forEach((v,j)=>{tk.append(h('span',null,String(v),()=>{rg.value=j;draw()}))});
   rg.oninput=draw;
   box.append(val,rg,tk,h('div','mute sm','0 – vaqtsiz ishlash. Moslashtirish, ketma-ketlik va Venn savollariga tanlangan vaqtdan ko‘proq beriladi.'));
-  app.append(box,h('button','btn','Boshlash',()=>{L('tstep',rg.value);begin(k,g,b,t,TSTEPS[+rg.value])}));
+  app.append(box,h('button','btn','Boshlash',()=>{L('tstep',rg.value);begin(k,g,b,t,TSTEPS[+rg.value])}));jvBadge();
   draw();
 }
 function begin(k,g,b,t,sec){
@@ -2472,7 +2542,7 @@ function begin(k,g,b,t,sec){
 function ask(){
   const q=S.qs[S.i];S.locked=false;
   screen(()=>{if(confirm(S.first?'Testdan chiqasizmi? Birinchi urinish hisoblanadi – shu paytgacha to‘plangan ball saqlanadi.':'Testdan chiqasizmi?'))sBack()});
-  tabbar.hidden=true;
+  tabbar.hidden=true;jvBadge();
   const top=h('div','row');
   S.ptsEl=h('span','gold',`${String(S.pts).replace('.',',')} ball`);const T=S.sec?Math.round(S.sec*(q.t||20)/20):0;
   S.timeEl=h('span','tm',T?String(T):'');
