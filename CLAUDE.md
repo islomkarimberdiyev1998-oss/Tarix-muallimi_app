@@ -87,3 +87,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Zanjir» – kunlik 30 talik test PDF
 - `python3 jimi/zanjir/zanjir.py N` ← `jimi/zanjir/zanjir_data.py` (`DAYS[N] = (sana, 30 savol)`; savol: (tur, sinf, matn, [to‘g‘ri, xato×3])) → `mita_out/zanjir/Zanjir-N.pdf` + `-kalit.txt`.
 - Faqat yangi darsliklar (5–11-sinf), turli test turlari (oddiy, moslash, xron, tn, ortiqcha, nuqta, sabab, hisob, tanlash); oxirgi sahifa – javoblar kaliti. Har kuni N bittaga oshadi (№1 – 15.12.2026).
+
+## «Bob testi» – boblar bo‘yicha PDF testlar
+- `python3 jimi/bobtest.py [6 7j 7u]` → `mita_out/bobtest/<kitob>/<kitob>-NN-test.pdf` (+ `-kalit.txt`): yangi darslik mavzulari ketma-ket 10 bobga (savollar soni bo‘yicha) bo‘linadi, har bobga 30 test bankdan (mavzulardan teng, barqaror seed); kalit oxirgi sahifada. Uslub – «Zanjir».
