@@ -82,6 +82,16 @@ Q = [
   "Afsonaga ko‘ra, Zahiriddin Muhammad Bobur Farg‘ona orqali ketayotganda kanizaklaridan biri o‘g‘il tug‘adi; chaqaloqni oltin beshikka solib, o‘sha yerda qoldirib ketishadi. Uni o‘zbeklarning ming urug‘i topib olgan – Qo‘qon xonlari (minglar sulolasi) o‘zlarini shu bola avlodi deb hisoblagan."),
  (31, "Abdullaxon va Modarixon madrasalari", ["Qo‘sh madrasa", "Abdullaxon madrasasi", "Modarixon madrasasi", "Abdullaxon va Modarixon madrasalari", "Kosh madrasa"],
   "Buxorodagi Qo‘sh madrasa: Abdullaxon II onasi sharafiga Modarixon madrasasini (1566–1567), ro‘parasida o‘z nomidagi madrasani (1588–1590) qurdirgan; hurmat belgisi sifatida ona madrasasi sal balandroq tasvirlangan."),
+ (32, "Movlonzodani Amir Temur qutqarishi", ["Movlonzodani Amir Temur qutqarishi", "Movlonzoda", "Mavlonozoda", "Mavlonzoda", "sarbadorlar", "Movlonzodaning qutqarilishi"],
+  "1366-yilda Amir Husayn Samarqand sarbadorlari boshliqlarini qatl ettirgan; Amir Temur sarbadorlar yetakchisi Movlonzodani o‘limdan qutqarib qolgan."),
+ (33, "Syogun", ["Syogun", "segun", "syogunat", "syogunlik", "shogun", "sёgun"],
+  "Syogun – Yaponiyadagi harbiy hukmdor: imperator nomigagina hukmdor bo‘lib, haqiqiy hokimiyat syogun qo‘lida bo‘lgan; daymyo va samuraylar unga bo‘ysungan (Tokugava syogunati, 1603–1867)."),
+ (34, "Sitsiliya oqshomi", ["Sitsiliya oqshomi", "Sitsiliya qo‘zg‘oloni", "Sitsiliya oqshom", "Sitsiliya"],
+  "1282-yil 30-martda Palermoda kechki ibodat qo‘ng‘irog‘i chalinganda sitsiliyaliklar fransuz (Anju sulolasi) hukmronligiga qarshi qo‘zg‘olon ko‘targan – «Sitsiliya oqshomi»."),
+ (35, "Urban II nutqi", ["Urban II nutqi", "Urban II", "Papa Urban II", "Klermon sobori", "salib yurishlari", "Klermon"],
+  "1095-yil Klermon soborida Rim papasi Urban II «sut va asal oqib turgan» Muqaddas yerni ozod qilishga chaqirgan – Birinchi salib yurishi boshlangan."),
+ (36, "Xitoy madaniyati", ["Xitoy madaniyati", "Xitoy", "Xitoy madaniyat"],
+  "Suratda qishki bayram: kurash, ot ustida chavgon o‘yini, qal’a va mash’alalar – tog‘li hududlardagi xalq madaniyati an’analari."),
 ]
 
 if __name__ == "__main__":
