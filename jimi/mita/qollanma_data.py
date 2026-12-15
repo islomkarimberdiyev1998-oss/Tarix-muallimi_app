@@ -48,4 +48,14 @@ QOL = [
         ('O‘g‘uz turklari podsholari', 'Xonuvta', '👑'),
         ('Xitoy podsholari', 'Bag‘pur', '👑'),
     ], {'font': 'cinzel', 'txt': 'bold'}),
+    ('ikkinchi_jahon', 'O‘ZBEK JANGCHILARI JASORATI!', [
+        ('O‘zbek xalqidan chiqqan birinchi general, 1945-yilda Dansig (Gdansk) uchun janglarda halok bo‘lgan', 'Sobir Rahimov', '🎖'),
+        ('Moskva mudofaasida snayper sifatida jang qilgan o‘zbek qizi, aktrisa', 'Zebo G‘aniyeva', '🎯'),
+        ('1942-yilda o‘z tanasi bilan dushmanning o‘q otish nuqtasini to‘sgan Sovet Ittifoqi Qahramoni', 'To‘ychi Eryigitov', '🔥'),
+        ('1942-yilgi janglarda og‘ir yarador holda ham pozitsiyani tark etmagan andijonlik Sovet Ittifoqi Qahramoni', 'Mamadali Topivoldiyev', '⭐'),
+        ('Urush yillarida 14 nafar yetim bolani asrab olgan toshkentlik oila', 'Shomahmudovlar oilasi', '❤️'),
+        ('1999-yildan 9-may shunday nomlanadi', 'Xotira va qadrlash kuni', '🕯'),
+        ('Toshkentdagi Xotira maydonining ramzi bo‘lgan haykal', 'Motamsaro ona', '🗿'),
+        ('2020-yilda Toshkentda ochilgan, urush qahramonlari xotirasiga bag‘ishlangan majmua', 'G‘alaba bog‘i', '🌳'),
+    ], {'font': 'cinzel', 'txt': 'bold'}),
 ]
