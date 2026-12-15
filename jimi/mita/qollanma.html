@@ -7,7 +7,8 @@ body{font-family:Caladea,'DejaVu Serif',serif;color:#141b26}
 #card{padding:46px 40px 40px;width:1000px;box-sizing:content-box}
 .ttl{display:flex;align-items:center;gap:26px;margin-bottom:30px}
 .ttl::before,.ttl::after{content:'';flex:1;height:3px;background:var(--line)}
-.ttl b{font:700 64px/1 'DejaVu Serif',serif;color:var(--ink);letter-spacing:1px;border:4px solid var(--line);border-radius:22px;padding:14px 38px;background:#eef5fe;white-space:nowrap}
+.ttl b{font:700 64px/1 'DejaVu Serif',serif;color:var(--ink);letter-spacing:1px;border:4px solid var(--line);border-radius:22px;padding:14px 38px;background:#eef5fe;white-space:nowrap;flex:none;display:flex;align-items:center;gap:22px}
+#fl{height:78px;width:104px;flex:none;border:2px solid #0d2a52;border-radius:4px;display:none}
 table{width:100%;border-collapse:collapse;border:3px solid var(--line)}
 th,td{border:2px solid var(--line);padding:14px 18px;vertical-align:middle}
 th{background:var(--head);font:700 32px 'DejaVu Serif',serif;color:#10213a}
@@ -22,14 +23,14 @@ td.j.f-cinzel{font:700 34px/1.2 Cinzel,serif;letter-spacing:1px;color:#7a1e12}.n
 .ft i{display:inline-block;width:46px;height:46px;border-radius:50%;background:#2aa1da;position:relative}
 .ft i::after{content:'';position:absolute;left:11px;top:14px;border-style:solid;border-width:9px 0 9px 24px;border-color:transparent transparent transparent #fff;transform:rotate(-20deg)}
 </style></head><body><div id="card">
-<div class="ttl"><b id="t"></b></div>
+<div class="ttl"><b><img id="fl" alt=""><span id="t"></span></b></div>
 <table><thead><tr><th>№</th><th>Savol / Ma’lumot</th><th>Javob</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="ft"><span><i></i>@tarix_muallimi</span></div>
 </div><script>
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // yillar (3–4 xonali son + "-yil…") qizil rangda
 const hl=s=>esc(s).replace(/(\d{3,4}(?:–\d{3,4})?)([–-]?(?:yil|asr)\S*)/g,'<span class="nw"><span class="y">$1</span>$2</span>');
-window.fill=d=>{const T=document.getElementById('t');T.textContent=d.t;let fs=64;T.style.fontSize=fs+'px';while(T.offsetWidth>880&&fs>34){fs-=2;T.style.fontSize=fs+'px'}
+window.fill=d=>{const F=document.getElementById('fl');F.style.display=d.flag?'block':'none';if(d.flag)F.src='flags/'+d.flag;const T=document.getElementById('t'),TB=T.parentNode;T.textContent=d.t;let fs=64;T.style.fontSize=fs+'px';while(TB.offsetWidth>(d.flag?960:880)&&fs>28){fs-=2;T.style.fontSize=fs+'px'}
  const tb=document.querySelector('table');tb.style.tableLayout=d.jw?'fixed':'';document.querySelectorAll('th').forEach((h,i)=>h.style.width=d.jw?['86px','',d.jw+'px'][i]:'');
  document.getElementById('tb').innerHTML=d.rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td class="m">${r[2]?`<span class="st">${r[2]}</span>`:''}${hl(r[0])}</td><td class="j${d.jf?' f-'+d.jf:''}">${esc(r[1]).replace(/ \((.*)\)$/,'<br><span class="nw">($1)</span>')}</td></tr>`).join('');
  return document.getElementById('card').getBoundingClientRect().height};
