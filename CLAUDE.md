@@ -77,6 +77,12 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Mita» qo‘llanma kartalari
 - `python3 jimi/mita/qollanma.py [id|all]` ← `jimi/mita/qollanma_data.py` (`QOL`: id, sarlavha, [(ma’lumot, javob)]) → `mita_out/qollanma/`:
   jadval-rasm `qollanma_ID.jpg` (№ | Savol / Ma’lumot | Javob, yillar qizil, pastda @tarix_muallimi) va nusxa olinadigan matn `qollanma_ID.txt` («✅ ma’lumot» / «➖ javob»).
+- Qator 3-elementi – o‘z stikeri (✅ o‘rniga); mavzu 4-elementi `{'font':'cinzel','txt':'bold'}` – rasmda javob Cinzel shriftida, matnda Unicode qalin harflarda (namuna: `yunon_xudolari`).
+
+## «tarix_muallimi Xronologiya Kitob» va «Xronogame»
+- `python3 jimi/xrono.py <PDF...>` ← xronologiya PDF’lari (6–11-sinf, yangi darsliklar) → `xrono.json` (faqat sana va voqea; mualliflar yozilmaydi), ilova ochganda yuklaydi.
+- Kurslar → 📚 Qo‘llanma → «tarix_muallimi Xronologiya Kitob» (`xrList`/`xrBook`: bo‘limlar, qidiruv).
+- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich 3 ball. Holat `localStorage` `xg_st`.
 
 ## «Zanjir» – kunlik 30 talik test PDF
 - `python3 jimi/zanjir/zanjir.py N` ← `jimi/zanjir/zanjir_data.py` (`DAYS[N] = (sana, 30 savol)`; savol: (tur, sinf, matn, [to‘g‘ri, xato×3])) → `mita_out/zanjir/Zanjir-N.pdf` + `-kalit.txt`.
