@@ -81,6 +81,10 @@ CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS purchases(
   charge_id TEXT PRIMARY KEY, user_id INTEGER, sec TEXT, amount INTEGER, at INTEGER, refunded INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS pur_user ON purchases(user_id);
+CREATE TABLE IF NOT EXISTS vk_apps(
+  user_id INTEGER PRIMARY KEY, first TEXT, last TEXT, cls TEXT, at INTEGER);
+CREATE TABLE IF NOT EXISTS vk_res(
+  user_id INTEGER PRIMARY KEY, cls TEXT, ok INTEGER, n INTEGER, secs INTEGER, at INTEGER);
 """
 )
 _db.commit()
@@ -130,6 +134,36 @@ def touch_user(u):
            username=excluded.username,photo_url=excluded.photo_url,last_seen=excluded.last_seen""",
         (u["id"], _s(u.get("first_name")), _s(u.get("last_name")), _s(u.get("username"), 40), photo, now, now),
     )
+
+
+# «MITA viktorinasi»: ariza (ism, familiya, sinf) va bir martalik natija; kuni – VK_DAY (Toshkent vaqti)
+VK_DAY = os.environ.get("VK_DAY", "2026-12-29")
+VK_CLS = ("5", "6", "7u", "7j", "8", "9", "10", "11")
+
+
+def tash_day(t=None):
+    return time.strftime("%Y-%m-%d", time.gmtime((time.time() if t is None else t) + 5 * 3600))
+
+
+def vk_me(uid):
+    a = _db.execute("SELECT first,last,cls,at FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
+    r = _db.execute("SELECT cls,ok,n,secs,at FROM vk_res WHERE user_id=?", (uid,)).fetchone()
+    return {"day": VK_DAY, "today": tash_day(),
+            "app": a and {"first": a[0], "last": a[1], "cls": a[2], "at": a[3]},
+            "res": r and {"cls": r[0], "ok": r[1], "n": r[2], "secs": r[3], "at": r[4]}}
+
+
+def vk_rank():
+    out = {}
+    for c in VK_CLS:
+        rows = _db.execute(
+            """SELECT r.user_id,a.first,a.last,r.ok,r.n,r.secs,u.username FROM vk_res r
+               JOIN vk_apps a ON a.user_id=r.user_id LEFT JOIN users u ON u.id=r.user_id
+               WHERE r.cls=? ORDER BY r.ok DESC, r.secs ASC, r.at ASC""", (c,)).fetchall()
+        apps = _db.execute("SELECT COUNT(*) FROM vk_apps WHERE cls=?", (c,)).fetchone()[0]
+        out[c] = {"apps": apps, "res": [{"id": x[0], "name": f"{x[1]} {x[2]}", "ok": x[3], "n": x[4], "secs": x[5],
+                                         "username": x[6]} for x in rows]}
+    return out
 
 
 def valid_pts(v):
@@ -634,6 +668,39 @@ class Core:
             link, why = make_invoice(uid, sec)
             return self._send(200, {"link": link, "reason": why})
 
+        if method == "GET" and path == "/api/vk/me":
+            touch_user(user)
+            return self._send(200, vk_me(uid))
+
+        if method == "POST" and path == "/api/vk/apply":
+            fn, ln, c = (_s(body.get("first"), 40) or "").strip(), (_s(body.get("last"), 40) or "").strip(), body.get("cls")
+            if not fn or not ln or c not in VK_CLS:
+                return self._send(400, {"error": "data"})
+            if tash_day() > VK_DAY:
+                return self._send(200, {"ok": False, "reason": "closed"})
+            if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
+                return self._send(200, {"ok": False, "reason": "done"})
+            touch_user(user)
+            _db.execute("INSERT OR REPLACE INTO vk_apps(user_id,first,last,cls,at) VALUES(?,?,?,?,?)",
+                        (uid, fn, ln, c, int(time.time())))
+            return self._send(200, {"ok": True, **vk_me(uid)})
+
+        if method == "POST" and path == "/api/vk/result":
+            c, ok, n, secs = body.get("cls"), body.get("ok"), body.get("n"), body.get("secs")
+            if not (c in VK_CLS and isinstance(ok, int) and isinstance(n, int) and isinstance(secs, int)
+                    and 0 <= ok <= n <= 100 and 0 <= secs <= 86400):
+                return self._send(400, {"error": "data"})
+            a = _db.execute("SELECT cls FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
+            if not a or a[0] != c:
+                return self._send(200, {"ok": False, "reason": "noapp"})
+            if tash_day() != VK_DAY:
+                return self._send(200, {"ok": False, "reason": "day"})
+            if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
+                return self._send(200, {"ok": False, "reason": "done"})
+            _db.execute("INSERT INTO vk_res(user_id,cls,ok,n,secs,at) VALUES(?,?,?,?,?,?)",
+                        (uid, c, ok, n, secs, int(time.time())))
+            return self._send(200, {"ok": True, **vk_me(uid)})
+
         if method == "GET" and path == "/api/top":
             rows = leaderboard()
             me = next((i for i, r in enumerate(rows) if r["id"] == uid), None)
@@ -726,6 +793,9 @@ class Core:
                                     "preview": [{"user_id": u, "name": n, "tests": c, "score": s}
                                                 for u, n, c, s in award_candidates(nxt)],
                                     "top": AWARD_TOP, "min": AWARD_MIN, "img": os.path.isfile(AWARD_IMG)})
+
+        if method == "GET" and path == "/api/admin/vk":
+            return self._send(200, {"day": VK_DAY, "today": tash_day(), "cls": vk_rank()})
 
         if method == "GET" and path == "/api/admin/purchases":
             _db.row_factory = sqlite3.Row

@@ -381,13 +381,26 @@ box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 7px #c9a24a,inset 0 0 0 9px #fffa
 textarea.fld{min-height:110px;resize:vertical}
 .att{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 /* kunlik diagnostika kartasi */
-.dxc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 16px;padding:14px 14px 14px 16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#7b2ff7 0%,#c2349b 55%,#ff8a3d 100%);box-shadow:0 6px 22px rgba(194,52,155,.35);position:relative;overflow:hidden}
+.dxc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 10px;padding:9px 12px 9px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#7b2ff7 0%,#c2349b 55%,#ff8a3d 100%);box-shadow:0 6px 22px rgba(194,52,155,.35);position:relative;overflow:hidden}
 .dxc::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
 .dxt{flex:1;min-width:0;display:grid;gap:3px;position:relative;z-index:1}
-.dxk{font-size:11px;font-weight:800;letter-spacing:.12em;opacity:.85}
-.dxt b{font-size:16px;line-height:1.25}.dxt small{opacity:.9;font-size:12.5px}
+.dxk{font-size:9.5px;font-weight:800;letter-spacing:.12em;opacity:.85}
+.dxt b{font-size:13.5px;line-height:1.2}.dxt small{opacity:.9;font-size:11px}
 .dxr{flex:none;display:grid;justify-items:center;gap:4px;position:relative;z-index:1}
-.dxi{font-size:30px;line-height:1}.dxs{font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.dxi{font-size:22px;line-height:1}.dxs{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;white-space:nowrap}
+/* MITA viktorinasi */
+.vkban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#a3001a 0%,#e5383b 100%);border:1.5px solid #ffd54a;color:#ffd54a;box-shadow:0 6px 20px rgba(229,56,59,.4);animation:vkpl 2.4s ease-in-out infinite}
+@keyframes vkpl{50%{box-shadow:0 6px 26px rgba(255,213,74,.6)}}
+.vkban .vkbi{font-size:28px;line-height:1}.vkban .vkbt{flex:1;min-width:0;display:grid;gap:2px}
+.vkban b{font-size:15.5px;line-height:1.2;color:#ffd54a;text-transform:uppercase;letter-spacing:.02em}.vkban small{font-size:12px;color:#ffe9a8}.vkban .vkbc{font-size:24px;color:#ffd54a}
+.vkh{display:grid;gap:6px;text-align:center;margin:0 0 14px;padding:18px 16px;border-radius:20px;background:linear-gradient(135deg,#8f0016,#e5383b);border:2px solid #ffd54a;color:#ffe9a8;box-shadow:0 8px 24px rgba(229,56,59,.35)}
+.vkh .vkk{font-size:13px;font-weight:900;letter-spacing:.14em;color:#ffd54a}.vkh b{font-size:19px;color:#ffd54a}
+.vkh .vkd{justify-self:center;margin-top:4px;padding:4px 14px;border-radius:20px;background:rgba(0,0,0,.25);font-weight:800;color:#ffd54a}
+.vkf{display:grid;gap:8px}.vkf label{margin-top:4px}
+.vkc{display:flex;flex-wrap:wrap;gap:6px}
+.vkb2{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px}
+.vkb2.on{background:#e5383b;border-color:#ffd54a;color:#ffd54a;font-weight:800}
+.vkr{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.vkr .nm{flex:1;min-width:0}.vkr .md{min-width:24px;text-align:center}
 /* milliy sertifikat qulfi */
 .msgate{text-align:center;display:grid;gap:8px;border-color:var(--gold)}
 .msgate .lk{font-size:34px}.msgate .rrow{justify-content:center}
@@ -748,7 +761,7 @@ function awardCard(){
 }
 function adminScreen(){
   screen(ratingScreen,'rating');
-  app.append(h('h2',null,'Ishtirokchilar natijalari'),awardCard());
+  app.append(h('h2',null,'Ishtirokchilar natijalari'),h('button','btn alt','🏆 MITA viktorinasi – arizalar va natijalar',vkScreen),awardCard());
   const q=document.createElement('input');q.className='fld';q.placeholder='Ism yoki @username bo‘yicha qidirish';
   const st=h('div','mute sm','Yuklanmoqda…'),box=h('div','card');app.append(q,st,box);
   const s=SCRN;
@@ -1000,7 +1013,8 @@ function examStart(k,t){
   exQ();
 }
 function exClose(){document.body.classList.remove('exam');document.querySelectorAll('.ex-fs').forEach(e=>e.remove());document.querySelectorAll('.sheet').forEach(e=>e.remove())}
-function exExit(){if(confirm('Testdan chiqasizmi? Natija saqlanmaydi.')){const k=EX.k;EX=null;exClose();topicsScreen(k,null)}}
+function exExit(){if(EX&&EX.t.vk){if(confirm(EX.t.vkTest?'Sinovdan chiqasizmi?':'Viktorinadan chiqsangiz, natijangiz shu holatda yakunlanadi. Chiqasizmi?'))exFinish(false);return}
+  if(confirm('Testdan chiqasizmi? Natija saqlanmaydi.')){const k=EX.k;EX=null;exClose();topicsScreen(k,null)}}
 function exGo(i){EX.i=i;exQ()}
 const EXFS=[12,13,14.5,16,17.5,19,21];
 function exFs(){const v=L('exfs');return v!=null&&v!==''&&EXFS[+v]!=null?+v:2}
@@ -1190,6 +1204,7 @@ function exAskFinish(){
 }
 function exFinish(timeout){
   clearInterval(timer);
+  if(EX.t.vk){vkFinish(timeout);return}
   if(EX.t.ms){const R={k:EX.k,t:EX.t,qs:EX.qs,ans:EX.ans,end:Math.min(Date.now(),EX.end),timeout,ovr:{},no:Math.floor(Math.random()*9e5)+1e5};EX=null;exClose();msResult(R);return}
   const {qs,ans,t,k}=EX,n=qs.length,cats={},wrong=[];let ok=0;
   qs.forEach((q,j)=>{
@@ -1527,6 +1542,108 @@ function dxCard(){
   const rt=h('div','dxr');rt.append(h('span','dxi',v==null?'🎯':'✅'),h('span','dxs',st?`🔥 ${st} kun`:'Boshlash'));
   c.append(tx,rt);return c;
 }
+// ===== «MITA viktorinasi» (29-dekabr): ariza → 40 savol (bir marta) → natija; g‘oliblar – admin ro‘yxati =====
+const VK_DAY='2026-12-29',VK_N=40,VK_MIN=60,VK_TOP=7;
+const VK_CLS=[['5','5-sinf'],['6','6-sinf'],['7u','7-sinf · O‘zbekiston tarixi'],['7j','7-sinf · Jahon tarixi'],['8','8-sinf'],['9','9-sinf'],['10','10-sinf'],['11','11-sinf']];
+const vkName=c=>(VK_CLS.find(x=>x[0]===c)||[0,c])[1];
+const tashDay=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+const vkT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function vkLS(k,v){if(v===undefined){try{return JSON.parse(L(k)||'null')}catch(e){return null}}L(k,v==null?'':JSON.stringify(v))}
+function vkBanner(){
+  const b=h('button','vkban',null,vkScreen),t=h('span','vkbt'),d=dayNum(VK_DAY)-dayNum(tashDay());
+  t.append(h('b',null,'MITA viktorinasida ishtirok eting!'),h('small',null,d>0?`29-dekabr · ariza qoldiring · ${d} kun qoldi`:'Viktorina bugun! Bosing va boshlang'));
+  b.append(h('span','vkbi','🏆'),t,h('span','vkbc','›'));return b;
+}
+function vkScreen(){
+  screen(home);
+  const td=tashDay(),dl=dayNum(VK_DAY)-dayNum(td),hero=h('div','vkh');
+  hero.append(h('div','vkk','🏆 MITA VIKTORINASI'),h('b',null,'29-dekabr – o‘quvchilar uchun katta viktorina'),
+    h('div',null,`${VK_N} ta sertifikat darajasidagi savol · ${VK_MIN} daqiqa · 5–11-sinflar`),
+    h('div','vkd',dl>0?`⏳ ${dl} kun qoldi`:dl===0?'🔥 Viktorina bugun!':'Viktorina yakunlandi'));
+  const pr=h('div','card');pr.append(h('b',null,'🎖 Taqdirlash (har bir sinf bo‘yicha alohida)'));
+  [['🥇🥈🥉','1, 2, 3-o‘rinlar – faxrli o‘rin va sertifikat'],['🏅',`4–${VK_TOP}-o‘rinlar – sertifikat`],['⚖️','Ballar teng bo‘lsa – kamroq vaqt sarflagan yuqori turadi'],['☝️','Viktorina bir marta topshiriladi']]
+    .forEach(([a,b])=>{const r=h('div','vkr');r.append(h('span','md',a),h('span','nm',b));pr.append(r)});
+  const st=h('div','card');st.append(h('div','mute sm','Yuklanmoqda…'));
+  app.append(hero,pr,st);
+  const s=SCRN,loc={day:VK_DAY,today:td,app:vkLS('vk_app'),res:vkLS('vk_res'),off:1};
+  const draw=me=>{if(s!==SCRN)return;st.innerHTML='';vkState(st,me)};
+  if(apiOn())api('/api/vk/me').then(me=>{vkLS('vk_app',me.app);if(me.res)vkLS('vk_res',me.res);draw(me)}).catch(()=>draw(loc));else draw(loc);
+  if(AMI)app.append(vkAdmin());
+}
+function vkState(st,me){
+  const td=me.today||tashDay(),A=me.app,R=me.res;
+  if(R){
+    st.append(h('b',null,'✅ Siz viktorinada qatnashdingiz'),h('div','gold',`${R.ok} / ${R.n} to‘g‘ri javob · ${vkT(R.secs)} daqiqa`),
+      h('div','mute sm',(A?`${A.first} ${A.last} · ${vkName(A.cls)}. `:'')+'G‘oliblar viktorinadan so‘ng @tarix_muallimi kanalida e’lon qilinadi.'));
+    return;
+  }
+  if(A&&!st.dataset.edit){
+    st.append(h('b',null,'📝 Arizangiz qabul qilingan'),h('div',null,`${A.first} ${A.last}`),h('div','gold',vkName(A.cls)));
+    if(td===VK_DAY)st.append(h('button','btn','▶️ Viktorinani boshlash',()=>vkStart(A.cls)));
+    else if(td<VK_DAY){st.append(h('div','mute sm','29-dekabr kuni shu sahifada «Viktorinani boshlash» tugmasi chiqadi.'),
+      h('button','btn alt','✏️ Arizani o‘zgartirish',()=>{st.dataset.edit=1;st.innerHTML='';vkForm(st,me)}))}
+    else st.append(h('div','mute sm','Viktorina yakunlandi.'));
+  }else if(td>VK_DAY)st.append(h('b',null,'Viktorina yakunlandi'),h('div','mute sm','Ariza qabul qilish tugagan.'));
+  else vkForm(st,me);
+  if(AMI)st.append(h('button','btn alt','🧪 Sinab ko‘rish (admin · natija yozilmaydi)',()=>vkStart(A?A.cls:'5',1)));
+}
+function vkForm(box,me){
+  const A=me.app||{},inp=(p,v)=>{const i=document.createElement('input');i.className='fld';i.placeholder=p;i.value=v||'';i.maxLength=40;return i};
+  const fn=inp('Ismingiz',A.first),ln=inp('Familiyangiz',A.last),ch=h('div','vkc');let cls=A.cls||null;
+  VK_CLS.forEach(([k,t])=>{const b=h('button','vkb2'+(k===cls?' on':''),t,()=>{cls=k;ch.querySelectorAll('.vkb2').forEach(x=>x.classList.toggle('on',x===b))});ch.append(b)});
+  const sb=h('button','btn','📨 Ariza yuborish',()=>{
+    const f=fn.value.trim(),l=ln.value.trim();
+    if(!f||!l)return toast('Ism va familiyani yozing');if(!cls)return toast('Sinfni belgilang');
+    if(!apiOn())return toast('Ariza Telegram ichida (bot orqali) yuboriladi');
+    sb.disabled=true;
+    api('/api/vk/apply',{first:f,last:l,cls}).then(r=>{
+      if(!r.ok){sb.disabled=false;return toast(r.reason==='closed'?'Ariza qabul qilish tugagan':r.reason==='done'?'Siz allaqachon qatnashgansiz':'Xato')}
+      vkLS('vk_app',r.app);toast('✅ Ariza qabul qilindi');vkScreen();
+    }).catch(()=>{sb.disabled=false;toast('Server bilan aloqa yo‘q. Keyinroq urinib ko‘ring')});
+  });
+  const f=h('div','vkf');
+  f.append(h('b',null,'📝 Ariza qoldirish'),h('label','mute sm','Ism'),fn,h('label','mute sm','Familiya'),ln,
+    h('label','mute sm','Konkursda qaysi sinf bo‘yicha ishtirok etasiz?'),ch,sb);
+  box.append(f);
+}
+let VKD=null;
+function vkStart(cls,test){
+  const go=d=>{
+    const T=d&&d.cls&&d.cls[cls];if(!T)return toast('Savollar yuklanmadi. Internetni tekshiring');
+    const t={id:'vk-'+cls,title:T.title,questions:T.questions,min:d.min||VK_MIN,vk:cls,vkTest:!!test};
+    if(test)return examStart('vk',t);
+    const sv=vkLS('vk_started'),now=Date.now();
+    if(sv&&sv.cls===cls&&sv.day===VK_DAY){ // qayta kirish: vaqt boshlangan paytdan hisoblanadi
+      EX={k:'vk',t,qs:t.questions,i:0,ans:{},start:sv.at,end:sv.at+t.min*6e4};if(EX.end<=now)EX.end=now+1e3;return exQ()}
+    if(!confirm(`Viktorina bir marta topshiriladi: ${t.questions.length} ta savol, ${t.min} daqiqa. Boshlaysizmi?`))return;
+    vkLS('vk_started',{cls,day:VK_DAY,at:now});examStart('vk',t);
+  };
+  if(VKD)go(VKD);else ld('vk.json').then(d=>{VKD=d;go(d)});
+}
+function vkFinish(timeout){
+  const {qs,ans,t}=EX,n=qs.length,ok=qs.filter((q,j)=>ans[j]===q.c).length,secs=Math.round((Math.min(Date.now(),EX.end)-EX.start)/1e3);
+  EX=null;exClose();screen(vkScreen);
+  if(timeout){const nt=h('div','note');nt.append(h('b',null,'Vaqt tugadi. Viktorina avtomatik yakunlandi.'));app.append(nt)}
+  const sc=h('div','score');sc.append(h('div','num',`${ok}/${n}`),h('div','gold',vkName(t.vk)),h('div','mute',`Sarflangan vaqt: ${vkT(secs)} daqiqa`));
+  const ms=h('div','mute sm',t.vkTest?'Sinov rejimi – natija yozilmadi.':'Natija yuborilmoqda…');sc.append(ms);app.append(sc);
+  app.append(h('div','card mute sm','G‘oliblar (1, 2, 3-o‘rinlar va eng yuqori 7 ta natija) viktorinadan so‘ng aniqlanib, sertifikatlar beriladi.'),
+    h('button','btn alt','Viktorina sahifasi',vkScreen));
+  if(t.vkTest)return;
+  const R={cls:t.vk,ok,n,secs};vkLS('vk_res',R);vkLS('vk_started',null);
+  if(!apiOn()){ms.textContent='⚠️ Natija serverga yuborilmadi (Telegram ichida oching).';return}
+  api('/api/vk/result',R).then(r=>{ms.textContent=r.ok?'✅ Natijangiz qabul qilindi.':r.reason==='done'?'Natijangiz avval qabul qilingan.':r.reason==='day'?'⚠️ Natija faqat 29-dekabr kuni qabul qilinadi.':'⚠️ Natija qabul qilinmadi (ariza topilmadi).'})
+    .catch(()=>{ms.textContent='⚠️ Natija yuborilmadi. Internetni tekshirib, viktorina sahifasini qayta oching.'});
+}
+function vkAdmin(){
+  const c=h('div','card');c.append(h('b',null,'👑 Admin: arizalar va natijalar'));const body=h('div','mute sm','Yuklanmoqda…');c.append(body);
+  api('/api/admin/vk').then(d=>{body.innerHTML='';
+    VK_CLS.forEach(([k,t])=>{const x=d.cls[k]||{apps:0,res:[]};
+      body.append(h('div','gold',`${t} · ${x.apps} ariza · ${x.res.length} natija`));
+      x.res.forEach((u,i)=>{const r=h('div','vkr');r.append(h('span','md',i<3?['🥇','🥈','🥉'][i]:i<VK_TOP?'🏅':String(i+1)),
+        h('span','nm',u.name+(u.username?' · @'+u.username:'')),h('span','gold',`${u.ok}/${u.n} · ${vkT(u.secs)}`));body.append(r)})});
+  }).catch(()=>{body.textContent='Server bilan aloqa yo‘q (server.py yangilanganmi?)'});
+  return c;
+}
 // ===== Shaxsiy kabinet (Profil bo'limi) =====
 function achList(){
   let done=0,full=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v!=null){done++;if(v>=PT_MAX)full++}});
@@ -1731,7 +1848,7 @@ function home(){
   qb.append(h('div','mute','📜 Kun aforizmi'),h('div','qt','“'+at+'”'),h('div','qa','('+au+')'));
   const qr=h('div','qrow'),qi=document.createElement('img');qi.alt='';qi.src=SAGE;
   qr.append(qb,qi);q.append(qr);
-  app.append(b,me,dxCard(),q,h('h2',null,'Bo‘limni tanlang'),fab);
+  app.append(b,me,dxCard());if(tashDay()<=VK_DAY)app.append(vkBanner());app.append(q,h('h2',null,'Bo‘limni tanlang'),fab);
   const l=h('div','secs');
   SECS.forEach(d=>{
     const f=info(d);
