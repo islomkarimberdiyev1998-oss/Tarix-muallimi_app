@@ -104,3 +104,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## Kanalga avtomatik joylash (@tarix_muallimi)
 - `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.
 - Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (branch, keyin main raw) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+
+## Soxta ballar – bloklash (admin)
+- Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.

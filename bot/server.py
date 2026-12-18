@@ -90,6 +90,16 @@ CREATE TABLE IF NOT EXISTS vk_res(
 """
 )
 _db.commit()
+try:  # soxta ball uchun bloklash belgisi (eski bazalarga ustun qo'shiladi)
+    _db.execute("ALTER TABLE users ADD COLUMN banned INTEGER DEFAULT 0")
+    _db.commit()
+except sqlite3.OperationalError:
+    pass
+
+
+def is_banned(uid):
+    r = _db.execute("SELECT banned FROM users WHERE id=?", (uid,)).fetchone()
+    return bool(r and r[0])
 
 
 def check_init_data(init_data):
@@ -209,12 +219,14 @@ def name_of(r):
     return " ".join(x for x in (r["first_name"], r["last_name"]) if x) or "Ishtirokchi"
 
 
-def leaderboard(limit=None):
+def leaderboard(limit=None, banned=False):
+    """Reyting; bloklanganlar (soxta ball) faqat banned=True bo'lsa (admin ro'yxati) qo'shiladi."""
     _db.row_factory = sqlite3.Row
     rows = _db.execute(
         """SELECT u.*, COALESCE(SUM(p.pts),0) AS total, COUNT(p.topic) AS topics
-           FROM users u LEFT JOIN points p ON p.user_id=u.id
-           GROUP BY u.id ORDER BY total DESC, u.first_seen ASC"""
+           FROM users u LEFT JOIN points p ON p.user_id=u.id"""
+        + ("" if banned else " WHERE COALESCE(u.banned,0)=0") +
+        """ GROUP BY u.id ORDER BY total DESC, u.first_seen ASC"""
     ).fetchall()
     _db.row_factory = None
     return rows[:limit] if limit else rows
@@ -338,7 +350,7 @@ def award_candidates(b):
     rows = _db.execute(
         """SELECT a.user_id, u.first_name, u.last_name, COUNT(*) c, COALESCE(SUM(a.pts),0) s
            FROM attempts a JOIN users u ON u.id=a.user_id
-           WHERE a.at>=? AND a.at<? GROUP BY a.user_id HAVING c>=?
+           WHERE a.at>=? AND a.at<? AND COALESCE(u.banned,0)=0 GROUP BY a.user_id HAVING c>=?
            ORDER BY s DESC, c DESC LIMIT ?""",
         (b - 7 * 86400, b, AWARD_MIN, AWARD_TOP + len(ADMIN_IDS))).fetchall()
     out = []
@@ -742,6 +754,8 @@ class Core:
     def _handle(self, method, path, uid, user, admin, body, q):
         if method == "POST" and path == "/api/sync":
             touch_user(user)
+            if is_banned(uid):
+                return self._send(200, {"ok": True, "admin": admin, "refs": ref_count(uid), "banned": True})
             for it in (body.get("items") or [])[:3000]:
                 if (isinstance(it, list) and len(it) == 3 and isinstance(it[0], str)
                         and TOPIC_RE.match(it[0]) and valid_pts(it[2])):
@@ -767,6 +781,8 @@ class Core:
             if not (isinstance(t, str) and TOPIC_RE.match(t) and isinstance(ok, int) and isinstance(n, int)
                     and 0 <= ok <= n <= 1000 and valid_pts(pts)):
                 return self._send(400, {"error": "data"})
+            if is_banned(uid):
+                return self._send(200, {"ok": True, "banned": True})
             first = 1 if body.get("first") else 0
             _db.execute(
                 "INSERT INTO attempts(user_id,topic,title,ok,n,pts,first,at) VALUES(?,?,?,?,?,?,?,?)",
@@ -842,8 +858,9 @@ class Core:
             users = [{"id": r["id"], "name": name_of(r), "username": r["username"], "photo": r["photo_url"],
                       "pts": round(r["total"], 1), "topics": r["topics"],
                       "attempts": att.get(r["id"], (0, None))[0],
-                      "last": max(r["last_seen"] or 0, att.get(r["id"], (0, 0))[1] or 0)}
-                     for r in leaderboard()]
+                      "last": max(r["last_seen"] or 0, att.get(r["id"], (0, 0))[1] or 0),
+                      "banned": bool(r["banned"])}
+                     for r in leaderboard(banned=True)]
             return self._send(200, {"users": users})
 
         if method == "GET" and path == "/api/admin/user":
@@ -864,8 +881,25 @@ class Core:
             _db.row_factory = None
             return self._send(200, {"user": {"id": u["id"], "name": name_of(u), "username": u["username"],
                                              "photo": u["photo_url"], "first_seen": u["first_seen"],
-                                             "last_seen": u["last_seen"]},
+                                             "last_seen": u["last_seen"], "banned": bool(u["banned"])},
                                     "points": pts, "attempts": att})
+
+        if method == "POST" and path == "/api/admin/ban":
+            # Soxta ball: ban=True – barcha reyting ballari o'chiriladi, keyingi sinxronlash va natijalar qabul qilinmaydi,
+            # reyting va faxriy yorliqdan chiqariladi. ban=False – blokdan chiqarish (o'chirilgan ballar qaytmaydi).
+            try:
+                tid = int(body.get("id"))
+            except (TypeError, ValueError):
+                return self._send(400, {"error": "id"})
+            if tid in ADMIN_IDS:
+                return self._send(400, {"error": "admin"})
+            ban = bool(body.get("ban"))
+            if ban:
+                n = _db.execute("DELETE FROM points WHERE user_id=?", (tid,)).rowcount
+            else:
+                n = 0
+            _db.execute("UPDATE users SET banned=? WHERE id=?", (1 if ban else 0, tid))
+            return self._send(200, {"ok": True, "banned": ban, "deleted": n})
 
         if method == "POST" and path == "/api/admin/msg":
             tid, text = body.get("id"), body.get("text")
