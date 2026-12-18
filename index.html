@@ -781,7 +781,7 @@ function adminScreen(){
       st.textContent=`Jami: ${d.users.length} ta ishtirokchi`+(f?` · topildi: ${L2.length}`:'');
       L2.forEach((u,i)=>{
         const r=h('button','urow',null,()=>adminUser(u.id));
-        const nm=h('span','nm');nm.append(h('b',null,u.name),h('div','mute sm',(u.username?'@'+u.username+' · ':'')+`${u.topics} mavzu · ${u.attempts} urinish · ${fmtD(u.last)}`));
+        const nm=h('span','nm');nm.append(h('b',null,(u.banned?'🚫 ':'')+u.name),h('div','mute sm',(u.username?'@'+u.username+' · ':'')+`${u.topics} mavzu · ${u.attempts} urinish · ${fmtD(u.last)}`));
         r.append(h('span','rk',String(i+1)),uAvatar(u),nm,h('span','gold',fmtP(u.pts)));box.append(r);
       });
       if(!L2.length)box.append(h('div','mute sm','Hech kim topilmadi.'));
@@ -802,8 +802,17 @@ function adminUser(id){
     if(u.username)c.append(h('div','mute','@'+u.username));
     c.append(h('div','gold',`${fmtP(tot)} ball · ${li<0?'liga yo‘q':lgName(li)}`),
       h('div','mute sm',`ID: ${u.id} · birinchi kirish: ${fmtD(u.first_seen)} · oxirgi: ${fmtD(u.last_seen)}`));
+    if(u.banned)c.append(h('div','no','🚫 Bloklangan – soxta ball (reytingda ko‘rinmaydi)'));
     app.append(c);
     if(u.username)app.append(h('button','btn alt','Telegram’da yozishmani ochish',()=>openUser(u)));
+    const bn=h('div','card');bn.style.marginTop='12px';
+    bn.append(h('b',null,'🚫 Soxta ball'),h('div','mute sm',u.banned?'Ishtirokchi bloklangan: ballari o‘chirilgan, yangi natijalari qabul qilinmaydi, reyting va faxriy yorliqda yo‘q.'
+      :'Bloklansa: reytingdagi barcha ballari o‘chiriladi, keyingi natijalari qabul qilinmaydi, reyting va faxriy yorliqdan chiqariladi.'));
+    const bb=h('button','btn'+(u.banned?' alt':''),u.banned?'✅ Blokdan chiqarish':'🚫 Ballarini o‘chirish va bloklash',()=>{
+      if(!confirm(u.banned?`${u.name} blokdan chiqarilsinmi? (O‘chirilgan ballar qaytmaydi.)`:`${u.name}ning barcha ballari o‘chirilib, u bloklansinmi?`))return;
+      bb.disabled=true;api('/api/admin/ban',{id:u.id,ban:!u.banned}).then(r=>{toast(r.banned?`Bloklandi · ${r.deleted} ta mavzu bali o‘chirildi`:'Blokdan chiqarildi');adminUser(u.id)})
+        .catch(e=>{bb.disabled=false;toast(e===400?'Adminni bloklab bo‘lmaydi':'Xato (server yangilanganmi?)')})});
+    bn.append(bb);app.append(bn);
     const m=h('div','card');m.style.marginTop='12px';
     const ta=document.createElement('textarea');ta.className='fld';ta.maxLength=3500;ta.placeholder='Xabar matni (bot nomidan yuboriladi)';
     const sb=h('button','btn','Bot orqali yuborish',()=>{

@@ -45,7 +45,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Generator: `jimi/ped_att.py` ← `jimi/ped_att_data.json` (attestatsiya namunasidagi 5 variantning 36–50-testlari, tahlilsiz) → `ped-at1…ped-at5` (15 tadan). Bo‘lim to‘liq qayta yoziladi.
 
 ## «Attestatsiya» bo‘limi – namunaviy variantlar
-- Generator: `jimi/att_y.py` → `att-y1`, `att-y2`, `att-y3` (`att_y3.py`) (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
+- Generator: `jimi/att_y.py` → `att-y1`, `att-y2`, `att-y3`…`att-y6` (`att_y3.py`…`att_y6.py`) (50 savol: 1–35 `cat:'Tarix'`, 36–50 – kasb standarti / pedagogik mahorat; `exam:1`, `min:120`).
   To‘g‘ri javob birinchi yoziladi, variantlar barqaror aralashtiriladi; Venn, xarita (raqamli belgilar) va ustunli diagramma rasmlari `img/q/att-y*-N.svg`.
 
 ## Sulolalar va 6-sinf «Shaxsni top»
@@ -72,6 +72,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Milliy sertifikat variantlari
 - `jimi/ms_variant2..6.py` – har biri `ms-N` (35 test + 10 yozma); 6-variant mavjud bo‘lsa almashtiradi.
+- `jimi/ms_variant11..13.py` → `ms-11`…`ms-13` (umumiy yordamchi `jimi/ms_q.py`: `mc`, `map`, `venn`, `af`, `wq`, `save`).
 - `jimi/ms_pdf.py` ← `jimi/ms_pdf_data.json` → `ms-7`…`ms-10` (2025-yil may sinovlari: 23-may, 24-may va 2 ta namunaviy variant); xarita `img/q/msN-map1.jpg`, Venn `msN-venn1.svg` (skript chizadi). Muallif ismlari va havolalar yozilmaydi.
 
 ## «Mita» qo‘llanma kartalari
@@ -110,3 +111,5 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   Manbalar: mavzu testlari (oddiy bir qatorlilar, «Voqea natijasi» → «… Natijasi qanday bo‘ldi?»), boshqa nashrdagi mos mavzu, metodik/olimpiada/milliy/qiziqarli bo‘limlar, atamalar lug‘ati, xrono.json – TF-IDF moslik (`MIN_SC`). Soni: `target()` – kichik ~20, o‘rtacha 40–45, katta 60+.
 - Ilovada `sjScreen` (Yangi/Eski, muqovalar `cov`) → `sjTopics` → `sjTopic` («Javobni ko‘rish», «Hammasini ochish»).
 - «Majburiy fan» (`mjScreen`): Tarix, Ona tili, Matematika – «tez orada».
+## Soxta ballar – bloklash (admin)
+- Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
