@@ -5,7 +5,7 @@ Qolip: sabab–oqibat, moslashtirish, xronologiya, Eyler–Venn, xarita, manba, 
 
 Har savol: (cat, matn, [TO‘G‘RI, xato, xato, xato], rasm?) – variantlar barqaror aralashtiriladi.
 Rasm: ('venn', I, II) | ('map', bbox, [(raqam, lon, lat), ...]) | ('bar', sarlavha, [(yorliq, qiymat), ...]).
-Ishlatish: python3 jimi/att_y.py  → questions.json, sections.attestatsiya (att-y1, att-y2, att-y3 ← att_y3.py).
+Ishlatish: python3 jimi/att_y.py  → questions.json, sections.attestatsiya (att-y1, att-y2, att-y3…att-y6 ← att_y3.py…att_y6.py).
 """
 import json
 import os
@@ -801,6 +801,12 @@ VARIANTS = [('att-y1', 'Attestatsiya namunasi · 1-variant', V1),
             ('att-y2', 'Attestatsiya namunasi · 2-variant', V2)]
 from att_y3 import V3  # noqa: E402
 VARIANTS.append(('att-y3', 'Attestatsiya namunasi · 3-variant', V3))
+from att_y4 import V4  # noqa: E402
+VARIANTS.append(('att-y4', 'Attestatsiya namunasi · 4-variant', V4))
+from att_y5 import V5  # noqa: E402
+VARIANTS.append(('att-y5', 'Attestatsiya namunasi · 5-variant', V5))
+from att_y6 import V6  # noqa: E402
+VARIANTS.append(('att-y6', 'Attestatsiya namunasi · 6-variant', V6))
 
 VENN = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250">\n<rect width="540" height="250" fill="#fff"/>\n'
         '<text x="170" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="{fs}" fill="#111">{a}</text>\n'
