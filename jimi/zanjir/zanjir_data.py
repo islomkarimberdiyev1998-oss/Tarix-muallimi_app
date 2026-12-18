@@ -301,3 +301,106 @@ DAYS[3] = ('2026-12-17', [
     ('ortiqcha', 11, "Ortiqcha javobni toping: O‘zbekiston bilan chegaradosh davlatlar.",
      ["Xitoy", "Qozog‘iston", "Turkmaniston", "Afg‘oniston"]),
 ])
+
+DAYS[4] = ('2026-12-18', [
+    # ---- 5-sinf ----
+    ('oddiy', 5, "Bronza davriga oid ilk shaharsimon manzilgoh – Sopollitepa qaysi viloyatda joylashgan?",
+     ["Surxondaryo viloyatida", "Xorazm viloyatida", "Toshkent viloyatida", "Andijon viloyatida"]),
+    ('hisob', 5, "XX asr qaysi yillarni o‘z ichiga oladi?",
+     ["1901–2000-yillar", "1900–1999-yillar", "2001–2100-yillar", "1801–1900-yillar"]),
+    ('ortiqcha', 5, "Ortiqcha javobni toping: yozma tarixiy manbalar.",
+     ["qadimgi sopol idish", "«Avesto»", "«Boburnoma»", "«Qutadg‘u bilig»"]),
+    ('tn', 5, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Bir mingyillik – 100 yil.\n"
+     "2) «Miloddan avvalgi» – Iso Masih tug‘ilgunga qadar bo‘lgan davr.\n"
+     "3) Arxeologiya qazishmalar orqali o‘tmishni o‘rganadi.",
+     ["N, T, T", "T, T, T", "N, N, T", "T, N, T"]),
+    # ---- 6-sinf ----
+    ('oddiy', 6, "Afina demokratiyasining «oltin davri» qaysi davlat arbobi nomi bilan bog‘liq?",
+     ["Perikl", "Leonid", "Kserks", "Gannibal"]),
+    ('moslash', 6, "Tarixiy shaxslarni ular bog‘liq davlatlar bilan moslashtiring.\n"
+     "1) Gannibal; 2) Spitamen; 3) Kir II; 4) Romul.\n"
+     "a) Rim (afsonaviy asoschi); b) Karfagen; c) Ahamoniylar; d) Sug‘d.",
+     ["1-b, 2-d, 3-c, 4-a", "1-d, 2-b, 3-c, 4-a", "1-b, 2-c, 3-d, 4-a", "1-b, 2-d, 3-a, 4-c"]),
+    ('xron', 6, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Aleksandr Makedonskiyning vafoti; 2) Kanishka hukmronligi; 3) Kir IIning massagetlarga yurishi; "
+     "4) Rim imperiyasining G‘arbiy va Sharqiy qismlarga bo‘linishi.",
+     ["3, 1, 2, 4", "1, 3, 2, 4", "3, 2, 1, 4", "3, 1, 4, 2"]),
+    ('sabab', 6, "G‘arbiy Rim imperiyasi qulashining asosiy sabablaridan biri qaysi?",
+     ["ichki inqiroz va varvar qabilalarining hujumlari", "Buyuk ipak yo‘lining ochilishi",
+      "o‘qotar qurollarning paydo bo‘lishi", "mo‘g‘ullar bosqini"]),
+    # ---- 7-sinf ----
+    ('oddiy', 7, "Abbosiylar xalifaligining poytaxti qaysi shahar bo‘lgan?",
+     ["Bag‘dod", "Damashq", "Makka", "Kordova"]),
+    ('nuqta', 7, "Nuqtalar o‘rnini to‘ldiring.\nMuhammad al-Xorazmiy Bag‘doddagi … A … da ishlagan va … B … asarida "
+     "o‘nlik sanoq tizimini bayon qilgan.",
+     ["A – «Bayt ul-hikma»; B – «Hind hisobi haqida kitob»", "A – Nizomiya madrasasi; B – «Hind hisobi haqida kitob»",
+      "A – «Bayt ul-hikma»; B – «Tib qonunlari»", "A – Ma’mun akademiyasi; B – «Hindiston»"]),
+    ('ortiqcha', 7, "Ortiqcha javobni toping: Somoniylar sulolasi hukmdorlari.",
+     ["Mahmud G‘aznaviy", "Ismoil Somoniy", "Nasr II", "Nuh II"]),
+    ('tanlash', 7, "Faqat Vizantiya imperiyasiga oid ma’lumotlarni tanlang.\n"
+     "1) Poytaxti – Konstantinopol; 2) Yustinian davrida qonunlar to‘plami tuzilgan; "
+     "3) 476-yilda qulagan; 4) Avliyo Sofiya sobori qurilgan.",
+     ["1, 2, 4", "1, 2, 3", "2, 3, 4", "1, 3, 4"]),
+    # ---- 8-sinf ----
+    ('oddiy', 8, "Mirzo Ulug‘bek rasadxonasining qoldiqlarini 1908-yilda kim topgan?",
+     ["V. L. Vyatkin", "V. V. Bartold", "G. A. Pugachenkova", "M. E. Masson"]),
+    ('tn', 8, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Amir Temur 1402-yilda Anqara jangida Boyazid Iyildirimni yenggan.\n"
+     "2) Amir Temur Oltin O‘rda xoni To‘xtamishga qarshi kurashmagan.\n"
+     "3) Shohrux Mirzo davrida davlat poytaxti Hirot bo‘lgan.",
+     ["T, N, T", "T, T, T", "N, N, T", "T, N, N"]),
+    ('sabab', 8, "1453-yilda Konstantinopol qulashi Yevropada qanday oqibatga olib keldi?",
+     ["Sharqqa yangi savdo yo‘llari izlash kuchaydi", "Rim imperiyasi qayta tiklandi",
+      "salib yurishlari boshlandi", "Yevropada feodalizm tugadi"]),
+    ('xron', 8, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Kolumbning Amerikaga yetib borishi; 2) Lyuterning 95 tezisi; 3) Gutenbergning kitob bosish dastgohi; "
+     "4) Magellan ekspeditsiyasining boshlanishi.",
+     ["3, 1, 2, 4", "1, 3, 2, 4", "3, 2, 1, 4", "3, 1, 4, 2"]),
+    # ---- 9-sinf ----
+    ('oddiy', 9, "Qo‘qon xonligi Rossiya imperiyasi tomonidan qaysi yili tugatilgan?",
+     ["1876-yilda", "1868-yilda", "1873-yilda", "1865-yilda"]),
+    ('moslash', 9, "Hukmdorlarni ular boshqargan davlatlar bilan moslashtiring.\n"
+     "1) Muhammad Rahimxon II (Feruz); 2) Amir Muzaffar; 3) Xudoyorxon.\n"
+     "a) Buxoro amirligi; b) Qo‘qon xonligi; c) Xiva xonligi.",
+     ["1-c, 2-a, 3-b", "1-a, 2-c, 3-b", "1-c, 2-b, 3-a", "1-b, 2-a, 3-c"]),
+    ('tanlash', 9, "Faqat Fransiya inqilobiga (1789) oid voqealarni tanlang.\n"
+     "1) Bastiliya qal’asining olinishi; 2) «Inson va fuqaro huquqlari deklaratsiyasi»; "
+     "3) «Boston choy ziyofati»; 4) Lyudovik XVIning qatl etilishi.",
+     ["1, 2, 4", "1, 2, 3", "2, 3, 4", "1, 3, 4"]),
+    ('hisob', 9, "Rossiya imperiyasi Toshkentni 1865-yilda egallagan, Qo‘qon xonligini esa 1876-yilda tugatgan. Oradan necha yil o‘tgan?",
+     ["11 yil", "10 yil", "12 yil", "21 yil"]),
+    ('nuqta', 9, "Nuqtalar o‘rnini to‘ldiring.\n1861-yilda Rossiyada … A … bekor qilindi; bu islohotni imperator … B … amalga oshirdi.",
+     ["A – krepostnoylik huquqi; B – Aleksandr II", "A – krepostnoylik huquqi; B – Nikolay I",
+      "A – monarxiya; B – Aleksandr II", "A – qullik; B – Pyotr I"]),
+    # ---- 10-sinf ----
+    ('oddiy', 10, "Jadidlar ochgan «usuli savtiya» maktablarida o‘qitish nimaga asoslangan edi?",
+     ["harflarni tovush usulida o‘rgatishga", "matnlarni faqat yodlatishga",
+      "faqat arab tilida o‘qitishga", "faqat rus tilida o‘qitishga"]),
+    ('xron', 10, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Toshkent zilzilasi; 2) Turkiston muxtoriyatining tugatilishi; 3) Ikkinchi jahon urushining boshlanishi; "
+     "4) O‘zbekiston SSRning tuzilishi.",
+     ["2, 4, 3, 1", "4, 2, 3, 1", "2, 3, 4, 1", "2, 4, 1, 3"]),
+    ('sabab', 10, "Ikkinchi jahon urushi yillarida O‘zbekistonga yuzlab sanoat korxonalari ko‘chirib keltirilishining sababi nima edi?",
+     ["korxonalarni front chizig‘i yaqinidagi hududlardan xavfsiz orqa hududga ko‘chirish",
+      "O‘zbekistonda ishchi kuchining ortiqchaligi", "korxonalarni xorijga sotish", "O‘zbekistonning mustaqillikka erishgani"]),
+    ('ortiqcha', 10, "Ortiqcha javobni toping: jadidchilik harakati namoyandalari.",
+     ["Dukchi eshon", "Mahmudxo‘ja Behbudiy", "Abdurauf Fitrat", "Munavvar qori Abdurashidxonov"]),
+    ('hisob', 10, "SSSR 1922-yilda tuzilib, 1991-yilda tarqalgan. U necha yil mavjud bo‘lgan?",
+     ["69 yil", "70 yil", "68 yil", "59 yil"]),
+    # ---- 11-sinf ----
+    ('oddiy', 11, "Shavkat Mirziyoyev birinchi marta qachon O‘zbekiston Prezidenti etib saylangan?",
+     ["2016-yil 4-dekabrda", "2016-yil 8-sentabrda", "2017-yil 4-dekabrda", "2015-yil 29-martda"]),
+    ('moslash', 11, "Xalqaro tashkilotlarni ularning qarorgohlari bilan moslashtiring.\n"
+     "1) BMT; 2) YuNESKO; 3) ShHT kotibiyati; 4) MDH Ijroiya qo‘mitasi.\n"
+     "a) Parij; b) Minsk; c) Nyu-York; d) Pekin.",
+     ["1-c, 2-a, 3-d, 4-b", "1-a, 2-c, 3-d, 4-b", "1-c, 2-d, 3-a, 4-b", "1-c, 2-a, 3-b, 4-d"]),
+    ('tn', 11, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) O‘zbekiston 2019-yilda Turkiy tilli davlatlar hamkorlik kengashiga a’zo bo‘lgan.\n"
+     "2) 2021-yilda BMT Bosh Assambleyasi Orolbo‘yini ekologik innovatsiyalar va texnologiyalar hududi deb e’lon qilgan.\n"
+     "3) O‘zbekiston 2023-yilda NATOga a’zo bo‘lgan.",
+     ["T, T, N", "T, T, T", "N, T, N", "T, N, N"]),
+    ('sabab', 11, "2017-yilda O‘zbekistonda milliy valyutaning erkin almashinuvi joriy etilishidan asosiy maqsad nima edi?",
+     ["tadbirkorlik va investitsiya muhitini yaxshilash", "chet el valyutasini taqiqlash",
+      "import mahsulotlarini butunlay to‘xtatish", "banklarni davlat tasarrufidan chiqarish"]),
+])
