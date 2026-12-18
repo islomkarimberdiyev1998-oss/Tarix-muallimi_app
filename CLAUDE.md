@@ -95,3 +95,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Generator: `jimi/kross.py` (so‘zlar ro‘yxati `P`: 6-sinf, 7j, 7u, 8j, 8u – atama / joy / shaxs) → gorizontal va vertikal kesishgan to‘r (≤15×15, o‘/g‘ – bitta katak).
 - Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); to‘liq yechilsa reytingga 10 ball (`kr-<id>`, bir marta). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
 - `jvBadge()` – 2026-yil 21-dekabrgacha test sahifalarida (`start`, `ask`) past burchakda `img/javohir.jpg` va «Javohir bizning faxrimiz».
+
+## «MITA viktorinasi» (29-dekabr, o‘quvchilar uchun)
+- Bosh sahifada diagnostika kartasi ostida qizil «MITA viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_DAY` gacha) → `vkScreen`: ariza (ism, familiya, sinf: 5, 6, 7u, 7j, 8–11), 29-dekabr kuni «Boshlash» – 40 savol, 60 daqiqa, bir marta (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`).
+- Savollar: `python3 jimi/viktorina.py` → `vk.json` (yangi darsliklardan murakkab savollar, 8–11-sinf 20 uz + 20 jahon; variantlar aralashtirilgan).
+- Server (`bot/server.py`): `vk_apps`, `vk_res` jadvallari; `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY`, Toshkent vaqti), `/api/admin/vk` – sinflar bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 faxrli o‘rin, 1–7 sertifikat.
