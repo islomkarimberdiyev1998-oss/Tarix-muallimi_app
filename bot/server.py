@@ -81,6 +81,8 @@ CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS purchases(
   charge_id TEXT PRIMARY KEY, user_id INTEGER, sec TEXT, amount INTEGER, at INTEGER, refunded INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS pur_user ON purchases(user_id);
+CREATE TABLE IF NOT EXISTS kanal_log(
+  day TEXT, idx INTEGER, at INTEGER, ok INTEGER, PRIMARY KEY(day, idx));
 CREATE TABLE IF NOT EXISTS vk_apps(
   user_id INTEGER PRIMARY KEY, first TEXT, last TEXT, cls TEXT, at INTEGER);
 CREATE TABLE IF NOT EXISTS vk_res(
@@ -447,6 +449,116 @@ def run_award(force=False):
         _award_busy.release()
 
 
+# ===== Kanalga kunlik avtomatik joylash (kanal/SANA/kanal.json – jimi/kanal.py yaratadi) =====
+# Har post o'z vaqtida (Toshkent) bir marta yuboriladi; 3 soatdan kechikkanlari tashlab ketiladi.
+KANAL_SRC = [x for x in os.environ.get("KANAL_SRC", (
+    "https://raw.githubusercontent.com/islomkarimberdiyev1998-oss/Tarix-muallimi_app/refs/heads/claude/salom-6nhdo4/kanal,"
+    "https://raw.githubusercontent.com/islomkarimberdiyev1998-oss/Tarix-muallimi_app/main/kanal")).split(",") if x]
+KANAL_CHAT = os.environ.get("KANAL_CHAT", CHANNEL)
+KANAL_LATE = 3 * 3600
+_kanal_busy = threading.Lock()
+_kanal_cache = {"day": None, "data": None, "base": None, "t": 0}
+_kanal_last = [0]
+
+
+def _http_get(url, timeout=30):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}), timeout=timeout) as r:
+        return r.read()
+
+
+def kanal_manifest(day):
+    c = _kanal_cache
+    if c["day"] == day and (c["data"] or time.time() - c["t"] < 300):
+        return c["data"], c["base"]
+    c.update(day=day, data=None, base=None, t=time.time())
+    for base in KANAL_SRC:
+        try:
+            d = json.loads(_http_get(f"{base}/{day}/kanal.json?t={int(time.time())}"))
+            if d.get("day") == day and isinstance(d.get("posts"), list):
+                c.update(data=d, base=base)
+                break
+        except (OSError, ValueError):
+            continue
+    return c["data"], c["base"]
+
+
+def tg_upload(method, fields, field, fname, data, ctype):
+    """multipart/form-data bilan fayl yuborish (sendPhoto / sendDocument)."""
+    bd = "----tm" + hashlib.md5(os.urandom(8)).hexdigest()
+    parts = []
+    for k, v in fields.items():
+        parts.append(f'--{bd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{bd}\r\nContent-Disposition: form-data; name="{field}"; filename="{fname}"\r\n'
+                 f"Content-Type: {ctype}\r\n\r\n".encode() + data + b"\r\n")
+    parts.append(f"--{bd}--\r\n".encode())
+    req = urllib.request.Request(f"https://api.telegram.org/bot{BOT_TOKEN}/{method}", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={bd}"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            return json.load(e)
+        except ValueError:
+            return {"ok": False, "description": f"HTTP {e.code}"}
+    except OSError as e:
+        return {"ok": False, "description": str(e)}
+
+
+def kanal_tick():
+    """Vaqti kelgan postlarni kanalga yuboradi. Natija: yuborilganlar ro'yxati."""
+    if not TOKEN_OK or not KANAL_CHAT or not _kanal_busy.acquire(blocking=False):
+        return {"busy": True}
+    try:
+        now = time.time() + 5 * 3600  # Toshkent
+        day = time.strftime("%Y-%m-%d", time.gmtime(now))
+        sec = now % 86400
+        d, base = kanal_manifest(day)
+        if not d:
+            return {"day": day, "manifest": False}
+        done = []
+        for i, p in enumerate(d["posts"]):
+            try:
+                hh, mm = (int(x) for x in str(p.get("at", "")).split(":"))
+            except ValueError:
+                continue
+            due = hh * 3600 + mm * 60
+            if not (due <= sec <= due + KANAL_LATE):
+                continue
+            with _lock:
+                cur = _db.execute("INSERT OR IGNORE INTO kanal_log(day,idx,at,ok) VALUES(?,?,?,0)", (day, i, int(time.time())))
+                _db.commit()
+            if cur.rowcount != 1:
+                continue
+            try:
+                data = _http_get(f"{base}/{day}/{p['file']}", 60)
+            except OSError:
+                data = None
+            r = {"ok": False, "description": "fayl yuklanmadi"}
+            if data:
+                doc = p.get("type") == "document"
+                r = tg_upload("sendDocument" if doc else "sendPhoto", {"chat_id": KANAL_CHAT, "caption": str(p.get("caption", ""))[:1024]},
+                              "document" if doc else "photo", p["file"], data, "application/pdf" if doc else "image/jpeg")
+            with _lock:
+                if r.get("ok"):
+                    _db.execute("UPDATE kanal_log SET ok=1 WHERE day=? AND idx=?", (day, i))
+                else:  # keyingi urinishda qayta yuboriladi
+                    _db.execute("DELETE FROM kanal_log WHERE day=? AND idx=?", (day, i))
+                _db.commit()
+            done.append({"idx": i, "file": p["file"], "ok": bool(r.get("ok")), "error": r.get("description")})
+        return {"day": day, "manifest": True, "posts": len(d["posts"]), "sent": done}
+    finally:
+        _kanal_busy.release()
+
+
+def maybe_kanal():
+    """Har so'rovda (eng ko'pi minutiga bir marta) fon oqimida kanal_tick."""
+    if time.time() - _kanal_last[0] < 60 or _kanal_busy.locked():
+        return
+    _kanal_last[0] = time.time()
+    threading.Thread(target=kanal_tick, daemon=True).start()
+
+
 def maybe_award():
     """Har so'rovda tez tekshiruv: juma vaqti kelgan bo'lsa – taqdirlashni fon oqimida boshlaydi."""
     wk = week_key(award_boundary())
@@ -580,6 +692,13 @@ class Core:
 
     def _route(self, method):
         u = urllib.parse.urlparse(self.path)
+        if u.path != "/kanal/tick":
+            try:
+                maybe_kanal()
+            except Exception:  # kanal xatosi asosiy so'rovga ta'sir qilmasin
+                pass
+        if u.path == "/kanal/tick":  # PythonAnywhere «Tasks» yoki tashqi chaqiruv: vaqti kelgan postlarni yuboradi
+            return self._send(200, kanal_tick())
         if u.path == "/health":
             out = {"ok": True, "token_format_ok": TOKEN_OK, "admins": len(ADMIN_IDS)}
             if not TOKEN_OK:
