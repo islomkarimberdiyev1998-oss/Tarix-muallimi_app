@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330">
+<rect width="560" height="330" fill="#fff"/>
+<text x="280.0" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#111">Test natijalari (o‘rtacha ball, %)</text>
+<line x1="60" y1="290" x2="540" y2="290" stroke="#111" stroke-width="2"/>
+<line x1="60" y1="290" x2="60" y2="50" stroke="#111" stroke-width="2"/>
+<rect x="91.3" y="170.7" width="94.0" height="119.3" fill="#9aa5b1" stroke="#111" stroke-width="1.5"/>
+<text x="138.3" y="162.7" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#111">48</text>
+<text x="138.3" y="312" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#111">Boshlang‘ich</text>
+<rect x="248.0" y="138.4" width="94.0" height="151.6" fill="#9aa5b1" stroke="#111" stroke-width="1.5"/>
+<text x="295.0" y="130.4" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#111">61</text>
+<text x="295.0" y="312" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#111">Oraliq</text>
+<rect x="404.7" y="98.7" width="94.0" height="191.3" fill="#9aa5b1" stroke="#111" stroke-width="1.5"/>
+<text x="451.7" y="90.7" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#111">77</text>
+<text x="451.7" y="312" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#111">Yakuniy</text>
+</svg>
