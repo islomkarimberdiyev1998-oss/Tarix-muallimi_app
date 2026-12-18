@@ -100,3 +100,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Bosh sahifada diagnostika kartasi ostida qizil «MITA viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_DAY` gacha) → `vkScreen`: ariza (ism, familiya, sinf: 5, 6, 7u, 7j, 8–11), 29-dekabr kuni «Boshlash» – 40 savol, 60 daqiqa, bir marta (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`).
 - Savollar: `python3 jimi/viktorina.py` → `vk.json` (yangi darsliklardan murakkab savollar, 8–11-sinf 20 uz + 20 jahon; variantlar aralashtirilgan).
 - Server (`bot/server.py`): `vk_apps`, `vk_res` jadvallari; `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY`, Toshkent vaqti), `/api/admin/vk` – sinflar bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 faxrli o‘rin, 1–7 sertifikat.
+
+## Kanalga avtomatik joylash (@tarix_muallimi)
+- `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.
+- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (branch, keyin main raw) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
