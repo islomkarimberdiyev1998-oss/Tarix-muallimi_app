@@ -553,6 +553,14 @@ textarea.fld{min-height:110px;resize:vertical}
 .jv span{display:block;margin-top:3px;font:800 10.5px/1.15 system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#0e7a4f,#1d3a7a);border-radius:8px;padding:3px 4px}
 /* Xronologiya kitobi va Xronogame */
 .xr-bk{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.xr-bk button{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}.xr-bk button.on{background:var(--tq);color:var(--onacc);border-color:var(--tq)}
+.sj-c{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.sj-c .sq{display:flex;gap:8px;font-weight:600;line-height:1.4}.sj-c .sq i{font-style:normal;color:var(--tq);flex:none}
+.sj-c .sb{margin-top:8px;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--tq);background:none;color:var(--tq)}
+.sj-c .sa{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(52,184,166,.14);color:var(--ink);line-height:1.4}.sj-c .sa b{color:var(--tq)}
+.sj-c .se{margin-top:4px;font-size:13px;color:var(--mute);line-height:1.35}
+.mj{display:grid;gap:12px}.mj .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mj .it .ic{font-size:30px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--line);flex:none}
+.mj .it b{display:block;font-size:17px}.mj .it .tx{flex:1}
 .xr-s{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:10px}
 .xr-h{font-weight:800;color:var(--gold);margin:14px 0 6px;font-size:15px}
 .xr-r{display:grid;grid-template-columns:minmax(92px,32%) 1fr;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:6px;font-size:14px;line-height:1.35}
@@ -853,12 +861,14 @@ const SECS=[
 {k:'metodik',ic:'👩‍🏫',c:'#ff8f6b',t:'Tarix fani metodik qo‘llanma testlari',s:'5–11-sinflar · Pedagoglar uchun',g:1},
 {k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat'},
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
-{k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1}];
+{k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1},
+{k:'majburiy',ic:'📘',c:'#60a5fa',t:'Majburiy fan',s:'Tarix · Ona tili · Matematika',mj:1},
+{k:'savjav',ic:'💬',c:'#22d3ee',t:'Savol-javob',s:'Eski va yangi darsliklar · mavzular bo‘yicha',sj:1}];
 // "Qiziqarli tarix" ichidagi bo'limlar (savollar questions.json -> sections.qz_*)
 // ===== Pullik xizmatlar (Telegram Stars) =====
 // Narx – Telegram Stars (⭐) da. Narxlarni admin ilovaning o‘zida («Profil → Pullik xizmatlar → Sozlash») belgilaydi,
 // server (bot/server.py) ularni saqlaydi. 0 – bepul (hamma uchun ochiq).
-const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,olimpiada:0,milliy:0,metodik:0,pedagogika:0,qiziq:0,diag:0};
+const PAY_ON=true,PRICE={eski:0,yangi:0,attestatsiya:0,olimpiada:0,milliy:0,metodik:0,pedagogika:0,qiziq:0,diag:0,majburiy:0,savjav:0};
 const fmtStar=n=>'⭐ '+n+' Stars';
 const priceTxt=k=>PRICE[k]>0?fmtStar(PRICE[k]):'0 so‘m · bepul';
 function paidOk(k){return !PAY_ON||!(PRICE[k]>0)||!!L('paid_'+k)}
@@ -954,6 +964,8 @@ const qcount=a=>a.reduce((n,t)=>n+(t.hide?0:t.questions.length),0);
 const gt=(k,g,b)=>b?(((((sd(k).grades||{})[g]||{}).books||{})[b]||{}).topics||[]):(((sd(k).grades||{})[g]||{}).topics||[]);
 function info(d){
   if(d.dx)return{has:true,q:DX_N};
+  if(d.mj)return{has:true,q:0};
+  if(d.sj)return{has:true,q:+L('sj_n')||0};
   if(d.sub){let q=0;QZ.forEach(x=>{q+=qcount(sd(x.k).topics||[])});return{has:true,q}}
   if(d.g){let q=0;
     for(let g=5;g<=11;g++){const G=String(g);LAYOUT(G).forEach(b=>{q+=qcount(gt(d.k,G,b))})}
@@ -1861,11 +1873,11 @@ function home(){
   const l=h('div','secs');
   SECS.forEach(d=>{
     const f=info(d);
-    const x=h('button','sec'+(f.has?'':' soon'),null,()=>f.has?payGate(d,()=>d.dx?diagScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
+    const x=h('button','sec'+(f.has?'':' soon'),null,()=>f.has?payGate(d,()=>d.dx?diagScreen():d.mj?mjScreen():d.sj?sjScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
     x.style.setProperty('--c',d.c);
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
     if(PAY_ON)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
-    x.append(h('div','ic',d.ic),tx,h('span','pill',d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
+    x.append(h('div','ic',d.ic),tx,h('span','pill',d.mj?'tez orada':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });
   app.append(l);
@@ -2343,6 +2355,64 @@ function sozPlay(p){
 }
 // ===== Xronologiya kitobi (Kurslar → Qo‘llanma) va «Xronogame» (Qiziqarli tarix) ← xrono.json (jimi/xrono.py) =====
 let XR=null,XRK=null;
+// ===== Majburiy fan (tez orada) =====
+function mjScreen(){
+  screen(home);
+  app.append(h('h2',null,'Majburiy fan'),h('div','sub','Majburiy fanlar bo‘yicha testlar va tayyorgarlik'));
+  const l=h('div','mj');
+  [['📜','Tarix','#e6b445'],['✍️','Ona tili','#34b8a6'],['➗','Matematika','#6aa7ff']].forEach(([ic,t,c])=>{
+    const x=h('button','it',null,()=>toast('Tez orada'));const i=h('div','ic',ic);i.style.background=c+'33';
+    const tx=h('div','tx');tx.append(h('b',null,t),h('small','mute','Tez orada'));
+    x.append(i,tx,h('span','pill2 z','tez orada'));l.append(x)});
+  app.append(l);
+}
+// ===== Savol-javob: eski va yangi darsliklar mavzulari bo'yicha oddiy savol–javoblar (savjav.json, jimi/savjav.py) =====
+let SJ=null,SJED='yangi';
+function sjLoad(cb){if(SJ)return cb();const w=h('div','loadmsg');w.append(h('div','spin'),h('p','mute','Yuklanmoqda…'));app.append(w);
+  ld('savjav.json').then(d=>{w.remove();if(!d){app.append(h('p','mute','Yuklab bo‘lmadi. Internetni tekshiring.'));return}
+    SJ=d;let n=0;for(const k in d)n+=d[k].length;L('sj_n',String(n));cb()})}
+const sjN=a=>a.reduce((n,t)=>n+((SJ[t.id]||[]).length),0);
+function sjScreen(){
+  screen(home);
+  app.append(h('h2',null,'Savol-javob'),h('div','sub','Darslik mavzulari bo‘yicha oddiy savol va javoblar'));
+  sjLoad(()=>{
+    const tabs=h('div','xr-bk'),l=h('div','bks');
+    const draw=()=>{tabs.innerHTML='';[['yangi','📖 Yangi darsliklar'],['eski','📚 Eski darsliklar']].forEach(([k,t])=>tabs.append(h('button',k===SJED?'on':'',t,()=>{SJED=k;draw()})));
+      l.innerHTML='';const k=SJED;
+      for(let n=5;n<=11;n++){const G=String(n);LAYOUT(G).forEach(b=>{
+        const q=sjN(gt(k,G,b));if(!q)return;
+        const x=h('button','bk',null,()=>sjTopics(k,G,b));
+        const c=cov(k,G,b),th=h('div','th');
+        if(c){const im=document.createElement('img');im.alt='';im.src=c;th.append(im)}else th.textContent=G;
+        const tx=h('div','tx');tx.append(h('b',null,btitle(k,G,b)),h('small',null,`${G}-sinf · ${k==='yangi'?'yangi':'eski'} darslik`));
+        x.append(th,tx,h('span','pill2',`${q} ta`));l.append(x)})}};
+    app.append(tabs,l);draw();
+  });
+}
+function sjTopics(k,g,b){
+  SJED=k;screen(sjScreen);
+  const c=cov(k,g,b);
+  const hd=h('div','bh');if(c){const im=document.createElement('img');im.alt='';im.src=c;hd.append(im)}
+  const tx=h('div');tx.append(h('b',null,btitle(k,g,b)),h('div','mute',`${g}-sinf · Savol-javob`));hd.append(tx);app.append(hd);
+  const l=h('div','list');
+  gt(k,g,b).forEach(t=>{const a=SJ[t.id]||[];if(!a.length)return;
+    const i=h('button','item',null,()=>sjTopic(k,g,b,t));i.append(h('span',null,t.title),h('span','gold',`${a.length} ta`));i.lastChild.style.whiteSpace='nowrap';l.append(i)});
+  app.append(l);
+}
+function sjTopic(k,g,b,t){
+  screen(()=>sjTopics(k,g,b));
+  const a=SJ[t.id]||[];
+  app.append(h('h2',null,t.title),h('div','sub',`${g}-sinf · ${btitle(k,g,b)} · ${a.length} ta savol-javob`));
+  let all=false;const cards=[];
+  const tg=h('button','btn','👁 Hammasini ochish',()=>{all=!all;cards.forEach(f=>f(all));tg.textContent=all?'🙈 Hammasini yopish':'👁 Hammasini ochish'});
+  app.append(tg);
+  a.forEach(([q,ans,e],n)=>{
+    const c=h('div','sj-c'),sq=h('div','sq');sq.append(h('i',null,(n+1)+'.'),h('span',null,q));
+    const sa=h('div','sa');sa.append(h('b',null,'Javob: '),ans);if(e){sa.append(h('div','se',e))}sa.hidden=true;
+    const sb=h('button','sb','Javobni ko‘rish',()=>set(sa.hidden));
+    const set=v=>{sa.hidden=!v;sb.textContent=v?'Javobni yashirish':'Javobni ko‘rish'};
+    cards.push(set);c.append(sq,sb,sa);app.append(c)});
+}
 function xrLoad(cb){if(XR)return cb();const w=h('div','loadmsg');w.append(h('div','spin'),h('p','mute','Yuklanmoqda…'));app.append(w);
   ld('xrono.json').then(d=>{w.remove();if(!d||!d.books){app.append(h('p','mute','Yuklab bo‘lmadi. Internetni tekshiring.'));return}XR=d.books;cb()})}
 function xrList(){
