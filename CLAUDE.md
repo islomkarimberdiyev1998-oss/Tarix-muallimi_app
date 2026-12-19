@@ -100,7 +100,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «CHEMPION» viktorinasi (29-dekabr, 09:00–10:00, o‘quvchilar uchun; avvalgi nomi «MITA viktorinasi»)
 - Bosh sahifada qizil «CHEMPION viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_T1` gacha) → `vkScreen`: «⚠️ Muhim eslatma», ariza (ism, familiya, maktab, daraja: `68`, `69`, `610`, `611` – 6–8 … 6–11-sinf «(ikkinchi chorakgacha)»).
 - 29-dekabr 09:00–10:00 (Toshkent): «Boshlash» – 40 savol, bir marta, 10:00 da yakunlanadi (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`); shu oraliqda baza qulflanadi (`vkLock()` – bosh sahifa bo‘limlari va Kurslar → Qo‘llanma, admin mustasno).
-- Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada balli `b` (1–10: 1,3; 11–25: 2,4; 26–40: 3,4 = 100), to‘g‘ri javob o‘rni teng.
+- Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada nisbatidagi ball `b` (1–10: 0,65; 11–25: 1,2; 26–40: 1,7 = 50), to‘g‘ri javob o‘rni teng.
 - Server (`bot/server.py`): `vk_apps` (+`school`), `vk_res` (+`ball`); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)

@@ -1567,13 +1567,13 @@ function dxCard(){
 // ===== «CHEMPION» viktorinasi (29-dekabr, 09:00–10:00): ariza → 40 savol (bir marta, olimpiada balli) → natija =====
 // Darajalar: 6–8, 6–9, 6–10, 6–11-sinf (ikkinchi chorakgacha); savollar – vk.json (jimi/viktorina.py).
 // 1–3-o‘rinlar – CHEMPION sertifikati, 4–7-o‘rinlar – maqtov yorlig‘i (har daraja bo‘yicha). 09:00–10:00 da baza qulflanadi.
-const VK_DAY='2026-12-29',VK_N=40,VK_MIN=60,VK_TOP=7,VK_PM=100;
+const VK_DAY='2026-12-29',VK_N=40,VK_MIN=60,VK_TOP=7,VK_PM=50;
 const VK_T0=Date.parse(VK_DAY+'T09:00:00+05:00'),VK_T1=Date.parse(VK_DAY+'T10:00:00+05:00');
 const VK_CLS=[['68','6–8-sinf (ikkinchi chorakgacha)'],['69','6–9-sinf (ikkinchi chorakgacha)'],['610','6–10-sinf (ikkinchi chorakgacha)'],['611','6–11-sinf (ikkinchi chorakgacha)']];
 const vkName=c=>(VK_CLS.find(x=>x[0]===c)||[0,c])[1];
 const tashDay=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,10);
 const vkT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-const vkB=v=>String(Math.round((+v||0)*10)/10).replace('.',',');
+const vkB=v=>String(Math.round((+v||0)*100)/100).replace('.',',');
 const vkNow=()=>Date.now()>=VK_T0&&Date.now()<VK_T1;
 // Viktorina vaqtida (09:00–10:00) baza – darslik savollari, testlar va qo‘llanmalar qulflanadi (admin bundan mustasno)
 function vkLock(){if(!vkNow()||AMI)return false;toast('🔒 CHEMPION viktorinasi davom etmoqda: baza soat 10:00 gacha qulflangan');return true}
@@ -1598,7 +1598,7 @@ function vkScreen(){
    ['6–10-sinf','6–9-sinf darsliklari; 10-sinf: Jahon tarixi – «Ikkinchi jahon urushi»gacha, O‘zbekiston tarixi – «Jadidchilik»gacha'],
    ['6–11-sinf','6–10-sinf darsliklari; 11-sinf: Jahon tarixi – «Italiya»gacha, O‘zbekiston tarixi – «Jismoniy tarbiya va sport»gacha']]
     .forEach(([a,b])=>{const r=h('div','vkr');r.append(h('span','md gold',a),h('span','nm mute sm',b));lv.append(r)});
-  lv.append(h('div','mute sm','Baholash olimpiada kabi: 1–10-savollar – 1,3 ball, 11–25 – 2,4 ball, 26–40 – 3,4 ball (jami 100 ball). Xaritali savollar ham bor.'));
+  lv.append(h('div','mute sm','Baholash olimpiada kabi: 1–10-savollar – 0,65 ball, 11–25 – 1,2 ball, 26–40 – 1,7 ball (jami 50 ball). Xaritali savollar ham bor.'));
   const pr=h('div','card');pr.append(h('b',null,'🎖 Taqdirlash (har bir daraja bo‘yicha alohida)'));
   [['🥇🥈🥉','1, 2, 3-o‘rinlar – CHEMPION sertifikati'],['🏅',`4, 5, 6, ${VK_TOP}-o‘rinlar (faxriy o‘rinlar) – maqtov yorlig‘i`],['⚖️','Ballar teng bo‘lsa – kamroq vaqt sarflagan yuqori turadi']]
     .forEach(([a,b])=>{const r=h('div','vkr');r.append(h('span','md',a),h('span','nm',b));pr.append(r)});
@@ -1663,7 +1663,7 @@ function vkStart(cls,test){
 }
 function vkFinish(timeout){
   const {qs,ans,t}=EX,n=qs.length,ok=qs.filter((q,j)=>ans[j]===q.c).length,secs=Math.round((Math.min(Date.now(),EX.end)-EX.start)/1e3);
-  const ball=Math.round(qs.reduce((s,q,j)=>s+(ans[j]===q.c?(+q.b||1):0),0)*10)/10;
+  const ball=Math.round(qs.reduce((s,q,j)=>s+(ans[j]===q.c?(+q.b||1):0),0)*100)/100;
   EX=null;exClose();screen(vkScreen);
   if(timeout){const nt=h('div','note');nt.append(h('b',null,'Vaqt tugadi. Viktorina avtomatik yakunlandi.'));app.append(nt)}
   const sc=h('div','score');sc.append(h('div','num',`${vkB(ball)}/${VK_PM}`),h('div','mute',`${ok} / ${n} to‘g‘ri javob`),h('div','gold',vkName(t.vk)),h('div','mute',`Sarflangan vaqt: ${vkT(secs)} daqiqa`));

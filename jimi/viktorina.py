@@ -4,12 +4,12 @@ Foydalanish (repo ildizidan):  python3 jimi/viktorina.py
 Darajalar (ikkinchi chorakgacha): 6–8, 6–9, 6–10, 6–11-sinf. Oldingi sinflar – butun darslik,
 oxirgi sinf – ikkinchi chorak oxirigacha (CUT). Faqat yangi darsliklar.
 Savollar bankdan: eng murakkablari (ko‘p bandli – moslash, xronologiya, T/N) va xarita / Eyler–Venn
-rasmlari; olimpiada kabi baholanadi: 1–10 – 1,3 ball, 11–25 – 2,4 ball, 26–40 – 3,4 ball (jami 100).
+rasmlari; olimpiada kabi baholanadi: 1–10 – 0,65 ball, 11–25 – 1,2 ball, 26–40 – 1,7 ball (jami 50).
 """
 import json, os, random, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 DAY = '2026-12-29'; START = '09:00'; N = 40; MIN = 60
-BALL = [(10, 1.3), (25, 2.4), (40, 3.4)]
+BALL = [(10, 0.65), (25, 1.2), (40, 1.7)]  # olimpiada nisbatida, jami 50
 # ikkinchi chorak oxiri: mavzu raqami (shu mavzu ham kiradi)
 CUT = {('8', 'jahon'): 12,   # O‘rta asrlarda Eron
        ('8', 'uz'): 12,      # Amir Temurning davlat chegaralarini mustahkamlashi

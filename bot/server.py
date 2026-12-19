@@ -852,7 +852,7 @@ class Core:
             if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
                 return self._send(200, {"ok": False, "reason": "done"})
             _db.execute("INSERT INTO vk_res(user_id,cls,ok,n,secs,at,ball) VALUES(?,?,?,?,?,?,?)",
-                        (uid, c, ok, n, secs, int(time.time()), round(float(ball), 1)))
+                        (uid, c, ok, n, secs, int(time.time()), round(float(ball), 2)))
             return self._send(200, {"ok": True, **vk_me(uid)})
 
         if method == "GET" and path == "/api/top":
