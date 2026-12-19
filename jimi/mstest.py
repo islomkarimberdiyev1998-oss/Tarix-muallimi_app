@@ -133,6 +133,8 @@ def render(k):
     kt = ''.join(f'<div class="k"><span>{i}</span><b>{x}</b></div>' for i, x in enumerate(key, 1))
     wk = ''.join(f'<div class="wk"><b>{n}.</b> ' + ' · '.join(f'{L}) {e(a)}' for L, a in p) + '</div>' for n, p in wkey)
     mav = ' · '.join(e(re.sub(r'\.\s.*', '', t['title'])) for t in ts)
+    if rng == 'butun darslik':
+        mav = f'{mav.split(" · ")[0]} … {mav.split(" · ")[-1]} – barcha {len(ts)} ta mavzu'
     doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:10.4pt;line-height:1.4}}
