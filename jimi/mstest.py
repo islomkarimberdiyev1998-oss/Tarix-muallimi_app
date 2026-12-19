@@ -11,13 +11,23 @@ e = html.escape
 Q1 = json.load(open(os.path.join(ROOT, 'questions.json')))['sections']
 Q2 = json.load(open(os.path.join(ROOT, 'questions2.json')))['sections']
 T6 = Q1['yangi']['grades']['6']['topics']
-T8 = Q2['yangi']['grades']['8']['books']
+T7, T8, T9, T10 = (Q2['yangi']['grades'][g]['books'] for g in ('7', '8', '9', '10'))
 # kalit: (sarlavha, fayl nomi, mavzular, oraliq matni)
 RANGES = {
     '6': ('6-sinf · Tarix (Qadimgi dunyo tarixi, 2022)', '6-sinf-Tarix-MS-test', T6[1:21], '1–21-mavzular'),
     '8j': ('8-sinf · Jahon tarixi', '8-sinf-Jahon-MS-test', T8['jahon']['topics'][:15], '1–15-mavzular'),
     # 1–99-betlar ≈ 1–13-mavzular (darslik sahifalari bankda yo‘q – taxminiy)
     '8u': ('8-sinf · O‘zbekiston tarixi', '8-sinf-Uzbek-MS-test', T8['uz']['topics'][:13], '1–99-betlar (1–13-mavzular)'),
+    # to‘liq kitoblar
+    '6t': ('6-sinf · Tarix (Qadimgi dunyo tarixi, 2022)', '6-sinf-Tarix-toliq-MS-test', [t for t in T6 if t['title'] != 'Kirish'], 'butun darslik'),
+    '7j': ('7-sinf · Jahon tarixi', '7-sinf-Jahon-MS-test', T7['jahon']['topics'], 'butun darslik'),
+    '7u': ('7-sinf · O‘zbekiston tarixi', '7-sinf-Uzbek-MS-test', T7['uz']['topics'], 'butun darslik'),
+    '8jt': ('8-sinf · Jahon tarixi', '8-sinf-Jahon-toliq-MS-test', T8['jahon']['topics'], 'butun darslik'),
+    '8ut': ('8-sinf · O‘zbekiston tarixi', '8-sinf-Uzbek-toliq-MS-test', T8['uz']['topics'], 'butun darslik'),
+    '9j': ('9-sinf · Jahon tarixi', '9-sinf-Jahon-MS-test', T9['jahon']['topics'], 'butun darslik'),
+    '9u': ('9-sinf · O‘zbekiston tarixi', '9-sinf-Uzbek-MS-test', T9['uz']['topics'], 'butun darslik'),
+    # 1–100-betlar ≈ 1–16-mavzular (taxminiy)
+    '10u': ('10-sinf · O‘zbekiston tarixi', '10-sinf-Uzbek-MS-test', T10['uz']['topics'][:16], '1–100-betlar (1–16-mavzular)'),
 }
 N1, NAF, NW = 37, 3, 10
 BAD = re.compile(r'to‘g‘rimi|noto‘g‘rimi', re.I)
