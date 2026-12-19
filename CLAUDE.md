@@ -113,3 +113,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - «Majburiy fan» (`mjScreen`): Tarix, Ona tili, Matematika – «tez orada».
 ## Soxta ballar – bloklash (admin)
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
+
+## «Milliy sertifikat uslubida» 50 talik PDF testlar
+- `python3 jimi/mstest.py [6 8j 8u]` → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, taxminiy). Uslub – «Bob testi».
