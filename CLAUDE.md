@@ -97,10 +97,11 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); to‘liq yechilsa reytingga 10 ball (`kr-<id>`, bir marta). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
 - `jvBadge()` – 2026-yil 21-dekabrgacha test sahifalarida (`start`, `ask`) past burchakda `img/javohir.jpg` va «Javohir bizning faxrimiz».
 
-## «MITA viktorinasi» (29-dekabr, o‘quvchilar uchun)
-- Bosh sahifada diagnostika kartasi ostida qizil «MITA viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_DAY` gacha) → `vkScreen`: ariza (ism, familiya, sinf: 5, 6, 7u, 7j, 8–11), 29-dekabr kuni «Boshlash» – 40 savol, 60 daqiqa, bir marta (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`).
-- Savollar: `python3 jimi/viktorina.py` → `vk.json` (yangi darsliklardan murakkab savollar, 8–11-sinf 20 uz + 20 jahon; variantlar aralashtirilgan).
-- Server (`bot/server.py`): `vk_apps`, `vk_res` jadvallari; `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY`, Toshkent vaqti), `/api/admin/vk` – sinflar bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 faxrli o‘rin, 1–7 sertifikat.
+## «CHEMPION» viktorinasi (29-dekabr, 09:00–10:00, o‘quvchilar uchun; avvalgi nomi «MITA viktorinasi»)
+- Bosh sahifada qizil «CHEMPION viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_T1` gacha) → `vkScreen`: «⚠️ Muhim eslatma», ariza (ism, familiya, maktab, daraja: `68`, `69`, `610`, `611` – 6–8 … 6–11-sinf «(ikkinchi chorakgacha)»).
+- 29-dekabr 09:00–10:00 (Toshkent): «Boshlash» – 40 savol, bir marta, 10:00 da yakunlanadi (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`); shu oraliqda baza qulflanadi (`vkLock()` – bosh sahifa bo‘limlari va Kurslar → Qo‘llanma, admin mustasno).
+- Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada balli `b` (1–10: 1,3; 11–25: 2,4; 26–40: 3,4 = 100), to‘g‘ri javob o‘rni teng.
+- Server (`bot/server.py`): `vk_apps` (+`school`), `vk_res` (+`ball`); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
 - `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.

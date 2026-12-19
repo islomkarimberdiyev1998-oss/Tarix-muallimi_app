@@ -95,6 +95,12 @@ try:  # soxta ball uchun bloklash belgisi (eski bazalarga ustun qo'shiladi)
     _db.commit()
 except sqlite3.OperationalError:
     pass
+for _sql in ("ALTER TABLE vk_apps ADD COLUMN school TEXT", "ALTER TABLE vk_res ADD COLUMN ball REAL DEFAULT 0"):
+    try:  # «CHEMPION» viktorinasi: maktab va olimpiada balli
+        _db.execute(_sql)
+        _db.commit()
+    except sqlite3.OperationalError:
+        pass
 
 
 def is_banned(uid):
@@ -148,9 +154,16 @@ def touch_user(u):
     )
 
 
-# «MITA viktorinasi»: ariza (ism, familiya, sinf) va bir martalik natija; kuni – VK_DAY (Toshkent vaqti)
+# «CHEMPION» viktorinasi: ariza (ism, familiya, maktab, daraja) va bir martalik natija.
+# Kuni – VK_DAY, 09:00–10:00 (Toshkent vaqti); darajalar: 6–8, 6–9, 6–10, 6–11-sinf (ikkinchi chorakgacha).
 VK_DAY = os.environ.get("VK_DAY", "2026-12-29")
-VK_CLS = ("5", "6", "7u", "7j", "8", "9", "10", "11")
+VK_CLS = ("68", "69", "610", "611")
+VK_FROM, VK_TO = 9 * 60, 10 * 60 + 15  # natija qabul qilinadigan vaqt (daqiqa; 15 daqiqa zaxira)
+
+
+def tash_min(t=None):
+    g = time.gmtime((time.time() if t is None else t) + 5 * 3600)
+    return g.tm_hour * 60 + g.tm_min
 
 
 def tash_day(t=None):
@@ -158,23 +171,27 @@ def tash_day(t=None):
 
 
 def vk_me(uid):
-    a = _db.execute("SELECT first,last,cls,at FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
-    r = _db.execute("SELECT cls,ok,n,secs,at FROM vk_res WHERE user_id=?", (uid,)).fetchone()
-    return {"day": VK_DAY, "today": tash_day(),
-            "app": a and {"first": a[0], "last": a[1], "cls": a[2], "at": a[3]},
-            "res": r and {"cls": r[0], "ok": r[1], "n": r[2], "secs": r[3], "at": r[4]}}
+    a = _db.execute("SELECT first,last,cls,at,school FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
+    r = _db.execute("SELECT cls,ok,n,secs,at,ball FROM vk_res WHERE user_id=?", (uid,)).fetchone()
+    a = a if a and a[2] in VK_CLS else None  # eski (sinflar bo‘yicha) arizalar – qayta to‘ldiriladi
+    return {"day": VK_DAY, "today": tash_day(), "min": tash_min(),
+            "app": a and {"first": a[0], "last": a[1], "cls": a[2], "at": a[3], "school": a[4] or ""},
+            "res": r and {"cls": r[0], "ok": r[1], "n": r[2], "secs": r[3], "at": r[4], "ball": r[5] or 0}}
 
 
 def vk_rank():
     out = {}
     for c in VK_CLS:
         rows = _db.execute(
-            """SELECT r.user_id,a.first,a.last,r.ok,r.n,r.secs,u.username FROM vk_res r
+            """SELECT r.user_id,a.first,a.last,r.ok,r.n,r.secs,u.username,a.school,r.ball FROM vk_res r
                JOIN vk_apps a ON a.user_id=r.user_id LEFT JOIN users u ON u.id=r.user_id
-               WHERE r.cls=? ORDER BY r.ok DESC, r.secs ASC, r.at ASC""", (c,)).fetchall()
+               WHERE r.cls=? ORDER BY r.ball DESC, r.ok DESC, r.secs ASC, r.at ASC""", (c,)).fetchall()
         apps = _db.execute("SELECT COUNT(*) FROM vk_apps WHERE cls=?", (c,)).fetchone()[0]
         out[c] = {"apps": apps, "res": [{"id": x[0], "name": f"{x[1]} {x[2]}", "ok": x[3], "n": x[4], "secs": x[5],
-                                         "username": x[6]} for x in rows]}
+                                         "username": x[6], "school": x[7] or "", "ball": x[8] or 0,
+                                         # 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i
+                                         "award": "chempion" if i < 3 else "maqtov" if i < 7 else ""}
+                                        for i, x in enumerate(rows)]}
     return out
 
 
@@ -809,31 +826,33 @@ class Core:
 
         if method == "POST" and path == "/api/vk/apply":
             fn, ln, c = (_s(body.get("first"), 40) or "").strip(), (_s(body.get("last"), 40) or "").strip(), body.get("cls")
-            if not fn or not ln or c not in VK_CLS:
+            sch = (_s(body.get("school"), 60) or "").strip()
+            if not fn or not ln or not sch or c not in VK_CLS:
                 return self._send(400, {"error": "data"})
             if tash_day() > VK_DAY:
                 return self._send(200, {"ok": False, "reason": "closed"})
             if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
                 return self._send(200, {"ok": False, "reason": "done"})
             touch_user(user)
-            _db.execute("INSERT OR REPLACE INTO vk_apps(user_id,first,last,cls,at) VALUES(?,?,?,?,?)",
-                        (uid, fn, ln, c, int(time.time())))
+            _db.execute("INSERT OR REPLACE INTO vk_apps(user_id,first,last,cls,at,school) VALUES(?,?,?,?,?,?)",
+                        (uid, fn, ln, c, int(time.time()), sch))
             return self._send(200, {"ok": True, **vk_me(uid)})
 
         if method == "POST" and path == "/api/vk/result":
-            c, ok, n, secs = body.get("cls"), body.get("ok"), body.get("n"), body.get("secs")
+            c, ok, n, secs, ball = body.get("cls"), body.get("ok"), body.get("n"), body.get("secs"), body.get("ball")
             if not (c in VK_CLS and isinstance(ok, int) and isinstance(n, int) and isinstance(secs, int)
+                    and isinstance(ball, (int, float)) and 0 <= ball <= 100
                     and 0 <= ok <= n <= 100 and 0 <= secs <= 86400):
                 return self._send(400, {"error": "data"})
             a = _db.execute("SELECT cls FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
             if not a or a[0] != c:
                 return self._send(200, {"ok": False, "reason": "noapp"})
-            if tash_day() != VK_DAY:
+            if tash_day() != VK_DAY or not VK_FROM <= tash_min() <= VK_TO:
                 return self._send(200, {"ok": False, "reason": "day"})
             if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
                 return self._send(200, {"ok": False, "reason": "done"})
-            _db.execute("INSERT INTO vk_res(user_id,cls,ok,n,secs,at) VALUES(?,?,?,?,?,?)",
-                        (uid, c, ok, n, secs, int(time.time())))
+            _db.execute("INSERT INTO vk_res(user_id,cls,ok,n,secs,at,ball) VALUES(?,?,?,?,?,?,?)",
+                        (uid, c, ok, n, secs, int(time.time()), round(float(ball), 1)))
             return self._send(200, {"ok": True, **vk_me(uid)})
 
         if method == "GET" and path == "/api/top":

@@ -1,35 +1,72 @@
-"""«MITA viktorinasi» (29-dekabr) – har sinf uchun 40 ta savol → vk.json.
+"""«CHEMPION» viktorinasi (29-dekabr, 09:00) – 4 daraja × 40 savol → vk.json.
 
 Foydalanish (repo ildizidan):  python3 jimi/viktorina.py
-Sinflar: 5, 6, 7u (O‘zbekiston tarixi), 7j (Jahon tarixi), 8, 9, 10, 11 – faqat yangi darsliklar.
-Savollar bankdan tanlanadi: 4 variantli, rasmsiz, eng murakkablari (uzun, ko‘p bandli – moslash,
-xronologiya, T/N jadvali) ustun; mavzular bo‘ylab teng taqsimlanadi (barqaror seed).
-8–11-sinfda 20 ta O‘zbekiston tarixi + 20 ta Jahon tarixi.
+Darajalar (ikkinchi chorakgacha): 6–8, 6–9, 6–10, 6–11-sinf. Oldingi sinflar – butun darslik,
+oxirgi sinf – ikkinchi chorak oxirigacha (CUT). Faqat yangi darsliklar.
+Savollar bankdan: eng murakkablari (ko‘p bandli – moslash, xronologiya, T/N) va xarita / Eyler–Venn
+rasmlari; olimpiada kabi baholanadi: 1–10 – 1,3 ball, 11–25 – 2,4 ball, 26–40 – 3,4 ball (jami 100).
 """
 import json, os, random, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-DAY = '2026-12-29'; N = 40; MIN = 60
-NAMES = {'5': '5-sinf', '6': '6-sinf', '7u': '7-sinf · O‘zbekiston tarixi', '7j': '7-sinf · Jahon tarixi',
-         '8': '8-sinf', '9': '9-sinf', '10': '10-sinf', '11': '11-sinf'}
+DAY = '2026-12-29'; START = '09:00'; N = 40; MIN = 60
+BALL = [(10, 1.3), (25, 2.4), (40, 3.4)]
+# ikkinchi chorak oxiri: mavzu raqami (shu mavzu ham kiradi)
+CUT = {('8', 'jahon'): 12,   # O‘rta asrlarda Eron
+       ('8', 'uz'): 12,      # Amir Temurning davlat chegaralarini mustahkamlashi
+       ('9', 'jahon'): 14,   # Osiyo va Afrika: an’anaviy jamiyatlar
+       ('9', 'uz'): 16,      # 17-§. Xiva xonligining tashkil topishi
+       ('10', 'jahon'): 14,  # Ikkinchi jahon urushining kelib chiqish sabablari
+       ('10', 'uz'): 11,     # Turkistonda jadidchilik harakati
+       ('11', 'jahon'): 13,  # Italiya
+       ('11', 'uz'): 12}     # Jismoniy tarbiya va sportning rivojlanishi
+# daraja: [(sinf, kitob, savollar soni)]
+LEVELS = {
+    '68': ('6–8-sinf (ikkinchi chorakgacha)', [('6', None, 6), ('7', 'jahon', 7), ('7', 'uz', 7), ('8', 'jahon', 10), ('8', 'uz', 10)]),
+    '69': ('6–9-sinf (ikkinchi chorakgacha)', [('6', None, 4), ('7', 'jahon', 4), ('7', 'uz', 4), ('8', 'jahon', 4), ('8', 'uz', 4),
+                                              ('9', 'jahon', 10), ('9', 'uz', 10)]),
+    '610': ('6–10-sinf (ikkinchi chorakgacha)', [('6', None, 2), ('7', 'jahon', 2), ('7', 'uz', 2), ('8', 'jahon', 3), ('8', 'uz', 3),
+                                                ('9', 'jahon', 4), ('9', 'uz', 4), ('10', 'jahon', 10), ('10', 'uz', 10)]),
+    '611': ('6–11-sinf (ikkinchi chorakgacha)', [('6', None, 2), ('7', 'jahon', 2), ('7', 'uz', 2), ('8', 'jahon', 2), ('8', 'uz', 2),
+                                                ('9', 'jahon', 2), ('9', 'uz', 2), ('10', 'jahon', 3), ('10', 'uz', 3),
+                                                ('11', 'jahon', 10), ('11', 'uz', 10)]),
+}
+NIMG = 5  # har darajada xarita / Venn savollari
 
 
 def hard(q):
     s = len(q['q']) + sum(len(a) for a in q['a']) * .5
-    if re.search(r'\n1\)', q['q']): s += 120
-    if re.search(r'moslash|xronologik|ketma-ketlik|to‘g‘ri \(T\)|ortiqcha', q['q'], re.I): s += 60
+    if re.search(r'\n1\)|\na\)', q['q']): s += 120
+    if re.search(r'moslash|xronologik|ketma-ketlik|to‘g‘ri \(T\)|ortiqcha|xarita|Venn', q['q'], re.I): s += 60
+    if q.get('img'): s += 200
     return s
 
 
-def pick(topics, n, seed, cat):
-    r = random.Random(seed)
+def ok(q):
+    return not q.get('w') and isinstance(q.get('a'), list) and len(q['a']) == 4 and q.get('c') is not None \
+        and not q.get('fx') and (not q.get('img') or os.path.exists(os.path.join(ROOT, q['img'])))
+
+
+def topics(d1, d2, g, b, top):
+    if b is None:
+        ts = d1[g]['topics']
+    else:
+        ts = d2[g]['books'][b]['topics']
+        if g == top:  # oxirgi sinf – ikkinchi chorakgacha
+            ts = ts[:CUT[(g, b)]]
+    return [t for t in ts if not t.get('exam') and not t.get('hide')]
+
+
+def cat(g, b):
+    return f'{g}-sinf · ' + ('Qadimgi dunyo tarixi' if b is None else 'Jahon tarixi' if b == 'jahon' else 'O‘zbekiston tarixi')
+
+
+def pick(ts, n, r, img_ok):
+    """Mavzular bo‘ylab teng: har mavzuning eng murakkab uchdan biridan."""
     per = []
-    for t in topics:
-        if t.get('exam') or t.get('hide'):
-            continue
-        qs = [q for q in t.get('questions', []) if not q.get('img') and not q.get('w') and isinstance(q.get('a'), list)
-              and len(q['a']) == 4 and q.get('c') is not None and not q.get('fx')]
+    for t in ts:
+        qs = [q for q in t['questions'] if ok(q) and (img_ok or not q.get('img'))]
         qs.sort(key=hard, reverse=True)
-        qs = qs[:max(3, len(qs) // 3)]  # mavzuning eng murakkab uchdan biri
+        qs = qs[:max(3, len(qs) // 3)]
         r.shuffle(qs)
         if qs:
             per.append(qs)
@@ -38,32 +75,55 @@ def pick(topics, n, seed, cat):
     while len(out) < n and any(per):
         p = per[i % len(per)]
         if p:
-            q = p.pop()
-            ok = q['a'][q['c']]; a = list(q['a']); r.shuffle(a)
-            out.append({'q': q['q'], 'a': a, 'c': a.index(ok), 'e': q.get('e', ''), 'cat': cat})
+            out.append(p.pop())
         i += 1
-    assert len(out) == n, (seed, len(out))
+    assert len(out) == n, len(out)
     return out
+
+
+def level(d1, d2, key):
+    title, parts = LEVELS[key]
+    r = random.Random(f'chempion-{key}')
+    top = parts[-1][0]
+    qs = []
+    # xarita / Venn – oxirgi sinf kitoblaridan
+    imgs = []
+    for g, b, _ in parts:
+        if g == top:
+            imgs += [(g, b, q) for t in topics(d1, d2, g, b, top) for q in t['questions'] if ok(q) and q.get('img')]
+    r.shuffle(imgs)
+    imgs = imgs[:NIMG]
+    used = {id(q) for _, _, q in imgs}
+    need = {}
+    for g, b, _ in imgs:
+        need[(g, b)] = need.get((g, b), 0) + 1
+    for g, b, n in parts:
+        m = n - need.get((g, b), 0)
+        ts = [{**t, 'questions': [q for q in t['questions'] if id(q) not in used]} for t in topics(d1, d2, g, b, top)]
+        qs += [(g, b, q) for q in pick(ts, m, r, False)]
+    qs += imgs
+    assert len(qs) == N, (key, len(qs))
+    qs.sort(key=lambda x: hard(x[2]))  # osondan qiyinga: ball pog‘onalari
+    out = []
+    pos = [i % 4 for i in range(N)]; r.shuffle(pos)  # to‘g‘ri javob o‘rni A–D bo‘yicha teng
+    for i, (g, b, q) in enumerate(qs):
+        ball = next(v for lim, v in BALL if i < lim)
+        right = q['a'][q['c']]; a = [x for x in q['a'] if x != right]; r.shuffle(a); a.insert(pos[i], right)
+        x = {'q': q['q'], 'a': a, 'c': a.index(right), 'e': q.get('e', ''), 'cat': cat(g, b), 'b': ball}
+        if q.get('img'):
+            x['img'] = q['img']
+        out.append(x)
+    return {'title': 'CHEMPION · ' + title, 'questions': out, 'pm': round(sum(q['b'] for q in out), 1)}
 
 
 def main():
     d1 = json.load(open(os.path.join(ROOT, 'questions.json')))['sections']['yangi']['grades']
     d2 = json.load(open(os.path.join(ROOT, 'questions2.json')))['sections']['yangi']['grades']
-    bk = lambda G, b: d2[G]['books'][b]['topics']
-    U, J = 'O‘zbekiston tarixi', 'Jahon tarixi'
-    cls = {
-        '5': pick(d1['5']['topics'], N, 'vk-5', 'Tarix'),
-        '6': pick(d1['6']['topics'], N, 'vk-6', 'Qadimgi dunyo'),
-        '7u': pick(bk('7', 'uz'), N, 'vk-7u', U),
-        '7j': pick(bk('7', 'jahon'), N, 'vk-7j', J),
-    }
-    for G in ('8', '9', '10', '11'):
-        a = pick(bk(G, 'uz'), N // 2, f'vk-{G}u', U) + pick(bk(G, 'jahon'), N // 2, f'vk-{G}j', J)
-        random.Random(f'vk-{G}').shuffle(a)
-        cls[G] = a
-    out = {'day': DAY, 'min': MIN, 'cls': {k: {'title': 'MITA viktorinasi · ' + NAMES[k], 'questions': v} for k, v in cls.items()}}
+    cls = {k: level(d1, d2, k) for k in LEVELS}
+    out = {'day': DAY, 'start': START, 'min': MIN, 'cls': cls}
     json.dump(out, open(os.path.join(ROOT, 'vk.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('vk.json:', {k: len(v) for k, v in cls.items()})
+    for k, v in cls.items():
+        print(k, v['title'], len(v['questions']), 'savol,', v['pm'], 'ball,', sum(1 for q in v['questions'] if q.get('img')), 'rasmli')
 
 
 if __name__ == '__main__':
