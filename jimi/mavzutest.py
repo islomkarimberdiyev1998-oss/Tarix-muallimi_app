@@ -11,11 +11,13 @@ import html, json, os, random, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 Q1 = json.load(open(os.path.join(ROOT, 'questions.json')))['sections']
-NAMES = {'5': '5-sinf · Tarixdan hikoyalar (2026)', '6': '6-sinf · Tarix (Qadimgi dunyo)'}
+NAMES = {'5': '5-sinf · Tarixdan hikoyalar (2026)', '6': '6-sinf · Qadimgi dunyo tarixi (2022)'}
 
 
 def nums(title):
     m = re.match(r'^(\d+)(?:[–-](\d+))?-', title)
+    if not m:
+        return set()
     a = int(m.group(1)); b = int(m.group(2) or a)
     return set(range(a, b + 1))
 
@@ -46,7 +48,8 @@ def main(g, want):
     WT = __import__('urllib.parse').parse.quote('<svg xmlns="http://www.w3.org/2000/svg" width="360" height="227"><g transform="rotate(-28 180 113)" font-family="Inter,sans-serif" font-weight="900" fill="#0f1d44" fill-opacity="0.07"><text x="10" y="95" font-size="30">@tarix_muallimi</text><text x="120" y="190" font-size="22">Tarix muallimi</text></g></svg>')
     nr = '-'.join(str(x) for x in sorted(want))
     w = sorted(want)
-    lab = f'{w[0]}–{w[-1]}' if w == list(range(w[0], w[-1] + 1)) and len(w) > 1 else nr
+    lab = f'{w[0]}–{w[-1]}' if w == list(range(w[0], w[-1] + 1)) and len(w) > 2 else nr
+    nr = lab.replace('–', '-')
     def page(body, sub, top, tail):
         return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box}}
@@ -73,7 +76,7 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .res{{margin-top:6mm;padding:4mm;border-radius:3mm;background:rgba(255,201,60,.15);font-size:10pt}}
 </style></head><body><div class="wt"></div>
 <div class="hdr">{logo}<div><h1>MAVZU TESTI</h1><div class="s">{e(title)} · yangi darslik · {len(qs)} ta test{sub}</div></div>
-<div class="r"><div class="n">{lab}</div><div>mavzular</div></div></div>
+<div class="r"><div class="n">{lab}</div><div>{'paragraflar' if g == '6' else 'mavzular'}</div></div></div>
 {top}<div class="ins"><b>Mavzular:</b> {mav}</div>
 <div class="cols">{''.join(body)}</div>{tail}</body></html>'''
     n = len(qs)
