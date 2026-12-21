@@ -97,14 +97,32 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); to‘liq yechilsa reytingga 10 ball (`kr-<id>`, bir marta). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
 - `jvBadge()` – 2026-yil 21-dekabrgacha test sahifalarida (`start`, `ask`) past burchakda `img/javohir.jpg` va «Javohir bizning faxrimiz».
 
-## «MITA viktorinasi» (29-dekabr, o‘quvchilar uchun)
-- Bosh sahifada diagnostika kartasi ostida qizil «MITA viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_DAY` gacha) → `vkScreen`: ariza (ism, familiya, sinf: 5, 6, 7u, 7j, 8–11), 29-dekabr kuni «Boshlash» – 40 savol, 60 daqiqa, bir marta (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`).
-- Savollar: `python3 jimi/viktorina.py` → `vk.json` (yangi darsliklardan murakkab savollar, 8–11-sinf 20 uz + 20 jahon; variantlar aralashtirilgan).
-- Server (`bot/server.py`): `vk_apps`, `vk_res` jadvallari; `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY`, Toshkent vaqti), `/api/admin/vk` – sinflar bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 faxrli o‘rin, 1–7 sertifikat.
+## «CHEMPION» viktorinasi (29-dekabr, 09:00–10:00, o‘quvchilar uchun; avvalgi nomi «MITA viktorinasi»)
+- Bosh sahifada qizil «CHEMPION viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_T1` gacha) → `vkScreen`: «⚠️ Muhim eslatma», ariza (ism, familiya, maktab, fan, daraja: `68`, `69`, `610`, `611` – 6–8 … 6–11-sinf «(ikkinchi chorakgacha)»).
+- 29-dekabr 09:00–10:00 (Toshkent): «Boshlash» – 40 savol, bir marta, 10:00 da yakunlanadi (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`); shu oraliqda baza qulflanadi (`vkLock()` – bosh sahifa bo‘limlari va Kurslar → Qo‘llanma, admin mustasno).
+- Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada nisbatidagi ball `b` (1–10: 0,65; 11–25: 1,2; 26–40: 1,7 = 50), to‘g‘ri javob o‘rni teng.
+- Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
+- Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
 - `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.
 - Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (branch, keyin main raw) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
 
+## «Savol-javob» va «Majburiy fan» (bosh sahifa, SECS oxirida)
+- `python3 jimi/savjav.py` → `savjav.json` (`{mavzu_id: [[savol, javob, izoh?]]}`, ilova bo‘limni ochganda yuklaydi): eski va yangi darsliklar mavzulari bo‘yicha oddiy savol–javob.
+  Manbalar: mavzu testlari (oddiy bir qatorlilar, «Voqea natijasi» → «… Natijasi qanday bo‘ldi?»), boshqa nashrdagi mos mavzu, metodik/olimpiada/milliy/qiziqarli bo‘limlar, atamalar lug‘ati, xrono.json – TF-IDF moslik (`MIN_SC`). Soni: `target()` – kichik ~20, o‘rtacha 40–45, katta 60+.
+- Ilovada `sjScreen` (Yangi/Eski, muqovalar `cov`) → `sjTopics` → `sjTopic` («Javobni ko‘rish», «Hammasini ochish»).
+- «Majburiy fan» (`mjScreen`): Tarix, Ona tili, Matematika – «tez orada».
 ## Soxta ballar – bloklash (admin)
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
+
+## «Milliy sertifikat uslubida» 50 talik PDF testlar
+- `python3 jimi/mstest.py [6 8j 8u]` → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
+
+## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
+- `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.
+
+## «Tezkor quiz» (bosh sahifa, SECS oxirida, `tq:1`)
+- `python3 jimi/tezkor.py` → `tezkor.json` (ilova bo‘limni ochganda yuklaydi): yangi va eski darsliklar (5–11-sinf) mavzulari raqami bo‘yicha 5 tadan guruh (1–5, 6–10 …; savoli kam guruh oldingisiga qo‘shiladi), har guruhga 20 test, 15 daqiqa, to‘g‘ri javob – 1 ball; id `tq-<y|e><sinf><j|u|>-N`.
+- Ilovada `tqScreen` (Yangi/Eski) → `tqBook` → `tqQuiz` (mavzular, ism-familiya, «Boshlash», reyting jadvali `tqTable`: o‘rin, ism familiya, ball, vaqt) → EX dvigateli (`t.tq`) → `tqFinish` (xatolar ro‘yxati). Natija `localStorage` `tq_done`, ism `tq_name`.
+- Server: `tq_res` (user_id, qid – PK, faqat birinchi urinish), `/api/tq/result`, `/api/tq/top` (ball ↓, vaqt ↑, bloklanganlar chiqmaydi), `/api/tq/mine`.
