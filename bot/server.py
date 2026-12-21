@@ -162,7 +162,7 @@ def touch_user(u):
 # Kuni – VK_DAY, 09:00–10:00 (Toshkent vaqti); darajalar: 6–8, 6–9, 6–10, 6–11-sinf (ikkinchi chorakgacha).
 VK_DAY = os.environ.get("VK_DAY", "2026-12-29")
 VK_CLS = ("68", "69", "610", "611")
-VK_FAN = ("tarix", "ingliz", "ona", "matem", "fizika", "kimyo", "bio", "geo", "huquq")
+VK_FAN = ("tarix", "ingliz", "ona", "rus", "matem", "fizika", "kimyo", "bio", "geo", "huquq")
 VK_FROM, VK_TO = 9 * 60, 10 * 60 + 15  # natija qabul qilinadigan vaqt (daqiqa; 15 daqiqa zaxira)
 
 

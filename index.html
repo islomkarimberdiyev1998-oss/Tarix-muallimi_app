@@ -1582,7 +1582,7 @@ const VK_T0=Date.parse(VK_DAY+'T09:00:00+05:00'),VK_T1=Date.parse(VK_DAY+'T10:00
 const VK_CLS=[['68','6–8-sinf (ikkinchi chorakgacha)'],['69','6–9-sinf (ikkinchi chorakgacha)'],['610','6–10-sinf (ikkinchi chorakgacha)'],['611','6–11-sinf (ikkinchi chorakgacha)']];
 const vkName=c=>(VK_CLS.find(x=>x[0]===c)||[0,c])[1];
 // Fanlar (ikonkali); savollari vk.json da bo‘lmagan fan «tez orada» bo‘lib turadi (tarix – d.cls, boshqalari – d.fan[fan].cls)
-const VK_FAN=[['tarix','Tarix','🏛️'],['ingliz','Ingliz tili','🇬🇧'],['ona','Ona tili','📖'],['matem','Matematika','➗'],['fizika','Fizika','⚛️'],
+const VK_FAN=[['tarix','Tarix','🏛️'],['ingliz','Ingliz tili','🇬🇧'],['ona','Ona tili','📖'],['rus','Rus tili','🇷🇺'],['matem','Matematika','➗'],['fizika','Fizika','⚛️'],
   ['kimyo','Kimyo','🧪'],['bio','Biologiya','🧬'],['geo','Geografiya','🌍'],['huquq','Huquq','⚖️']];
 const vkFan=f=>VK_FAN.find(x=>x[0]===(f||'tarix'))||VK_FAN[0],vkFanN=f=>{const x=vkFan(f);return x[2]+' '+x[1]};
 const vkTest=(d,f,c)=>{f=f||'tarix';const g=f==='tarix'?d&&d.cls:d&&d.fan&&d.fan[f]&&d.fan[f].cls;return g&&g[c]};
@@ -1616,6 +1616,7 @@ function vkScreen(){
    ['6–11-sinf','6–10-sinf darsliklari; 11-sinf: Jahon tarixi – «Italiya»gacha, O‘zbekiston tarixi – «Jismoniy tarbiya va sport»gacha']]
     .forEach(([a,b])=>{const r=h('div','vkr');r.append(h('span','md gold',a),h('span','nm mute sm',b));lv.append(r)});
   lv.append(h('div','mute sm','Baholash olimpiada kabi: 1–10-savollar – 0,65 ball, 11–25 – 1,2 ball, 26–40 – 1,7 ball (jami 50 ball). Xaritali savollar ham bor.'));
+  lv.append(h('div','mute sm','⚛️ Fizika, 🧪 Kimyo, 🧬 Biologiya, 📖 Ona tili, 🇷🇺 Rus tili: har darajada 30 savol – 1–10 – 0,9 ball, 11–20 – 1,5 ball, 21–30 – 2,6 ball (jami 50 ball).'));
   const pr=h('div','card');pr.append(h('b',null,'🎖 Taqdirlash (har bir daraja bo‘yicha alohida)'));
   [['🥇🥈🥉','1, 2, 3-o‘rinlar – CHEMPION sertifikati'],['🏅',`4, 5, 6, ${VK_TOP}-o‘rinlar (faxriy o‘rinlar) – maqtov yorlig‘i`],['⚖️','Ballar teng bo‘lsa – kamroq vaqt sarflagan yuqori turadi']]
     .forEach(([a,b])=>{const r=h('div','vkr');r.append(h('span','md',a),h('span','nm',b));pr.append(r)});
