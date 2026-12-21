@@ -121,10 +121,9 @@ def main():
     d2 = json.load(open(os.path.join(ROOT, 'questions2.json')))['sections']['yangi']['grades']
     cls = {k: level(d1, d2, k) for k in LEVELS}
     out = {'day': DAY, 'start': START, 'min': MIN, 'cls': cls}
-    try:  # boshqa fanlar (jimi/vkfan.py) saqlanadi
+    try:  # boshqa fanlar (fan: matem …) saqlanib qoladi
         old = json.load(open(os.path.join(ROOT, 'vk.json')))
-        if old.get('fan'):
-            out['fan'] = old['fan']
+        if old.get('fan'): out['fan'] = old['fan']
     except (OSError, ValueError):
         pass
     json.dump(out, open(os.path.join(ROOT, 'vk.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

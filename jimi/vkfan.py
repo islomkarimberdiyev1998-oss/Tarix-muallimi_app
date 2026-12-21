@@ -28,7 +28,7 @@ def level(fan, key, items):
 def main():
     p = os.path.join(ROOT, 'vk.json')
     d = json.load(open(p))
-    d['fan'] = {}
+    d.setdefault('fan', {})
     for fan in FAN:
         L = runpy.run_path(os.path.join(ROOT, 'jimi', 'vkfan', fan + '.py'))['L']
         d['fan'][fan] = {'cls': {k: level(fan, k, L[k]) for k in LV if k in L}}
