@@ -87,6 +87,9 @@ CREATE TABLE IF NOT EXISTS vk_apps(
   user_id INTEGER PRIMARY KEY, first TEXT, last TEXT, cls TEXT, at INTEGER);
 CREATE TABLE IF NOT EXISTS vk_res(
   user_id INTEGER PRIMARY KEY, cls TEXT, ok INTEGER, n INTEGER, secs INTEGER, at INTEGER);
+CREATE TABLE IF NOT EXISTS tq_res(
+  user_id INTEGER, qid TEXT, name TEXT, ok INTEGER, n INTEGER, secs INTEGER, at INTEGER, PRIMARY KEY(user_id, qid));
+CREATE INDEX IF NOT EXISTS tq_q ON tq_res(qid);
 """
 )
 _db.commit()
@@ -95,8 +98,9 @@ try:  # soxta ball uchun bloklash belgisi (eski bazalarga ustun qo'shiladi)
     _db.commit()
 except sqlite3.OperationalError:
     pass
-for _sql in ("ALTER TABLE vk_apps ADD COLUMN school TEXT", "ALTER TABLE vk_res ADD COLUMN ball REAL DEFAULT 0"):
-    try:  # «CHEMPION» viktorinasi: maktab va olimpiada balli
+for _sql in ("ALTER TABLE vk_apps ADD COLUMN school TEXT", "ALTER TABLE vk_res ADD COLUMN ball REAL DEFAULT 0",
+             "ALTER TABLE vk_apps ADD COLUMN fan TEXT DEFAULT 'tarix'", "ALTER TABLE vk_res ADD COLUMN fan TEXT DEFAULT 'tarix'"):
+    try:  # «CHEMPION» viktorinasi: maktab, olimpiada balli va fan
         _db.execute(_sql)
         _db.commit()
     except sqlite3.OperationalError:
@@ -158,6 +162,7 @@ def touch_user(u):
 # Kuni – VK_DAY, 09:00–10:00 (Toshkent vaqti); darajalar: 6–8, 6–9, 6–10, 6–11-sinf (ikkinchi chorakgacha).
 VK_DAY = os.environ.get("VK_DAY", "2026-12-29")
 VK_CLS = ("68", "69", "610", "611")
+VK_FAN = ("tarix", "ingliz", "ona", "matem", "fizika", "kimyo", "bio", "geo", "huquq")
 VK_FROM, VK_TO = 9 * 60, 10 * 60 + 15  # natija qabul qilinadigan vaqt (daqiqa; 15 daqiqa zaxira)
 
 
@@ -171,28 +176,47 @@ def tash_day(t=None):
 
 
 def vk_me(uid):
-    a = _db.execute("SELECT first,last,cls,at,school FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
-    r = _db.execute("SELECT cls,ok,n,secs,at,ball FROM vk_res WHERE user_id=?", (uid,)).fetchone()
+    a = _db.execute("SELECT first,last,cls,at,school,fan FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
+    r = _db.execute("SELECT cls,ok,n,secs,at,ball,fan FROM vk_res WHERE user_id=?", (uid,)).fetchone()
     a = a if a and a[2] in VK_CLS else None  # eski (sinflar bo‘yicha) arizalar – qayta to‘ldiriladi
     return {"day": VK_DAY, "today": tash_day(), "min": tash_min(),
-            "app": a and {"first": a[0], "last": a[1], "cls": a[2], "at": a[3], "school": a[4] or ""},
-            "res": r and {"cls": r[0], "ok": r[1], "n": r[2], "secs": r[3], "at": r[4], "ball": r[5] or 0}}
+            "app": a and {"first": a[0], "last": a[1], "cls": a[2], "at": a[3], "school": a[4] or "", "fan": a[5] or "tarix"},
+            "res": r and {"cls": r[0], "ok": r[1], "n": r[2], "secs": r[3], "at": r[4], "ball": r[5] or 0, "fan": r[6] or "tarix"}}
 
 
 def vk_rank():
-    out = {}
-    for c in VK_CLS:
-        rows = _db.execute(
-            """SELECT r.user_id,a.first,a.last,r.ok,r.n,r.secs,u.username,a.school,r.ball FROM vk_res r
-               JOIN vk_apps a ON a.user_id=r.user_id LEFT JOIN users u ON u.id=r.user_id
-               WHERE r.cls=? ORDER BY r.ball DESC, r.ok DESC, r.secs ASC, r.at ASC""", (c,)).fetchall()
-        apps = _db.execute("SELECT COUNT(*) FROM vk_apps WHERE cls=?", (c,)).fetchone()[0]
-        out[c] = {"apps": apps, "res": [{"id": x[0], "name": f"{x[1]} {x[2]}", "ok": x[3], "n": x[4], "secs": x[5],
-                                         "username": x[6], "school": x[7] or "", "ball": x[8] or 0,
-                                         # 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i
-                                         "award": "chempion" if i < 3 else "maqtov" if i < 7 else ""}
-                                        for i, x in enumerate(rows)]}
+    """Fan va daraja bo‘yicha reyting: [{fan, cls, apps, res:[…]}] (ball ↓, to‘g‘ri ↓, vaqt ↑)."""
+    out = []
+    for f in VK_FAN:
+        for c in VK_CLS:
+            rows = _db.execute(
+                """SELECT r.user_id,a.first,a.last,r.ok,r.n,r.secs,u.username,a.school,r.ball FROM vk_res r
+                   JOIN vk_apps a ON a.user_id=r.user_id LEFT JOIN users u ON u.id=r.user_id
+                   WHERE r.cls=? AND COALESCE(r.fan,'tarix')=? ORDER BY r.ball DESC, r.ok DESC, r.secs ASC, r.at ASC""",
+                (c, f)).fetchall()
+            apps = _db.execute("SELECT COUNT(*) FROM vk_apps WHERE cls=? AND COALESCE(fan,'tarix')=?", (c, f)).fetchone()[0]
+            if not apps and not rows:
+                continue
+            out.append({"fan": f, "cls": c, "apps": apps,
+                        "res": [{"id": x[0], "name": f"{x[1]} {x[2]}", "ok": x[3], "n": x[4], "secs": x[5],
+                                 "username": x[6], "school": x[7] or "", "ball": x[8] or 0,
+                                 # 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i
+                                 "award": "chempion" if i < 3 else "maqtov" if i < 7 else ""}
+                                for i, x in enumerate(rows)]})
     return out
+
+
+TQ_ID = re.compile(r"^tq-[a-z0-9]{1,8}-\d{1,3}$")
+
+
+def tq_top(qid, uid, limit=100):
+    """«Tezkor quiz» reytingi: o‘rin, ism-familiya, ball (to‘g‘ri javoblar), sarflangan vaqt; faqat birinchi urinish."""
+    rows = _db.execute(
+        """SELECT t.user_id,t.name,t.ok,t.n,t.secs FROM tq_res t LEFT JOIN users u ON u.id=t.user_id
+           WHERE t.qid=? AND COALESCE(u.banned,0)=0 ORDER BY t.ok DESC, t.secs ASC, t.at ASC""", (qid,)).fetchall()
+    top = [{"place": i + 1, "name": r[1], "ok": r[2], "n": r[3], "secs": r[4], "me": r[0] == uid} for i, r in enumerate(rows)]
+    me = next((x for x in top if x["me"]), None)
+    return {"qid": qid, "count": len(top), "top": top[:limit], "me": me}
 
 
 def valid_pts(v):
@@ -827,15 +851,16 @@ class Core:
         if method == "POST" and path == "/api/vk/apply":
             fn, ln, c = (_s(body.get("first"), 40) or "").strip(), (_s(body.get("last"), 40) or "").strip(), body.get("cls")
             sch = (_s(body.get("school"), 60) or "").strip()
-            if not fn or not ln or not sch or c not in VK_CLS:
+            fan = body.get("fan") or "tarix"
+            if not fn or not ln or not sch or c not in VK_CLS or fan not in VK_FAN:
                 return self._send(400, {"error": "data"})
             if tash_day() > VK_DAY:
                 return self._send(200, {"ok": False, "reason": "closed"})
             if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
                 return self._send(200, {"ok": False, "reason": "done"})
             touch_user(user)
-            _db.execute("INSERT OR REPLACE INTO vk_apps(user_id,first,last,cls,at,school) VALUES(?,?,?,?,?,?)",
-                        (uid, fn, ln, c, int(time.time()), sch))
+            _db.execute("INSERT OR REPLACE INTO vk_apps(user_id,first,last,cls,at,school,fan) VALUES(?,?,?,?,?,?,?)",
+                        (uid, fn, ln, c, int(time.time()), sch, fan))
             return self._send(200, {"ok": True, **vk_me(uid)})
 
         if method == "POST" and path == "/api/vk/result":
@@ -844,16 +869,39 @@ class Core:
                     and isinstance(ball, (int, float)) and 0 <= ball <= 100
                     and 0 <= ok <= n <= 100 and 0 <= secs <= 86400):
                 return self._send(400, {"error": "data"})
-            a = _db.execute("SELECT cls FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
-            if not a or a[0] != c:
+            fan = body.get("fan") or "tarix"
+            a = _db.execute("SELECT cls,COALESCE(fan,'tarix') FROM vk_apps WHERE user_id=?", (uid,)).fetchone()
+            if not a or a[0] != c or a[1] != fan:
                 return self._send(200, {"ok": False, "reason": "noapp"})
             if tash_day() != VK_DAY or not VK_FROM <= tash_min() <= VK_TO:
                 return self._send(200, {"ok": False, "reason": "day"})
             if _db.execute("SELECT 1 FROM vk_res WHERE user_id=?", (uid,)).fetchone():
                 return self._send(200, {"ok": False, "reason": "done"})
-            _db.execute("INSERT INTO vk_res(user_id,cls,ok,n,secs,at,ball) VALUES(?,?,?,?,?,?,?)",
-                        (uid, c, ok, n, secs, int(time.time()), round(float(ball), 2)))
+            _db.execute("INSERT INTO vk_res(user_id,cls,ok,n,secs,at,ball,fan) VALUES(?,?,?,?,?,?,?,?)",
+                        (uid, c, ok, n, secs, int(time.time()), round(float(ball), 2), fan))
             return self._send(200, {"ok": True, **vk_me(uid)})
+
+        if method == "POST" and path == "/api/tq/result":  # «Tezkor quiz»: faqat birinchi urinish yoziladi
+            qid, nm, ok, n, secs = body.get("qid"), (_s(body.get("name"), 60) or "").strip(), body.get("ok"), body.get("n"), body.get("secs")
+            if not (isinstance(qid, str) and TQ_ID.match(qid) and nm and isinstance(ok, int) and isinstance(n, int)
+                    and isinstance(secs, int) and 0 <= ok <= n <= 100 and 0 <= secs <= 7200):
+                return self._send(400, {"error": "data"})
+            if is_banned(uid):
+                return self._send(200, {"ok": False, "reason": "banned"})
+            touch_user(user)
+            cur = _db.execute("INSERT OR IGNORE INTO tq_res(user_id,qid,name,ok,n,secs,at) VALUES(?,?,?,?,?,?,?)",
+                              (uid, qid, nm, ok, n, secs, int(time.time())))
+            return self._send(200, {"ok": True, "first": cur.rowcount == 1, **tq_top(qid, uid)})
+
+        if method == "POST" and path == "/api/tq/top":
+            qid = body.get("qid")
+            if not (isinstance(qid, str) and TQ_ID.match(qid)):
+                return self._send(400, {"error": "data"})
+            return self._send(200, tq_top(qid, uid))
+
+        if method == "GET" and path == "/api/tq/mine":
+            return self._send(200, {"done": {q: [o, n, s] for q, o, n, s in _db.execute(
+                "SELECT qid,ok,n,secs FROM tq_res WHERE user_id=?", (uid,))}})
 
         if method == "GET" and path == "/api/top":
             rows = leaderboard()
@@ -967,7 +1015,7 @@ class Core:
                                     "top": AWARD_TOP, "min": AWARD_MIN, "img": os.path.isfile(AWARD_IMG)})
 
         if method == "GET" and path == "/api/admin/vk":
-            return self._send(200, {"day": VK_DAY, "today": tash_day(), "cls": vk_rank()})
+            return self._send(200, {"day": VK_DAY, "today": tash_day(), "groups": vk_rank()})
 
         if method == "GET" and path == "/api/admin/purchases":
             _db.row_factory = sqlite3.Row
