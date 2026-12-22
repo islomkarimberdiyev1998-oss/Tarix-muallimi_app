@@ -112,6 +112,18 @@ for _sql in ("ALTER TABLE vk_apps ADD COLUMN school TEXT", "ALTER TABLE vk_res A
         pass
 
 
+# «CHEMPION»: eski formatdagi (sinf bo‘yicha) arizalar bir marta 6–8-sinf darajasiga (fan – tarix) o‘tkaziladi.
+# Avval nusxasi vk_apps_arx ga yoziladi (o‘chirilmaydi); VK_ROUND o‘zgarsa – yana bir marta.
+VK_ROUND = "2"
+if (_db.execute("SELECT v FROM settings WHERE k='vk_round'").fetchone() or [None])[0] != VK_ROUND:
+    _db.execute("CREATE TABLE IF NOT EXISTS vk_apps_arx(round TEXT, user_id INTEGER, first TEXT, last TEXT, cls TEXT, at INTEGER, school TEXT, fan TEXT)")
+    _db.execute("INSERT INTO vk_apps_arx SELECT ?,user_id,first,last,cls,at,school,fan FROM vk_apps", ("2",))
+    _db.execute("UPDATE vk_apps SET cls='68' WHERE cls IS NULL OR cls NOT IN ('68','69','610','611')")
+    _db.execute("UPDATE vk_apps SET fan='tarix' WHERE fan IS NULL OR fan=''")
+    _db.execute("INSERT OR REPLACE INTO settings(k,v) VALUES('vk_round',?)", (VK_ROUND,))
+    _db.commit()
+
+
 def is_banned(uid):
     r = _db.execute("SELECT banned FROM users WHERE id=?", (uid,)).fetchone()
     return bool(r and r[0])
