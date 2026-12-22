@@ -112,17 +112,14 @@ for _sql in ("ALTER TABLE vk_apps ADD COLUMN school TEXT", "ALTER TABLE vk_res A
         pass
 
 
-# «CHEMPION»: arizalar yangi formatda (fan bilan) noldan qabul qilinadi. Eski arizalar va natijalar
-# o‘chirilmaydi – bir marta vk_apps_arx / vk_res_arx ga ko‘chiriladi (VK_ROUND o‘zgarsa – yana).
+# «CHEMPION»: eski formatdagi (sinf bo‘yicha) arizalar bir marta 6–8-sinf darajasiga (fan – tarix) o‘tkaziladi.
+# Avval nusxasi vk_apps_arx ga yoziladi (o‘chirilmaydi); VK_ROUND o‘zgarsa – yana bir marta.
 VK_ROUND = "2"
 if (_db.execute("SELECT v FROM settings WHERE k='vk_round'").fetchone() or [None])[0] != VK_ROUND:
-    _db.executescript("""
-CREATE TABLE IF NOT EXISTS vk_apps_arx(round TEXT, user_id INTEGER, first TEXT, last TEXT, cls TEXT, at INTEGER, school TEXT, fan TEXT);
-CREATE TABLE IF NOT EXISTS vk_res_arx(round TEXT, user_id INTEGER, cls TEXT, ok INTEGER, n INTEGER, secs INTEGER, at INTEGER, ball REAL, fan TEXT);""")
-    _db.execute("INSERT INTO vk_apps_arx SELECT ?,user_id,first,last,cls,at,school,fan FROM vk_apps", (VK_ROUND,))
-    _db.execute("INSERT INTO vk_res_arx SELECT ?,user_id,cls,ok,n,secs,at,ball,fan FROM vk_res", (VK_ROUND,))
-    _db.execute("DELETE FROM vk_apps")
-    _db.execute("DELETE FROM vk_res")
+    _db.execute("CREATE TABLE IF NOT EXISTS vk_apps_arx(round TEXT, user_id INTEGER, first TEXT, last TEXT, cls TEXT, at INTEGER, school TEXT, fan TEXT)")
+    _db.execute("INSERT INTO vk_apps_arx SELECT ?,user_id,first,last,cls,at,school,fan FROM vk_apps", ("2",))
+    _db.execute("UPDATE vk_apps SET cls='68' WHERE cls IS NULL OR cls NOT IN ('68','69','610','611')")
+    _db.execute("UPDATE vk_apps SET fan='tarix' WHERE fan IS NULL OR fan=''")
     _db.execute("INSERT OR REPLACE INTO settings(k,v) VALUES('vk_round',?)", (VK_ROUND,))
     _db.commit()
 
