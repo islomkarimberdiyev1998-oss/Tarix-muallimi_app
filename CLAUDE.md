@@ -130,8 +130,13 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Ilovada `tqScreen` (Yangi/Eski) → `tqBook` → `tqQuiz` (mavzular, ism-familiya, «Boshlash», reyting jadvali `tqTable`: o‘rin, ism familiya, ball, vaqt) → EX dvigateli (`t.tq`) → `tqFinish` (xatolar ro‘yxati). Natija `localStorage` `tq_done`, ism `tq_name`.
 - Server: `tq_res` (user_id, qid – PK, faqat birinchi urinish), `/api/tq/result`, `/api/tq/top` (ball ↓, vaqt ↑, bloklanganlar chiqmaydi), `/api/tq/mine`.
 
-## «Shaxmat» (Qiziqarli tarix, `QZ` `qz_shaxmat`, `ch:1`)
+## «Shaxmat» (Qiziqarli tarix, `QZ` `qz_shaxmat`, `ch:'ch'`)
 - `shaxmat.js` – qoidalar (`Pos`, perft bilan tekshirilgan) va kompyuter raqib (`think(moves, lv, ms)`): sahifada `window.Shax`, shu faylning o‘zi Web Worker (CSP `worker-src 'self'`).
 - Ilovada `chScreen` (daraja, vaqt, set, reyting, reglament) → `chGame`; holat `localStorage` `ch_st`, mening reytingim `ch_me`, yuborilmagan natijalar `ch_q`. Ochko yarimtalarda saqlanadi (2/1/0).
 - Set 3/5/7 partiya; g‘alaba 👍, durang 🤝, mag‘lubiyat 👎; set g‘alabasi – `img/qz/shax_win.png`. Vaqtlar `CH_TC`.
 - Server: `ch_users`, `ch_games`, `/api/ch/result` (partiya bir marta), `/api/ch/top`; Elo – `ch_elo` (ilovadagi `chElo` bilan bir xil bo‘lishi shart), boshlang‘ich 1000, umumiy ligaga qo‘shilmaydi.
+
+## «Shashka» (Qiziqarli tarix, `QZ` `qz_shashka`, `ch:'sh'`)
+- Ekranlar shaxmat bilan umumiy (`ch…` funksiyalari), joriy o‘yin `GK` (`ch`/`sh`), farqlari `GG[GK]`; `localStorage` `sh_st`, `sh_me`, `sh_q`, `sh_op`.
+- `shashka.js` – 64 katakli rus shashkasi (majburiy urish, orqaga urish, uchar damka, urish paytida damka bo‘lib davom etish) va raqib; `window.Shash` / Web Worker. Yurish – kataklar zanjiri (`c3e5g7`).
+- Durang: 3 marta takrorlanish, 15 yurish faqat damkalar, kelishuv. Server: `sh_users`, `sh_games`, `/api/sh/result`, `/api/sh/top` (shaxmat bilan bitta kod, `k` – old qo‘shimcha).
