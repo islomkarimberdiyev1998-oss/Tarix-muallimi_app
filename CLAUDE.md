@@ -101,8 +101,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Bosh sahifada qizil «CHEMPION viktorinasida ishtirok eting!» banneri (`vkBanner`, `VK_T1` gacha) → `vkScreen`: «⚠️ Muhim eslatma», ariza (ism, familiya, maktab, fan, daraja: `68`, `69`, `610`, `611` – 6–8 … 6–11-sinf «(ikkinchi chorakgacha)»).
 - 29-dekabr 09:00–10:00 (Toshkent): «Boshlash» – 40 savol, bir marta, 10:00 da yakunlanadi (`vkStart`/`vkFinish`, EX imtihon dvigateli, `t.vk`); shu oraliqda baza qulflanadi (`vkLock()` – bosh sahifa bo‘limlari va Kurslar → Qo‘llanma, admin mustasno).
 - Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada nisbatidagi ball `b` (1–10: 0,65; 11–25: 1,2; 26–40: 1,7 = 50), to‘g‘ri javob o‘rni teng.
-- Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
+- Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, rus, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
 - Matematika: `python3 jimi/chempion_matem.py` → `vk.json` `fan.matem` (olimpiada III bosqichi qolipida 9/10/11-sinf, 30 savol: 0,9/1,5/2,6 = 50 ball; 68 ← 9-sinf testi; javoblar skriptda assert bilan tekshiriladi) + javobsiz PDF `mita_out/chempion/`. `viktorina.py` `fan` ni saqlab qoladi.
+- Fizika, Kimyo, Biologiya, Ona tili, Rus tili: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
 - Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
@@ -127,3 +128,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `python3 jimi/tezkor.py` → `tezkor.json` (ilova bo‘limni ochganda yuklaydi): yangi va eski darsliklar (5–11-sinf) mavzulari raqami bo‘yicha 5 tadan guruh (1–5, 6–10 …; savoli kam guruh oldingisiga qo‘shiladi), har guruhga 20 test, 15 daqiqa, to‘g‘ri javob – 1 ball; id `tq-<y|e><sinf><j|u|>-N`.
 - Ilovada `tqScreen` (Yangi/Eski) → `tqBook` → `tqQuiz` (mavzular, ism-familiya, «Boshlash», reyting jadvali `tqTable`: o‘rin, ism familiya, ball, vaqt) → EX dvigateli (`t.tq`) → `tqFinish` (xatolar ro‘yxati). Natija `localStorage` `tq_done`, ism `tq_name`.
 - Server: `tq_res` (user_id, qid – PK, faqat birinchi urinish), `/api/tq/result`, `/api/tq/top` (ball ↓, vaqt ↑, bloklanganlar chiqmaydi), `/api/tq/mine`.
+
+## «Shaxmat» (Qiziqarli tarix, `QZ` `qz_shaxmat`, `ch:1`)
+- `shaxmat.js` – qoidalar (`Pos`, perft bilan tekshirilgan) va kompyuter raqib (`think(moves, lv, ms)`): sahifada `window.Shax`, shu faylning o‘zi Web Worker (CSP `worker-src 'self'`).
+- Ilovada `chScreen` (daraja, vaqt, set, reyting, reglament) → `chGame`; holat `localStorage` `ch_st`, mening reytingim `ch_me`, yuborilmagan natijalar `ch_q`. Ochko yarimtalarda saqlanadi (2/1/0).
+- Set 3/5/7 partiya; g‘alaba 👍, durang 🤝, mag‘lubiyat 👎; set g‘alabasi – `img/qz/shax_win.png`. Vaqtlar `CH_TC`.
+- Server: `ch_users`, `ch_games`, `/api/ch/result` (partiya bir marta), `/api/ch/top`; Elo – `ch_elo` (ilovadagi `chElo` bilan bir xil bo‘lishi shart), boshlang‘ich 1000, umumiy ligaga qo‘shilmaydi.
