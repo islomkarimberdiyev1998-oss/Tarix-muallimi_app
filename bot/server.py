@@ -90,6 +90,11 @@ CREATE TABLE IF NOT EXISTS vk_res(
 CREATE TABLE IF NOT EXISTS tq_res(
   user_id INTEGER, qid TEXT, name TEXT, ok INTEGER, n INTEGER, secs INTEGER, at INTEGER, PRIMARY KEY(user_id, qid));
 CREATE INDEX IF NOT EXISTS tq_q ON tq_res(qid);
+CREATE TABLE IF NOT EXISTS ch_users(
+  user_id INTEGER PRIMARY KEY, elo REAL, g INTEGER, w INTEGER, d INTEGER, l INTEGER, sp INTEGER, sw INTEGER, at INTEGER);
+CREATE TABLE IF NOT EXISTS ch_games(
+  user_id INTEGER, sid TEXT, no INTEGER, lv INTEGER, r INTEGER, tc TEXT, n INTEGER, elo REAL, at INTEGER,
+  PRIMARY KEY(user_id, sid, no));
 """
 )
 _db.commit()
@@ -217,6 +222,57 @@ def tq_top(qid, uid, limit=100):
     top = [{"place": i + 1, "name": r[1], "ok": r[2], "n": r[3], "secs": r[4], "me": r[0] == uid} for i, r in enumerate(rows)]
     me = next((x for x in top if x["me"]), None)
     return {"qid": qid, "count": len(top), "top": top[:limit], "me": me}
+
+
+# «Shaxmat» (Qiziqarli tarix): har partiyadan keyin Elo reytingi. r: 2 – g‘alaba, 1 – durang, 0 – mag‘lubiyat.
+CH_BOT = {1: 800, 2: 1200, 3: 1600}  # daraja -> kompyuter reytingi (index.html CH_LV bilan bir xil)
+CH_GID = re.compile(r"^([a-z0-9]{6,20})-([1-7])$")
+CH_COL = ("elo", "g", "w", "d", "l", "sp", "sw")
+
+
+def ch_elo(elo, g, lv, r):
+    e = 1 / (1 + 10 ** ((CH_BOT[lv] - elo) / 400))
+    return max(100.0, round(elo + (32 if g < 20 else 16) * (r / 2 - e), 1))
+
+
+def ch_me(uid):
+    r = _db.execute("SELECT elo,g,w,d,l,sp,sw FROM ch_users WHERE user_id=?", (uid,)).fetchone()
+    return dict(zip(CH_COL, r or (1000.0, 0, 0, 0, 0, 0, 0)))
+
+
+def ch_result(uid, sid, no, lv, r, tc, n):
+    """Partiyani bir marta yozadi va reytingni yangilaydi; set tugaganini o‘zi aniqlaydi. Takror yuborilsa – False."""
+    def score():
+        a = [x[0] for x in _db.execute("SELECT r FROM ch_games WHERE user_id=? AND sid=?", (uid, sid))]
+        return sum(a), 2 * len(a) - sum(a), len(a)
+
+    def over(s):
+        return s[0] > n or s[1] > n or s[2] >= n
+    if over(score()):
+        return False
+    m = ch_me(uid)
+    elo = ch_elo(m["elo"], m["g"], lv, r)
+    now = int(time.time())
+    if _db.execute("INSERT OR IGNORE INTO ch_games(user_id,sid,no,lv,r,tc,n,elo,at) VALUES(?,?,?,?,?,?,?,?,?)",
+                   (uid, sid, no, lv, r, tc, n, elo, now)).rowcount != 1:
+        return False
+    s = score()
+    fin = over(s)
+    _db.execute("INSERT OR REPLACE INTO ch_users(user_id,elo,g,w,d,l,sp,sw,at) VALUES(?,?,?,?,?,?,?,?,?)",
+                (uid, elo, m["g"] + 1, m["w"] + (r == 2), m["d"] + (r == 1), m["l"] + (r == 0),
+                 m["sp"] + fin, m["sw"] + (fin and s[0] > s[1]), now))
+    return True
+
+
+def ch_top(uid, limit=100):
+    _db.row_factory = sqlite3.Row
+    rows = _db.execute(
+        """SELECT c.*,u.first_name,u.last_name FROM ch_users c JOIN users u ON u.id=c.user_id
+           WHERE COALESCE(u.banned,0)=0 ORDER BY c.elo DESC, c.w DESC, c.at ASC""").fetchall()
+    _db.row_factory = None
+    top = [{"place": i + 1, "name": name_of(r), "elo": r["elo"], "w": r["w"], "d": r["d"], "l": r["l"],
+            "me": r["user_id"] == uid} for i, r in enumerate(rows)]
+    return {"count": len(top), "top": top[:limit], "mine": next((x for x in top if x["me"]), None), "me": ch_me(uid)}
 
 
 def valid_pts(v):
@@ -902,6 +958,22 @@ class Core:
         if method == "GET" and path == "/api/tq/mine":
             return self._send(200, {"done": {q: [o, n, s] for q, o, n, s in _db.execute(
                 "SELECT qid,ok,n,secs FROM tq_res WHERE user_id=?", (uid,))}})
+
+        if method == "POST" and path == "/api/ch/result":  # «Shaxmat»: bitta partiya natijasi
+            g = CH_GID.match(body.get("gid")) if isinstance(body.get("gid"), str) else None
+            lv, r, n, tc = body.get("lv"), body.get("r"), body.get("n"), body.get("tc")
+            if not (g and type(lv) is int and lv in CH_BOT and type(r) is int and r in (0, 1, 2)
+                    and type(n) is int and n in (3, 5, 7)
+                    and int(g[2]) <= n and tc in ("3+2", "5+3", "10+5", "15+10")):
+                return self._send(400, {"error": "data"})
+            if is_banned(uid):
+                return self._send(200, {"ok": False, "reason": "banned"})
+            touch_user(user)
+            new = ch_result(uid, g[1], int(g[2]), lv, r, tc, n)
+            return self._send(200, {"ok": True, "new": new, "me": ch_me(uid)})
+
+        if method == "GET" and path == "/api/ch/top":
+            return self._send(200, ch_top(uid))
 
         if method == "GET" and path == "/api/top":
             rows = leaderboard()
