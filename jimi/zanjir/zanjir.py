@@ -59,13 +59,13 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .k{{border:.35mm solid #dbe2f0;border-radius:2mm;text-align:center;padding:1.5mm 0;background:#fff}}.k span{{display:block;font-size:8pt;color:#6b7a99}}.k b{{font-size:13pt;color:#0f1d44}}
 .res{{margin-top:6mm;padding:4mm;border-radius:3mm;background:rgba(255,201,60,.15);font-size:10pt}}
 </style></head><body><div class="wm">{mark}</div><div class="wt"></div>
-<div class="hdr">{logo}<div><h1>ZANJIR</h1><div class="s">Yangilangan darsliklar asosida · 5–11-sinf · 30 ta test</div></div>
+<div class="hdr">{logo}<div><h1>ZANJIR</h1><div class="s">Yangilangan darsliklar asosida · 5–11-sinf · 30 ta test</div><div class="s" style="color:#ffc93c;font-weight:700">#mini_sertifikat_time</div></div>
 <div class="r"><div class="n">№ {N}</div><div>{sana_t}</div></div></div>
 <div class="ins">Har bir testda bitta to‘g‘ri javob bor. Javoblaringizni yozib boring va oxirgi sahifadagi kalit bilan tekshiring. Har kuni – yangi «Zanjir»!</div>
 <div class="cols">{''.join(items)}</div>
 <div class="key"><h2>Javoblar kaliti · Zanjir № {N}</h2><div class="kg">{kt}</div>
 <div class="res"><b>Natijangizni baholang:</b> 27–30 – a’lo · 21–26 – yaxshi · 15–20 – o‘rtacha · 15 dan kam – mavzularni takrorlang.<br>
-Javobingizni izohda qoldiring · @tarix_muallimi</div></div></body></html>'''
+Javobingizni izohda qoldiring · #mini_sertifikat_time · @tarix_muallimi</div></div></body></html>'''
 out_dir = os.path.join(ROOT, 'mita_out', 'zanjir')
 os.makedirs(out_dir, exist_ok=True)
 hp = os.path.join(out_dir, f'Zanjir-{N}.html')
@@ -75,6 +75,6 @@ open(os.path.join(out_dir, f'Zanjir-{N}-kalit.txt'), 'w', encoding='utf-8').writ
     f'Zanjir № {N} · {sana_t}\n' + '\n'.join(f'{i}-{k}' for i, k in enumerate(key, 1)) + '\n')
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{hp}');await p.waitForTimeout(300);
-await p.pdf({{path:{json.dumps(pdf)},format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;text-align:center;font:8px Inter,sans-serif;color:#8a96b3">Zanjir № {N} · @tarix_muallimi · <span class=pageNumber></span>/<span class=totalPages></span></div>',margin:{{top:'12mm',bottom:'14mm',left:'12mm',right:'12mm'}}}});await b.close()}})()'''
+await p.pdf({{path:{json.dumps(pdf)},format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;text-align:center;font:8px Inter,sans-serif;color:#8a96b3">Zanjir № {N} · #mini_sertifikat_time · @tarix_muallimi · <span class=pageNumber></span>/<span class=totalPages></span></div>',margin:{{top:'12mm',bottom:'14mm',left:'12mm',right:'12mm'}}}});await b.close()}})()'''
 subprocess.run(['node', '-e', js], check=True)
 print(pdf, ''.join(key))
