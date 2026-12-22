@@ -24,7 +24,7 @@ def main():
         posts.append({'at': f'{START:02d}:00', 'type': 'document', 'file': f'Zanjir-{zn}.pdf',
                       'caption': f"🔗 ZANJIR № {zn} · {day[8:10]}.{day[5:7]}.{day[:4]}\n\n"
                                  "30 ta test · 5–11-sinf · yangilangan darsliklar asosida\n"
-                                 "Javoblarni yozib boring va oxirgi sahifadagi kalit bilan tekshiring ✅\n\n@tarix_muallimi"})
+                                 "Javoblarni yozib boring va oxirgi sahifadagi kalit bilan tekshiring ✅\n\n#mini_sertifikat_time\n@tarix_muallimi"})
     for i, it in enumerate(dict(DAYS)[day]):
         src = os.path.join(ROOT, 'mita_out', day, f'mita_{day}_{i + 1:02d}.jpg')
         assert os.path.exists(src), src

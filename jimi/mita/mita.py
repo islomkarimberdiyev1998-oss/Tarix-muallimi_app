@@ -8,7 +8,7 @@ E = ['🔥', '❤️‍🔥', '❤️', '⚡️']
 
 def caption(it):
     tag, t, q, a, c, e = it
-    return f"#{tag} {t}\n\n{q}\n\n" + "\n".join(f"{E[i]} {x}" for i, x in enumerate(a)) + "\n\nJavobingizni izohda qoldiring 👇\n@tarix_muallimi"
+    return f"#{tag} {t}\n\n{q}\n\n" + "\n".join(f"{E[i]} {x}" for i, x in enumerate(a)) + "\n\nJavobingizni izohda qoldiring 👇\n\n#mini_sertifikat_time\n@tarix_muallimi"
 
 def main():
     day = sys.argv[1] if len(sys.argv) > 1 else DAYS[-1][0]
