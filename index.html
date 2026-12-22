@@ -1654,9 +1654,9 @@ function vkScreen(){
     .forEach(([a,b])=>{const r=h('div','vkr');r.append(h('span','md',a),h('span','nm',b));pr.append(r)});
   const st=h('div','card');st.append(h('div','mute sm','Yuklanmoqda…'));
   app.append(hero,ms,st,lv,pr);
-  const s=SCRN,ap=vkLS('vk_app'),loc={day:VK_DAY,today:td,app:ap&&VK_CLS.some(x=>x[0]===ap.cls)?ap:null,res:vkLS('vk_res'),off:1};
+  const s=SCRN,ap=vkLS('vk_app2'),loc={day:VK_DAY,today:td,app:ap&&VK_CLS.some(x=>x[0]===ap.cls)?ap:null,res:vkLS('vk_res2'),off:1};
   const draw=me=>{if(s!==SCRN)return;st.innerHTML='';vkState(st,me)};
-  if(apiOn())api('/api/vk/me').then(me=>{vkLS('vk_app',me.app);if(me.res)vkLS('vk_res',me.res);draw(me)}).catch(()=>draw(loc));else draw(loc);
+  if(apiOn())api('/api/vk/me').then(me=>{vkLS('vk_app2',me.app);if(me.res)vkLS('vk_res2',me.res);draw(me)}).catch(()=>draw(loc));else draw(loc);
   if(AMI)app.append(vkAdmin());
 }
 function vkState(st,me){
@@ -1690,7 +1690,7 @@ function vkForm(box,me){
     sb.disabled=true;
     api('/api/vk/apply',{first:f,last:l,school:m,cls,fan}).then(r=>{
       if(!r.ok){sb.disabled=false;return toast(r.reason==='closed'?'Ariza qabul qilish tugagan':r.reason==='done'?'Siz allaqachon qatnashgansiz':'Xato')}
-      vkLS('vk_app',r.app);toast('✅ Ariza qabul qilindi');vkScreen();
+      vkLS('vk_app2',r.app);toast('✅ Ariza qabul qilindi');vkScreen();
     }).catch(()=>{sb.disabled=false;toast('Server bilan aloqa yo‘q. Keyinroq urinib ko‘ring')});
   });
   const f=h('div','vkf');
@@ -1708,12 +1708,12 @@ function vkStart(cls,test,fan){
     const t={id:'vk-'+fan+'-'+cls,title:T.title,questions:T.questions,min:d.min||VK_MIN,vk:cls,vkFan:fan,vkTest:!!test};
     if(test)return examStart('vk',t);
     if(!vkNow())return toast('Viktorina 29-dekabr soat 09:00–10:00 da o‘tkaziladi');
-    const sv=vkLS('vk_started'),now=Date.now();
+    const sv=vkLS('vk_started2'),now=Date.now();
     if(sv&&sv.cls===cls&&(sv.fan||'tarix')===fan&&sv.day===VK_DAY){ // qayta kirish: vaqt boshlangan paytdan hisoblanadi
       EX={k:'vk',t,qs:t.questions,i:0,ans:{},start:sv.at,end:Math.min(sv.at+t.min*6e4,VK_T1)};if(EX.end<=now)EX.end=now+1e3;return exQ()}
     const left=Math.round((VK_T1-now)/6e4);
     if(!confirm(`Viktorina bir marta topshiriladi: ${t.questions.length} ta savol, ${VK_PM} ball. Soat 10:00 da yakunlanadi (${left} daqiqa qoldi). Boshlaysizmi?`))return;
-    t.min=Math.min(t.min,(VK_T1-now)/6e4);vkLS('vk_started',{cls,fan,day:VK_DAY,at:now});examStart('vk',t);
+    t.min=Math.min(t.min,(VK_T1-now)/6e4);vkLS('vk_started2',{cls,fan,day:VK_DAY,at:now});examStart('vk',t);
   };
   if(VKD)go(VKD);else ld('vk.json').then(d=>{VKD=d;go(d)});
 }
@@ -1727,7 +1727,7 @@ function vkFinish(timeout){
   app.append(h('div','card mute sm','G‘oliblar har bir daraja bo‘yicha aniqlanadi: 1, 2, 3-o‘rinlar – CHEMPION sertifikati, 4–7-o‘rinlar – maqtov yorlig‘i.'),
     h('button','btn alt','Viktorina sahifasi',vkScreen));
   if(t.vkTest)return;
-  const R={cls:t.vk,fan:t.vkFan||'tarix',ok,n,secs,ball};vkLS('vk_res',R);vkLS('vk_started',null);
+  const R={cls:t.vk,fan:t.vkFan||'tarix',ok,n,secs,ball};vkLS('vk_res2',R);vkLS('vk_started2',null);
   if(!apiOn()){ms.textContent='⚠️ Natija serverga yuborilmadi (Telegram ichida oching).';return}
   api('/api/vk/result',R).then(r=>{ms.textContent=r.ok?'✅ Natijangiz qabul qilindi.':r.reason==='done'?'Natijangiz avval qabul qilingan.':r.reason==='day'?'⚠️ Natija faqat 29-dekabr soat 09:00–10:15 oralig‘ida qabul qilinadi.':'⚠️ Natija qabul qilinmadi (ariza topilmadi).'})
     .catch(()=>{ms.textContent='⚠️ Natija yuborilmadi. Internetni tekshirib, viktorina sahifasini qayta oching.'});
@@ -1752,7 +1752,7 @@ function tqLoad(cb){if(TQ)return cb();const w=h('div','loadmsg');w.append(h('div
   ld('tezkor.json').then(d=>{w.remove();if(!d||!d.books){app.append(h('p','mute','Yuklab bo‘lmadi. Internetni tekshiring.'));return}
     TQ=d;L('tq_n',String(d.books.reduce((n,b)=>n+b.quiz.length,0)));cb()})}
 const tqDone=()=>vkLS('tq_done')||{};
-function tqName(){const v=L('tq_name');if(v)return v;const a=vkLS('vk_app');if(a&&a.first)return a.first+' '+a.last;
+function tqName(){const v=L('tq_name');if(v)return v;const a=vkLS('vk_app2');if(a&&a.first)return a.first+' '+a.last;
   const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;return u?((u.first_name||'')+' '+(u.last_name||'')).trim():''}
 function tqScreen(){
   screen(home);

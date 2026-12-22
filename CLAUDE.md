@@ -104,6 +104,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, rus, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
 - Matematika: `python3 jimi/chempion_matem.py` → `vk.json` `fan.matem` (olimpiada III bosqichi qolipida 9/10/11-sinf, 30 savol: 0,9/1,5/2,6 = 50 ball; 68 ← 9-sinf testi; javoblar skriptda assert bilan tekshiriladi) + javobsiz PDF `mita_out/chempion/`. `viktorina.py` `fan` ni saqlab qoladi.
 - Fizika, Kimyo, Biologiya, Ona tili, Rus tili: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
+- Arizalar noldan (`VK_ROUND`, server): `settings.vk_round` boshqacha bo‘lsa, `vk_apps`/`vk_res` bir marta `vk_apps_arx`/`vk_res_arx` ga ko‘chirilib tozalanadi; ilovada localStorage kalitlari `vk_app2`, `vk_res2`, `vk_started2`.
 - Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
