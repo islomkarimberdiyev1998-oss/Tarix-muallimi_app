@@ -141,3 +141,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Ekranlar shaxmat bilan umumiy (`ch…` funksiyalari), joriy o‘yin `GK` (`ch`/`sh`), farqlari `GG[GK]`; `localStorage` `sh_st`, `sh_me`, `sh_q`, `sh_op`.
 - `shashka.js` – 64 katakli rus shashkasi (majburiy urish, orqaga urish, uchar damka, urish paytida damka bo‘lib davom etish) va raqib; `window.Shash` / Web Worker. Yurish – kataklar zanjiri (`c3e5g7`).
 - Durang: 3 marta takrorlanish, 15 yurish faqat damkalar, kelishuv. Server: `sh_users`, `sh_games`, `/api/sh/result`, `/api/sh/top` (shaxmat bilan bitta kod, `k` – old qo‘shimcha).
+
+## Reklama videosi (Mini App)
+- `jimi/reklama/src/`: `cap.js` (playwright – ilova ekranlari, `node cap.js <papka>`), `tts.py` (o‘zbekcha ovoz – edge-tts `uz-UZ-SardorNeural`, proxy CA `/root/.ccr/ca-bundle.crt`), `lines.txt` (har qator – bitta sahna), `music.py` (128 BPM shiddatli musiqa, «BEPUL» oldidan riser), `render.py` (PIL kadrlar + ffmpeg → `reklama.mp4`, ovoz ostida musiqa pasayadi). Ekran suratlari `jimi/reklama/*.jpg`.
