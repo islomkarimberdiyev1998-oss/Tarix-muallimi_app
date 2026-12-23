@@ -19,6 +19,7 @@ RANGES = {
     # 1–99-betlar ≈ 1–13-mavzular (darslik sahifalari bankda yo‘q – taxminiy)
     '8u': ('8-sinf · O‘zbekiston tarixi', '8-sinf-Uzbek-MS-test', T8['uz']['topics'][:13], '1–99-betlar (1–13-mavzular)'),
     '6-22-26': ('6-sinf · Tarix (Qadimgi dunyo tarixi, 2022)', '6-sinf-22-26-mavzu-MS-test', T6[21:25], '22–26-§'),
+    '8j-15-18': ('8-sinf · Jahon tarixi (2024)', '8-sinf-Jahon-15-18-mavzu-MS-test', T8['jahon']['topics'][14:18], '15–18-mavzular'),
     # to‘liq kitoblar
     '6t': ('6-sinf · Tarix (Qadimgi dunyo tarixi, 2022)', '6-sinf-Tarix-toliq-MS-test', [t for t in T6 if t['title'] != 'Kirish'], 'butun darslik'),
     '7j': ('7-sinf · Jahon tarixi', '7-sinf-Jahon-MS-test', T7['jahon']['topics'], 'butun darslik'),
