@@ -68,6 +68,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Bosh sahifa – «Kun aforizmi»; Reyting – shohsupa
 - `APH` (index.html) – `[aforizm, muallif]` ro‘yxati, har kuni bittasi (`day % APH.length`); muallif qavs ichida.
+- Reytinglar (umumiy, Tezkor quiz, Shaxmat/Shashka) 100 tadan sahifalab beriladi (`off`, `RATE_MAX` 1 000 000; ilovada `moreRows` – «Yana ko‘rsatish»).
 - `podium(top)` – 1-2-3 o‘rinlar shohsupasi Reyting sahifasida («Umumiy reyting» kartasi, `topCard`), ism va ballar `/api/top` dan.
 
 ## Milliy sertifikat variantlari
