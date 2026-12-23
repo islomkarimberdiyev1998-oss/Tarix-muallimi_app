@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');const S=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:405,height:720},deviceScaleFactor:2.667});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/telegram\.org/,r=>r.fulfill({body:'',contentType:'text/javascript'}));
+await p.addInitScript(()=>{let s=7;Math.random=()=>((s=(s*16807)%2147483647)/2147483647);localStorage.setItem('tq_name','Aziza Karimova');window.Telegram={WebApp:{initData:'',initDataUnsafe:{user:{id:1,first_name:'Aziza',last_name:'Karimova'}},ready(){},expand(){},onEvent(){},offEvent(){},BackButton:{show(){},hide(){},onClick(){},offClick(){}},MainButton:{hide(){}},HapticFeedback:{impactOccurred(){},notificationOccurred(){}},themeParams:{},colorScheme:'light',version:'7.0',platform:'web',isVersionAtLeast(){return true},setHeaderColor(){},setBackgroundColor(){},disableVerticalSwipes(){},enableClosingConfirmation(){},disableClosingConfirmation(){}}}});
+await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(4000);
+const clean=async()=>{await p.evaluate(()=>document.querySelectorAll('.subg').forEach(e=>e.remove()));await p.waitForTimeout(300)};
+const shot=async(n,fn,wait=1500)=>{if(fn)await p.evaluate(fn);await p.waitForTimeout(wait);await clean();await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:`${S}/${n}.png`})};
+await shot('01-home',null,500);
+await shot('02-home2',()=>{scrollTo(0,700)},500).catch(()=>{});
+await p.evaluate(()=>scrollTo(0,700));await p.waitForTimeout(400);await clean();await p.screenshot({path:`${S}/02-home2.png`});
+await p.evaluate(()=>{const t=DATA.sections.yangi.grades['6'].topics[23];start('yangi','6',undefined,t)});await p.waitForTimeout(800);await clean();await p.screenshot({path:S+'/10-start.png'});await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Boshlash|Testni/.test(x.textContent));b&&b.click()});await p.waitForTimeout(1200);await clean();await p.screenshot({path:S+'/11-ask.png'});await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Yunoniston polislari/.test(x.textContent));b&&b.click()});await p.waitForTimeout(800);await p.screenshot({path:S+'/12-ans.png'});
+await shot('20-metodik',()=>gradesScreen('metodik'));
+await shot('21-pedagogika',()=>{const d=SECS.find(x=>x.k==='pedagogika');EP[d.k]?epScreen(d.k,home):topicsScreen('pedagogika',null)});
+await shot('22-diag',()=>diagScreen(),2000);
+await shot('23-savjav',()=>sjScreen(),2500);
+await shot('24-majburiy',()=>mjScreen());
+await p.evaluate(()=>home());await p.waitForTimeout(600);await p.evaluate(()=>scrollTo(0,1350));await p.waitForTimeout(400);await clean();await p.screenshot({path:S+'/25-home3.png'});
+await shot('04-qiziq',()=>qiziqScreen());
+await shot('05-xrono',()=>xgScreen(),2500);
+await shot('06-kross',()=>krList());
+await shot('07-shaxmat',()=>chScreen('ch'),2500);
+await shot('08-tezkor',()=>tqScreen(),2500);
+await shot('09-rating',()=>ratingScreen(),2500);
+console.log(errs);await b.close()})()
