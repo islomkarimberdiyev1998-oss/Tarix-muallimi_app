@@ -68,6 +68,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Bosh sahifa – «Kun aforizmi»; Reyting – shohsupa
 - `APH` (index.html) – `[aforizm, muallif]` ro‘yxati, har kuni bittasi (`day % APH.length`); muallif qavs ichida.
+- Reytinglar (umumiy, Tezkor quiz, Shaxmat/Shashka) 100 tadan sahifalab beriladi (`off`, `RATE_MAX` 1 000 000; ilovada `moreRows` – «Yana ko‘rsatish»).
 - `podium(top)` – 1-2-3 o‘rinlar shohsupasi Reyting sahifasida («Umumiy reyting» kartasi, `topCard`), ism va ballar `/api/top` dan.
 
 ## Milliy sertifikat variantlari
@@ -120,7 +121,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
 
 ## «Milliy sertifikat uslubida» 50 talik PDF testlar
-- `python3 jimi/mstest.py [6 8j 8u]` → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
+- `python3 jimi/mstest.py [6 8j 8u]` → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; 10m: 1–17-mavzu, Turkiston muxtoriyatigacha; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
 
 ## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
 - `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.

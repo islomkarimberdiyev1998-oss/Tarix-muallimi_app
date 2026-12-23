@@ -228,17 +228,27 @@ def vk_rank():
     return out
 
 
+RATE_PAGE, RATE_MAX = 100, 1_000_000  # reyting sahifalab beriladi: har safar 100 kishi, jami 1 000 000 tagacha
+
+
+def page_off(v):
+    try:
+        return min(max(int(v), 0), RATE_MAX)
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
 TQ_ID = re.compile(r"^tq-[a-z0-9]{1,8}-\d{1,3}$")
 
 
-def tq_top(qid, uid, limit=100):
+def tq_top(qid, uid, off=0):
     """«Tezkor quiz» reytingi: o‘rin, ism-familiya, ball (to‘g‘ri javoblar), sarflangan vaqt; faqat birinchi urinish."""
     rows = _db.execute(
         """SELECT t.user_id,t.name,t.ok,t.n,t.secs FROM tq_res t LEFT JOIN users u ON u.id=t.user_id
            WHERE t.qid=? AND COALESCE(u.banned,0)=0 ORDER BY t.ok DESC, t.secs ASC, t.at ASC""", (qid,)).fetchall()
     top = [{"place": i + 1, "name": r[1], "ok": r[2], "n": r[3], "secs": r[4], "me": r[0] == uid} for i, r in enumerate(rows)]
     me = next((x for x in top if x["me"]), None)
-    return {"qid": qid, "count": len(top), "top": top[:limit], "me": me}
+    return {"qid": qid, "count": len(top), "off": off, "top": top[off:off + RATE_PAGE], "me": me}
 
 
 # «Shaxmat» va «Shashka» (Qiziqarli tarix), k – jadval old qo‘shimchasi: 'ch' yoki 'sh' (faqat shu ikkisi). Har partiyadan keyin Elo reytingi. r: 2 – g‘alaba, 1 – durang, 0 – mag‘lubiyat.
@@ -281,7 +291,7 @@ def ch_result(k, uid, sid, no, lv, r, tc, n):
     return True
 
 
-def ch_top(k, uid, limit=100):
+def ch_top(k, uid, off=0):
     _db.row_factory = sqlite3.Row
     rows = _db.execute(
         f"""SELECT c.*,u.first_name,u.last_name FROM {k}_users c JOIN users u ON u.id=c.user_id
@@ -289,7 +299,7 @@ def ch_top(k, uid, limit=100):
     _db.row_factory = None
     top = [{"place": i + 1, "name": name_of(r), "elo": r["elo"], "w": r["w"], "d": r["d"], "l": r["l"],
             "me": r["user_id"] == uid} for i, r in enumerate(rows)]
-    return {"count": len(top), "top": top[:limit], "mine": next((x for x in top if x["me"]), None), "me": ch_me(k, uid)}
+    return {"count": len(top), "off": off, "top": top[off:off + RATE_PAGE], "mine": next((x for x in top if x["me"]), None), "me": ch_me(k, uid)}
 
 
 def valid_pts(v):
@@ -970,7 +980,7 @@ class Core:
             qid = body.get("qid")
             if not (isinstance(qid, str) and TQ_ID.match(qid)):
                 return self._send(400, {"error": "data"})
-            return self._send(200, tq_top(qid, uid))
+            return self._send(200, tq_top(qid, uid, page_off(body.get("off"))))
 
         if method == "GET" and path == "/api/tq/mine":
             return self._send(200, {"done": {q: [o, n, s] for q, o, n, s in _db.execute(
@@ -990,16 +1000,17 @@ class Core:
             return self._send(200, {"ok": True, "new": new, "me": ch_me(path[5:7], uid)})
 
         if method == "GET" and path in ("/api/ch/top", "/api/sh/top"):
-            return self._send(200, ch_top(path[5:7], uid))
+            return self._send(200, ch_top(path[5:7], uid, page_off((q.get("off") or [0])[0])))
 
         if method == "GET" and path == "/api/top":
             rows = leaderboard()
             me = next((i for i, r in enumerate(rows) if r["id"] == uid), None)
+            off = page_off((q.get("off") or [0])[0])
             top = [{"name": name_of(r), "username": r["username"], "photo": r["photo_url"],
                     "pts": round(r["total"], 1), "topics": r["topics"], "me": r["id"] == uid}
-                   for r in rows[:100] if r["total"] > 0]
+                   for r in rows[off:off + RATE_PAGE] if r["total"] > 0]
             return self._send(200, {
-                "top": top, "count": sum(1 for r in rows if r["total"] > 0),
+                "top": top, "off": off, "count": sum(1 for r in rows if r["total"] > 0),
                 "me": None if me is None else {"rank": me + 1, "pts": round(rows[me]["total"], 1)},
             })
 

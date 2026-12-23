@@ -772,6 +772,14 @@ function uAvatar(u){
 }
 const fmtP=v=>String(v).replace('.',',');
 const fmtD=s=>{if(!s)return '—';const d=new Date(s*1000),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+// Reytingning keyingi 100 kishisi. load(off) – server sahifasi, add(x) – bitta qator. Eski serverda (off yo‘q) tugma chiqmaydi.
+function moreRows(box,d,load,add){
+  let n=d.top.length;if(d.off===undefined||n>=d.count)return;
+  const txt=()=>`⬇️ Yana ko‘rsatish (${n} / ${d.count})`;
+  const b=h('button','btn alt',txt(),()=>{b.disabled=true;load(n).then(p=>{p.top.forEach(add);n+=p.top.length;
+    if(!p.top.length||n>=p.count)b.remove();else{d.count=p.count;b.textContent=txt();b.disabled=false}}).catch(()=>{b.disabled=false;toast('Yuklab bo‘lmadi. Internetni tekshiring.')})});
+  box.append(b);
+}
 function topCard(){
   const c=h('div','card');c.append(h('b',null,'Umumiy reyting'));
   if(!apiOn()){c.append(h('div','mute sm','Umumiy reyting Telegram ichida ochilganda ko‘rinadi.'));return c}
@@ -780,12 +788,14 @@ function topCard(){
     st.textContent=d.me?`Sizning o‘rningiz: ${d.me.rank} / ${d.count} · ${fmtP(d.me.pts)} ball`:`Ishtirokchilar: ${d.count}`;
     if(!d.top.length)c.append(h('div','mute sm','Hali natijalar yo‘q.'));
     else{const pd=podium(d.top.slice(0,3));pd.style.margin='14px 0 6px';c.append(pd)}
-    d.top.forEach((u,i)=>{
+    const list=h('div');let rank=0;c.append(list);
+    const add=u=>{
       const r=h('button','urow'+(u.me?' me':''),null,()=>openUser(u));
       const nm=h('span','nm');nm.append(h('b',null,u.name),h('div','mute sm',(u.username?'@'+u.username+' · ':'')+u.topics+' ta mavzu'));
-      const li=lgIdx(u.pts);r.append(h('span','rk',String(i+1)),uAvatar(u),nm);if(li>=0)r.append(em(li));r.append(h('span','gold',fmtP(u.pts)));
-      c.append(r);
-    });
+      const li=lgIdx(u.pts);r.append(h('span','rk',String(++rank)),uAvatar(u),nm);if(li>=0)r.append(em(li));r.append(h('span','gold',fmtP(u.pts)));
+      list.append(r);
+    };
+    d.top.forEach(add);moreRows(c,d,off=>api('/api/top?off='+off),add);
     c.append(h('div','mute sm','Ishtirokchi ustiga bossangiz, Telegram’da u bilan yozishma ochiladi.'));
   }).catch(()=>{st.textContent='Umumiy reytingni yuklab bo‘lmadi. Internetni tekshiring.'});
   return c;
@@ -1808,7 +1818,8 @@ function tqTable(tb,d){
   const hd=h('div','tqh hd');hd.append(h('span','c','O‘rin'),h('span',null,'Ism familiya'),h('span','c','Ball'),h('span','c','Vaqt'));tb.append(hd);
   const row=x=>{const r=h('div','tqh'+(x.me?' me':''));r.append(h('span','c',x.place<=3?['🥇','🥈','🥉'][x.place-1]:String(x.place)),h('span','nm',x.name),
     h('b','c gold',`${x.ok}/${x.n}`),h('span','c mute',vkT(x.secs)));return r};
-  d.top.forEach(x=>tb.append(row(x)));
+  const list=h('div'),add=x=>list.append(row(x));tb.append(list);d.top.forEach(add);
+  moreRows(tb,d,off=>api('/api/tq/top',{qid:d.qid,off}),add);
   if(d.me&&!d.top.some(x=>x.me)){tb.append(h('div','mute sm','…'),row(d.me))}
 }
 function tqFinish(timeout){
@@ -2810,7 +2821,7 @@ function chTable(box){
     if(!d.count){box.append(h('div','mute sm','Hali hech kim o‘ynamagan. Birinchi bo‘ling!'));return}
     const hd=h('div','ch-row hd');hd.append(h('span','c','O‘rin'),h('span',null,'Ism'),h('span','c','👍 🤝 👎'),h('span','c','Reyting'));box.append(hd);
     const row=x=>{const r=h('div','ch-row'+(x.me?' me':''));r.append(h('span','c',x.place<=3?['🥇','🥈','🥉'][x.place-1]:String(x.place)),h('span','nm',x.name),h('span','c mute',`${x.w} · ${x.d} · ${x.l}`),h('b','c gold',String(Math.round(x.elo))));return r};
-    d.top.forEach(x=>box.append(row(x)));if(d.mine&&!d.top.some(x=>x.me))box.append(h('div','mute sm','…'),row(d.mine));
+    const list=h('div'),add=x=>list.append(row(x)),k=GK;box.append(list);d.top.forEach(add);moreRows(box,d,off=>api(`/api/${k}/top?off=${off}`),add);if(d.mine&&!d.top.some(x=>x.me))box.append(h('div','mute sm','…'),row(d.mine));
   }).catch(()=>{if(s===SCRN)put('Reytingni yuklab bo‘lmadi. Natijalaringiz telefonda saqlanadi va keyinroq yuboriladi.')});
 }
 function chScreen(k){
