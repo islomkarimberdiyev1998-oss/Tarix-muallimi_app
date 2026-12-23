@@ -104,6 +104,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, rus, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
 - Matematika: `python3 jimi/chempion_matem.py` → `vk.json` `fan.matem` (olimpiada III bosqichi qolipida 9/10/11-sinf, 30 savol: 0,9/1,5/2,6 = 50 ball; 68 ← 9-sinf testi; javoblar skriptda assert bilan tekshiriladi) + javobsiz PDF `mita_out/chempion/`. `viktorina.py` `fan` ni saqlab qoladi.
 - Fizika, Kimyo, Biologiya, Ona tili, Rus tili: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
+- Eski arizalar (`VK_ROUND`, server): `settings.vk_round` boshqacha bo‘lsa, bir marta `vk_apps_arx` ga nusxa olinib, daraja `68` dan boshqa bo‘lmagan (eski sinf formatidagi) arizalar 6–8-sinf (`68`, fan `tarix`) ga o‘tkaziladi.
 - Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
@@ -129,8 +130,13 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Ilovada `tqScreen` (Yangi/Eski) → `tqBook` → `tqQuiz` (mavzular, ism-familiya, «Boshlash», reyting jadvali `tqTable`: o‘rin, ism familiya, ball, vaqt) → EX dvigateli (`t.tq`) → `tqFinish` (xatolar ro‘yxati). Natija `localStorage` `tq_done`, ism `tq_name`.
 - Server: `tq_res` (user_id, qid – PK, faqat birinchi urinish), `/api/tq/result`, `/api/tq/top` (ball ↓, vaqt ↑, bloklanganlar chiqmaydi), `/api/tq/mine`.
 
-## «Shaxmat» (Qiziqarli tarix, `QZ` `qz_shaxmat`, `ch:1`)
+## «Shaxmat» (Qiziqarli tarix, `QZ` `qz_shaxmat`, `ch:'ch'`)
 - `shaxmat.js` – qoidalar (`Pos`, perft bilan tekshirilgan) va kompyuter raqib (`think(moves, lv, ms)`): sahifada `window.Shax`, shu faylning o‘zi Web Worker (CSP `worker-src 'self'`).
 - Ilovada `chScreen` (daraja, vaqt, set, reyting, reglament) → `chGame`; holat `localStorage` `ch_st`, mening reytingim `ch_me`, yuborilmagan natijalar `ch_q`. Ochko yarimtalarda saqlanadi (2/1/0).
 - Set 3/5/7 partiya; g‘alaba 👍, durang 🤝, mag‘lubiyat 👎; set g‘alabasi – `img/qz/shax_win.png`. Vaqtlar `CH_TC`.
 - Server: `ch_users`, `ch_games`, `/api/ch/result` (partiya bir marta), `/api/ch/top`; Elo – `ch_elo` (ilovadagi `chElo` bilan bir xil bo‘lishi shart), boshlang‘ich 1000, umumiy ligaga qo‘shilmaydi.
+
+## «Shashka» (Qiziqarli tarix, `QZ` `qz_shashka`, `ch:'sh'`)
+- Ekranlar shaxmat bilan umumiy (`ch…` funksiyalari), joriy o‘yin `GK` (`ch`/`sh`), farqlari `GG[GK]`; `localStorage` `sh_st`, `sh_me`, `sh_q`, `sh_op`.
+- `shashka.js` – 64 katakli rus shashkasi (majburiy urish, orqaga urish, uchar damka, urish paytida damka bo‘lib davom etish) va raqib; `window.Shash` / Web Worker. Yurish – kataklar zanjiri (`c3e5g7`).
+- Durang: 3 marta takrorlanish, 15 yurish faqat damkalar, kelishuv. Server: `sh_users`, `sh_games`, `/api/sh/result`, `/api/sh/top` (shaxmat bilan bitta kod, `k` – old qo‘shimcha).
