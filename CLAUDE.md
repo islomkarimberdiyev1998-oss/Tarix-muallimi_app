@@ -129,6 +129,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `python3 jimi/tezkor.py` → `tezkor.json` (ilova bo‘limni ochganda yuklaydi): yangi va eski darsliklar (5–11-sinf) mavzulari raqami bo‘yicha 5 tadan guruh (1–5, 6–10 …; savoli kam guruh oldingisiga qo‘shiladi), har guruhga 20 test, 15 daqiqa, to‘g‘ri javob – 1 ball; id `tq-<y|e><sinf><j|u|>-N`.
 - Ilovada `tqScreen` (Yangi/Eski) → `tqBook` → `tqQuiz` (mavzular, ism-familiya, «Boshlash», reyting jadvali `tqTable`: o‘rin, ism familiya, ball, vaqt) → EX dvigateli (`t.tq`) → `tqFinish` (xatolar ro‘yxati). Natija `localStorage` `tq_done`, ism `tq_name`.
 - Server: `tq_res` (user_id, qid – PK, faqat birinchi urinish), `/api/tq/result`, `/api/tq/top` (ball ↓, vaqt ↑, bloklanganlar chiqmaydi), `/api/tq/mine`.
+- Maxsus «Yillar» quizlari: `jimi/tezkor_yil.py` (`YIL`: id `tq-<≤8 belgi>-N`, kitob, mavzular, (mavzu, yil, voqea)) – kitob oxiriga qo‘shiladi (25 savol, variantlar – yaqin yillar). Guruhga havola `https://t.me/Tarixustoz_bot?startapp=tq_<id>` (`tqDeep()` quizni ochadi).
 
 ## «Shaxmat» (Qiziqarli tarix, `QZ` `qz_shaxmat`, `ch:'ch'`)
 - `shaxmat.js` – qoidalar (`Pos`, perft bilan tekshirilgan) va kompyuter raqib (`think(moves, lv, ms)`): sahifada `window.Shax`, shu faylning o‘zi Web Worker (CSP `worker-src 'self'`).
