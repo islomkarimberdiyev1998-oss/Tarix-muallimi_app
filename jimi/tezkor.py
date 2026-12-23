@@ -70,6 +70,25 @@ def build(qid, group):
     return out
 
 
+def year_quiz(qid, items, n):
+    """Yillar quizi: barqaror tanlov, noto‘g‘ri variantlar – eng yaqin yillar (oraliq ↔ oraliq)."""
+    rnd = random.Random(qid)
+    pick = items[:]
+    rnd.shuffle(pick)
+    pick = pick[:n]
+    rng_ = lambda y: '–' in y
+    y0 = lambda y: int(y[:4])
+    pos = [i % 4 for i in range(len(pick))]
+    rnd.shuffle(pos)
+    out = []
+    for (t, y, e), p in zip(pick, pos):
+        near = sorted({x[1] for x in items if x[1] != y and rng_(x[1]) == rng_(y)}, key=lambda z: (abs(y0(z) - y0(y)), z))
+        w = near[:3]
+        rnd.shuffle(w)
+        out.append({'q': f'{e} — qachon?', 'a': w[:p] + [y] + w[p:], 'c': p, 'e': f'{y} – {e}.'})
+    return out
+
+
 def main():
     data = {'n': NQ, 'min': MIN, 'books': []}
     tot = 0
@@ -101,6 +120,13 @@ def main():
                 x['questions'] = build(x['id'], x.pop('_g'))
                 tot += 1
             data['books'].append({'k': k, 'g': G, 'b': b, 'quiz': qz})
+    from tezkor_yil import YIL  # maxsus «Yillar» quizlari (guruhlar uchun)
+    for qid, lab, (k, G, b), nums, items in YIL:
+        B = next(x for x in data['books'] if (x['k'], x['g'], x['b']) == (k, G, b))
+        ts = next(tt for gg, bb, tt in books(k) if (gg, bb) == (G, b))
+        tp = [t['title'] for t in ts if (m := re.match(r'^(\d+)', t['title'])) and int(m.group(1)) in nums]
+        B['quiz'].append({'id': qid, 'lab': lab, 'tp': tp, 'questions': year_quiz(qid, items, 25)})
+        tot += 1
     json.dump(data, open(os.path.join(ROOT, 'tezkor.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(data['books']), 'kitob,', tot, 'ta quiz,', os.path.getsize(os.path.join(ROOT, 'tezkor.json')) // 1024, 'KB')
 

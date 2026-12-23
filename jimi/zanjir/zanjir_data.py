@@ -789,3 +789,105 @@ DAYS[8] = ('2026-12-22', [
     ('ortiqcha', 11, "Ortiqcha javobni toping: Markaziy Osiyo davlatlari.",
      ["Ozarbayjon", "Qozog‘iston", "Qirg‘iziston", "Tojikiston"]),
 ])
+
+DAYS[9] = ('2026-12-23', [
+    # ---- 5-sinf ----
+    ('oddiy', 5, "Fors podshosi Kir II qo‘shinini tor-mor etgan massagetlar malikasi kim?",
+     ["To‘maris", "Zarina", "Barchin", "Gulnor"]),
+    ('hisob', 5, "Uch ming yillik necha asrdan iborat?",
+     ["30 asr", "3 asr", "300 asr", "13 asr"]),
+    ('tn', 5, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Shiroq – sak cho‘poni.\n"
+     "2) Shiroq Doro I qo‘shinini suvsiz cho‘lga boshlab borgan.\n"
+     "3) Shiroq Aleksandr Makedonskiyga qarshi qo‘zg‘olonga boshchilik qilgan.",
+     ["T, T, N", "T, T, T", "T, N, N", "N, T, N"]),
+    ('ortiqcha', 5, "Ortiqcha javobni toping: qadimgi sivilizatsiyalar shakllangan daryo vodiylari.",
+     ["Volga", "Nil", "Dajla", "Hind"]),
+    # ---- 6-sinf ----
+    ('oddiy', 6, "Rimda respublika tuzumiga barham berib, birinchi imperator bo‘lgan hukmdor kim?",
+     ["Oktavian Avgust", "Yuliy Sezar", "Neron", "Konstantin I"]),
+    ('nuqta', 6, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "Afinada qarz qulligini bekor qilgan … A … islohotlari o‘tkazilgan, Spartaning qonunlari esa an’anaga ko‘ra … B … nomi bilan bog‘lanadi.",
+     ["A – Solon; B – Likurg", "A – Likurg; B – Solon", "A – Perikl; B – Likurg", "A – Solon; B – Leonid"]),
+    ('moslash', 6, "Dunyoning yetti mo‘jizasidan to‘rttasini ular joylashgan joy bilan moslashtiring.\n"
+     "1) Xeops piramidasi; 2) Osma bog‘lar; 3) Zevs haykali; 4) Rodos kolossi.\n"
+     "a) Misr; b) Bobil; c) Olimpiya; d) Rodos oroli.",
+     ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-a, 2-c, 3-b, 4-d", "1-a, 2-b, 3-d, 4-c"]),
+    ('sabab', 6, "G‘arbiy Rim imperiyasi qulashining asosiy sabablaridan biri nima edi?",
+     ["ichki inqiroz va german qabilalarining bosqinlari", "Xitoy bilan urush",
+      "Buyuk ipak yo‘lining yopilishi", "Misrning Rimdan ajralib chiqishi"]),
+    # ---- 7-sinf ----
+    ('oddiy', 7, "762-yilda Bag‘dod shahriga asos solgan Abbosiy xalifa kim?",
+     ["al-Mansur", "Horun ar-Rashid", "al-Ma’mun", "Abu Bakr"]),
+    ('xron', 7, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Muqanna qo‘zg‘oloni; 2) Qoraxoniylarning Buxoroni egallashi; 3) Qutayba ibn Muslimning Movarounnahrga yurishlari boshlanishi; "
+     "4) Somoniylar davlatining tashkil topishi.",
+     ["3, 1, 4, 2", "1, 3, 4, 2", "3, 4, 1, 2", "3, 1, 2, 4"]),
+    ('tanlash', 7, "Faqat Muhammad Xorazmshohga oid ma’lumotlarni tanlang.\n"
+     "1) uning davrida O‘tror voqeasi (1218) sodir bo‘lgan; 2) Bag‘dod xalifaligini tugatgan; "
+     "3) Xorazmshohlar davlati uning davrida eng katta hududga ega bo‘lgan; 4) Kaspiy dengizidagi orolda vafot etgan.",
+     ["1, 3, 4", "1, 2, 3", "2, 3, 4", "1, 2, 4"]),
+    ('ortiqcha', 7, "Ortiqcha javobni toping: o‘rta asrlarda Yevropada ochilgan universitetlar.",
+     ["Al-Azhar", "Boloniya", "Parij (Sorbonna)", "Oksford"]),
+    # ---- 8-sinf ----
+    ('oddiy', 8, "Boburdan keyin Hindistonda taxtga o‘tirgan uning o‘g‘li kim?",
+     ["Humoyun", "Akbar", "Komron", "Shoh Jahon"]),
+    ('moslash', 8, "Boburiy hukmdorlarni ularga oid ma’lumotlar bilan moslashtiring.\n"
+     "1) Bobur; 2) Humoyun; 3) Akbar; 4) Shoh Jahon.\n"
+     "a) Panipat jangida (1526) g‘alaba qozongan; b) Sher Shohdan mag‘lub bo‘lib, Eronga ketgan; "
+     "c) «Din-i ilohiy» ta’limotini joriy etgan; d) Toj Mahalni qurdirgan.",
+     ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-a, 2-c, 3-b, 4-d", "1-a, 2-b, 3-d, 4-c"]),
+    ('hisob', 8, "Amir Temur 1370-yilda hokimiyatni qo‘lga olib, 1405-yilda vafot etgan. U necha yil hukmronlik qilgan?",
+     ["35 yil", "33 yil", "37 yil", "45 yil"]),
+    ('nuqta', 8, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "1453-yilda sulton … A … boshchiligidagi usmonli turklar … B … shahrini egallab, Vizantiya imperiyasiga barham berdi.",
+     ["A – Mehmed II; B – Konstantinopol", "A – Boyazid I; B – Konstantinopol", "A – Mehmed II; B – Rim", "A – Sulaymon I; B – Afina"]),
+    # ---- 9-sinf ----
+    ('oddiy', 9, "1871-yilda Germaniyani yagona imperiyaga birlashtirgan «temir kansler» kim?",
+     ["Otto fon Bismark", "Vilgelm II", "Fridrix II", "Klemens Metternix"]),
+    ('tanlash', 9, "Faqat AQSh mustaqilligi uchun urushga oid ma’lumotlarni tanlang.\n"
+     "1) 1776-yilda Mustaqillik deklaratsiyasi qabul qilingan; 2) armiya qo‘mondoni – Jorj Vashington; "
+     "3) Saratoga jangi; 4) Vaterloo jangi.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    ('moslash', 9, "Voqealarni ular sodir bo‘lgan yillar bilan moslashtiring.\n"
+     "1) Niderlandiya inqilobining boshlanishi; 2) Angliya inqilobining boshlanishi; 3) Fransuz inqilobining boshlanishi; "
+     "4) Rossiyada krepostnoylikning bekor qilinishi.\n"
+     "a) 1566-yil; b) 1640-yil; c) 1789-yil; d) 1861-yil.",
+     ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-a, 2-c, 3-b, 4-d", "1-a, 2-b, 3-d, 4-c"]),
+    ('sabab', 9, "Rossiya imperiyasining O‘rta Osiyoni bosib olishining asosiy sabablaridan biri nima edi?",
+     ["sanoat uchun paxta xomashyosi va bozorga ehtiyoj hamda Angliya bilan raqobat", "Xitoyning hujum xavfi",
+      "O‘rta Osiyo xonliklarining Rossiyaga hujumi", "Yevropada urushlarning tugashi"]),
+    ('tn', 9, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Muhammad Rahimxon II Feruz taxallusi bilan she’rlar yozgan.\n"
+     "2) 1873-yilgi shartnomadan keyin Xiva xonligi Rossiyaga qaram bo‘lib qolgan.\n"
+     "3) Xivadagi Islomxo‘ja minorasi XVI asrda qurilgan.",
+     ["T, T, N", "T, T, T", "T, N, N", "N, T, N"]),
+    # ---- 10-sinf ----
+    ('oddiy', 10, "Ikkinchi jahon urushi Yaponiyaning taslim bo‘lishi to‘g‘risidagi aktning imzolanishi bilan qachon yakunlangan?",
+     ["1945-yil 2-sentabrda", "1945-yil 9-mayda", "1945-yil 6-avgustda", "1946-yil 1-yanvarda"]),
+    ('xron', 10, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Xirosimaga atom bombasining tashlanishi; 2) Yalta konferensiyasi; 3) Yaponiyaning Perl-Xarborga hujumi; 4) Potsdam konferensiyasi.",
+     ["3, 2, 4, 1", "2, 3, 4, 1", "3, 4, 2, 1", "3, 2, 1, 4"]),
+    ('hisob', 10, "O‘zbekiston SSR 1924-yilda tuzilib, 1991-yilda mustaqillikka erishib, SSSR tarkibidan chiqqan. U SSSR tarkibida necha yil bo‘lgan?",
+     ["67 yil", "69 yil", "65 yil", "74 yil"]),
+    ('nuqta', 10, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "1918-yil aprelda Toshkentda … A … tuzildi; 1924-yilgi milliy-hududiy chegaralanish natijasida … B … tashkil topdi.",
+     ["A – Turkiston ASSR; B – O‘zbekiston SSR", "A – O‘zbekiston SSR; B – Turkiston ASSR",
+      "A – Turkiston muxtoriyati; B – Buxoro XSR", "A – Turkiston ASSR; B – Xorazm XSR"]),
+    ('tanlash', 10, "Faqat 1937–1938-yillardagi qatag‘on qurboni bo‘lgan adiblarni tanlang.\n"
+     "1) Abdulla Qodiriy; 2) Cho‘lpon; 3) Abdurauf Fitrat; 4) G‘afur G‘ulom.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    # ---- 11-sinf ----
+    ('oddiy', 11, "Toshkent 2007-yilda qanday nomga sazovor bo‘lgan?",
+     ["Islom madaniyati poytaxti", "Yevropa madaniyat poytaxti", "Olimpiya poytaxti", "Turkiy dunyo madaniyat poytaxti"]),
+    ('xron', 11, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Yevropa Ittifoqiga 10 ta davlatning qo‘shilishi; 2) Buyuk Britaniyada Brexit referendumi; 3) Maastrixt shartnomasi; "
+     "4) yevroning naqd pul sifatida muomalaga kiritilishi.",
+     ["3, 4, 1, 2", "3, 1, 4, 2", "4, 3, 1, 2", "3, 4, 2, 1"]),
+    ('tanlash', 11, "O‘zbekiston a’zo bo‘lgan xalqaro tashkilotlarni tanlang.\n"
+     "1) BMT; 2) Shanxay hamkorlik tashkiloti; 3) Mustaqil Davlatlar Hamdo‘stligi; 4) NATO.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    ('sabab', 11, "Yevropa Ittifoqida yagona valyuta – yevroning joriy etilishidan asosiy maqsad nima edi?",
+     ["a’zo davlatlar o‘rtasidagi savdo va iqtisodiy integratsiyani kuchaytirish", "AQSh dollarini taqiqlash",
+      "NATO harbiy xarajatlarini qisqartirish", "Yevropa davlatlarining chegaralarini o‘zgartirish"]),
+])

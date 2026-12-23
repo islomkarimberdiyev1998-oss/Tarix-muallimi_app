@@ -1754,6 +1754,9 @@ function tqLoad(cb){if(TQ)return cb();const w=h('div','loadmsg');w.append(h('div
   ld('tezkor.json').then(d=>{w.remove();if(!d||!d.books){app.append(h('p','mute','Yuklab bo‘lmadi. Internetni tekshiring.'));return}
     TQ=d;L('tq_n',String(d.books.reduce((n,b)=>n+b.quiz.length,0)));cb()})}
 const tqDone=()=>vkLS('tq_done')||{};
+// Guruhdan to‘g‘ridan-to‘g‘ri havola: t.me/Tarixustoz_bot?startapp=tq_<quiz id>
+function tqDeep(){const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;if(typeof sp!=='string'||!/^tq_tq-[a-z0-9]{1,8}-\d{1,3}$/.test(sp))return;
+  const id=sp.slice(3);tqLoad(()=>{for(const B of TQ.books){const q=B.quiz.find(x=>x.id===id);if(q){TQED=B.k;return tqQuiz(B,q)}}})}
 function tqName(){const v=L('tq_name');if(v)return v;const a=vkLS('vk_app');if(a&&a.first)return a.first+' '+a.last;
   const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;return u?((u.first_name||'')+' '+(u.last_name||'')).trim():''}
 function tqScreen(){
@@ -3210,7 +3213,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 const mg=(a,b)=>{for(const k in b){if(k==='__proto__'||k==='constructor'||k==='prototype'||!Object.prototype.hasOwnProperty.call(b,k))continue;a[k]=(a[k]&&b[k]&&typeof a[k]=='object'&&typeof b[k]=='object'&&!Array.isArray(b[k]))?mg(a[k],b[k]):b[k]}return a};
 const ld=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
 const ldMsg=h('div','loadmsg');ldMsg.append(h('div','spin'),h('p','mute',"Savollar yuklanmoqda…"));app.append(ldMsg);
-ld('questions.json').then(a=>{if(!a)throw 0;DATA=norm(a);home();{const s0=SCRN;payLoad().then(c=>{if(c&&SCRN===s0)home()})}subInit();loadMsgs();setInterval(loadMsgs,60000);const s=SCRN;
+ld('questions.json').then(a=>{if(!a)throw 0;DATA=norm(a);home();tqDeep();{const s0=SCRN;payLoad().then(c=>{if(c&&SCRN===s0)home()})}subInit();loadMsgs();setInterval(loadMsgs,60000);const s=SCRN;
   ld('questions2.json').then(b=>{if(!b)return;mg(DATA,norm(b));migratePts();if(SCRN===s)home();sendRef().then(syncPts)})})
   .catch(()=>{ldMsg.remove();app.append(h('p',null,"Savollarni yuklab bo'lmadi. Internet aloqasini tekshirib, ilovani qayta oching."))});
 </script>
