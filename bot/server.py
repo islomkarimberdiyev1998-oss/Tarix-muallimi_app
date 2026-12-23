@@ -588,8 +588,8 @@ def run_award(force=False):
 # ===== Kanalga kunlik avtomatik joylash (kanal/SANA/kanal.json – jimi/kanal.py yaratadi) =====
 # Har post o'z vaqtida (Toshkent) bir marta yuboriladi; 3 soatdan kechikkanlari tashlab ketiladi.
 KANAL_SRC = [x for x in os.environ.get("KANAL_SRC", (
-    "https://raw.githubusercontent.com/islomkarimberdiyev1998-oss/Tarix-muallimi_app/refs/heads/claude/salom-6nhdo4/kanal,"
-    "https://raw.githubusercontent.com/islomkarimberdiyev1998-oss/Tarix-muallimi_app/main/kanal")).split(",") if x]
+    "https://raw.githubusercontent.com/islomkarimberdiyev1998-oss/Tarix-muallimi_app/main/kanal,"
+    "https://raw.githubusercontent.com/islomkarimberdiyev1998-oss/Tarix-muallimi_app/refs/heads/claude/salom-6nhdo4/kanal")).split(",") if x]
 KANAL_CHAT = os.environ.get("KANAL_CHAT", CHANNEL)
 KANAL_LATE = 3 * 3600
 _kanal_busy = threading.Lock()
@@ -666,12 +666,15 @@ def kanal_tick():
                 _db.commit()
             if cur.rowcount != 1:
                 continue
+            text = p.get("type") == "text"  # nusxa olinadigan test – oddiy xabar
             try:
-                data = _http_get(f"{base}/{day}/{p['file']}", 60)
+                data = None if text else _http_get(f"{base}/{day}/{p['file']}", 60)
             except OSError:
                 data = None
             r = {"ok": False, "description": "fayl yuklanmadi"}
-            if data:
+            if text:
+                r = tg_call("sendMessage", {"chat_id": KANAL_CHAT, "text": str(p.get("text", ""))[:4096]})
+            elif data:
                 doc = p.get("type") == "document"
                 r = tg_upload("sendDocument" if doc else "sendPhoto", {"chat_id": KANAL_CHAT, "caption": str(p.get("caption", ""))[:1024]},
                               "document" if doc else "photo", p["file"], data, "application/pdf" if doc else "image/jpeg")

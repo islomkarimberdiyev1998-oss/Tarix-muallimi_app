@@ -109,8 +109,10 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
-- `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.
-- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (branch, keyin main raw) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+- `python3 jimi/kanal.py SANA [KUN_SONI]` → `kanal/SANA/` (repoga commit, main ga): 07:00 kun aforizmi (rasm, `APH`), 08:00 Zanjir PDF, 09–13 va 15–19 – 10 ta rasmli savol, 14:00 Mini sertifikat PDF (10 test), 20:00 nusxa olinadigan matnli test (`type:'text'`). Toshkent vaqti.
+- Qo‘lda yozilgan kunlar (`mita_data`, `zanjir_data`) bo‘lsa o‘shalar, bo‘lmasa bankdan barqaror tanlanadi. Hozir 24.12.2026–06.01.2027 tayyor – tugashidan oldin davomi yaratiladi. 7 kundan eskilari o‘chadi.
+- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (main, keyin branch) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument`/`sendMessage` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+- PythonAnywhere WSGI `from server import application` bo‘lishi kerak (eski `tm_server6` emas).
 
 ## «Savol-javob» va «Majburiy fan» (bosh sahifa, SECS oxirida)
 - `python3 jimi/savjav.py` → `savjav.json` (`{mavzu_id: [[savol, javob, izoh?]]}`, ilova bo‘limni ochganda yuklaydi): eski va yangi darsliklar mavzulari bo‘yicha oddiy savol–javob.
