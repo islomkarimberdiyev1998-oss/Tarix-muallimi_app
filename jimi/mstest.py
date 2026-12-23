@@ -28,6 +28,7 @@ RANGES = {
     '9u': ('9-sinf · O‘zbekiston tarixi', '9-sinf-Uzbek-MS-test', T9['uz']['topics'], 'butun darslik'),
     # 1–100-betlar ≈ 1–16-mavzular (taxminiy)
     '10u': ('10-sinf · O‘zbekiston tarixi', '10-sinf-Uzbek-MS-test', T10['uz']['topics'][:16], '1–100-betlar (1–16-mavzular)'),
+    '10m': ('10-sinf · O‘zbekiston tarixi (2022)', '10-sinf-Uzbek-1-17-mavzu-MS-test', T10['uz']['topics'][:17], '1–17-mavzular (Turkiston muxtoriyatigacha)'),
 }
 N1, NAF, NW = 37, 3, 10
 BAD = re.compile(r'to‘g‘rimi|noto‘g‘rimi', re.I)
