@@ -38,6 +38,10 @@ logo = open(os.path.join(ROOT, 'img/logo.svg')).read()
 mark = re.sub(r'<rect width="200" height="200"[^>]*/>', '', logo).replace('viewBox="0 0 200 200"', 'viewBox="22 22 156 156"')
 WT = __import__('urllib.parse').parse.quote('<svg xmlns="http://www.w3.org/2000/svg" width="360" height="227"><g transform="rotate(-28 180 113)" font-family="Inter,sans-serif" font-weight="900" fill="#0f1d44" fill-opacity="0.07"><text x="10" y="95" font-size="30">@tarix_muallimi</text><text x="120" y="190" font-size="22">Tarix muallimi</text></g></svg>')
 kt = ''.join(f'<div class="k"><span>{i}</span><b>{k}</b></div>' for i, k in enumerate(key, 1))
+NAME_LINE = '<div style="display:flex;gap:6mm;margin:0 0 4mm">' + ''.join(f'<span style="flex:1;border-bottom:.3mm solid #9aa6c2;padding-bottom:1mm">{x}</span>' for x in ('F.I.Sh.:', 'Sinf:', 'Natija:')) + '</div>'
+keyd = f'''<div class="key"><h2>Javoblar kaliti · {NOM.capitalize()} № {N}</h2><div class="kg">{kt}</div>
+<div class="res"><b>Natijangizni baholang:</b> 90% va yuqori – a’lo · 70% – yaxshi · 50% – o‘rtacha · undan kam – mavzularni takrorlang.<br>
+Javobingizni izohda qoldiring · #mini_sertifikat_time · @tarix_muallimi</div></div>'''
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:10.4pt;line-height:1.4}}
@@ -62,13 +66,11 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .k{{border:.35mm solid #dbe2f0;border-radius:2mm;text-align:center;padding:1.5mm 0;background:#fff}}.k span{{display:block;font-size:8pt;color:#6b7a99}}.k b{{font-size:13pt;color:#0f1d44}}
 .res{{margin-top:6mm;padding:4mm;border-radius:3mm;background:rgba(255,201,60,.15);font-size:10pt}}
 </style></head><body><div class="wm">{mark}</div><div class="wt"></div>
-<div class="hdr">{logo}<div><h1>{NOM}</h1><div class="s">Yangilangan darsliklar asosida · 5–11-sinf · {len(QS)} ta test</div><div class="s" style="color:#ffc93c;font-weight:700">#mini_sertifikat_time</div></div>
-<div class="r"><div class="n">№ {N}</div><div>{sana_t}</div></div></div>
-<div class="ins">Har bir testda bitta to‘g‘ri javob bor. Javoblaringizni yozib boring va oxirgi sahifadagi kalit bilan tekshiring.</div>
+<div class="hdr">{logo}<div><h1>{NOM}</h1><div class="s">{AUTO.get("sub", "Yangilangan darsliklar asosida · 5–11-sinf")} · {len(QS)} ta test</div><div class="s" style="color:#ffc93c;font-weight:700">#mini_sertifikat_time</div></div>
+<div class="r"><div class="n">{"50" if AUTO.get("javobsiz") else f"№ {N}"}</div><div>{"savol" if AUTO.get("javobsiz") else sana_t}</div></div></div>
+{NAME_LINE if AUTO.get("javobsiz") else ""}<div class="ins">Har bir testda bitta to‘g‘ri javob bor. {"To‘g‘ri javob harfini belgilang." if AUTO.get("javobsiz") else "Javoblaringizni yozib boring va oxirgi sahifadagi kalit bilan tekshiring."}</div>
 <div class="cols">{''.join(items)}</div>
-<div class="key"><h2>Javoblar kaliti · {NOM.capitalize()} № {N}</h2><div class="kg">{kt}</div>
-<div class="res"><b>Natijangizni baholang:</b> 90% va yuqori – a’lo · 70% – yaxshi · 50% – o‘rtacha · undan kam – mavzularni takrorlang.<br>
-Javobingizni izohda qoldiring · #mini_sertifikat_time · @tarix_muallimi</div></div></body></html>'''
+{'' if AUTO.get('javobsiz') else keyd}</body></html>'''
 out_dir = os.path.join(ROOT, 'mita_out', 'zanjir')
 os.makedirs(out_dir, exist_ok=True)
 hp = os.path.join(out_dir, f'{FAYL}.html')
@@ -78,6 +80,6 @@ open(os.path.join(out_dir, f'{FAYL}-kalit.txt'), 'w', encoding='utf-8').write(
     f'{NOM.capitalize()} № {N} · {sana_t}\n' + '\n'.join(f'{i}-{k}' for i, k in enumerate(key, 1)) + '\n')
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{hp}');await p.waitForTimeout(300);
-await p.pdf({{path:{json.dumps(pdf)},format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;text-align:center;font:8px Inter,sans-serif;color:#8a96b3">{NOM.capitalize()} № {N} · #mini_sertifikat_time · @tarix_muallimi · <span class=pageNumber></span>/<span class=totalPages></span></div>',margin:{{top:'12mm',bottom:'14mm',left:'12mm',right:'12mm'}}}});await b.close()}})()'''
+await p.pdf({{path:{json.dumps(pdf)},format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;text-align:center;font:8px Inter,sans-serif;color:#8a96b3">{NOM.capitalize() if AUTO.get("javobsiz") else f"{NOM.capitalize()} № {N}"} · #mini_sertifikat_time · @tarix_muallimi · <span class=pageNumber></span>/<span class=totalPages></span></div>',margin:{{top:'12mm',bottom:'14mm',left:'12mm',right:'12mm'}}}});await b.close()}})()'''
 subprocess.run(['node', '-e', js], check=True)
 print(pdf, ''.join(key))
