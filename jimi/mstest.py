@@ -87,7 +87,14 @@ def build(k):
             used.add(id(q))
         W.append((j, c))
     # 38–40 A–F: 6 ta sodda savol javobi (turli mavzulardan), 3 tasi so‘raladi
-    af = take(simple, 6)
+    got_ans = set()
+
+    def uniq(q):
+        if not simple(q) or q['a'][q['c']].lower() in got_ans:
+            return False
+        got_ans.add(q['a'][q['c']].lower())
+        return True
+    af = take(uniq, 6)
     ans = [q['a'][q['c']] for _, q in af]
     assert len(set(a.lower() for a in ans)) == 6, ans
     opts = ans[:]; R.shuffle(opts)
@@ -162,7 +169,7 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .qi{{display:block;max-width:100%;max-height:55mm;margin:1.5mm auto;clear:left}}
 .ops{{margin-top:1.5mm;clear:left}}.op{{margin:.7mm 0;font-size:9.8pt}}.op b{{color:#e09a00;margin-right:1mm}}
 .af .afo{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1mm 4mm;margin:2mm 0 3mm;padding:2mm 3mm;background:rgba(255,201,60,.13);border-radius:2mm}}
-.afq{{display:flex;gap:2.5mm;align-items:flex-start;margin:2mm 0;font-weight:600}}
+.afq{{break-inside:avoid;display:flex;gap:2.5mm;align-items:flex-start;margin:2mm 0;font-weight:600}}
 .w .wp{{clear:left;margin:2mm 0 0}}.w .wp b{{color:#e09a00}}.ln{{height:7mm;border-bottom:.3mm dashed #9aa6c2}}
 .key{{break-before:page}}.key h2{{font:900 17pt Inter;color:#0f1d44;margin:0 0 4mm}}.key h3{{font:800 12pt Inter;color:#0f1d44;margin:6mm 0 3mm}}
 .kg{{display:grid;grid-template-columns:repeat(10,1fr);gap:2mm}}
@@ -171,12 +178,12 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .res{{margin-top:6mm;padding:4mm;border-radius:3mm;background:rgba(255,201,60,.15);font-size:10pt}}
 </style></head><body><div class="wm">{mark}</div><div class="wt"></div>
 <div class="hdr">{logo}<div><h1>MILLIY SERTIFIKAT USLUBIDA</h1><div class="s">{e(title)} · {e(rng)} · yangi darslik</div></div>
-<div class="r"><div class="n">50</div><div>savol</div></div></div>
-<div class="nm"><span>F.I.Sh.:</span><span>Sinf:</span><span>Natija: ____ / 60 ball</span></div>
+<div class="r"><div class="n">{N1+NAF+NW}</div><div>savol</div></div></div>
+<div class="nm"><span>F.I.Sh.:</span><span>Sinf:</span><span>Natija: ____ / {N1+NAF+2*NW} ball</span></div>
 <div class="ins"><b>Mavzular:</b> {mav}</div>
 <div class="cols"><div class="sec">1–{N1}: bir to‘g‘ri javobli test topshiriqlari (A–D)</div>{''.join(items)}
 <div class="sec">{N1+1}–{N1+NAF}: moslashtirish (A–F)</div>{afb}
-<div class="sec">{N1+NAF+1}–50: yozma topshiriqlar (a, b)</div>{wq}</div>
+{f'<div class="sec">{N1+NAF+1}–50: yozma topshiriqlar (a, b)</div>{wq}' if NW else ''}</div>
 {'' if JAVOBSIZ else keyd}</body></html>'''
     out = os.path.join(ROOT, 'mita_out', 'mstest')
     os.makedirs(out, exist_ok=True)

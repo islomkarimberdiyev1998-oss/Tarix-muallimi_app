@@ -125,6 +125,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Milliy sertifikat uslubida» 50 talik PDF testlar
 - `python3 jimi/mstest.py [6 8j 8u] [--javobsiz]` (javobsiz – PDF da kalit sahifasi yo‘q, `-javobsiz.pdf`) → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; 10m: 1–17-mavzu, Turkiston muxtoriyatigacha; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
 
+- `python3 jimi/msguruh.py` → `mita_out/msguruh/NN-<kitob>.pdf` (+ `-kalit.txt`): barcha yangi darsliklar (6–11), mavzular 5–7 tadan guruh, har guruhga 40 talik javobsiz test (37 A–D + 3 moslashtirish, yozma yo‘q).
+- `python3 jimi/yopiq.py` – har sinfga (6: 1–21-§, 10u: 1–26) alohida 50 talik A–D javobsiz PDF.
+
 ## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
 - `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.
 
