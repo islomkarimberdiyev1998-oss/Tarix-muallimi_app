@@ -128,6 +128,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `python3 jimi/msguruh.py` → `mita_out/msguruh/NN-<kitob>.pdf` (+ `-kalit.txt`): barcha yangi darsliklar (6–11), mavzular 5–7 tadan guruh, har guruhga 40 talik javobsiz test (37 A–D + 3 moslashtirish, yozma yo‘q).
 - `python3 jimi/yopiq.py` – har sinfga (6: 1–21-§, 10u: 1–26) alohida 50 talik A–D javobsiz PDF.
 
+- `python3 jimi/qollanma611.py` ← `jimi/qollanma611_data.py` → `mita_out/qollanma/tarix-6-11-qollanma.pdf`: 6–11-sinf tayanch qo‘llanmasi (sanalar, shaxslar, atamalar, «Adashtirmang», «Eslab qoling»).
+
 ## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
 - `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.
 
