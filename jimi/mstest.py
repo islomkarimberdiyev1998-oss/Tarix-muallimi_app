@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Milliy sertifikat ko‘rinishidagi 50 talik PDF test (yangi darsliklar savollar bankidan).
 
-Ishlatish: python3 jimi/mstest.py 6 8j 8u   → mita_out/mstest/<Nom>.pdf (+ -kalit.txt)
+Ishlatish: python3 jimi/mstest.py 6 8j 8u [--javobsiz]  → mita_out/mstest/<Nom>.pdf (+ -kalit.txt)
 Tuzilishi: 1–37 – bir to‘g‘ri javobli (A–D; Venn/xarita ham), 38–40 – moslashtirish (A–F),
 41–50 – yozma (a, b). Mavzu oralig‘i RANGES da; tanlov barqaror (seed).
 """
@@ -138,6 +138,9 @@ def render(k):
     mav = ' · '.join(e(re.sub(r'\.\s.*', '', t['title'])) for t in ts)
     if rng == 'butun darslik':
         mav = f'{mav.split(" · ")[0]} … {mav.split(" · ")[-1]} – barcha {len(ts)} ta mavzu'
+    keyd = f'''<div class="key"><h2>Javoblar kaliti · {e(title)}</h2><h3>1–{N1+NAF}-topshiriqlar</h3><div class="kg">{kt}</div>
+<h3>{N1+NAF+1}–50-topshiriqlar (yozma)</h3>{wk}
+<div class="res"><b>Baholash:</b> har bir test – 1 ball, har bir yozma qism (a, b) – 1 ball (jami 60 ball).<br>@tarix_muallimi</div></div>'''
     doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:10.4pt;line-height:1.4}}
@@ -174,17 +177,18 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 <div class="cols"><div class="sec">1–{N1}: bir to‘g‘ri javobli test topshiriqlari (A–D)</div>{''.join(items)}
 <div class="sec">{N1+1}–{N1+NAF}: moslashtirish (A–F)</div>{afb}
 <div class="sec">{N1+NAF+1}–50: yozma topshiriqlar (a, b)</div>{wq}</div>
-<div class="key"><h2>Javoblar kaliti · {e(title)}</h2><h3>1–{N1+NAF}-topshiriqlar</h3><div class="kg">{kt}</div>
-<h3>{N1+NAF+1}–50-topshiriqlar (yozma)</h3>{wk}
-<div class="res"><b>Baholash:</b> har bir test – 1 ball, har bir yozma qism (a, b) – 1 ball (jami 60 ball).<br>@tarix_muallimi</div></div></body></html>'''
+{'' if JAVOBSIZ else keyd}</body></html>'''
     out = os.path.join(ROOT, 'mita_out', 'mstest')
     os.makedirs(out, exist_ok=True)
-    base = os.path.join(out, fn)
+    base = os.path.join(out, fn + ('-javobsiz' if JAVOBSIZ else ''))
     open(base + '.html', 'w', encoding='utf-8').write(doc)
     kl = [f'{title} · {rng}'] + [f'{i}-{x}' for i, x in enumerate(key, 1)] + \
          [f'{n}. ' + ' · '.join(f'{L}) {a}' for L, a in p) for n, p in wkey]
     open(base + '-kalit.txt', 'w', encoding='utf-8').write('\n'.join(kl) + '\n')
     return base, title
+
+
+JAVOBSIZ = '--javobsiz' in sys.argv  # o‘quvchilar uchun: PDF da kalit sahifasi bo‘lmaydi
 
 
 def main(keys):
@@ -198,4 +202,4 @@ def main(keys):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ['6', '8j', '8u'])
+    main([x for x in sys.argv[1:] if x != '--javobsiz'] or ['6', '8j', '8u'])
