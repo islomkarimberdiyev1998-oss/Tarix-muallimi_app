@@ -35,7 +35,7 @@ def build(grade, topics, name, sub):
             'sub': sub}
     with tempfile.TemporaryDirectory() as tmp:
         p = os.path.join(tmp, 'z.json'); json.dump(auto, open(p, 'w'), ensure_ascii=False)
-        subprocess.run([sys.executable, os.path.join(HERE, 'zanjir', 'zanjir.py'), '1'], check=True, env=dict(os.environ, ZANJIR_JSON=p))
+        subprocess.run([sys.executable, os.path.join(HERE, 'zanjir', 'zanjir.py'), str(grade)], check=True, env=dict(os.environ, ZANJIR_JSON=p))
 
 
 def main():
