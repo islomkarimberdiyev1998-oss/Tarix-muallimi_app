@@ -32,6 +32,12 @@ RANGES = {
     '10u': ('10-sinf · O‘zbekiston tarixi', '10-sinf-Uzbek-MS-test', T10['uz']['topics'][:16], '1–100-betlar (1–16-mavzular)'),
     '10m': ('10-sinf · O‘zbekiston tarixi (2022)', '10-sinf-Uzbek-1-17-mavzu-MS-test', T10['uz']['topics'][:17], '1–17-mavzular (Turkiston muxtoriyatigacha)'),
 }
+# har sinfga bitta variant: O‘zbekiston + jahon tarixi birga (python3 jimi/mstest.py s6 … s11)
+RANGES['s6'] = ('6-sinf · Tarix', '6-sinf-milliy-sertifikat', RANGES['6t'][2], 'butun darslik')
+for _g in ('7', '8', '9', '10', '11'):
+    _b = Q2['yangi']['grades'][_g]['books']
+    RANGES['s' + _g] = (f'{_g}-sinf · O‘zbekiston va jahon tarixi', f'{_g}-sinf-milliy-sertifikat',
+                        _b['uz']['topics'] + _b['jahon']['topics'], 'ikkala darslik to‘liq')
 N1, NAF, NW = 37, 3, 10
 BAD = re.compile(r'to‘g‘rimi|noto‘g‘rimi', re.I)
 
@@ -145,6 +151,8 @@ def render(k):
     mav = ' · '.join(e(re.sub(r'\.\s.*', '', t['title'])) for t in ts)
     if rng == 'butun darslik':
         mav = f'{mav.split(" · ")[0]} … {mav.split(" · ")[-1]} – barcha {len(ts)} ta mavzu'
+    elif rng == 'ikkala darslik to‘liq':
+        mav = f'O‘zbekiston va jahon tarixi darsliklarining barcha {len(ts)} ta mavzusi'
     keyd = f'''<div class="key"><h2>Javoblar kaliti · {e(title)}</h2><h3>1–{N1+NAF}-topshiriqlar</h3><div class="kg">{kt}</div>
 <h3>{N1+NAF+1}–50-topshiriqlar (yozma)</h3>{wk}
 <div class="res"><b>Baholash:</b> har bir test – 1 ball, har bir yozma qism (a, b) – 1 ball (jami 60 ball).<br>@tarix_muallimi</div></div>'''
