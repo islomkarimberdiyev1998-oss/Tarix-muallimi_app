@@ -6,7 +6,7 @@ import os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.abspath(sys.argv[1])
-VOICE = 'uz-UZ-SardorNeural'
+VOICE = sys.argv[2] if len(sys.argv) > 2 else 'uz-UZ-SardorNeural'  # ayol: uz-UZ-MadinaNeural
 # (sahna boshi, sahna oxiri, matn) – vaqtlar orbita2.py dagi S0…END bilan bir xil
 LINES = [
     (0, 4.5, 'Tarix muallimi qanday xususiyatlarga ega?'),
@@ -56,5 +56,5 @@ flt.append('[0:a]volume=0.55[m];[m][key]sidechaincompress=threshold=0.03:ratio=8
 flt.append('[d][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/orbita2.mp4', *inp, '-filter_complex', ';'.join(flt),
                 '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
-                '-shortest', f'{D}/orbita2-ovoz.mp4'], check=True)
-print(f'{D}/orbita2-ovoz.mp4')
+                '-shortest', f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}.mp4'], check=True)
+print(f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}.mp4')
