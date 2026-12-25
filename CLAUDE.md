@@ -76,6 +76,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `jimi/ms_variant11..13.py` → `ms-11`…`ms-13` (umumiy yordamchi `jimi/ms_q.py`: `mc`, `map`, `venn`, `af`, `wq`, `save`).
 - `jimi/ms_pdf.py` ← `jimi/ms_pdf_data.json` → `ms-7`…`ms-10` (2025-yil may sinovlari: 23-may, 24-may va 2 ta namunaviy variant); xarita `img/q/msN-map1.jpg`, Venn `msN-venn1.svg` (skript chizadi). Muallif ismlari va havolalar yozilmaydi.
 
+- `python3 jimi/ms_print.py [ms-7]` – ilovadagi variantni (35 test + 10 yozma) javobsiz PDF qiladi → `mita_out/msprint/` (+ `-kalit.txt`).
+
 ## «Mita» qo‘llanma kartalari
 - `python3 jimi/mita/qollanma.py [id|all]` ← `jimi/mita/qollanma_data.py` (`QOL`: id, sarlavha, [(ma’lumot, javob)]) → `mita_out/qollanma/`:
   jadval-rasm `qollanma_ID.jpg` (№ | Savol / Ma’lumot | Javob, yillar qizil, pastda @tarix_muallimi) va nusxa olinadigan matn `qollanma_ID.txt` («✅ ma’lumot» / «➖ javob»).
