@@ -97,8 +97,7 @@ def sticker(fr, ch, x, y, size, age):
 
 
 def scene(who, i):
-    bg, cut = O.SCENES[who, i]
-    fr = bg.copy()
+    fr, cut = O.live(who, i, O.NOW)
     fr.alpha_composite(cut, (0, TOP))
     return fr
 
@@ -109,6 +108,7 @@ QSTEP = 0.55
 
 
 def frame(t):
+    O.NOW = t
     foot = True
     if t < S1:
         u = t

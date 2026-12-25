@@ -4,7 +4,9 @@ python3 orbita.py <papka>  — papkada boy0..3.png, old0..3.png (1080×1080 reak
 rembg «isnet-anime»). Natija: <papka>/orbita.mp4 (musiqa – music.py).
 """
 import base64, io, json, math, os, re, subprocess, sys
-from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+import cv2
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '../../..'))
@@ -82,6 +84,69 @@ for who in ('boy', 'old'):
         cut.putalpha(m)
         SCENES[who, i] = (bg.convert('RGBA'), cut)
 
+# ===== jonlantirish: soch tebranishi, qahramon atrofida nur, fonda uchqunlar =====
+NOW = 0.0
+LIVE = {}
+
+
+def prepare(key):
+    who, i = key
+    bg, cut = SCENES[key]
+    q = np.array(Image.open(f'{D}/{who}{i}.png').convert('RGB'))
+    a = np.array(cut.getchannel('A'))
+    # soch siljiganda ostidan asl nusxa ko‘rinmasligi uchun fonda qahramon o‘rni to‘ldiriladi
+    hole = cv2.dilate((a > 40).astype(np.uint8) * 255, np.ones((17, 17), np.uint8))
+    clean = Image.fromarray(cv2.inpaint(q, hole, 7, cv2.INPAINT_TELEA))
+    bg = bg.copy()
+    bg.paste(clean, (0, TOP), ImageChops.multiply(fade, Image.fromarray(hole).filter(ImageFilter.GaussianBlur(3))))
+    top = int(np.argmax((a > 128).any(axis=1)))  # boshning eng yuqori nuqtasi
+    xs = np.where((a[top:top + 90] > 128).any(axis=0))[0]
+    cx = (xs.min() + xs.max()) / 2
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    w = np.clip((top + 165 - yy) / 140, 0, 1) * np.clip((230 - np.abs(xx - cx)) / 90, 0, 1)
+    halo = Image.fromarray(a).resize((270, 270)).filter(ImageFilter.GaussianBlur(9))
+    halo = np.array(halo.resize((W, W), Image.BILINEAR), np.float32) * (1 - a / 255.0)
+    halo = Image.fromarray(np.clip(halo * 1.5, 0, 255).astype(np.uint8))
+    LIVE[key] = (bg, np.array(cut), xx, yy, w.astype(np.float32), halo)
+
+
+_R = np.random.default_rng(5)
+DUST = [(_R.uniform(0, W), _R.uniform(0, H), _R.uniform(18, 55), _R.uniform(1.6, 4.5), _R.uniform(0, 6.28)) for _ in range(90)]
+
+
+def sparks(fr, t):
+    lay = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(lay)
+    for x, y, v, r, ph in DUST:
+        px = (x + 34 * math.sin(t * 0.7 + ph)) % W
+        py = (y - v * t) % H
+        al = int(70 + 165 * (0.5 + 0.5 * math.sin(t * 3 + ph * 4)))
+        d.ellipse((px - r * 3, py - r * 3, px + r * 3, py + r * 3), fill=(255, 205, 110, al // 7))
+        d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 236, 180, al))
+    # qorong‘i devor bo‘ylab sekin suzuvchi yog‘du
+    for j, (col, sp) in enumerate((((90, 140, 255), 0.45), ((255, 180, 90), 0.33))):
+        gx = 540 + 420 * math.sin(t * sp + j * 2.4)
+        gy = 420 + 160 * math.cos(t * sp * 1.3 + j) + j * 520
+        for k in range(6, 0, -1):
+            d.ellipse((gx - 55 * k, gy - 55 * k, gx + 55 * k, gy + 55 * k), fill=col + (6,))
+    fr.alpha_composite(lay)
+
+
+def live(who, i, t):
+    """Jonlantirilgan (fon, qahramon) juftligi."""
+    if (who, i) not in LIVE:
+        prepare((who, i))
+    bg, cut, xx, yy, w, halo = LIVE[who, i]
+    dx = w * (6.0 * math.sin(t * 2.6) + 3.0 * np.sin(t * 5.1 + yy / 22))
+    dy = w * (2.5 * np.sin(t * 3.4 + xx / 30))
+    moved = Image.fromarray(cv2.remap(cut, xx - dx.astype(np.float32), yy - dy.astype(np.float32), cv2.INTER_LINEAR))
+    fr = bg.copy()
+    sparks(fr, t)
+    glow = Image.new('RGBA', (W, W), (255, 196, 110, 0))
+    glow.putalpha(halo.point(lambda p: int(p * (0.62 + 0.28 * math.sin(t * 2.2)))))
+    fr.alpha_composite(glow, (0, TOP))
+    return fr, moved
+
 # (boshlanishi, davomi)
 P1, P2, P3, P4, END = 0.0, 7.5, 15.0, 25.4, 29.5
 
@@ -102,8 +167,7 @@ def title(fr, text, sub, col, age):
 
 
 def orbit(who, react, cards, ages, t, rx, ry, cy, speed):
-    bg, cut = SCENES[who, react]
-    fr = bg.copy()
+    fr, cut = live(who, react, NOW)
     items = []
     for i, (c, age) in enumerate(zip(cards, ages)):
         if age < 0:
@@ -146,6 +210,8 @@ def footer(fr):
 
 
 def frame(t):
+    global NOW
+    NOW = t
     if t < P2:
         u = t - P1
         fr = orbit('boy', 0 if u < 3.7 else 1, ESKI, [u - 0.3 - i * 0.3 for i in range(12)], u, 450, 250, 1270, 0.75)
