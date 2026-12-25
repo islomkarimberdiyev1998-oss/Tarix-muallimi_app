@@ -67,7 +67,7 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .res{{margin-top:6mm;padding:4mm;border-radius:3mm;background:rgba(255,201,60,.15);font-size:10pt}}
 </style></head><body><div class="wm">{mark}</div><div class="wt"></div>
 <div class="hdr">{logo}<div><h1>{NOM}</h1><div class="s">{AUTO.get("sub", "Yangilangan darsliklar asosida · 5–11-sinf")} · {len(QS)} ta test</div><div class="s" style="color:#ffc93c;font-weight:700">#mini_sertifikat_time</div></div>
-<div class="r"><div class="n">{"50" if AUTO.get("javobsiz") else f"№ {N}"}</div><div>{"savol" if AUTO.get("javobsiz") else sana_t}</div></div></div>
+<div class="r"><div class="n">{len(QS) if AUTO.get("javobsiz") else f"№ {N}"}</div><div>{"savol" if AUTO.get("javobsiz") else sana_t}</div></div></div>
 {NAME_LINE if AUTO.get("javobsiz") else ""}<div class="ins">Har bir testda bitta to‘g‘ri javob bor. {"To‘g‘ri javob harfini belgilang." if AUTO.get("javobsiz") else "Javoblaringizni yozib boring va oxirgi sahifadagi kalit bilan tekshiring."}</div>
 <div class="cols">{''.join(items)}</div>
 {'' if AUTO.get('javobsiz') else keyd}</body></html>'''
