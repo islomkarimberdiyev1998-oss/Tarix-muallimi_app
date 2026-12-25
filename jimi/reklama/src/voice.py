@@ -20,6 +20,11 @@ LINES = [
 ]
 
 
+LOUD = 'jarangdor' in sys.argv  # ko‘tarinki, jarangdor uslub: tezroq, balandroq ohang, tiniqlik va zichlik
+PITCH, BASE = ('+10Hz', 12) if LOUD else ('+0Hz', 6)
+EQ = ',highpass=f=90,equalizer=f=220:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=5,treble=g=3,acompressor=threshold=0.1:ratio=3:attack=5:release=120' if LOUD else ''
+
+
 def dur(f):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 
@@ -27,7 +32,7 @@ def dur(f):
 def say(i, text, rate):
     t, mp3 = f'{D}/v{i}.txt', f'{D}/v{i}.mp3'
     open(t, 'w', encoding='utf-8').write(text)
-    subprocess.run([sys.executable, os.path.join(HERE, 'tts.py'), t, mp3, VOICE, f'+{rate}%', f'{D}/v{i}.srt'], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, 'tts.py'), t, mp3, VOICE, f'+{rate}%', f'{D}/v{i}.srt', PITCH], check=True)
     # boshi va oxiridagi jimlikni kesish
     wav = f'{D}/v{i}.wav'
     cut = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse'
@@ -38,7 +43,7 @@ def say(i, text, rate):
 files = []
 for i, (a, b, text) in enumerate(LINES):
     room = b - a - 0.45
-    rate = 6
+    rate = BASE
     f = say(i, text, rate)
     if dur(f) > room:
         rate = int((dur(f) * (1 + rate / 100) / room - 1) * 100) + 3
@@ -51,10 +56,10 @@ inp, flt = [], []
 for i, ((a, _, _), f) in enumerate(zip(LINES, files)):
     inp += ['-i', f]
     flt.append(f'[{i + 1}:a]aresample=44100,adelay={int((a + 0.25) * 1000)}:all=1[a{i}]')
-flt.append(''.join(f'[a{i}]' for i in range(len(files))) + f'amix=inputs={len(files)}:normalize=0,loudnorm=I=-15:TP=-1.5,aresample=44100,apad,asplit[v][key]')
+flt.append(''.join(f'[a{i}]' for i in range(len(files))) + f'amix=inputs={len(files)}:normalize=0{EQ},loudnorm=I={-13 if LOUD else -15}:TP=-1.5,aresample=44100,apad,asplit[v][key]')
 flt.append('[0:a]volume=0.55[m];[m][key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=350[d]')
 flt.append('[d][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/orbita2.mp4', *inp, '-filter_complex', ';'.join(flt),
                 '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
-                '-shortest', f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}.mp4'], check=True)
-print(f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}.mp4')
+                '-shortest', f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-jarangdor' if LOUD else ''}.mp4'], check=True)
+print(f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-jarangdor' if LOUD else ''}.mp4')
