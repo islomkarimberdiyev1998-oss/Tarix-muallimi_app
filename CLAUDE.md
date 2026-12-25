@@ -130,6 +130,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 - `python3 jimi/qollanma611.py` ← `jimi/qollanma611_data.py` → `mita_out/qollanma/tarix-6-11-qollanma.pdf`: 6–11-sinf tayanch qo‘llanmasi (sanalar, shaxslar, atamalar, «Adashtirmang», «Eslab qoling»).
 
+- `python3 jimi/toplam.py` → `mita_out/toplam/`: 6-sinf §1–21 100 yopiq + 100 ochiq, 8-sinf jahon+O‘zbekiston aralash 20 talik 2 variant (javobsiz, kalit alohida).
+
 ## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
 - `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.
 
