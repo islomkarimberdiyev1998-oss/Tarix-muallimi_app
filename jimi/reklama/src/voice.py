@@ -21,7 +21,9 @@ LINES = [
 
 
 LOUD = 'jarangdor' in sys.argv  # ko‘tarinki, jarangdor uslub: tezroq, balandroq ohang, tiniqlik va zichlik
-PITCH, BASE = ('+10Hz', 12) if LOUD else ('+0Hz', 6)
+HARD = 'shiddatli' in sys.argv  # yanada baland va shiddatli
+LOUD = LOUD or HARD
+PITCH, BASE = ('+18Hz', 20) if HARD else ('+10Hz', 12) if LOUD else ('+0Hz', 6)
 EQ = ',highpass=f=90,equalizer=f=220:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=5,treble=g=3,acompressor=threshold=0.1:ratio=3:attack=5:release=120' if LOUD else ''
 
 
@@ -57,9 +59,10 @@ for i, ((a, _, _), f) in enumerate(zip(LINES, files)):
     inp += ['-i', f]
     flt.append(f'[{i + 1}:a]aresample=44100,adelay={int((a + 0.25) * 1000)}:all=1[a{i}]')
 flt.append(''.join(f'[a{i}]' for i in range(len(files))) + f'amix=inputs={len(files)}:normalize=0{EQ},loudnorm=I={-13 if LOUD else -15}:TP=-1.5,aresample=44100,apad,asplit[v][key]')
-flt.append('[0:a]volume=0.55[m];[m][key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=350[d]')
-flt.append('[d][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]')
+flt.append(f'[0:a]volume={0.8 if HARD else 0.55}[m];[m][key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=350[d]')
+FINAL = ',acompressor=threshold=0.08:ratio=4:attack=4:release=90:makeup=2,loudnorm=I=-10:TP=-1:LRA=6,aresample=44100' if HARD else ''
+flt.append(f'[d][v]amix=inputs=2:duration=first:normalize=0{FINAL},alimiter=limit=0.95[out]')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/orbita2.mp4', *inp, '-filter_complex', ';'.join(flt),
                 '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
-                '-shortest', f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-jarangdor' if LOUD else ''}.mp4'], check=True)
-print(f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-jarangdor' if LOUD else ''}.mp4')
+                '-shortest', f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-shiddatli' if HARD else '-jarangdor' if LOUD else ''}.mp4'], check=True)
+print(f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-shiddatli' if HARD else '-jarangdor' if LOUD else ''}.mp4')
