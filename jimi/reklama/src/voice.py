@@ -61,7 +61,7 @@ for i, ((a, _, _), f) in enumerate(zip(LINES, files)):
 flt.append(''.join(f'[a{i}]' for i in range(len(files))) + f'amix=inputs={len(files)}:normalize=0{EQ},loudnorm=I={-13 if LOUD else -15}:TP=-1.5,aresample=44100,apad,asplit[v][key]')
 flt.append(f'[0:a]volume={0.8 if HARD else 0.55}[m];[m][key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=350[d]')
 FINAL = ',acompressor=threshold=0.08:ratio=4:attack=4:release=90:makeup=2,loudnorm=I=-10:TP=-1:LRA=6,aresample=44100' if HARD else ''
-flt.append(f'[d][v]amix=inputs=2:duration=first:normalize=0{FINAL},alimiter=limit=0.95[out]')
+flt.append(f'[d][v]amix=inputs=2:duration=first:normalize=0{FINAL},alimiter=limit=0.82:level=disabled[out]')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{D}/orbita2.mp4', *inp, '-filter_complex', ';'.join(flt),
                 '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
                 '-shortest', f'{D}/orbita2-ovoz-{VOICE.split('-')[2][:-6].lower()}{'-shiddatli' if HARD else '-jarangdor' if LOUD else ''}.mp4'], check=True)
