@@ -12,7 +12,7 @@ D = json.load(open(F, encoding='utf-8'))
 S = D['sections']
 Q2 = json.load(open(os.path.join(ROOT, 'questions2.json'), encoding='utf-8'))['sections']
 MS_IDS, ATT_IDS = ['ms-14', 'ms-15', 'ms-16', 'ms-17'], ['att-y7', 'att-y8', 'att-y9', 'att-y10']
-ATT_NO = [7, 9, 10, 11]  # «8-variant» nomi band (att-n8)
+ATT_NO = [8, 9, 10, 11]  # yo‘lakdagi katak raqami bilan bir xil
 BAD = re.compile(r'qiziq fakt|ushbu rasm|yuqorida|rasmdagi|to‘g‘rimi|246-yil|Falastin, Finikiya va Suriyani', re.I)
 T, W = 'Test savollari', 'Yozma savollar'
 
