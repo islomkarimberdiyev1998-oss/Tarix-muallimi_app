@@ -825,6 +825,8 @@ function syncPts(){
   if(!apiOn())return Promise.resolve();
   const lb=topicLabels(),it=[];eachLeagueTopic(t=>{const v=getPts(t.id);if(v!=null)it.push([t.id,lb[t.id]||t.title,v])});
   dxIds().forEach(id=>{const v=getPts(id);if(v!=null)it.push([id,'Kunlik diagnostika · '+id.slice(4),v])});
+  xgIds().forEach(id=>it.push([id,'Xronogame · '+id.slice(3)+'-bosqich',getPts(id)]));
+  krIds().forEach(id=>{const p=(sd('qz_kross').puzzles||[]).find(x=>'kr-'+x.id===id);it.push([id,'Krossvord · '+(p?p.t:id),getPts(id)])});
   return api('/api/sync',{items:it}).then(d=>{AMI=!!(d&&d.admin);setRefs(d)}).catch(()=>{});
 }
 function openUser(u){
@@ -1487,7 +1489,7 @@ function eachLeagueTopic(cb){
 }
 // Eski (100 ballik, eng yaxshi natija) yozuvlarni bir marta ko'chirish
 function migratePts(){if(L('tp_mig')==='2')return;eachLeagueTopic(t=>{const o=L('tm_'+t.id);if(o!=null&&getPts(t.id)==null)setPts(t.id,(+o||0)/2)});L('tp_mig','2')}
-function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});return Math.round(s*10)/10} // Xronogame va Krossvord – tanga beradi, reytingga qo'shilmaydi
+function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});xgIds().forEach(id=>{s+=getPts(id)||0});krIds().forEach(id=>{s+=getPts(id)||0});return Math.round(s*10)/10} // Xronogame va Krossvord: faqat avval olingan ballar (endi ular tanga beradi)
 const LG=[[50,'Ibtidoiy'],[100,'Yunonlar'],[150,'Badaviylar'],[200,'Rim'],[250,'Salibchilar'],[300,'Karolinglar'],[350,'Guschilar'],[400,'Xorazmshohlar'],[450,'Temuriylar'],[500,'Gyozlar'],[550,'Elxoniylar'],
 [600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS'],
 [1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT'],
@@ -3199,7 +3201,7 @@ function xrBook(k){
     if(!n)box.append(h('p','mute','Hech narsa topilmadi.'))};
   s.oninput=draw;app.append(tabs,s,box);draw();
 }
-// Eski versiyada o‘tilgan bosqichlar «xg-K» yozuvi sifatida saqlangan (endi reytingga qo‘shilmaydi)
+// Avval o‘tilgan bosqichlar «xg-K» (3 ball) reytingda qoladi; yangi bosqichlar ball emas, tanga beradi
 function xgIds(){const o=[];for(let k=1;k<=70;k++)if(getPts('xg-'+k)!=null)o.push('xg-'+k);return o}
 // Xronogame endi tanga beradi (umumiy reytingga qo'shilmaydi): ⭐⭐⭐ – 10, ⭐⭐ – 3, ⭐ – 2 tanga, har bosqich kuniga 1 marta
 function xgCoin(k,st){return cnQuiz('qz_xrono','xg-'+k,st/3,`Xronogame · ${k}-bosqich`)}

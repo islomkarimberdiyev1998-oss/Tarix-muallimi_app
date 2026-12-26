@@ -307,8 +307,9 @@ def valid_pts(v):
 
 
 def in_rating(topic):
-    # «Qiziqarli tarix» (qz_*, Jumanji – jm*, Xronogame – xg-*, Krossvord – kr-*) tanga beradi, umumiy reytingga qo'shilmaydi.
-    return not topic.startswith(("qz_", "jm", "xg-", "kr-"))
+    # «Qiziqarli tarix» (qz_*, Jumanji – jm*) tanga beradi, umumiy reytingga qo'shilmaydi.
+    # Xronogame (xg-*) va Krossvord (kr-*) ham endi tanga beradi, lekin avval olingan ballari reytingda qoladi.
+    return not topic.startswith(("qz_", "jm"))
 
 
 def save_points(uid, topic, title, pts):
@@ -356,8 +357,7 @@ def leaderboard(limit=None, banned=False):
     rows = _db.execute(
         """SELECT u.*, COALESCE(SUM(p.pts),0) AS total, COUNT(p.topic) AS topics
            FROM users u LEFT JOIN points p ON p.user_id=u.id
-             AND p.topic NOT LIKE 'qz!_%' ESCAPE '!' AND p.topic NOT LIKE 'jm%'
-             AND p.topic NOT LIKE 'xg-%' AND p.topic NOT LIKE 'kr-%'"""
+             AND p.topic NOT LIKE 'qz!_%' ESCAPE '!' AND p.topic NOT LIKE 'jm%'"""
         + ("" if banned else " WHERE COALESCE(u.banned,0)=0") +
         """ GROUP BY u.id ORDER BY total DESC, u.first_seen ASC"""
     ).fetchall()
