@@ -27,3 +27,4 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   anagramma (`anagramScreen`, so‘zlar `qz_tshaxs`, `qz_davlat`, `qz_atama` dan) – 5/7/10 tangagacha.
 - Krossvord (`krossScreen`, har safar `krBuild` tuzadi) – 10/20/40; so‘z zanjiri (`zanjirScreen`) – 5/7/10.
   Ikkalasi `wbAll()` so‘zlar bazasidan (anagramma + `MN_D` + `QA_ST` qo‘shnilari) foydalanadi.
+- Xronologiya (`xronScreen`, voqealar `qz_yil` kartalari + `XR_EX`) – 5 bosqichda voqealarni tartiblash, 5/7/10 tangagacha.

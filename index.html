@@ -546,6 +546,12 @@ body.wide .tabbar{max-width:1000px;margin:0 auto;border-left:1px solid var(--lin
 .zn-p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px 9px}.zn-p.ok{border-color:var(--tq);color:var(--tq)}.zn-p.no{border-color:var(--bad);color:var(--bad)}.zn-p.on{border-color:var(--gold);color:var(--gold);font-weight:700}
 .zn-ar{color:var(--mute)}.an-cl .pill2{display:inline-block;margin-bottom:6px}.an-s.hn{color:var(--tq)}
 span.an-s{display:grid;place-items:center}
+.xr-hint{text-align:center;margin:-4px 0 8px}.xr-l{display:grid;gap:8px}
+.xr-e{display:flex;gap:10px;align-items:center;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;font-size:15px;line-height:1.35;color:var(--ink);width:100%}
+.xr-e.on{border-color:var(--gold)}.xr-e.ok{border-color:var(--tq);background:var(--okbg)}.xr-e.no{border-color:var(--bad);background:var(--nobg)}
+.xr-n{flex:0 0 32px;height:32px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:700 16px Georgia,serif}
+.xr-e.on .xr-n,.xr-e.ok .xr-n,.xr-e.no .xr-n{border:none;background:var(--gold);color:var(--ongold)}
+.xr-e b{display:block;margin-top:3px}
 </style>
 </head>
 <body>
@@ -818,6 +824,7 @@ const QZ=[
 {k:'qz_anagramma',t:'Anagramma',s:'Aralashgan harflardan tarixiy shaxs, davlat yoki atamani tuzing',img:'img/qz/anagramma.svg',fn:()=>anagramScreen(),pl:'🔤 o‘yin'},
 {k:'qz_kross',t:'Krossvord',s:'Tarixiy shaxslar, davlatlar, poytaxtlar va atamalardan har safar yangi krossvord',img:'img/qz/kross.svg',fn:()=>krossScreen(),pl:'✏️ o‘yin'},
 {k:'qz_zanjir',t:'So‘z zanjiri',s:'Har bir so‘z oldingisining oxirgi harfi bilan boshlanadi: Bobil → Lyu Ban → …',img:'img/qz/zanjir.svg',fn:()=>zanjirScreen(),pl:'🔗 o‘yin'},
+{k:'qz_xron',t:'Xronologiya',s:'Tarixiy voqealarni sodir bo‘lgan vaqti bo‘yicha tartiblang',img:'img/qz/xron.svg',fn:()=>xronScreen(),pl:'⏳ o‘yin'},
 {k:'qz_jumanji',t:'Tarixiy Jumanji',s:'70 katakli o‘yin maydoni: 5–7-sinf savollari, zar tashlang, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
 {k:'qz_davlat',t:'Tarixiy davlat',s:'Ta’rifiga qarab davlatni toping',img:'img/qz/davlat.svg'},
 {k:'qz_tshaxs',t:'Tarixiy shaxs',s:'Ta’rifiga qarab shaxsni toping',img:'img/qz/shaxs.svg'},
@@ -1869,7 +1876,7 @@ function cnHelp(){
     h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null));
   const rows=[['♟ Shaxmat, ⛀ shashka, 🧩 mantiq','g‘alaba: oson 10 · o‘rta 20 · qiyin 40; durang yoki xato bilan yechilsa – kamroq (har daraja kuniga 3 marta)'],
     ['✏️ Krossvord','natijaga qarab: oson 10, o‘rta 20, qiyin 40 tagacha (har daraja kuniga 1 marta)'],
-    ['🔤 Anagramma, 🔗 so‘z zanjiri','natijaga qarab: oson 5, o‘rta 7, qiyin 10 tagacha (har daraja kuniga 1 marta)'],
+    ['🔤 Anagramma, 🔗 so‘z zanjiri, ⏳ xronologiya','natijaga qarab: oson 5, o‘rta 7, qiyin 10 tagacha (har daraja kuniga 1 marta)'],
     ['✍️ Yozma savollar, 🗺 xarita','natijaga qarab 20 tagacha, 100% – 40 tanga'],
     ['📚 Boshqa bo‘limlar','natijaga qarab 5 tagacha, 100% – 10 tanga (har mavzu kuniga 1 marta)'],
     ['🛤 Shaxslar yo‘lagi','har yangi ⭐⭐⭐ katak – 1 tanga'],
@@ -2392,6 +2399,83 @@ function znEnd(){const lv=ZN.lv,p=ZN.sc.reduce((s,x)=>s+x.v,0)/ZN.sc.length,ok=Z
   m.append(h('div','gm-res',p>=1?'🏆':p>=.5?'🎉':'🙂'),h('b',null,`Zanjir: ${ok} / ${ZN.sc.length} ta so‘z topildi`),cnNote(n,txt));
   m.append(h('div','zn-tr fin',ZN.ch.map(x=>x.w).join(' → ')));
   m.append(h('button','jm-btn','🔄 Yangi zanjir',()=>{ov.remove();znStart(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();zanjirScreen()}));
+  document.body.append(ov);
+}
+// ===== ⏳ Xronologiya: voqealarni sodir bo'lgan vaqti bo'yicha tartiblash =====
+// Voqealar: «Yillar – voqealar» (qz_yil kartalari) + quyidagi qo'shimcha ro'yxat. 5 bosqich, har birida 4/5/6 voqea.
+// Tanga: natijaga qarab oson 5, o'rta 7, qiyin 10 tagacha (har daraja kuniga 1 marta).
+const XR_EX=[
+['mil. avv. 753-yil','Rivoyatga ko‘ra, Rim shahriga asos solinishi'],['mil. avv. 594-yil','Afinada Solon islohotlari'],
+['mil. avv. 558-yil','Kir II ning barcha forslarni birlashtirishi'],['mil. avv. 530-yil','To‘maris boshchiligidagi massagetlarning Kir II qo‘shinini tor-mor etishi'],
+['mil. avv. 525-yil','Kambiz II ning Misrni bosib olishi'],['mil. avv. 490-yil','Marafon jangi'],['mil. avv. 480-yil','Fermopil jangi (Sparta podshosi Leonid)'],
+['mil. avv. 329-yil','Aleksandr Makedonskiyning O‘rta Osiyoga bostirib kirishi'],['mil. avv. 221-yil','Sin Shixuandining Xitoyni birlashtirishi'],
+['mil. avv. 216-yil','Kanna jangi (Gannibal rimliklarni yengishi)'],['mil. avv. 206-yil','Lyu Ban boshchiligida Sin sulolasiga qarshi qo‘zg‘olon'],
+['mil. avv. 44-yil','Yuliy Sezarning o‘ldirilishi'],['305-yil','Afrig‘ning Xorazmda hokimiyat tepasiga kelishi'],['552-yil','Turk xoqonligining tashkil topishi'],
+['900-yil','Ismoil Somoniyning Balx yonida Amr ibn Laysni yengishi'],['999-yil','Qoraxoniylarning Buxoroni egallashi'],
+['1220-yil','Mo‘g‘ullarning Buxoro va Samarqandni egallashi'],['1370-yil','Amir Temurning Movarounnahrda hokimiyatni qo‘lga olishi'],
+['1402-yil','Anqara jangi: Boyazid I ning Amir Temurga asir tushishi'],['1453-yil','Usmonlilarning Konstantinopolni egallashi'],
+['1492-yil','Xristofor Kolumbning Amerikaga yetib borishi'],['1526-yil','Panipat jangi: Boburning Dehli sultonini yengishi'],
+['1709-yil','Qo‘qon xonligining tashkil topishi'],['1865-yil','Toshkentning Rossiya imperiyasi tomonidan bosib olinishi'],
+['1873-yil','Xiva xonligining Rossiya imperiyasiga qaram bo‘lishi'],['1876-yil','Qo‘qon xonligining tugatilishi'],
+['1924-yil 27-oktyabr','O‘zbekiston SSRning tashkil topishi'],['1945-yil 2-sentabr','Ikkinchi jahon urushining tugashi'],
+['1991-yil 31-avgust','O‘zbekiston mustaqilligining e’lon qilinishi'],['1992-yil 8-dekabr','O‘zbekiston Respublikasi Konstitutsiyasining qabul qilinishi']];
+const XR={},XR_N=[4,5,6],XR_R=5,XR_CAP=[5,7,10],XR_M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktyabr','noyabr','dekabr'];
+function xrKey(s){s=String(s).toLowerCase();const m=s.match(/(\d+)/);if(!m)return null;let y=+m[1];if(/mil\.?\s*avv/.test(s))y=-y;
+  let k=y*400;const dm=s.match(/(\d+)-(yanvar|fevral|mart|aprel|may|iyun|iyul|avgust|sentabr|oktyabr|noyabr|dekabr)/);
+  if(dm)k+=(XR_M.indexOf(dm[2])+1)*31+ +dm[1];return{y,k}}
+function xrPool(){if(XR.pool)return XR.pool;const out=[],seen=new Set();
+  ((sd('qz_yil').cards)||[]).concat(XR_EX).forEach(c=>{if(!Array.isArray(c)||c.length<2)return;const K=xrKey(c[0]),t=String(c[1]).trim();
+    if(!K||seen.has(t.toLowerCase()))return;seen.add(t.toLowerCase());out.push({d:String(c[0]),t,y:K.y,k:K.k})});
+  return XR.pool=out}
+function xrPick(n){const P=xrPool();
+  for(let at=0;at<200;at++){const s=shuffle(P).slice(0,n);if(new Set(s.map(x=>x.y)).size===n)return s}
+  return shuffle(P).slice(0,n)}
+function xronScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'⏳ Xronologiya'),h('div','sub','Tarixiy voqealarni sodir bo‘lgan vaqti bo‘yicha tartiblang – eng qadimgisidan eng yangisigacha.'),cnBadgeRow());
+  const l=h('div','gm-lv');
+  [0,1,2].forEach(i=>{const done=cnCnt('xr'+i),b=h('button','gm-lvb',null,()=>xrStart(i));
+    b.append(h('b',null,['🙂','😐','😤'][i]+' '+CN_LV[i].n),h('span','gold',`${XR_R} bosqich × ${XR_N[i]} ta voqea · ${XR_CAP[i]} tangagacha 🪙`),
+      h('small','mute',done?'bugungi tanga olingan – mashq rejimi':'bugun tanga beradi'));l.append(b)});
+  app.append(l,h('div','note sm',`Voqealarni tartib bilan bosing: avval eng qadimgisini (1), keyin keyingisini (2)… Raqamni bekor qilish uchun voqeani qayta bosing. Bazada ${xrPool().length} ta voqea bor.`));
+}
+function xrStart(lv){Object.assign(XR,{lv,r:0,sc:[]});xrRound()}
+function xrRound(){
+  const n=XR_N[XR.lv];Object.assign(XR,{ev:xrPick(n),ord:[],chk:0});
+  screen(xronScreen);
+  const top=h('div','an-top');top.append(h('b',null,`⏳ ${XR.r+1} / ${XR_R} bosqich`),h('span','pill2',CN_LV[XR.lv].n));
+  app.append(top,h('div','mute sm xr-hint','⬆️ Eng qadimgi voqeadan boshlab bosing'));
+  XR.box=h('div','xr-l');XR.msg=h('div','mn-msg');XR.bt=h('div',null,null);
+  app.append(XR.box,XR.msg,XR.bt);xrDraw();
+}
+function xrDraw(){
+  XR.box.innerHTML='';const right=XR.ev.slice().sort((a,b)=>a.k-b.k);
+  XR.ev.forEach((e,i)=>{const pos=XR.ord.indexOf(i),b=h('button','xr-e'+(pos>=0?' on':''));
+    if(XR.chk){const rp=right.indexOf(e);b.classList.add(rp===pos?'ok':'no');b.append(h('span','xr-n',String(pos+1)),h('div',null,null));
+      b.lastChild.append(h('div',null,e.t),h('b','gold sm',`${e.d}${rp!==pos?` · to‘g‘ri o‘rni: ${rp+1}`:''}`))}
+    else{b.append(h('span','xr-n',pos>=0?String(pos+1):''),h('div',null,e.t));
+      b.onclick=()=>{if(pos>=0)XR.ord.splice(pos,1);else XR.ord.push(i);XR.msg.textContent='';xrDraw()}}
+    XR.box.append(b)});
+  XR.bt.innerHTML='';
+  if(!XR.chk){const full=XR.ord.length===XR.ev.length;
+    XR.bt.append(h('button','btn'+(full?'':' alt'),full?'✅ Tekshirish':`Yana ${XR.ev.length-XR.ord.length} ta voqeani tanlang`,()=>{if(full)xrCheck()}),h('button','btn alt','🧹 Tozalash',()=>{XR.ord=[];xrDraw()}))}
+  else XR.bt.append(h('button','btn',XR.r+1<XR_R?'➡️ Keyingi bosqich':'🏁 Natija',()=>{XR.r++;XR.r<XR_R?xrRound():xrEnd()}));
+}
+function xrCheck(){
+  const right=XR.ev.slice().sort((a,b)=>a.k-b.k);let ok=0;XR.ord.forEach((i,p)=>{if(right[p]===XR.ev[i])ok++});
+  const v=ok/XR.ev.length;XR.sc.push(v);XR.chk=1;
+  // tekshiruvdan keyin to'g'ri tartibni ko'rsatish uchun voqealarni tanlangan tartibda qoldiramiz
+  XR.msg.textContent=v===1?'🏆 Hammasi to‘g‘ri!':`${ok} / ${XR.ev.length} ta voqea o‘z o‘rnida`;
+  if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred(v===1?'success':'error')}catch(e){}
+  xrDraw();
+}
+function xrEnd(){const lv=XR.lv,p=XR.sc.reduce((s,x)=>s+x,0)/XR.sc.length,full=XR.sc.filter(x=>x===1).length;
+  let n=0,txt;if(cnCnt('xr'+lv))txt='Bu daraja uchun bugun tanga olingan. Ertaga yana!';
+  else{n=Math.round(XR_CAP[lv]*p);if(n>0){cnCnt('xr'+lv,1);cnAdd(n,`Xronologiya · ${CN_LV[lv].n}`)}txt=n?`Xronologiya: ${CN_LV[lv].n} daraja · natija ${Math.round(p*100)}%`:'Ko‘proq voqeani to‘g‘ri tartiblang – tanga natijaga qarab beriladi.'}
+  const ov=h('div','jm-ov'),m=h('div','jm-md gm-end');ov.append(m);
+  m.append(h('div','gm-res',p>=1?'🏆':p>=.5?'🎉':'🙂'),h('b',null,`${full} / ${XR.sc.length} bosqich to‘liq to‘g‘ri · natija ${Math.round(p*100)}%`),cnNote(n,txt));
+  XR.sc.forEach((v,i)=>m.append(h('div','jm-rk',`${v===1?'✅':'🔸'} ${i+1}-bosqich: ${Math.round(v*100)}%`)));
+  m.append(h('button','jm-btn','🔄 Yana o‘ynash',()=>{ov.remove();xrStart(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();xronScreen()}));
   document.body.append(ov);
 }
 
