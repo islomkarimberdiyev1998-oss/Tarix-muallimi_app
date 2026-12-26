@@ -17,3 +17,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   darslikda yo‘q yangi ma’lumotlardan.
 - Darslik testlari (`questions2.json`, shu sinf) bilan ustma-ust tushgan savollar olib tashlanadi.
 - Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod10u.py`.
+
+## «Qiziqarli tarix»: tangalar va o‘yinlar
+- `qz_*` bo‘limlari (va Jumanji `jm1`) **umumiy reytingga qo‘shilmaydi** — `🪙 tanga` beradi
+  (`cnQuiz`, `cnGame` – `index.html`; server `in_rating()` va `leaderboard()` ham ularni chiqarib tashlaydi).
+- Tangalar: oddiy bo‘limlar 5 tagacha (100% – 10), yozma/xarita 20 tagacha (100% – 40),
+  shaxmat/shashka g‘alabasi 10/20/40. «Tarixiy qal’a» (`qalaScreen`, `QA_ST`) – serversiz, kompyuterga qarshi.

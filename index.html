@@ -449,6 +449,71 @@ body.wide #app{max-width:1000px}
 body.wide .tabbar{max-width:1000px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:16px 16px 0 0}
 @media (min-width:820px){body.wide .bks,body.wide .secs{grid-template-columns:1fr 1fr}}
 @media (min-width:820px){body.wide{font-size:17px}}
+/* ===== Tangalar, shaxmat, shashka, Tarixiy qal'a ===== */
+.cn-b{display:inline-flex;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:4px 11px;font-weight:700;color:var(--gold);white-space:nowrap}
+.cn-b i{font-style:normal}
+.cn-top{display:flex;gap:12px;align-items:center}
+.cn-big{flex:none;font:700 26px Georgia,serif;color:var(--gold);min-width:84px;text-align:center}
+.cn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cn-row .btn{margin-top:10px;padding:11px 8px}
+.cn-help{width:100%;max-width:520px;max-height:86vh;overflow:auto}.cn-help>b{display:block;margin:4px 0 6px}
+.cn-note{display:flex;gap:10px;align-items:center;text-align:left;background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:10px 0}
+.cn-note .cn-i{font-size:26px}.cn-note b{color:var(--gold)}
+.gm-cn{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 12px}
+.lnk{background:none;color:var(--tq);text-decoration:underline;padding:4px 0}
+.gm-lv{display:grid;gap:10px;margin-bottom:12px}
+.gm-lvb{display:grid;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.gm-lvb b{font-size:17px}.gm-lvb small{font-size:12px}
+.gm-st{text-align:center;font-weight:700;margin:-4px 0 10px;min-height:22px}
+.gm-bd{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:440px;margin:0 auto;aspect-ratio:1;border:3px solid #6b4a24;border-radius:6px;overflow:hidden;user-select:none}
+.gm-bd .sq{position:relative;background:#ecd9b0;padding:0;display:grid;place-items:center;border-radius:0;aspect-ratio:1}
+.gm-bd .sq.dk{background:#a9774a}
+.gm-bd.dr .sq{background:#f0e1c0}.gm-bd.dr .sq.dk{background:#6f8f4e}
+.gm-bd .sq.lm{box-shadow:inset 0 0 0 100px rgba(246,196,83,.38)}
+.gm-bd .sq.sel{box-shadow:inset 0 0 0 100px rgba(52,184,166,.55)}
+.gm-bd .sq.ck{box-shadow:inset 0 0 0 100px rgba(229,103,91,.65)}
+.gm-bd .sq.mv::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(13,27,54,.45)}
+.gm-bd .sq.cap::after{content:'';position:absolute;inset:6%;border-radius:50%;border:4px solid rgba(13,27,54,.45)}
+.gm-bd .sq.must{box-shadow:inset 0 0 0 3px #f6c453}
+.gm-bd .pc{font-size:min(9vw,44px);line-height:1;position:relative;z-index:1}
+.gm-bd .pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000,1px 1px 0 #333}
+.gm-bd .pc.b{color:#1a1a1a;text-shadow:0 0 2px #fff8}
+.gm-bd .cr,.gm-bd .cf{position:absolute;font:700 9px system-ui;font-style:normal;color:#0006}
+.gm-bd .cr{left:2px;top:1px}.gm-bd .cf{right:2px;bottom:0}
+.gm-bd .dc{width:78%;height:78%;border-radius:50%;display:grid;place-items:center;font-size:min(5vw,22px);position:relative;z-index:1}
+.gm-bd .dc.w{background:radial-gradient(circle at 35% 30%,#fff,#e8dcc4);border:2px solid #9b8b6a;color:#a8741a}
+.gm-bd .dc.b{background:radial-gradient(circle at 35% 30%,#555,#111);border:2px solid #000;color:#f6c453}
+.gm-end{text-align:center}.gm-res{font-size:54px;line-height:1.1}
+.qa-ch{display:grid;gap:10px}
+.qa-st{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.qa-st .pill2{white-space:normal;text-align:center;max-width:88px}
+.qa-ic{flex:none;font-size:30px;width:44px;height:44px;display:grid;place-items:center;background:var(--bg);border-radius:12px}
+.qa-ic.big{font-size:40px;width:64px;height:64px;margin:0 auto 6px}
+.qa-tx{flex:1;min-width:0}.qa-tx b{font-family:Georgia,serif;font-size:17px}.qa-tx small{display:block;font-size:12px;margin-top:3px}
+.qa-pk,.qa-bs{width:100%;max-width:520px;max-height:88vh;overflow:auto;text-align:center}
+.qa-pk>b,.qa-bs>b{display:block;margin:8px 0 4px}
+.qa-nbl{display:grid;gap:4px;text-align:left;font-size:14px;margin:4px 0}
+.qa-hd{display:flex;align-items:center;gap:10px;margin:0 0 10px}.qa-hd>div:nth-child(2){flex:1;min-width:0}.qa-hd b{font-family:Georgia,serif;font-size:18px}
+.qa-pr{margin-bottom:10px}.qa-bar{height:7px;background:var(--panel);border-radius:4px;overflow:hidden;margin-top:6px}.qa-bar i{display:block;height:100%;background:var(--gold)}
+.qa-res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.qa-rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.qa-rc b{display:block;font-size:16px}.qa-rc small{color:var(--mute);font-size:12px}
+.qa-xz{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--gold) 12%,var(--panel));border:1px solid var(--gold);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.qa-xz>div{flex:1;min-width:0}.qa-col{width:auto;flex:none;margin:0;padding:10px 16px;background:var(--gold);color:var(--ongold)}
+.qa-map{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#0006;padding:4px;border-radius:12px}
+.qa-tl{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;color:#fff;text-shadow:0 1px 2px #000;position:relative;overflow:hidden}
+.qa-tl small{font-size:9.5px;line-height:1.1;text-align:center}.qa-tl b{font-size:11px}
+.qa-tl.t-d{background:#a5844f}.qa-tl.t-v{background:#4f9a5a}.qa-tl.t-r{background:linear-gradient(135deg,#4f9a5a 30%,#3a86c8 30% 70%,#4f9a5a 70%)}
+.qa-tl.t-s{background:linear-gradient(180deg,#c9b27a 35%,#2d6fa3 35%)}.qa-tl.t-t{background:linear-gradient(160deg,#9aa0ab,#5e626c)}.qa-tl.t-q{background:#b8862f}
+.qa-tl.lk{filter:grayscale(.65) brightness(.55)}
+.qa-tl.buy{outline:2px dashed var(--gold);outline-offset:-3px}
+.qa-tl.own{box-shadow:inset 0 0 0 2px #fff8}.qa-tl.cs{box-shadow:inset 0 0 0 3px var(--gold)}
+.qa-e{font-size:min(7vw,30px);line-height:1}
+.qa-lg2{margin:6px 0 12px}
+.qa-pop{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qa-pop span{background:var(--bg);border-radius:10px;padding:4px 9px;font-size:13px}
+.qa-nb{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.qa-nb>div{flex:1;min-width:0}
+.qa-nb.cq{opacity:.7}
+.qa-atk{flex:none;background:var(--bad);color:#fff;font-weight:700;border-radius:10px;padding:8px 10px;white-space:nowrap}
+.qa-opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:8px}
+.qa-opt>div{flex:1;min-width:0}.qa-opt small{display:block;font-size:12px}.qa-opt.lk{opacity:.5}
 </style>
 </head>
 <body>
@@ -714,6 +779,9 @@ function payAdminScreen(){
   app.append(wc,pc,xc);
 }
 const QZ=[
+{k:'qz_qala',t:'Tarixiy qal’a',s:'Tangaga yer sotib oling, kasb egalarini joylang, qo‘shni qabila va davlatlarni bo‘ysundiring',img:'img/qz/qala.svg',fn:()=>qalaScreen(),pl:'🏰 o‘yin'},
+{k:'qz_shaxmat',t:'Shaxmat',s:'Kompyuterga qarshi: oson, o‘rta, qiyin · g‘alaba 40 tangagacha',img:'img/qz/shaxmat.svg',fn:()=>chessScreen(),pl:'♟ o‘yin'},
+{k:'qz_shashka',t:'Shashka',s:'Kompyuterga qarshi: oson, o‘rta, qiyin · g‘alaba 40 tangagacha',img:'img/qz/shashka.svg',fn:()=>draughtsScreen(),pl:'⛀ o‘yin'},
 {k:'qz_jumanji',t:'Tarixiy Jumanji',s:'70 katakli o‘yin maydoni: 5–7-sinf savollari, zar tashlang, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
 {k:'qz_davlat',t:'Tarixiy davlat',s:'Ta’rifiga qarab davlatni toping',img:'img/qz/davlat.svg'},
 {k:'qz_tshaxs',t:'Tarixiy shaxs',s:'Ta’rifiga qarab shaxsni toping',img:'img/qz/shaxs.svg'},
@@ -1067,7 +1135,8 @@ function getPts(id){const r=L('tp_'+id);if(r==null||r==='')return null;const p=S
 function setPts(id,v){v=Math.max(0,Math.min(PT_MAX,Math.round(v*10)/10));L('tp_'+id,v+'|'+sig(id,String(v)))}
 function eachLeagueTopic(cb){
   const S2=(DATA&&DATA.sections)||{};
-  Object.keys(S2).forEach(k=>{if(EXS.indexOf(k)>=0)return;const x=S2[k],f=t=>{if(!t.exam&&t.questions&&t.questions.length)cb(t)};
+  Object.keys(S2).forEach(k=>{if(EXS.indexOf(k)>=0||isQz(k))return; // Qiziqarli tarix – tanga uchun, reytingga qo'shilmaydi
+   const x=S2[k],f=t=>{if(!t.exam&&t.questions&&t.questions.length)cb(t)};
     if(x.grades)Object.keys(x.grades).forEach(g=>{const G=x.grades[g];(G.topics||[]).forEach(f);Object.values(G.books||{}).forEach(b=>(b.topics||[]).forEach(f))});
     (x.topics||[]).forEach(f)});
 }
@@ -1610,6 +1679,7 @@ function ylPlay(k){
   };
   const result=()=>{
     m.innerHTML='';const all=ok===YL_Q;
+    if(all&&YL.best[k-1]<YL_Q){YL.best[k-1]=YL_Q;ylSave();cnAdd(1,`Shaxslar yo‘lagi: ${k}-katak`);toast('+1 🪙 tanga')}
     m.append(h('div','yl-res'+(all?' all':''),all?'⭐⭐⭐':`${ok}/${YL_Q}`),
       h('b',null,all?`Ajoyib! ${k}-katakda 3 ta yulduz yondi!`:`${ok} ta to‘g‘ri javob`),
       h('div','mute sm',all?'Uchala savolga ham to‘g‘ri javob berdingiz.':'Yulduzlar uchun uchala savol ham to‘g‘ri bo‘lishi kerak. Keyinroq bu katakni bosib, qayta urinib ko‘rishingiz mumkin.'));
@@ -1712,6 +1782,8 @@ function jmEnd(w){
   const ov=h('div','jm-ov'),m=h('div','jm-md');ov.append(m);
   m.append(h('div','jm-q',JM.n===1?'🏆 Siz FINISHga yetdingiz!':`🏆 G‘olib: ${JM_TEAMS[w]}!`));
   if(JM.n===1){
+    const p=JM.mv[0]?JM.ok[0]/JM.mv[0]:0,cn=cnQuiz('qz_jumanji','jm1',p,'Tarixiy Jumanji');
+    m.append(cnNote(cn.n,cn.done?'Jumanji uchun bugun tanga olingan.':'To‘g‘ri javoblar ulushiga qarab: 5 tagacha, hammasi to‘g‘ri – 10 tanga'));
     m.append(h('div','jm-rk',`Yurishlar soni: ${JM.mv[0]}`),h('div','jm-rk',`To‘g‘ri javoblar: ${JM.ok[0]} / ${JM.mv[0]}`),
       h('div','sub',JM.mv[0]<=24?'Ajoyib! Siz haqiqiy tarixchisiz.':'Yaxshi! Kamroq yurishda yetib borishga harakat qiling.'));
   }else{
@@ -1721,6 +1793,532 @@ function jmEnd(w){
   m.append(h('button','jm-btn','🔄 Yangi o‘yin',()=>{ov.remove();jumanjiScreen(JM.n)}));
   document.body.append(ov);
 }
+// ===== 🪙 Tangalar: «Qiziqarli tarix» o'yinlari uchun. Umumiy reytingga QO'SHILMAYDI =====
+// Oddiy bo'limlar: natijaga qarab 5 tagacha, 100% – 10 tanga. Qiyin bo'limlar (yozma, xarita): 20 tagacha, 100% – 40.
+// Shaxmat, shashka: qiyinlik darajasiga qarab g'alaba 10 / 20 / 40 tanga. Tangalar «Tarixiy qal'a» o'yinida sarflanadi.
+const CN_HARD=['qz_yozma','qz_xarita'],CN_LV=[{n:'Oson',c:10},{n:'O‘rta',c:20},{n:'Qiyin',c:40}],CN_WINS=3;
+function cnGet(){const r=L('cn_bal');if(!r)return 0;const p=String(r).split('|'),v=+p[0];return p.length===2&&v>=0&&sig('cn',p[0])===p[1]?v:0}
+function cnSet(v){v=Math.max(0,Math.round(v));L('cn_bal',v+'|'+sig('cn',String(v)))}
+function cnLog(){try{const a=JSON.parse(L('cn_log')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function cnAdd(n,why){n=Math.round(n);if(!n)return 0;cnSet(cnGet()+n);const lg=cnLog();lg.unshift([Date.now(),n,String(why||'')]);L('cn_log',JSON.stringify(lg.slice(0,40)));return n}
+const cnDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function cnCnt(key,inc){let s;try{s=JSON.parse(L('cn_day')||'{}')||{}}catch(e){s={}}
+  if(s.d!==cnDay()){s={d:cnDay(),c:{}}}const v=s.c[key]||0;if(inc){s.c[key]=v+inc;L('cn_day',JSON.stringify(s))}return v}
+const isQz=k=>/^qz_/.test(k||'');
+// Test natijasi uchun tanga (har mavzu kuniga bir marta)
+function cnQuiz(k,id,p,title){
+  if(cnCnt('t:'+id))return{n:0,done:1};
+  const hard=CN_HARD.indexOf(k)>=0,n=p>=1?(hard?40:10):Math.round((hard?20:5)*p);
+  if(n>0){cnCnt('t:'+id,1);cnAdd(n,title)}
+  return{n,hard};
+}
+// O'yindagi g'alaba (shaxmat, shashka): har daraja uchun kuniga CN_WINS ta g'alaba tanga beradi
+function cnGame(g,lv,res,title){ // res: 1 – g'alaba, .5 – durang, 0 – mag'lubiyat
+  if(!res)return 0;const key=g+lv;if(cnCnt(key)>=CN_WINS)return -1;
+  cnCnt(key,1);return cnAdd(CN_LV[lv].c*res,`${title} · ${CN_LV[lv].n}`);
+}
+function cnLeft(g,lv){return Math.max(0,CN_WINS-cnCnt(g+lv))}
+function cnBadge(){const b=h('span','cn-b');b.append(h('i',null,'🪙'),h('b',null,String(cnGet())));return b}
+function cnCard(){
+  const c=h('div','card cn-card'),top=h('div','cn-top');
+  top.append(h('div','cn-big',`🪙 ${cnGet()}`),h('div',null,null));
+  top.lastChild.append(h('b',null,'Tangalaringiz'),h('div','mute sm','Qiziqarli tarix o‘yinlaridan to‘planadi va «Tarixiy qal’a»da sarflanadi. Umumiy reytingga qo‘shilmaydi.'));
+  c.append(top);
+  const r=h('div','cn-row');r.append(h('button','btn',`🏰 Tarixiy qal’a`,qalaScreen),h('button','btn alt','Qanday topiladi?',cnHelp));c.append(r);
+  return c;
+}
+function cnHelp(){
+  const sh=exSheet(),c=h('div','card cn-help');
+  c.append(h('b',null,'🪙 Tanga qanday topiladi'),
+    h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null));
+  const rows=[['♟ Shaxmat, ⛀ shashka','g‘alaba: oson 10 · o‘rta 20 · qiyin 40; durang – yarmi (har daraja kuniga 3 marta)'],
+    ['✍️ Yozma savollar, 🗺 xarita','natijaga qarab 20 tagacha, 100% – 40 tanga'],
+    ['📚 Boshqa bo‘limlar','natijaga qarab 5 tagacha, 100% – 10 tanga (har mavzu kuniga 1 marta)'],
+    ['🛤 Shaxslar yo‘lagi','har yangi ⭐⭐⭐ katak – 1 tanga'],
+    ['🏰 Qal’a xazinasi','hunarmandchilik, savdo va o‘lpondan – o‘rtacha kuniga 10 tanga']];
+  c.querySelectorAll('.row2').forEach((r,i)=>{r.append(h('span',null,rows[i][0]),h('span','mute sm',rows[i][1]))});
+  const lg=cnLog().slice(0,8);
+  if(lg.length){c.append(h('b',null,'Oxirgi tushumlar'));lg.forEach(x=>{const r=h('div','row2');r.append(h('span','sm',x[2]),h('span','gold',(x[1]>0?'+':'')+x[1]));c.append(r)})}
+  c.append(h('button','btn alt','Yopish',()=>sh.remove()));sh.append(c);
+}
+function cnNote(n,txt){const d=h('div','cn-note');d.append(h('span','cn-i','🪙'),h('div',null,null));d.lastChild.append(h('b',null,n>0?`+${n} tanga`:'Tanga yo‘q'),h('div','mute sm',txt));return d}
+
+// ===== ♟ Shaxmat: kompyuterga qarshi (oq – o'quvchi). 3 daraja: oson / o'rta / qiyin =====
+const CH={},CH_V={p:100,n:320,b:330,r:500,q:900,k:0},CH_G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const N8=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KD=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const chW=p=>p===p.toUpperCase();
+function chInit(){const r='rnbqkbnr',b=Array(64).fill(null);
+  for(let c=0;c<8;c++){b[c]=r[c];b[8+c]='p';b[48+c]='P';b[56+c]=r[c].toUpperCase()}
+  return{b,w:true,ca:{K:1,Q:1,k:1,q:1},ep:-1,hm:0}}
+function chPseudo(s,w){const m=[],b=s.b;
+  for(let i=0;i<64;i++){const p=b[i];if(!p||chW(p)!==w)continue;const r=i>>3,c=i&7,t=p.toLowerCase();
+    const add=(j,x)=>m.push(Object.assign({f:i,t:j},x||{})),own=j=>b[j]&&chW(b[j])===w;
+    if(t==='p'){const d=w?-1:1,r1=r+d;if(r1<0||r1>7)continue;const j=r1*8+c,last=r1===0||r1===7;
+      if(!b[j]){add(j,last?{pr:1}:0);if(r===(w?6:1)&&!b[j+8*d])add(j+8*d)}
+      for(const dc of[-1,1]){const cc=c+dc;if(cc<0||cc>7)continue;const k=r1*8+cc;
+        if(b[k]&&!own(k))add(k,last?{pr:1}:0);else if(k===s.ep)add(k,{ep:r*8+cc})}}
+    else if(t==='n'||t==='k'){
+      for(const[dr,dc]of(t==='n'?N8:KD)){const rr=r+dr,cc=c+dc;if(rr<0||rr>7||cc<0||cc>7)continue;const j=rr*8+cc;if(!own(j))add(j)}
+      if(t==='k'&&i===(w?60:4)){const R=w?'R':'r';
+        if(s.ca[w?'K':'k']&&!b[i+1]&&!b[i+2]&&b[i+3]===R)add(i+2,{cs:[i+3,i+1]});
+        if(s.ca[w?'Q':'q']&&!b[i-1]&&!b[i-2]&&!b[i-3]&&b[i-4]===R)add(i-2,{cs:[i-4,i-1]})}}
+    else{const ds=t==='b'?KD.filter(d=>d[0]&&d[1]):t==='r'?KD.filter(d=>!d[0]||!d[1]):KD;
+      for(const[dr,dc]of ds){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const j=rr*8+cc;if(b[j]){if(!own(j))add(j);break}add(j);rr+=dr;cc+=dc}}}}
+  return m}
+function chAtt(b,sq,by){const r=sq>>3,c=sq&7,is=(j,set)=>{const p=b[j];return p&&chW(p)===by&&set.indexOf(p.toLowerCase())>=0};
+  const pr=by?r+1:r-1;if(pr>=0&&pr<8)for(const dc of[-1,1]){const cc=c+dc;if(cc>=0&&cc<8&&is(pr*8+cc,'p'))return true}
+  for(const[dr,dc]of N8){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&is(rr*8+cc,'n'))return true}
+  for(const[dr,dc]of KD){let rr=r+dr,cc=c+dc,st=1;while(rr>=0&&rr<8&&cc>=0&&cc<8){const j=rr*8+cc;
+    if(b[j]){if(is(j,dr&&dc?'bq':'rq')||(st&&is(j,'k')))return true;break}rr+=dr;cc+=dc;st=0}}
+  return false}
+function chDo(s,m){const b=s.b.slice(),p=b[m.f],w=chW(p),cap=b[m.t];
+  b[m.t]=m.pr?(w?'Q':'q'):p;b[m.f]=null;if(m.ep!=null)b[m.ep]=null;if(m.cs){b[m.cs[1]]=b[m.cs[0]];b[m.cs[0]]=null}
+  const ca=Object.assign({},s.ca);if(p==='K')ca.K=ca.Q=0;if(p==='k')ca.k=ca.q=0;
+  [[63,'K'],[56,'Q'],[7,'k'],[0,'q']].forEach(([q,f])=>{if(m.f===q||m.t===q)ca[f]=0});
+  const pw=p.toLowerCase()==='p';
+  return{b,w:!s.w,ca,ep:pw&&Math.abs(m.t-m.f)===16?(m.f+m.t)/2:-1,hm:(pw||cap||m.ep!=null)?0:s.hm+1}}
+const chK=(b,w)=>b.indexOf(w?'K':'k');
+function chLegal(s){const w=s.w;return chPseudo(s,w).filter(m=>{
+  if(m.cs&&(chAtt(s.b,m.f,!w)||chAtt(s.b,(m.f+m.t)/2,!w)))return false;
+  const n=chDo(s,m);return !chAtt(n.b,chK(n.b,w),!w)})}
+function chEval(b){let v=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const w=chW(p),t=p.toLowerCase(),r=i>>3,c=i&7;
+  let x=CH_V[t];const cen=3.5-Math.max(Math.abs(r-3.5),Math.abs(c-3.5));
+  if(t==='n'||t==='b')x+=cen*9;else if(t==='p')x+=(w?6-r:r-1)*7+(c>1&&c<6?cen*5:0);else if(t==='q')x+=cen*2;else if(t==='k')x+=(w?r===7:r===0)?12:0;
+  v+=w?x:-x}return v}
+const chCv=(s,m)=>(s.b[m.t]?CH_V[s.b[m.t].toLowerCase()]*10-CH_V[s.b[m.f].toLowerCase()]:0)+(m.pr?800:0);
+function chQ(s,a,bt,qd){const st=(s.w?1:-1)*chEval(s.b);if(st>=bt||qd<=0)return st;if(st>a)a=st;
+  const ms=chPseudo(s,s.w).filter(m=>s.b[m.t]||m.pr).sort((x,y)=>chCv(s,y)-chCv(s,x));
+  for(const m of ms){const n=chDo(s,m);if(chAtt(n.b,chK(n.b,s.w),!s.w))continue;const v=-chQ(n,-bt,-a,qd-1);if(v>a)a=v;if(a>=bt)break}
+  return a}
+function chSearch(s,d,a,bt,qd){
+  if(d<=0)return chQ(s,a,bt,qd);
+  const ms=chLegal(s);
+  if(!ms.length)return chAtt(s.b,chK(s.b,s.w),!s.w)?-99999-d:0;
+  if(s.hm>=100)return 0;
+  ms.sort((x,y)=>chCv(s,y)-chCv(s,x));
+  for(const m of ms){const v=-chSearch(chDo(s,m),d-1,-bt,-a,qd);if(v>a)a=v;if(a>=bt)break}
+  return a}
+function chAI(s,lv){const ms=shuffle(chLegal(s));if(!ms.length)return null;
+  if(lv===0&&Math.random()<.3)return ms[0];
+  const D=[1,2,3][lv],Q=[1,3,4][lv],N=[70,20,4][lv];let best=ms[0],bv=-1e9;
+  for(const m of ms){const v=-chSearch(chDo(s,m),D-1,-1e9,1e9,Q)+(Math.random()*2-1)*N;if(v>bv){bv=v;best=m}}
+  return best}
+function chOnlyKings(b){return b.every(p=>!p||p.toLowerCase()==='k')}
+function chessScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'♟ Shaxmat'),h('div','sub','Kompyuterga qarshi o‘yin. Siz oq donalar bilan o‘ynaysiz va birinchi yurasiz.'),cnBadgeRow());
+  gmLevels('ch',chStart);
+  app.append(h('div','note sm',null));app.lastChild.append('Qoidalar: rokirovka va «o‘tib ketayotgan piyodani olish» bor; piyoda oxirgi qatorga yetsa – farzin bo‘ladi. Mot – g‘alaba, pat yoki 50 yurish davomida hech narsa olinmasa – durang.');
+}
+function cnBadgeRow(){const r=h('div','gm-cn');r.append(cnBadge(),h('button','lnk','Tangalar haqida',cnHelp));return r}
+function gmLevels(g,go){
+  const l=h('div','gm-lv');
+  CN_LV.forEach((x,i)=>{const left=cnLeft(g,i),b=h('button','gm-lvb',null,()=>go(i));
+    b.append(h('b',null,['🙂','😐','😤'][i]+' '+x.n),h('span','gold',`g‘alaba: +${x.c} 🪙`),h('small','mute',left?`bugun yana ${left} marta tanga beradi`:'bugungi tanga limiti tugadi'));l.append(b)});
+  app.append(l);
+}
+function chStart(lv){
+  screen(chessScreen);Object.assign(CH,{s:chInit(),lv,sel:-1,ms:[],last:null,over:0,ply:0,busy:0});
+  app.append(h('h2',null,`♟ Shaxmat · ${CN_LV[lv].n}`));
+  CH.st=h('div','gm-st');CH.bd=h('div','gm-bd ch');app.append(CH.st,CH.bd);
+  app.append(h('button','btn alt','🏳 Taslim bo‘lish',()=>{if(!CH.over&&confirm('Taslim bo‘lasizmi?'))chEnd(0,'Siz taslim bo‘ldingiz.')}));
+  chDraw();
+}
+function chDraw(){
+  const s=CH.s,b=s.b,tg2=new Set(CH.ms.map(m=>m.t)),ck=chAtt(b,chK(b,s.w),!s.w)?chK(b,s.w):-1;
+  CH.bd.innerHTML='';
+  for(let i=0;i<64;i++){const r=i>>3,c=i&7,p=b[i],q=h('button','sq'+((r+c)%2?' dk':''));
+    if(i===CH.sel)q.classList.add('sel');if(CH.last&&(i===CH.last.f||i===CH.last.t))q.classList.add('lm');if(i===ck)q.classList.add('ck');
+    if(tg2.has(i))q.classList.add(p?'cap':'mv');
+    if(p){const e=h('span','pc '+(chW(p)?'w':'b'),CH_G[p.toLowerCase()]+'\uFE0E');q.append(e)}
+    if(c===0)q.append(h('i','cr',String(8-r)));if(r===7)q.append(h('i','cf','abcdefgh'[c]));
+    q.onclick=()=>chTap(i);CH.bd.append(q)}
+  CH.st.textContent=CH.over?CH.st.textContent:CH.busy?'🤔 Kompyuter o‘ylayapti…':(ck>=0?'⚠️ Shoh!':'Sizning yurishingiz');
+}
+function chTap(i){
+  if(CH.over||CH.busy||!CH.s.w)return;const p=CH.s.b[i];
+  const m=CH.ms.find(x=>x.t===i);
+  if(m){chMove(m);return}
+  if(p&&chW(p)){CH.sel=i;CH.ms=chLegal(CH.s).filter(x=>x.f===i)}else{CH.sel=-1;CH.ms=[]}
+  chDraw();
+}
+function chMove(m){
+  CH.s=chDo(CH.s,m);CH.last=m;CH.sel=-1;CH.ms=[];CH.ply++;
+  if(chCheckEnd())return;
+  CH.busy=1;chDraw();const sc=SCRN;
+  setTimeout(()=>{if(sc!==SCRN)return;const a=chAI(CH.s,CH.lv);CH.busy=0;if(!a)return chCheckEnd();
+    CH.s=chDo(CH.s,a);CH.last=a;CH.ply++;if(!chCheckEnd())chDraw()},60);
+}
+function chCheckEnd(){const s=CH.s,ms=chLegal(s);
+  if(!ms.length){const mate=chAtt(s.b,chK(s.b,s.w),!s.w);chDraw();return chEnd(mate?(s.w?0:1):.5,mate?(s.w?'Mot! Kompyuter yutdi.':'Mot! Siz yutdingiz!'):'Pat – durang.'),true}
+  if(s.hm>=100||chOnlyKings(s.b)||CH.ply>=400){chDraw();chEnd(.5,'Durang.');return true}
+  return false}
+function gmEnd(g,lv,res,msg,again,back,title){
+  const n=cnGame(g,lv,res,title);
+  const ov=h('div','jm-ov'),m=h('div','jm-md gm-end');ov.append(m);
+  m.append(h('div','gm-res',res===1?'🏆':res?'🤝':'😔'),h('b',null,msg),
+    cnNote(n>0?n:0,n>0?`${title}: ${CN_LV[lv].n} daraja`:n<0?'Bu daraja uchun bugungi tanga limiti (3 ta g‘alaba) tugagan. Ertaga yana!':res?'':'Yutqazganda tanga berilmaydi. Yana urinib ko‘ring!'),
+    h('button','jm-btn','🔄 Yana o‘ynash',()=>{ov.remove();again(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();back()}));
+  document.body.append(ov);
+}
+function chEnd(res,msg){CH.over=1;CH.st.textContent=msg;gmEnd('ch',CH.lv,res,msg,chStart,chessScreen,'Shaxmat')}
+
+// ===== ⛀ Shashka (rus shashkasi): kompyuterga qarshi. Urish majburiy, damka uzoqqa yuradi =====
+const DR={},DD=[[-1,-1],[-1,1],[1,-1],[1,1]];
+const drW=p=>p==='w'||p==='W',drK=p=>p==='W'||p==='B';
+function drInit(){const b=Array(64).fill(null);for(let i=0;i<64;i++){const r=i>>3,c=i&7;if((r+c)%2){if(r<3)b[i]='b';else if(r>4)b[i]='w'}}return{b,w:true,qm:0}}
+function drCap(b,sq,K,w,path,cap,out){let any=false;
+  for(const[dr,dc]of DD){let r=(sq>>3)+dr,c=(sq&7)+dc;
+    if(K)while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){r+=dr;c+=dc}
+    if(r<0||r>7||c<0||c>7)continue;const j=r*8+c,p=b[j];
+    if(!p||drW(p)===w||cap.indexOf(j)>=0)continue;
+    let lr=r+dr,lc=c+dc;const term=[];let cont=false;
+    while(lr>=0&&lr<8&&lc>=0&&lc<8&&!b[lr*8+lc]){const l=lr*8+lc,K2=K||(w?lr===0:lr===7),np=path.concat(l),nc=cap.concat(j);
+      any=true;if(drCap(b,l,K2,w,np,nc,out))cont=true;else term.push({p:np,c:nc});
+      if(!K)break;lr+=dr;lc+=dc}
+    if(!cont)term.forEach(x=>out.push(x))}
+  return any}
+function drMoves(s){const b=s.b,w=s.w,caps=[],quiet=[];
+  for(let i=0;i<64;i++){const p=b[i];if(!p||drW(p)!==w)continue;const K=drK(p),bb=b.slice();bb[i]=null;
+    drCap(bb,i,K,w,[i],[],caps);
+    if(caps.length)continue;
+    for(const[dr,dc]of DD){if(!K&&dr!==(w?-1:1))continue;let r=(i>>3)+dr,c=(i&7)+dc;
+      while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){quiet.push({p:[i,r*8+c],c:[]});if(!K)break;r+=dr;c+=dc}}}
+  return caps.length?caps:quiet}
+function drDo(s,m){const b=s.b.slice(),f=m.p[0],t=m.p[m.p.length-1];let p=b[f];b[f]=null;
+  m.c.forEach(j=>b[j]=null);
+  const w=drW(p);if(!drK(p)&&(m.p.some(x=>(x>>3)===(w?0:7))))p=w?'W':'B';
+  b[t]=p;return{b,w:!s.w,qm:m.c.length?0:s.qm+1}}
+function drEval(b){let v=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const w=drW(p),r=i>>3,c=i&7;
+  let x=drK(p)?320:100+(w?7-r:r)*6+(c>1&&c<6?4:0)+((w?r===7:r===0)?8:0);v+=w?x:-x}return v}
+function drSearch(s,d,a,bt){const ms=drMoves(s);if(!ms.length)return -9999-d;
+  if(d<=0&&!ms[0].c.length)return (s.w?1:-1)*drEval(s.b);
+  if(d<=-4)return (s.w?1:-1)*drEval(s.b);
+  ms.sort((x,y)=>y.c.length-x.c.length);
+  for(const m of ms){const v=-drSearch(drDo(s,m),d-1,-bt,-a);if(v>a)a=v;if(a>=bt)break}
+  return a}
+function drAI(s,lv){const ms=shuffle(drMoves(s));if(!ms.length)return null;if(ms.length===1)return ms[0];
+  if(lv===0&&Math.random()<.35)return ms[0];
+  const D=[2,4,6][lv],N=[60,15,2][lv];let best=ms[0],bv=-1e9;
+  for(const m of ms){const v=-drSearch(drDo(s,m),D-1,-1e9,1e9)+(Math.random()*2-1)*N;if(v>bv){bv=v;best=m}}
+  return best}
+function draughtsScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'⛀ Shashka'),h('div','sub','Kompyuterga qarshi. Siz oq donalar bilan o‘ynaysiz va birinchi yurasiz.'),cnBadgeRow());
+  gmLevels('dr',drStart);
+  app.append(h('div','note sm','Qoidalar (rus shashkasi): urish majburiy, orqaga ham urish mumkin; bir yurishda bir nechta donani ketma-ket urish mumkin. Oxirgi qatorga yetgan dona damkaga aylanadi va istalgan uzoqlikka yuradi. Raqibning yurishi qolmasa – g‘alaba.'));
+}
+function drStart(lv){
+  screen(draughtsScreen);Object.assign(DR,{s:drInit(),lv,sel:-1,ms:[],last:null,over:0,busy:0,ply:0});
+  app.append(h('h2',null,`⛀ Shashka · ${CN_LV[lv].n}`));
+  DR.st=h('div','gm-st');DR.bd=h('div','gm-bd dr');app.append(DR.st,DR.bd);
+  app.append(h('button','btn alt','🏳 Taslim bo‘lish',()=>{if(!DR.over&&confirm('Taslim bo‘lasizmi?'))drEnd(0,'Siz taslim bo‘ldingiz.')}));
+  drDraw();
+}
+function drDraw(){
+  const b=DR.s.b,all=DR.s.w&&!DR.busy?drMoves(DR.s):[],from=new Set(all.map(m=>m.p[0])),to=new Set(DR.ms.map(m=>m.p[m.p.length-1]));
+  const lp=new Set(DR.last?DR.last.p:[]);DR.bd.innerHTML='';
+  for(let i=0;i<64;i++){const r=i>>3,c=i&7,p=b[i],q=h('button','sq'+((r+c)%2?' dk':''));
+    if(i===DR.sel)q.classList.add('sel');if(lp.has(i))q.classList.add('lm');if(to.has(i))q.classList.add('mv');
+    if(!DR.over&&DR.sel<0&&from.has(i)&&all[0].c.length)q.classList.add('must');
+    if(p){q.append(h('span','dc '+(drW(p)?'w':'b')+(drK(p)?' k':''),drK(p)?'♛':''))}
+    q.onclick=()=>drTap(i);DR.bd.append(q)}
+  if(!DR.over)DR.st.textContent=DR.busy?'🤔 Kompyuter o‘ylayapti…':(all.length&&all[0].c.length?'Urish majburiy!':'Sizning yurishingiz');
+}
+function drTap(i){
+  if(DR.over||DR.busy||!DR.s.w)return;
+  const m=DR.ms.find(x=>x.p[x.p.length-1]===i);if(m){drMove(m);return}
+  const ms=drMoves(DR.s).filter(x=>x.p[0]===i);
+  if(ms.length){DR.sel=i;DR.ms=ms}else{DR.sel=-1;DR.ms=[];const p=DR.s.b[i];if(p&&drW(p)&&drMoves(DR.s)[0]&&drMoves(DR.s)[0].c.length)toast('Urish majburiy – boshqa dona bilan urishingiz kerak')}
+  drDraw();
+}
+function drMove(m){
+  DR.s=drDo(DR.s,m);DR.last=m;DR.sel=-1;DR.ms=[];DR.ply++;
+  if(drCheckEnd())return;DR.busy=1;drDraw();const sc=SCRN;
+  setTimeout(()=>{if(sc!==SCRN)return;const a=drAI(DR.s,DR.lv);DR.busy=0;if(!a)return drCheckEnd();
+    DR.s=drDo(DR.s,a);DR.last=a;DR.ply++;if(!drCheckEnd())drDraw()},60);
+}
+function drCheckEnd(){const s=DR.s;
+  if(!drMoves(s).length){DR.over=1;drDraw();drEnd(s.w?0:1,s.w?'Yurish qolmadi – kompyuter yutdi.':'G‘alaba! Raqibning yurishi qolmadi.');return true}
+  if(s.qm>=60||DR.ply>=300){DR.over=1;drDraw();drEnd(.5,'Durang: uzoq vaqt hech bir dona urilmadi.');return true}
+  return false}
+function drEnd(res,msg){DR.over=1;DR.st.textContent=msg;gmEnd('dr',DR.lv,res,msg,drStart,draughtsScreen,'Shashka')}
+
+// ===== 🏰 Tarixiy qal'a: tangaga yer sotib olib, davlat qurish (faqat kompyuterga qarshi, serversiz) =====
+// Xarita 5×5: d – dasht, v – vodiy, r – daryo bo'yi, s – dengiz sohili, t – tog', q – qal'a.
+// Qo'shnilar: 3 ta qabila (kuchsizroq) va 3 ta davlat (kuchli). Davlatlarga «Viloyat» bosqichidan keyin hujum qilinadi.
+const QA_P=[8,14,22,45,70,105],QA_TRIB=[1,1,1,2,2,3],QA_LOOT=[5,6,8,15,20,30];
+const QA_ST=[
+{k:'sogd',n:'So‘g‘diyona',r:'Spitamen',era:'mil. avv. IV asr',ic:'🏹',m:['tvvdd','vvvvd','rrqrr','vvvvd','ttvtt'],b:{def:.2},bt:'Mudofaa +20%',
+ nt:'Spitamen mil. avv. 329–327-yillarda So‘g‘diyonada yunon-makedon qo‘shinlariga qarshi qo‘zg‘olonga boshchilik qilgan.',
+ nb:[['Saklar','','O‘rta Osiyoning ko‘chmanchi chorvador qabilalari.'],['Dahlar','','Kaspiybo‘yi dashtlarida yashagan ko‘chmanchi qabilalar.'],
+  ['Massagetlar','','Amudaryo quyi oqimi va Orolbo‘yi qabilalari; mil. avv. 530-yilda fors shohi Kir II ni yengishgan.'],
+  ['Ahamoniylar','Doro III','Fors davlati; mil. avv. 330-yilda Doro III halok bo‘lgach, Ahamoniylar davlati qulagan.'],
+  ['Yunon-makedon qo‘shini','Aleksandr Makedonskiy','Mil. avv. 329-yilda O‘rta Osiyoga bostirib kirgan, Maroqandani egallagan.'],
+  ['Salavkiylar','Salavk I','Aleksandr vafotidan so‘ng uning lashkarboshisi Salavk asos solgan davlat.']]},
+{k:'xorazm',n:'Qadimgi Xorazm',r:'Afrig‘',era:'IV asr',ic:'🏯',m:['ddsss','dvrrs','dvqrd','dvrvd','ddrdd'],b:{tr:.2},bt:'Savdo +20%',
+ nt:'Beruniy ma’lumotiga ko‘ra, Afrig‘ 305-yilda Xorazmda hokimiyat tepasiga kelgan va Kat shahri yonida Fil qal’asini qurdirgan.',
+ nb:[['Xioniylar','','IV asrda O‘rta Osiyoga kirib kelgan ko‘chmanchi qabilalar.'],['Kidariylar','','IV–V asrlarda Baqtriya va So‘g‘dda hukmronlik qilgan qabilalar.'],
+  ['Alxonlar','','IV–V asrlarda Hindikush va Baqtriyada hukmronlik qilgan qabilalar.'],
+  ['Sosoniylar','Shopur II','Eronda III–VII asrlarda hukm surgan sulola; Shopur II 309–379-yillarda hukmronlik qilgan.'],
+  ['Eftaliylar','','V–VI asrlarda O‘rta Osiyo, Afg‘oniston va Shimoliy Hindistonni egallagan davlat.'],
+  ['Turk xoqonligi','Istami','552-yilda tashkil topgan; VI asr o‘rtalarida Eftaliylarni tor-mor etgan.']]},
+{k:'kushon',n:'Kushon podsholigi',r:'Kudzula Kadfiz',era:'I asr',ic:'🪙',m:['ttttv','tvrvv','vrqvd','rvvdd','rdddd'],b:{tr:.25},bt:'Savdo +25% (Buyuk ipak yo‘li)',
+ nt:'Kudzula Kadfiz yuechji qabilalarini birlashtirib, Kushon podsholigiga asos solgan; uning davrida Afg‘oniston va Kashmir qo‘shib olingan.',
+ nb:[['Saklar','','O‘rta Osiyo va Hindistonning shimoli-g‘arbida yashagan ko‘chmanchi qabilalar.'],['Xunnlar','','Markaziy Osiyo dashtlaridagi kuchli ko‘chmanchi qabilalar ittifoqi.'],
+  ['Sarmatlar','','Volga va Kaspiybo‘yi dashtlaridagi ko‘chmanchi qabilalar.'],
+  ['Qang‘ davlati','','Sirdaryoning o‘rta oqimida joylashgan qadimgi davlat.'],
+  ['Parfiya','Vologez I','Eron va Mesopotamiyani egallagan davlat; Vologez I 51–78-yillarda hukm surgan.'],
+  ['Xan imperiyasi','Ban Chao','Xitoy sulolasi; sarkarda Ban Chao I asr oxirida «G‘arbiy o‘lka»ga yurishlar qilgan.']]},
+{k:'massaget',n:'Massagetlar',r:'To‘maris',era:'mil. avv. VI asr',ic:'🐎',m:['ddddd','ddvdd','ddqvd','dvrrs','drrss'],b:{str:.25},bt:'Askar kuchi +25%',
+ nt:'Massagetlar malikasi To‘maris mil. avv. 530-yilda fors shohi Kir II qo‘shinini tor-mor etgan.',
+ nb:[['Dahlar','','Kaspiybo‘yi dashtlarida yashagan ko‘chmanchi qabilalar.'],['Saklar','','O‘rta Osiyoning ko‘chmanchi chorvador qabilalari.'],
+  ['Apasiaklar','','Amudaryo va Sirdaryo quyi oqimlarida yashagan sak-massaget qabilasi («suv saklari»).'],
+  ['Qadimgi Xorazm','','Amudaryo quyi oqimidagi qadimgi davlat.'],
+  ['Midiya','Astiag','Eronning shimoli-g‘arbidagi davlat; mil. avv. 550-yilda Kir II tomonidan bosib olingan.'],
+  ['Ahamoniylar','Kir II','Mil. avv. 558-yilda forslarni birlashtirgan; massagetlarga qarshi yurishda halok bo‘lgan.']]},
+{k:'somoniy',n:'Somoniylar davlati',r:'Ismoil Somoniy',era:'IX–X asrlar',ic:'🕌',m:['tvvvd','vvrvd','vrqvd','vrvvd','rrvdd'],b:{mk:.2},bt:'Bozor daromadi +20%',
+ nt:'Ismoil Somoniy 900-yilda Amr ibn Laysni yengib, Movarounnahr va Xurosonni birlashtirgan; poytaxt – Buxoro.',
+ nb:[['O‘g‘uzlar','','Sirdaryo quyi oqimi va Orolbo‘yidagi turkiy qabilalar.'],['Qarluqlar','','Yettisuvdagi turkiy qabilalar ittifoqi.'],
+  ['Kimaklar','','Ertish daryosi bo‘yidagi turkiy qabilalar.'],
+  ['Safforiylar','Amr ibn Lays','Sistonda vujudga kelgan davlat; 900-yilda Balx yonida Ismoil Somoniyga yengilgan.'],
+  ['Abbosiylar xalifaligi','','Poytaxti Bag‘dod bo‘lgan arab xalifaligi.'],
+  ['Qoraxoniylar','Satuq Bug‘roxon','X asrda islomni qabul qilgan qoraxoniy hukmdor; 999-yilda qoraxoniylar Buxoroni egallagan.']]},
+{k:'temur',n:'Temuriylar davlati',r:'Amir Temur',era:'XIV asr',ic:'⚔️',m:['ttvvt','tvvvv','vrqrr','vvvvd','ddvdd'],b:{atk:.3},bt:'Hujum +30%',
+ nt:'Amir Temur 1370-yilda Movarounnahrda hokimiyatni qo‘lga olgan; poytaxti – Samarqand.',
+ nb:[['Mo‘g‘uliston (jete)','Qamariddin','Mo‘g‘uliston amiri; Amir Temur unga qarshi bir necha bor yurish qilgan.'],
+  ['Sarbadorlar','','Xurosondagi xalq harakati; 1381-yilda Amir Temurga bo‘ysungan.'],
+  ['Qoraqo‘yunlilar','Qora Yusuf','Ozarbayjon va Iroqdagi turkman qabilalari ittifoqi.'],
+  ['Oltin O‘rda','To‘xtamish','1395-yilda Terek daryosi bo‘yida Amir Temurga yengilgan.'],
+  ['Dehli sultonligi','Mahmudshoh Tug‘luq','1398-yilda Amir Temur Dehlini egallagan.'],
+  ['Usmonlilar','Boyazid I Yildirim','1402-yilda Anqara jangida Amir Temurga asir tushgan.']]},
+{k:'rim',n:'Qadimgi Rim',r:'Romul',era:'mil. avv. VIII asr',ic:'🏛',m:['ttvvd','tvvdd','vvqvd','vrrvs','rrsss'],b:{cap:.3},bt:'Kazarma sig‘imi +30% (legionlar)',
+ nt:'Rivoyatga ko‘ra, Romul mil. avv. 753-yilda Rim shahriga asos solgan.',
+ nb:[['Sabinlar','Tit Tatsiy','Rim yaqinidagi qabila; rivoyatga ko‘ra, Romul bilan urushib, keyin birlashgan.'],
+  ['Etrusklar','','Italiyaning shimolidagi xalq; Rimga podsholar bergan.'],['Gallar','Brenn','Mil. avv. 390-yilda Rimni talagan kelt qabilalari.'],
+  ['Karfagen','Gannibal','Ikkinchi Puni urushida (mil. avv. 218–201) Alp tog‘laridan oshib, Italiyaga bostirib kirgan.'],
+  ['Makedoniya','Filipp V','Gannibal bilan ittifoq tuzgan; mil. avv. 197-yilda rimliklarga yengilgan.'],
+  ['Salavkiylar','Antiox III','Mil. avv. 190-yilda Magneziya jangida Rimga yengilgan.']]},
+{k:'misr',n:'Qadimgi Misr',r:'Menes',era:'mil. avv. IV ming yillik oxiri',ic:'🔺',m:['ddrdd','ddrdd','dvqvd','dvrvd','ssrss'],b:{don:.3},bt:'Don +30% (Nil toshqini)',
+ nt:'Yuqori Misr hukmdori Menes Yuqori va Quyi Misrni birlashtirib, birinchi fir’avnga aylangan.',
+ nb:[['Liviyaliklar','','Misrning g‘arbidagi qabilalar.'],['Nubiyaliklar','','Misrning janubida, Nil bo‘yida yashagan xalq.'],
+  ['Giksoslar','','Misrni bosib olgan ko‘chmanchilar; Fiva fir’avni Yaxmos ularni haydab chiqargan.'],
+  ['Xett podsholigi','Muvatalli II','Kichik Osiyodagi davlat; Kadesh jangida Ramzes II bilan to‘qnashgan.'],
+  ['Ossuriya','Ashshurbanipal','Mil. avv. VII asrda Misrni egallagan; Nineviyada mashhur kutubxona tuzgan.'],
+  ['Ahamoniylar','Kambiz II','Mil. avv. 525-yilda Misrni bosib olgan.']]},
+{k:'xitoy',n:'Sin podsholigi (Xitoy)',r:'Sin Shixuandi',era:'mil. avv. III asr',ic:'🧱',m:['tttdd','tvvvd','vvqvv','rrrrv','vvvrr'],b:{wall:.5},bt:'Qal’a devori ×1,5 (Buyuk Xitoy devori)',
+ nt:'Sin Shixuandi mil. avv. 221-yilda Xitoyni birlashtirgan va Buyuk Xitoy devori qurilishini boshlagan.',
+ nb:[['Xunnlar','','Shimoliy dashtlardagi ko‘chmanchilar; ularga qarshi Buyuk devor qurilgan.'],
+  ['Yuechjilar','','G‘arbiy Xitoydagi ko‘chmanchilar; keyinchalik O‘rta Osiyoga ko‘chgan.'],['Dunxu','','Shimoli-sharqdagi ko‘chmanchi qabilalar.'],
+  ['Chjao podsholigi','','«Urushayotgan podsholiklar» davri davlati; mil. avv. 228-yilda Sin tomonidan bosib olingan.'],
+  ['Chu podsholigi','','Yanszi daryosi bo‘yidagi yirik davlat; mil. avv. 223-yilda bo‘ysundirilgan.'],
+  ['Si podsholigi','','Sharqdagi so‘nggi mustaqil davlat; mil. avv. 221-yilda bo‘ysundirilgan.']]}];
+const QA_T={d:['Dasht','#b08d57'],v:['Vodiy','#4f9a5a'],r:['Daryo bo‘yi','#3a86c8'],s:['Dengiz sohili','#2d6fa3'],t:['Tog‘','#7d7f8a'],q:['Qal’a','#c99a3a']};
+// Binolar: don/kun, mol (hunarmandchilik mahsuloti)/kun, sell – bozor kuniga sotadigan mahsulot
+const QA_B={
+ dala:{n:'Dehqon dalasi',ic:'🌾',j:'dehqonlar',c:15,t:'dvr',don:6,x:{v:1.5,r:1.5},d:'Don yetishtiradi. Vodiy va daryo bo‘yida hosil 1,5 barobar.'},
+ chorva:{n:'Chorvachilik',ic:'🐑',j:'chorvadorlar',c:20,t:'dvt',don:3,mol:1,x:{d:1.5},d:'Go‘sht, sut va jun beradi. Dashtda 1,5 barobar ko‘p.'},
+ baliq:{n:'Baliqchilik',ic:'🐟',j:'baliqchilar',c:20,t:'rs',don:5,x:{s:1.5},d:'Faqat daryo bo‘yi va sohilda. Dengizda ko‘proq baliq.'},
+ kulol:{n:'Kulolchilik',ic:'🏺',j:'kulollar',c:30,t:'dvrs',mol:3,d:'Sopol idishlar – hunarmandchilik mahsuloti.'},
+ toquv:{n:'To‘quvchilik',ic:'🧵',j:'to‘quvchilar',c:35,t:'dvrs',mol:4,need:'chorva',d:'Gazlama va gilam to‘qiydi. Avval chorvachilik (jun) kerak.'},
+ temir:{n:'Temirchilik',ic:'⚒️',j:'temirchilar',c:40,t:'t',mol:2,d:'Faqat tog‘da (ruda). Qurol yasaydi: har daraja askar kuchini +20% oshiradi.'},
+ bozor:{n:'Bozor',ic:'🏪',j:'savdogarlar',c:40,t:'dvrs',sell:8,x:{r:1.3,s:1.5},d:'Mahsulotni tangaga sotadi. Daryo bo‘yida +30%, sohilda (kema savdosi) +50%.'},
+ karvon:{n:'Karvonsaroy',ic:'🐫',j:'karvonchilar',c:60,t:'dvrs',lv:2,d:'Savdo yo‘li: barcha bozorlar daromadi +50%. «Shahar» bosqichidan ochiladi.'},
+ kazarma:{n:'Kazarma',ic:'🛡',j:'askarlar',c:35,t:'dvrst',d:'Har daraja – yana 10 askar joyi.'}};
+const QA_LV=[{n:'Qo‘rg‘on',pl:1,w:0},{n:'Qal’a',pl:3,w:0},{n:'Shahar',pl:6,w:1},{n:'Viloyat',pl:9,w:2},{n:'Podsholik',pl:12,w:3},{n:'Davlat',pl:16,w:4},{n:'Imperiya',pl:20,w:6}];
+const QA_START=50,QA_MOL=.5,QA_H=3600e3;
+let QA=null;
+function qaLoad(){try{const r=L('qa_st');if(!r)return null;const i=r.lastIndexOf('|'),js=r.slice(0,i);if(sig('qa',js)!==r.slice(i+1))return null;return JSON.parse(js)}catch(e){return null}}
+function qaSave(){const js=JSON.stringify(QA);L('qa_st',js+'|'+sig('qa',js))}
+const qaS=()=>QA_ST.find(x=>x.k===QA.k);
+const qaBon=k=>(qaS().b[k]||0);
+const qaOwn=()=>QA.pl.filter(p=>p.o).length;
+const qaWins=()=>QA.cq.filter(Boolean).length;
+function qaStage(){let s=0;QA_LV.forEach((l,i)=>{if(qaOwn()>=l.pl&&qaWins()>=l.w)s=i});return s}
+const qaCapPl=()=>{const s=qaStage();return s>=6?24:QA_LV[s+1].pl};
+const qaLvSum=k=>QA.pl.reduce((n,p)=>n+(p.b===k?p.l:0),0);
+const qaPlotPrice=()=>10+5*qaOwn();
+function qaRates(){ // kunlik ko'rsatkichlar
+  let don=0,mol=0,sell=0;const db=1+qaBon('don');
+  QA.pl.forEach(p=>{if(!p.b)return;const B=QA_B[p.b],x=(B.x&&B.x[p.t])||1;
+    if(B.don)don+=B.don*p.l*(B.sell?1:x)*db;if(B.mol)mol+=B.mol*p.l;if(B.sell)sell+=B.sell*p.l*x});
+  const tr=(1+qaBon('tr')+qaBon('mk')+(qaLvSum('karvon')?.5:0))*(1+.25*Math.max(0,qaLvSum('karvon')-1));
+  const eat=QA.sol*.5;
+  const trib=QA.cq.reduce((n,c,i)=>n+(c?QA_TRIB[i]:0),0)+qaLvSum('karvon');
+  return{don,mol,sell,tr,eat,trib}}
+const qaStr=()=>(1+Math.min(1,.2*qaLvSum('temir')))*(1+qaBon('str'));
+const qaSolCap=()=>Math.round((5+10*qaLvSum('kazarma')+3*qaStage())*(1+qaBon('cap')));
+const qaWall=()=>Math.round(QA.wl*12*(1+qaBon('wall')));
+const qaDef=()=>Math.round(QA.sol*qaStr()*(1+qaBon('def'))+qaWall()+4+qaStage()*2);
+const qaAtk=()=>Math.round(QA.sol*qaStr()*(1+qaBon('atk')));
+const qaXzCap=()=>15+5*qaStage();
+const qaDonCap=()=>60+40*qaStage();
+function qaAccrue(ms){if(ms<=0)return;const d=ms/864e5,R=qaRates();
+  QA.don+= (R.don-R.eat)*d;
+  if(QA.don<0){const lost=Math.min(QA.sol,Math.ceil(-QA.don/2));if(lost>0){QA.sol-=lost;qaLog(`🍞 Don yetmadi: ${lost} askar qo‘shinni tark etdi`)}QA.don=0}
+  QA.mol+=R.mol*d;
+  if(R.sell>0){const s=Math.min(QA.mol,R.sell*d);QA.mol-=s;QA.xz+=s*QA_MOL*R.tr}
+  if(QA.don>qaDonCap()){const o=QA.don-qaDonCap();QA.don=qaDonCap();if(R.sell>0)QA.xz+=o*.05}
+  QA.mol=Math.min(QA.mol,40+20*qaStage());
+  QA.xz=Math.min(qaXzCap(),QA.xz+R.trib*d);
+}
+function qaLog(t,at){QA.lg.unshift([at||Date.now(),t]);QA.lg=QA.lg.slice(0,30);QA.ev.push(t)}
+function qaNextRaid(from){QA.nr=from+(18+Math.random()*18)*QA_H}
+function qaRaid(at){
+  const st=qaStage(),pool=[];QA.cq.forEach((c,i)=>{if(!c&&(i<3||st>=3))pool.push(i)});
+  if(!pool.length||st<1)return;
+  const i=pool[Math.random()*pool.length|0],N=qaS().nb[i];
+  const pw=Math.round(QA_P[i]*(i<3?.55+.1*st:.6)*(.8+Math.random()*.4)),df=qaDef();
+  if(df>=pw){QA.xz=Math.min(qaXzCap(),QA.xz+2);QA.fame++;qaLog(`🛡 ${N[0]} hujumi (kuchi ${pw}) qaytarildi! Mudofaa ${df}. +2 tanga xazinaga`,at)}
+  else{const ls=Math.ceil(QA.sol*.2);QA.sol-=ls;QA.don*=.7;QA.mol*=.7;qaLog(`🔥 ${N[0]} hujumi (kuchi ${pw}) qal’angizni taladi: −30% don va mahsulot, −${ls} askar. Mudofaani kuchaytiring!`,at)}
+}
+function qaTick(){const now=Date.now();let t=QA.ts;const lim=now-72*QA_H;if(t<lim)t=lim; // 3 kundan ortiq yig'ilmaydi
+  while(QA.nr<=now){const at=Math.max(t,QA.nr);qaAccrue(at-t);t=at;qaRaid(at);qaNextRaid(at)}
+  qaAccrue(now-t);QA.ts=now;
+  const s=qaStage();if(s>QA.best){QA.best=s;qaLog(`🎉 Davlatingiz «${QA_LV[s].n}» bosqichiga ko‘tarildi!`)}
+  qaSave()}
+function qaNew(k){const S=QA_ST.find(x=>x.k===k),pl=[];
+  S.m.join('').split('').forEach((t,i)=>pl.push({t,o:i===12?1:0,b:null,l:0}));
+  QA={k,pl,don:20,mol:0,xz:0,sol:3,wl:0,cq:[0,0,0,0,0,0],fame:0,ts:Date.now(),nr:0,best:0,lg:[],ev:[],at:Date.now()};
+  qaNextRaid(Date.now()+12*QA_H);qaLog(`🏰 ${S.r} ${S.n}da birinchi qo‘rg‘onni qurdi.`);QA.ev=[];qaSave()}
+function qalaScreen(){
+  QA=qaLoad();
+  if(!QA)return qaChoose();
+  qaTick();qaMain();
+}
+function qaChoose(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'🏰 Tarixiy qal’a'),h('div','sub','Tarixiy davlat va uning asoschisini tanlang. Tangaga yer sotib olib, qo‘rg‘onni qudratli imperiyaga aylantiring!'),cnBadgeRow());
+  const have=cnGet();
+  const n=h('div','note');n.append(h('b',null,`Birinchi yer – ${QA_START} 🪙`),h('div','mute sm',have>=QA_START?'Tangangiz yetarli – davlatni tanlang!':`Sizda ${have} tanga bor. Shaxmat, shashka va Qiziqarli tarix testlarida tanga to‘plang.`));app.append(n);
+  const l=h('div','qa-ch');
+  QA_ST.forEach(S=>{const b=h('button','qa-st',null,()=>qaPick(S));
+    b.append(h('div','qa-ic',S.ic),h('div','qa-tx',null),h('span','pill2',S.bt.split(' (')[0]));
+    b.children[1].append(h('b',null,S.n),h('div','gold sm',`${S.r} · ${S.era}`),h('small','mute',S.nt));l.append(b)});
+  app.append(l);
+}
+function qaPick(S){
+  const sh=exSheet(),c=h('div','card qa-pk');
+  c.append(h('div','qa-ic big',S.ic),h('b',null,`${S.n} — ${S.r}`),h('div','mute sm',S.nt),h('div','gold sm',`Hukmdor ustunligi: ${S.bt}`));
+  c.append(h('b',null,'Qo‘shnilar'));const u=h('div','qa-nbl');
+  S.nb.forEach((x,i)=>u.append(h('div',null,`${i<3?'⛺':'🏰'} ${x[0]}${x[1]?' ('+x[1]+')':''}`)));c.append(u);
+  const ok=cnGet()>=QA_START;
+  c.append(h('button','btn',ok?`Yer sotib olish – ${QA_START} 🪙`:`Yana ${QA_START-cnGet()} tanga kerak`,()=>{
+    if(!ok){sh.remove();cnHelp();return}cnAdd(-QA_START,`Yer sotib olindi: ${S.n}`);qaNew(S.k);sh.remove();qalaScreen()}),
+    h('button','btn alt','Yopish',()=>sh.remove()));
+  sh.append(c);
+}
+function qaMain(){
+  const S=qaS(),st=qaStage();
+  screen(qiziqScreen);
+  const hd=h('div','qa-hd');hd.append(h('div','qa-ic',S.ic),h('div',null,null),cnBadge());
+  hd.children[1].append(h('b',null,`${S.n} · ${QA_LV[st].n}`),h('div','mute sm',`Hukmdor: ${S.r} · ${S.bt}`));app.append(hd);
+  // bosqich
+  const nx=QA_LV[st+1],pr=h('div','qa-pr');
+  if(nx){pr.append(h('div','sm',null));pr.firstChild.append(`Keyingi bosqich – `,h('b',null,nx.n),`: ${Math.min(qaOwn(),nx.pl)}/${nx.pl} yer · ${Math.min(qaWins(),nx.w)}/${nx.w} g‘alaba`);
+    const bar=h('div','qa-bar'),f=h('i');f.style.width=Math.round(100*(Math.min(1,qaOwn()/nx.pl)+Math.min(1,nx.w?qaWins()/nx.w:1))/2)+'%';bar.append(f);pr.append(bar)}
+  else pr.append(h('b','gold','👑 Siz imperiya qurdingiz! Barcha qo‘shnilar bo‘ysundirildi.'));
+  app.append(pr);
+  // resurslar
+  const R=qaRates(),res=h('div','qa-res');
+  const cell=(ic,v,lb)=>{const d=h('div','qa-rc');d.append(h('b',null,ic+' '+v),h('small',null,lb));return d};
+  res.append(cell('🌾',Math.floor(QA.don)+'/'+qaDonCap(),`don · ${R.don-R.eat>=0?'+':''}${Math.round(R.don-R.eat)}/kun`),
+    cell('🏺',Math.floor(QA.mol),`mahsulot · +${Math.round(R.mol)}/kun`),
+    cell('⚔️',QA.sol+'/'+qaSolCap(),`askar · kuch ${qaAtk()}`),cell('🛡',qaDef(),`mudofaa · devor ${QA.wl}`));
+  app.append(res);
+  // xazina
+  const xz=h('div','qa-xz'),xi=h('div',null,null);
+  const day=Math.round((Math.min(R.mol,R.sell)*QA_MOL*R.tr+R.trib)*10)/10;
+  xi.append(h('b',null,`💰 Xazina: ${Math.floor(QA.xz)} / ${qaXzCap()} 🪙`),h('div','mute sm',R.sell?`Savdo va o‘lpon: ~${String(day).replace('.',',')} tanga/kun. Xazina to‘lsa, yig‘ishni unutmang!`:'Bozor quring – hunarmandchilik mahsulotlari tangaga sotiladi.'));
+  xz.append(xi,h('button','btn qa-col','Yig‘ish',()=>{const n=Math.floor(QA.xz);if(n<1){toast('Xazinada hali tanga yo‘q');return}QA.xz-=n;cnAdd(n,`Qal’a xazinasi: ${S.n}`);qaSave();toast(`+${n} 🪙 hamyonga o‘tdi`);qaMain()}));
+  app.append(xz);
+  // xarita
+  const mp=h('div','qa-map'),cap=qaCapPl();
+  QA.pl.forEach((p,i)=>{const r=(i/5)|0,c=i%5,T=QA_T[p.t],b=h('button','qa-tl t-'+p.t);
+    const adj=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].some(([y,x])=>y>=0&&y<5&&x>=0&&x<5&&QA.pl[y*5+x].o);
+    if(i===12){b.classList.add('own','cs');b.append(h('span','qa-e',QA.wl>=3?'🏯':'🏰'),h('small',null,`devor ${QA.wl}`))}
+    else if(p.o){b.classList.add('own');if(p.b){b.append(h('span','qa-e',QA_B[p.b].ic),h('small',null,`${p.l}-daraja`))}else b.append(h('span','qa-e','＋'),h('small',null,'bo‘sh'))}
+    else if(adj&&qaOwn()<cap){b.classList.add('buy');b.append(h('small',null,T[0]),h('b',null,`${qaPlotPrice()} 🪙`))}
+    else{b.classList.add('lk');b.append(h('small',null,T[0]))}
+    b.onclick=()=>qaTile(i,adj);mp.append(b)});
+  app.append(mp,h('div','mute sm qa-lg2',qaOwn()>=cap&&st<6?`🔒 Yangi yer olish uchun «${QA_LV[st+1].n}» bosqichiga chiqing: qo‘shnilarni bo‘ysundiring.`:'Qo‘shni katakni bosib, yer sotib oling. Bo‘sh yerga kasb egalari uchun bino quring.'));
+  // aholi
+  const jobs={};QA.pl.forEach(p=>{if(p.b){const j=QA_B[p.b].j;jobs[j]=(jobs[j]||0)+5*p.l}});
+  const pop=h('div','card');pop.append(h('b',null,'👥 Aholi'));const pl=h('div','qa-pop');
+  Object.keys(jobs).forEach(j=>{if(j!=='askarlar')pl.append(h('span',null,`${j}: ${jobs[j]}`))});pl.append(h('span',null,`askarlar: ${QA.sol}`));pop.append(pl);
+  pop.append(h('button','btn alt',`⚔️ Askar yollash (3 🪙 + 2 🌾)`,qaTrain));app.append(pop);
+  // qo'shnilar
+  const nb=h('div','card');nb.append(h('b',null,'🗺 Qo‘shnilar'));
+  S.nb.forEach((x,i)=>{const r=h('div','qa-nb'+(QA.cq[i]?' cq':'')),tx=h('div',null,null);
+    tx.append(h('b',null,`${i<3?'⛺':'🏰'} ${x[0]}`),h('div','mute sm',(x[1]?x[1]+' · ':'')+x[2]));
+    const lock=i>=3&&st<3;
+    r.append(tx,QA.cq[i]?h('span','pill2','✅ bo‘ysungan'):h('button','qa-atk',lock?'🔒 Viloyat':`⚔️ ${QA_P[i]}`,()=>lock?toast('Davlatlarga hujum «Viloyat» bosqichidan boshlab ochiladi'):qaAttack(i)));nb.append(r)});
+  nb.append(h('div','mute sm',`Sizning hujum kuchingiz: ${qaAtk()}. Bo‘ysungan qo‘shnilar har kuni xazinaga o‘lpon to‘laydi.`));app.append(nb);
+  // voqealar
+  const lg=h('div','card');lg.append(h('b',null,'📜 Solnoma'));
+  QA.lg.slice(0,8).forEach(x=>{const d=new Date(x[0]);lg.append(h('div','row2 sm',null));lg.lastChild.append(h('span',null,x[1]),h('span','mute',`${d.getDate()}.${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`))});
+  app.append(lg,h('button','btn alt','🔄 Boshqa davlat bilan qaytadan boshlash',qaReset));
+  if(QA.ev.length){const ev=QA.ev.slice(0,6);QA.ev=[];qaSave();qaPopup('Siz yo‘qligingizda',ev)}
+  clearInterval(timer);const sc=SCRN;timer=setInterval(()=>{if(sc!==SCRN||document.querySelector(".sheet,.jm-ov"))return;const o=Math.floor(QA.xz);qaTick();if(Math.floor(QA.xz)!==o||QA.ev.length)qaMain()},30000);
+}
+function qaPopup(t,items){const ov=h('div','jm-ov'),m=h('div','jm-md');ov.append(m);m.append(h('div','jm-q',t));items.forEach(x=>m.append(h('div','jm-rk',x)));m.append(h('button','jm-btn','Davom etish',()=>ov.remove()));document.body.append(ov)}
+function qaTile(i,adj){
+  const p=QA.pl[i],T=QA_T[p.t];
+  if(i===12)return qaWallSheet();
+  if(!p.o){
+    if(!adj){toast('Faqat o‘z yeringizga tutash katakni sotib olish mumkin');return}
+    if(qaOwn()>=qaCapPl()){toast(`Avval «${QA_LV[qaStage()+1].n}» bosqichiga chiqing`);return}
+    const pr=qaPlotPrice();
+    if(!confirm(`${T[0]} yerini ${pr} tangaga sotib olasizmi?`))return;
+    if(cnGet()<pr){toast(`Tanga yetmaydi: kerak ${pr}, sizda ${cnGet()}`);return}
+    cnAdd(-pr,`Yer: ${T[0]}`);p.o=1;qaLog(`🗺 ${T[0]} yeri sotib olindi`);QA.ev=[];qaSave();return qaMain()}
+  const sh=exSheet(),c=h('div','card qa-bs');sh.append(c);
+  if(p.b){const B=QA_B[p.b],up=B.c*(p.l+1);
+    c.append(h('div','qa-ic big',B.ic),h('b',null,`${B.n} · ${p.l}-daraja`),h('div','mute sm',`${T[0]} · ${B.j}: ${5*p.l}`),h('div','sm',B.d));
+    if(p.l<3)c.append(h('button','btn',`⬆️ ${p.l+1}-darajaga ko‘tarish – ${up} 🪙`,()=>{if(cnGet()<up){toast(`Tanga yetmaydi: kerak ${up}`);return}cnAdd(-up,`${B.n} ${p.l+1}-daraja`);p.l++;qaLog(`${B.ic} ${B.n} ${p.l}-darajaga ko‘tarildi`);QA.ev=[];qaSave();sh.remove();qaMain()}));
+    else c.append(h('div','gold sm','Eng yuqori daraja'));
+    c.append(h('button','btn alt','Buzish (tanga qaytmaydi)',()=>{if(confirm('Binoni buzasizmi?')){p.b=null;p.l=0;qaSave();sh.remove();qaMain()}}));
+  }else{
+    c.append(h('b',null,`${T[0]} – nima quramiz?`));const st=qaStage();
+    Object.keys(QA_B).forEach(k=>{const B=QA_B[k];if(B.t.indexOf(p.t)<0)return;
+      const lock=(B.lv&&st<B.lv)||(B.need&&!qaLvSum(B.need)),x=(B.x&&B.x[p.t])||1;
+      const b=h('button','qa-opt'+(lock?' lk':''),null,()=>{if(lock){toast(B.lv&&st<B.lv?'«Shahar» bosqichida ochiladi':'Avval chorvachilik quring');return}
+        if(cnGet()<B.c){toast(`Tanga yetmaydi: kerak ${B.c}`);return}cnAdd(-B.c,B.n);p.b=k;p.l=1;qaLog(`${B.ic} ${B.n} qurildi – ${B.j} ishga tushdi`);QA.ev=[];qaSave();sh.remove();qaMain()});
+      b.append(h('span','qa-e',B.ic),h('div',null,null),h('b','gold',`${B.c} 🪙`));
+      b.children[1].append(h('b',null,B.n+(x>1?` · ×${String(x).replace('.',',')}`:'')),h('small','mute',B.d));c.append(b)});
+  }
+  c.append(h('button','btn alt','Yopish',()=>sh.remove()));
+}
+function qaWallSheet(){
+  const sh=exSheet(),c=h('div','card qa-bs'),cost=30*(QA.wl+1);sh.append(c);
+  c.append(h('div','qa-ic big',QA.wl>=3?'🏯':'🏰'),h('b',null,`Qal’a devori · ${QA.wl}-daraja`),h('div','mute sm',`Devor mudofaaga +${qaWall()} beradi. Mudofaa jami: ${qaDef()}.`));
+  if(QA.wl<6)c.append(h('button','btn',`🧱 Devorni ko‘tarish – ${cost} 🪙`,()=>{if(cnGet()<cost){toast(`Tanga yetmaydi: kerak ${cost}`);return}cnAdd(-cost,`Qal’a devori ${QA.wl+1}`);QA.wl++;qaLog(`🧱 Qal’a devori ${QA.wl}-darajaga ko‘tarildi`);QA.ev=[];qaSave();sh.remove();qaMain()}));
+  c.append(h('button','btn alt','Yopish',()=>sh.remove()));
+}
+function qaTrain(){
+  const cap=qaSolCap();if(QA.sol>=cap){toast('Kazarmada joy yo‘q – kazarma quring yoki darajasini oshiring');return}
+  const sh=exSheet(),c=h('div','card qa-bs');sh.append(c);
+  const mx=Math.max(0,Math.min(cap-QA.sol,Math.floor(cnGet()/3),Math.floor(QA.don/2)));
+  c.append(h('b',null,'⚔️ Askar yollash'),h('div','mute sm',`Har bir askar: 3 🪙 va 2 🌾. Kuniga 0,5 don yeydi. Joy: ${QA.sol}/${cap}. Askar kuchi: ×${String(Math.round(qaStr()*100)/100).replace('.',',')}`));
+  [1,5,mx].filter((v,i,a)=>v>0&&v<=mx&&a.indexOf(v)===i).forEach(n=>c.append(h('button','btn',`${n} ta askar – ${n*3} 🪙, ${n*2} 🌾`,()=>{
+    cnAdd(-n*3,`${n} ta askar`);QA.don-=n*2;QA.sol+=n;qaLog(`⚔️ ${n} ta askar yollandi`);QA.ev=[];qaSave();sh.remove();qaMain()})));
+  if(!mx)c.append(h('div','gold sm','Tanga yoki don yetmaydi.'));
+  c.append(h('button','btn alt','Yopish',()=>sh.remove()));
+}
+function qaAttack(i){
+  const N=qaS().nb[i],atk=qaAtk(),need=Math.ceil(QA.sol*1);
+  if(!QA.sol){toast('Askarlaringiz yo‘q');return}
+  if(QA.don<need){toast(`Yurish uchun ${need} 🌾 don kerak (har askarga 1)`);return}
+  if(!confirm(`${N[0]}${N[1]?' ('+N[1]+')':''}ga hujum qilasizmi?\nSizning kuchingiz: ${atk} · Ularning kuchi: ~${QA_P[i]}\nYurish uchun ${need} don sarflanadi.`))return;
+  QA.don-=need;const roll=atk*(.85+Math.random()*.3),win=roll>=QA_P[i];
+  const items=[];
+  if(win){const ls=Math.ceil(QA.sol*.25);QA.sol-=ls;QA.cq[i]=1;QA.fame+=3;const lt=QA_LOOT[i];cnAdd(lt,`G‘alaba: ${N[0]}`);
+    qaLog(`🏆 ${N[0]} bo‘ysundirildi! O‘lja: +${lt} 🪙`);items.push(`🏆 G‘alaba! ${N[0]} bo‘ysundirildi.`,`💰 O‘lja: +${lt} tanga`,`📜 Endi har kuni +${QA_TRIB[i]} tanga o‘lpon to‘laydi.`,`⚔️ Yo‘qotish: ${ls} askar`,`ℹ️ ${N[2]}`)}
+  else{const ls=Math.ceil(QA.sol*.5);QA.sol-=ls;qaLog(`💥 ${N[0]}ga hujum muvaffaqiyatsiz: −${ls} askar`);items.push(`💥 Mag‘lubiyat. ${N[0]} qo‘shini kuchliroq chiqdi.`,`⚔️ Yo‘qotish: ${ls} askar`,'Ko‘proq askar yollang, temirchilik quring yoki devorni mustahkamlang.')}
+  QA.ev=[];qaTick();qaMain();qaPopup(win?'Jang natijasi: g‘alaba':'Jang natijasi',items);
+}
+function qaReset(){if(!confirm('Davlatingiz o‘chiriladi va boshidan boshlanadi (sarflangan tangalar qaytmaydi). Rozimisiz?'))return;try{localStorage.removeItem('qa_st')}catch(e){}QA=null;qaChoose()}
+
 // ===== Diagnostik testlar sahifasi =====
 function diagScreen(){
   screen(home);
@@ -1806,14 +2404,14 @@ function sulolaScreen(k){
 function qiziqScreen(){
   const d=SECS.find(x=>x.k==='qiziq');
   screen(home);
-  app.append(h('h2',null,d.t),h('div','sub','O‘rganing, test yeching va ligalar bo‘ylab yuqoriga ko‘tariling'),leagueCard(true));
+  app.append(h('h2',null,d.t),h('div','sub','O‘ynang, tanga to‘plang va o‘z tarixiy davlatingizni quring'),cnCard());
   const l=h('div','bks');
   QZ.forEach(x=>{
     const q=qcount(sd(x.k).topics||[]),nc=(sd(x.k).cards||[]).length;
-    const b=h('button','bk',null,()=>x.yl?ylScreen():x.ref?sulolaScreen():x.game&&q?jumanjiScreen():q||nc?topicsScreen(x.k,null):toast('Tez kunda'));
+    const b=h('button','bk',null,()=>x.fn?x.fn():x.yl?ylScreen():x.ref?sulolaScreen():x.game&&q?jumanjiScreen():q||nc?topicsScreen(x.k,null):toast('Tez kunda'));
     const th=h('div','th'),im=document.createElement('img');im.alt='';im.src=x.img;th.append(im);
     const tx=h('div','tx');tx.append(h('b',null,x.t),h('small',null,x.s));
-    b.append(th,tx,x.yl?h('span','pill2','🛤 o‘yin'):x.ref?h('span','pill2',`👑 ${SUL.reduce((n,d)=>n+d.r.length,0)} ta hukmdor`):h('span','pill2'+(q?'':' z'),q?(x.game?'🎲 o‘yin':`${q} ta savol`):'tez kunda'));l.append(b);
+    b.append(th,tx,x.fn?h('span','pill2',x.pl):x.yl?h('span','pill2','🛤 o‘yin'):x.ref?h('span','pill2',`👑 ${SUL.reduce((n,d)=>n+d.r.length,0)} ta hukmdor`):h('span','pill2'+(q?'':' z'),q?(x.game?'🎲 o‘yin':`${q} ta savol`):'tez kunda'));l.append(b);
   });
   app.append(l);
 }
@@ -1859,7 +2457,7 @@ function start(k,g,b,t){
   const nq=t.questions.length;
   const fp=getPts(t.id);
   box.append(h('h3',null,t.title),h('div','gold sm',`${nq} ta savol · har biri ${String(Math.round(PT_MAX*10/nq)/10).replace('.',',')} ball · jami ${PT_MAX} ball`),
-    h('div','mode'+(fp!=null?' pr':''),fp!=null?`Bilimni mustahkamlash rejimi: birinchi urinishda ${String(fp).replace('.',',')} ball olgansiz. Bu safargi natija reytingga ta’sir qilmaydi.`:'Birinchi urinish: to‘plagan ballingiz reytingga yoziladi. Testni boshlaganingizdan so‘ng chiqib ketsangiz ham, shu paytgacha to‘plangan ball hisoblanadi.'),
+    isQz(k)?h('div','mode',CN_HARD.indexOf(k)>=0?'🪙 Tanga: natijaga qarab 20 tagacha, 100% bo‘lsa – 40 tanga (har mavzu kuniga bir marta). Reytingga qo‘shilmaydi.':'🪙 Tanga: natijaga qarab 5 tagacha, 100% bo‘lsa – 10 tanga (har mavzu kuniga bir marta). Reytingga qo‘shilmaydi.'):h('div','mode'+(fp!=null?' pr':''),fp!=null?`Bilimni mustahkamlash rejimi: birinchi urinishda ${String(fp).replace('.',',')} ball olgansiz. Bu safargi natija reytingga ta’sir qilmaydi.`:'Birinchi urinish: to‘plagan ballingiz reytingga yoziladi. Testni boshlaganingizdan so‘ng chiqib ketsangiz ham, shu paytgacha to‘plangan ball hisoblanadi.'),
     h('div','mute','Har bir savolni vaqtga qo‘yib ishlaysizmi? Soniyani surib tanlang.'));
   const val=h('div','val'),rg=document.createElement('input'),tk=h('div','ticks');
   rg.type='range';rg.min=0;rg.max=TSTEPS.length-1;rg.step=1;rg.value=i;rg.setAttribute('aria-label','Har bir savol uchun vaqt');
@@ -1947,17 +2545,17 @@ function result(){
     api('/api/result',{id,title:topicLabels()[id]||S.t.title,ok:S.ok,n,pts:S.pts,first:S.first}).catch(()=>{});
     if(S.first&&tg.requestWriteAccess&&!L('wa_tm')){L('wa_tm','1');try{tg.requestWriteAccess()}catch(e){}} // ustoz bot orqali yoza olishi uchun
   }
-  const fp=getPts(id),lg1=lgIdx(myPoints());
+  const fp=getPts(id),lg1=lgIdx(myPoints()),qz=isQz(S.k),cn=qz?cnQuiz(S.k,id,p,S.t.title):null;
   const fmt=v=>String(v).replace('.',',');
   screen(sBack);
   const sc=h('div','score');
   sc.append(h('div','num',`${S.ok}/${n}`),h('div','gold',`${fmt(S.pts)} ball · ${S.pm} ballik tizim`),
     h('div','mute',`Har bir to‘g‘ri javob: ${fmt(Math.round(S.pm*10/n)/10)} ball`),
-    h('div','mode'+(S.first?'':' pr'),S.first?`Birinchi urinish: +${fmt(S.pts)} ball reytingga yozildi.`:`Bilimni mustahkamlash: reytingga ta’sir qilmadi. Reytingdagi ball (birinchi urinish): ${fmt(fp||0)}.`),
+    qz?cnNote(cn.n,cn.done?'Bu mavzu uchun bugun tanga olingan. Ertaga yana urinib ko‘ring!':cn.n?`${S.t.title} · tangalar «Tarixiy qal’a»da sarflanadi`:'Ko‘proq to‘g‘ri javob bering – tanga natijaga qarab beriladi.'):h('div','mode'+(S.first?'':' pr'),S.first?`Birinchi urinish: +${fmt(S.pts)} ball reytingga yozildi.`:`Bilimni mustahkamlash: reytingga ta’sir qilmadi. Reytingdagi ball (birinchi urinish): ${fmt(fp||0)}.`),
     h('div',null,p>=.8?'Ajoyib natija!':p>=.5?"Yaxshi, yana urinib ko'ring.":"Mavzuni qayta o'qib chiqing."));
   app.append(sc);
-  if(S.first&&lg1>S.lg0){const nt=h('div','note');nt.append(h('b',null,`Tabriklaymiz! Siz «${lgName(lg1)}»ga ko‘tarildingiz 🎉`));app.append(nt);celebrate(lg1)}
-  app.append(leagueCard(true));
+  if(!qz&&S.first&&lg1>S.lg0){const nt=h('div','note');nt.append(h('b',null,`Tabriklaymiz! Siz «${lgName(lg1)}»ga ko‘tarildingiz 🎉`));app.append(nt);celebrate(lg1)}
+  app.append(qz?cnCard():leagueCard(true));
   if(S.miss.length){
     app.append(h('h2',null,'Xatolar tahlili'));
     S.miss.forEach(q=>{const m=h('div','miss');m.append(h('div','mq',q.q));const c=h('div','mute');c.append("To‘g‘ri javob: ",h('b',null,q.w?q.w[0]:q.o.find(o=>o.ok).x));m.append(c);app.append(m)});
