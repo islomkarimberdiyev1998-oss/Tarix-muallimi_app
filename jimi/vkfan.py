@@ -8,7 +8,8 @@ To‘g‘ri javob o‘rni A–D bo‘yicha teng, aralashtirish barqaror (seed).
 import json, os, random, runpy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FAN = {'fizika': 'Fizika', 'kimyo': 'Kimyo', 'bio': 'Biologiya', 'ona': 'Ona tili va adabiyot', 'rus': 'Rus tili'}
+FAN = {'fizika': 'Fizika', 'kimyo': 'Kimyo', 'bio': 'Biologiya', 'ona': 'Ona tili va adabiyot', 'rus': 'Rus tili',
+       'ingliz': 'Ingliz tili', 'geo': 'Geografiya', 'huquq': 'Huquq'}
 LV = {'68': '6–8-sinf', '69': '6–9-sinf', '610': '6–10-sinf', '611': '6–11-sinf'}
 BALL = [(10, 0.9), (20, 1.5), (30, 2.6)]
 

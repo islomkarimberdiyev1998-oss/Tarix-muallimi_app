@@ -76,6 +76,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `jimi/ms_variant11..13.py` → `ms-11`…`ms-13` (umumiy yordamchi `jimi/ms_q.py`: `mc`, `map`, `venn`, `af`, `wq`, `save`).
 - `jimi/ms_pdf.py` ← `jimi/ms_pdf_data.json` → `ms-7`…`ms-10` (2025-yil may sinovlari: 23-may, 24-may va 2 ta namunaviy variant); xarita `img/q/msN-map1.jpg`, Venn `msN-venn1.svg` (skript chizadi). Muallif ismlari va havolalar yozilmaydi.
 
+- `python3 jimi/bank_var.py` – savollar bankidan (yangi darsliklar 6–11) takrorsiz variantlar: `ms-14…ms-17` va `att-y7…att-y10` (yo‘lakda 8–11-kataklar) (36–50 – `pedagogika` to‘plamlaridan).
+- `python3 jimi/ms_print.py [ms-7]` – ilovadagi variantni (35 test + 10 yozma) javobsiz PDF qiladi → `mita_out/msprint/` (+ `-kalit.txt`).
+
 ## «Mita» qo‘llanma kartalari
 - `python3 jimi/mita/qollanma.py [id|all]` ← `jimi/mita/qollanma_data.py` (`QOL`: id, sarlavha, [(ma’lumot, javob)]) → `mita_out/qollanma/`:
   jadval-rasm `qollanma_ID.jpg` (№ | Savol / Ma’lumot | Javob, yillar qizil, pastda @tarix_muallimi) va nusxa olinadigan matn `qollanma_ID.txt` («✅ ma’lumot» / «➖ javob»).
@@ -104,13 +107,15 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada nisbatidagi ball `b` (1–10: 0,65; 11–25: 1,2; 26–40: 1,7 = 50), to‘g‘ri javob o‘rni teng.
 - Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, rus, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
 - Matematika: `python3 jimi/chempion_matem.py` → `vk.json` `fan.matem` (olimpiada III bosqichi qolipida 9/10/11-sinf, 30 savol: 0,9/1,5/2,6 = 50 ball; 68 ← 9-sinf testi; javoblar skriptda assert bilan tekshiriladi) + javobsiz PDF `mita_out/chempion/`. `viktorina.py` `fan` ni saqlab qoladi.
-- Fizika, Kimyo, Biologiya, Ona tili, Rus tili: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
+- Fizika, Kimyo, Biologiya, Ona tili, Rus tili, Ingliz tili, Geografiya, Huquq: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
 - Eski arizalar (`VK_ROUND`, server): `settings.vk_round` boshqacha bo‘lsa, bir marta `vk_apps_arx` ga nusxa olinib, daraja `68` dan boshqa bo‘lmagan (eski sinf formatidagi) arizalar 6–8-sinf (`68`, fan `tarix`) ga o‘tkaziladi.
 - Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
-- `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.
-- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (branch, keyin main raw) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+- `python3 jimi/kanal.py SANA [KUN_SONI]` → `kanal/SANA/` (repoga commit, main ga): 07:00 kun aforizmi (rasm, `APH`), 08:00 Zanjir PDF, 09–13 va 15–19 – 10 ta rasmli savol, 14:00 Mini sertifikat PDF (10 test), 20:00 nusxa olinadigan matnli test (`type:'text'`). Toshkent vaqti.
+- Qo‘lda yozilgan kunlar (`mita_data`, `zanjir_data`) bo‘lsa o‘shalar, bo‘lmasa bankdan barqaror tanlanadi. Hozir 24.12.2026–06.01.2027 tayyor – tugashidan oldin davomi yaratiladi. 7 kundan eskilari o‘chadi.
+- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (main, keyin branch) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument`/`sendMessage` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+- PythonAnywhere WSGI `from server import application` bo‘lishi kerak (eski `tm_server6` emas).
 
 ## «Savol-javob» va «Majburiy fan» (bosh sahifa, SECS oxirida)
 - `python3 jimi/savjav.py` → `savjav.json` (`{mavzu_id: [[savol, javob, izoh?]]}`, ilova bo‘limni ochganda yuklaydi): eski va yangi darsliklar mavzulari bo‘yicha oddiy savol–javob.
@@ -121,7 +126,15 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
 
 ## «Milliy sertifikat uslubida» 50 talik PDF testlar
-- `python3 jimi/mstest.py [6 8j 8u]` → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; 10m: 1–17-mavzu, Turkiston muxtoriyatigacha; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
+- `python3 jimi/mstest.py [6 8j 8u] [--javobsiz]` (javobsiz – PDF da kalit sahifasi yo‘q, `-javobsiz.pdf`) → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; 10m: 1–17-mavzu, Turkiston muxtoriyatigacha; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
+
+- `python3 jimi/mstest.py s6 s7 s8 s9 s10 s11 [--javobsiz]` – har sinfga bitta variant (7–11: O‘zbekiston + jahon tarixi aralash, butun darsliklar) → `<sinf>-sinf-milliy-sertifikat*.pdf`.
+- `python3 jimi/msguruh.py` → `mita_out/msguruh/NN-<kitob>.pdf` (+ `-kalit.txt`): barcha yangi darsliklar (6–11), mavzular 5–7 tadan guruh, har guruhga 40 talik javobsiz test (37 A–D + 3 moslashtirish, yozma yo‘q).
+- `python3 jimi/yopiq.py` – har sinfga (6: 1–21-§, 10u: 1–26) alohida 50 talik A–D javobsiz PDF.
+
+- `python3 jimi/qollanma611.py` ← `jimi/qollanma611_data.py` → `mita_out/qollanma/tarix-6-11-qollanma.pdf`: 6–11-sinf tayanch qo‘llanmasi (sanalar, shaxslar, atamalar, «Adashtirmang», «Eslab qoling»).
+
+- `python3 jimi/toplam.py` → `mita_out/toplam/`: 6-sinf §1–21 100 yopiq + 100 ochiq, 8-sinf jahon+O‘zbekiston aralash 20 talik 2 variant (javobsiz, kalit alohida).
 
 ## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
 - `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.
@@ -145,3 +158,4 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Reklama videosi (Mini App)
 - `jimi/reklama/src/`: `cap.js` (playwright – ilova ekranlari, `node cap.js <papka>`), `tts.py` (o‘zbekcha ovoz – edge-tts `uz-UZ-SardorNeural`, proxy CA `/root/.ccr/ca-bundle.crt`), `lines.txt` (har qator – bitta sahna), `music.py` (128 BPM shiddatli musiqa, «BEPUL» oldidan riser), `render.py` (PIL kadrlar + ffmpeg → `reklama.mp4`, ovoz ostida musiqa pasayadi). Ekran suratlari `jimi/reklama/*.jpg`.
+- «Orbita» videosi: `python3 jimi/reklama/src/orbita.py <papka>` – qahramon reaksiyalari (`boy0..3`, `old0..3` + rembg `isnet-anime` niqoblari `*_m.png`) atrofida darslik muqovalari (`COV`) va bo‘lim kartalari aylanadi → `<papka>/orbita.mp4` (29,5 s). To‘liq 7 sahnali variant (61 s): `orbita2.py <papka>`. O‘zbekcha ovoz: `voice.py <papka>`.
