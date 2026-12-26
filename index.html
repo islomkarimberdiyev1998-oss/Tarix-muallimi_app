@@ -514,6 +514,23 @@ body.wide .tabbar{max-width:1000px;margin:0 auto;border-left:1px solid var(--lin
 .qa-atk{flex:none;background:var(--bad);color:#fff;font-weight:700;border-radius:10px;padding:8px 10px;white-space:nowrap}
 .qa-opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:8px}
 .qa-opt>div{flex:1;min-width:0}.qa-opt small{display:block;font-size:12px}.qa-opt.lk{opacity:.5}
+/* Mantiq va anagramma */
+.mn-cl{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}.mn-cl li{cursor:pointer;line-height:1.35}.mn-cl li.dn{opacity:.4;text-decoration:line-through}
+.mn-gr{display:grid;gap:10px}
+.mn-row{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.mn-row>b{font-family:Georgia,serif;font-size:17px}.mn-row.ok{border-color:var(--tq);background:var(--okbg)}
+.mn-s{padding:9px 11px}
+.mn-msg{text-align:center;font-weight:700;min-height:22px;margin:10px 0 0}
+.an-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.an-cl{font-size:17px;line-height:1.4}
+.an-sl{display:grid;gap:8px;justify-items:center;margin:16px 0 12px}.an-w{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.an-s{width:36px;height:44px;border-radius:9px;border:2px dashed var(--line);background:var(--bg);font:700 19px Georgia,serif;color:var(--ink);padding:0}
+.an-s.on{border-style:solid;border-color:var(--gold);background:var(--panel)}
+.an-sl.ok .an-s{border-color:var(--tq);background:var(--okbg)}.an-sl.bad .an-s{border-color:var(--bad);background:var(--nobg)}
+.an-tl{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:6px 0}
+.an-t{min-width:42px;height:48px;padding:0 8px;border-radius:11px;background:var(--gold);color:var(--ongold);font:700 21px Georgia,serif;box-shadow:0 3px 0 #0005}
+.an-t.used{visibility:hidden}
+.an-bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.an-bt .btn{padding:11px 4px;font-size:14px}
 </style>
 </head>
 <body>
@@ -782,6 +799,8 @@ const QZ=[
 {k:'qz_qala',t:'Tarixiy qal’a',s:'Tangaga yer sotib oling, kasb egalarini joylang, qo‘shni qabila va davlatlarni bo‘ysundiring',img:'img/qz/qala.svg',fn:()=>qalaScreen(),pl:'🏰 o‘yin'},
 {k:'qz_shaxmat',t:'Shaxmat',s:'Kompyuterga qarshi: oson, o‘rta, qiyin · g‘alaba 40 tangagacha',img:'img/qz/shaxmat.svg',fn:()=>chessScreen(),pl:'♟ o‘yin'},
 {k:'qz_shashka',t:'Shashka',s:'Kompyuterga qarshi: oson, o‘rta, qiyin · g‘alaba 40 tangagacha',img:'img/qz/shashka.svg',fn:()=>draughtsScreen(),pl:'⛀ o‘yin'},
+{k:'qz_mantiq',t:'Mantiq',s:'Tarixiy mantiqiy jumboq: davlat, hukmdor, poytaxt va davrni ishoralar bo‘yicha toping',img:'img/qz/mantiq.svg',fn:()=>mantiqScreen(),pl:'🧩 o‘yin'},
+{k:'qz_anagramma',t:'Anagramma',s:'Aralashgan harflardan tarixiy shaxs, davlat yoki atamani tuzing',img:'img/qz/anagramma.svg',fn:()=>anagramScreen(),pl:'🔤 o‘yin'},
 {k:'qz_jumanji',t:'Tarixiy Jumanji',s:'70 katakli o‘yin maydoni: 5–7-sinf savollari, zar tashlang, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
 {k:'qz_davlat',t:'Tarixiy davlat',s:'Ta’rifiga qarab davlatni toping',img:'img/qz/davlat.svg'},
 {k:'qz_tshaxs',t:'Tarixiy shaxs',s:'Ta’rifiga qarab shaxsni toping',img:'img/qz/shaxs.svg'},
@@ -1830,8 +1849,9 @@ function cnCard(){
 function cnHelp(){
   const sh=exSheet(),c=h('div','card cn-help');
   c.append(h('b',null,'🪙 Tanga qanday topiladi'),
-    h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null));
-  const rows=[['♟ Shaxmat, ⛀ shashka','g‘alaba: oson 10 · o‘rta 20 · qiyin 40; durang – yarmi (har daraja kuniga 3 marta)'],
+    h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null));
+  const rows=[['♟ Shaxmat, ⛀ shashka, 🧩 mantiq','g‘alaba: oson 10 · o‘rta 20 · qiyin 40; durang yoki xato bilan yechilsa – kamroq (har daraja kuniga 3 marta)'],
+    ['🔤 Anagramma','natijaga qarab: oson 5, o‘rta 7, qiyin 10 tagacha (har daraja kuniga 1 marta)'],
     ['✍️ Yozma savollar, 🗺 xarita','natijaga qarab 20 tagacha, 100% – 40 tanga'],
     ['📚 Boshqa bo‘limlar','natijaga qarab 5 tagacha, 100% – 10 tanga (har mavzu kuniga 1 marta)'],
     ['🛤 Shaxslar yo‘lagi','har yangi ⭐⭐⭐ katak – 1 tanga'],
@@ -1956,7 +1976,7 @@ function chCheckEnd(){const s=CH.s,ms=chLegal(s);
 function gmEnd(g,lv,res,msg,again,back,title){
   const n=cnGame(g,lv,res,title);
   const ov=h('div','jm-ov'),m=h('div','jm-md gm-end');ov.append(m);
-  m.append(h('div','gm-res',res===1?'🏆':res?'🤝':'😔'),h('b',null,msg),
+  m.append(h('div','gm-res',res===1?'🏆':g==='mn'?'🎉':res?'🤝':'😔'),h('b',null,msg),
     cnNote(n>0?n:0,n>0?`${title}: ${CN_LV[lv].n} daraja`:n<0?'Bu daraja uchun bugungi tanga limiti (3 ta g‘alaba) tugagan. Ertaga yana!':res?'':'Yutqazganda tanga berilmaydi. Yana urinib ko‘ring!'),
     h('button','jm-btn','🔄 Yana o‘ynash',()=>{ov.remove();again(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();back()}));
   document.body.append(ov);
@@ -2043,6 +2063,157 @@ function drCheckEnd(){const s=DR.s;
   if(s.qm>=60||DR.ply>=300){DR.over=1;drDraw();drEnd(.5,'Durang: uzoq vaqt hech bir dona urilmadi.');return true}
   return false}
 function drEnd(res,msg){DR.over=1;DR.st.textContent=msg;gmEnd('dr',DR.lv,res,msg,drStart,draughtsScreen,'Shashka')}
+
+// ===== 🧩 Mantiq: tarixiy mantiqiy jumboq (davlat – hukmdor – poytaxt – davr) =====
+// Ishoralar (… emas / … bo'lgan) asosida har bir davlatga hukmdor, poytaxt va davrni moslashtirish.
+// Jumboq har safar tasodifiy tuziladi va yechimi yagona bo'lishi tekshiriladi. G'alaba: 10 / 20 / 40 tanga.
+const MN_C=['Davlat','Hukmdor','Poytaxt','Hukmdor davri'];
+const MN_D=[
+['Somoniylar davlati','Ismoil Somoniy','Buxoro','IX–X asrlar'],
+['Temuriylar davlati','Amir Temur','Samarqand','XIV asr'],
+['G‘aznaviylar davlati','Mahmud G‘aznaviy','G‘azna','XI asr'],
+['Xorazmshohlar davlati','Alouddin Muhammad','Urganch','XIII asr'],
+['Boburiylar davlati','Zahiriddin Muhammad Bobur','Agra','XVI asr'],
+['Ahamoniylar davlati','Kir II','Pasargad','mil. avv. VI asr'],
+['Kushon podsholigi','Kanishka','Peshovar','II asr'],
+['Rim imperiyasi','Oktavian Avgust','Rim','mil. avv. I asr'],
+['Makedoniya','Filipp II','Pella','mil. avv. IV asr'],
+['Xiva xonligi','Abulg‘ozi Bahodirxon','Xiva','XVII asr'],
+['Qo‘qon xonligi','Umarxon','Qo‘qon','XIX asr'],
+['Usmonlilar imperiyasi','Sulton Mehmed II','Istanbul','XV asr'],
+['Oltin O‘rda','Botuxon','Saroy','XIII asr'],
+['Mo‘g‘ullar imperiyasi','Chingizxon','Qoraqurum','XIII asr'],
+['Qadimgi Misr','Menes','Memfis','mil. avv. IV ming yillik'],
+['Bobil podsholigi','Xammurapi','Bobil','mil. avv. XVIII asr'],
+['Ossuriya','Ashshurbanipal','Nineviya','mil. avv. VII asr'],
+['Sin podsholigi (Xitoy)','Sin Shixuandi','Syanyan','mil. avv. III asr'],
+['Yunon-Baqtriya podsholigi','Diodot','Baqtra','mil. avv. III asr'],
+['Franklar davlati','Buyuk Karl','Axen','VIII–IX asrlar'],
+['Vizantiya','Yustinian I','Konstantinopol','VI asr']];
+const MN_T={'01':['{0}ni {1} boshqargan.','{1} {0}ni boshqarmagan.'],'02':['{0} poytaxti – {2}.','{0} poytaxti {2} emas.'],
+ '03':['{0} hukmdori {3}da yashagan.','{0} hukmdori {3}da yashamagan.'],'12':['{1} poytaxti – {2}.','{1} poytaxti {2} bo‘lmagan.'],
+ '13':['{1} {3}da hukmronlik qilgan.','{1} {3}da hukmronlik qilmagan.'],'23':['Poytaxti {2} bo‘lgan hukmdor {3}da yashagan.','Poytaxti {2} bo‘lgan hukmdor {3}da yashamagan.']};
+const MN={};
+function mnPerms(n){const r=[],a=[...Array(n).keys()],go=k=>{if(k===n){r.push(a.slice());return}for(let i=k;i<n;i++){[a[k],a[i]]=[a[i],a[k]];go(k+1);[a[k],a[i]]=[a[i],a[k]]}};go(0);return r}
+function mnCount(n,nc,cl,lim){const P=mnPerms(n),pos=[[...Array(n).keys()]];let cnt=0;
+  const rec=c=>{if(c===nc){cnt++;return cnt>=lim}
+    for(const p of P){pos[c]=p;if(cl.every(k=>k.b>c||(pos[k.a][k.x]===pos[k.b][k.y])===k.p)&&rec(c+1))return true}return false};
+  rec(1);return cnt}
+function mnGen(lv){
+  const n=[3,4,5][lv],nc=lv===2?4:3,pp=[.4,.25,.12][lv];let rows=[];
+  for(let t=0;t<300;t++){rows=shuffle(MN_D).slice(0,n);if([...Array(nc).keys()].every(c=>new Set(rows.map(r=>r[c])).size===n))break}
+  const pos=[],neg=[];
+  for(let a=0;a<nc;a++)for(let b=a+1;b<nc;b++)for(let x=0;x<n;x++)for(let y=0;y<n;y++)(x===y?pos:neg).push({a,b,x,y,p:x===y});
+  const P=shuffle(pos),N=shuffle(neg),cl=[];
+  while(mnCount(n,nc,cl,2)>1&&(P.length||N.length))cl.push((Math.random()<pp&&P.length)||!N.length?P.pop():N.pop());
+  shuffle(cl.slice()).forEach(k=>{const r=cl.filter(x=>x!==k);if(mnCount(n,nc,r,2)===1)cl.splice(cl.indexOf(k),1)});
+  const txt=k=>MN_T[''+k.a+k.b][k.p?0:1].replace(/\{(\d)\}/g,(_,c)=>+c===k.a?rows[k.x][k.a]:rows[k.y][k.b]);
+  return{rows,n,nc,clues:shuffle(cl).map(txt)};
+}
+function mantiqScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'🧩 Mantiq'),h('div','sub','Tarixiy mantiqiy jumboq: ishoralarga tayanib, har bir davlatga hukmdori, poytaxti va davrini toping.'),cnBadgeRow());
+  gmLevels('mn',mnStart);
+  const lv=['3 ta davlat: hukmdor va poytaxt','4 ta davlat: hukmdor va poytaxt','5 ta davlat: hukmdor, poytaxt va davr'];
+  app.querySelectorAll('.gm-lvb').forEach((b,i)=>b.append(h('small','mute',lv[i])));
+  app.append(h('div','note sm','Qanday yechiladi: «… emas» degan ishoralar variantlarni chiqarib tashlaydi, «… bo‘lgan» ishoralar esa aniq javob beradi. Ishorani bosib, ishlatilganini belgilang. Har bir xato tekshiruv tangani 25% kamaytiradi.'));
+}
+function mnStart(lv){
+  const G=mnGen(lv);Object.assign(MN,G,{lv,wr:0,sel:{}});
+  screen(mantiqScreen);app.append(h('h2',null,`🧩 Mantiq · ${CN_LV[lv].n}`));
+  const cc=h('div','card');cc.append(h('b',null,'🔎 Ishoralar'));const ol=document.createElement('ol');ol.className='mn-cl';
+  G.clues.forEach(t=>{const li=h('li',null,t);li.onclick=()=>li.classList.toggle('dn');ol.append(li)});cc.append(ol);app.append(cc);
+  MN.box=h('div','mn-gr');
+  G.rows.forEach((r,ri)=>{const c=h('div','mn-row');c.append(h('b',null,r[0]));
+    for(let k=1;k<G.nc;k++){const s=document.createElement('select');s.className='fld mn-s';
+      const o0=document.createElement('option');o0.value='';o0.textContent=`${MN_C[k]} — tanlang`;s.append(o0);
+      G.rows.map((x,i)=>[x[k],i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([v,i])=>{const o=document.createElement('option');o.value=i;o.textContent=v;s.append(o)});
+      s.onchange=()=>{MN.sel[ri+':'+k]=s.value;c.classList.remove('bad','ok')};c.append(s)}
+    MN.box.append(c)});
+  MN.msg=h('div','mn-msg');
+  app.append(MN.box,MN.msg,h('button','btn','✅ Tekshirish',mnCheck),h('button','btn alt','🔄 Boshqa jumboq',()=>mnStart(lv)));
+}
+function mnCheck(){
+  let empty=0,bad=0;const rows=[...MN.box.children];
+  MN.rows.forEach((r,ri)=>{let wrong=false;for(let k=1;k<MN.nc;k++){const v=MN.sel[ri+':'+k];if(v==null||v===''){empty++;continue}if(+v!==ri)wrong=true}
+    if(wrong)bad++;rows[ri].classList.remove('bad','ok')});
+  if(empty){MN.msg.textContent=`Hali ${empty} ta katak tanlanmagan.`;return}
+  if(!bad){const res=Math.max(.25,1-.25*MN.wr);rows.forEach(r=>r.classList.add('ok'));
+    const sc=SCRN;return setTimeout(()=>sc===SCRN&&gmEnd('mn',MN.lv,res,MN.wr?`Jumboq yechildi! (${MN.wr} ta xato tekshiruv)`:'Jumboq birinchi urinishda yechildi!',mnStart,mantiqScreen,'Mantiq'),500)}
+  MN.wr++;MN.msg.textContent=`❌ ${bad} ta davlatda xato bor. Ishoralarni qayta o‘qib chiqing.`;
+  if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('error')}catch(e){}
+}
+
+// ===== 🔤 Anagramma: aralashgan harflardan tarixiy shaxs, davlat yoki atamani tuzish =====
+// So'zlar Qiziqarli tarixdagi «Tarixiy shaxs», «Tarixiy davlat» va «Atamalar» bo'limlaridan, ta'rifi bilan olinadi.
+// Tanga: oson 5 tagacha, o'rta 7 tagacha, qiyin 10 tagacha (natijaga qarab; har daraja kuniga 1 marta).
+const AN={},AN_CAP=[5,7,10],AN_N=8,AN_LVT=['4–6 harfli so‘zlar','7–9 harfli so‘zlar','10 va undan ko‘p harf'];
+const anTok=w=>w.match(/[oOgG]‘|./g);
+const anLv=n=>n<=6?0:n<=9?1:2;
+function anPool(){if(AN.pool)return AN.pool;const out=[],seen=new Set();
+  const SUF=/ (davlati|xonligi|imperiyasi|sultonligi|podsholigi|amirligi|xoqonligi|qirolligi)$/;
+  const add=(w0,clue,src)=>{let w=String(w0||'').trim().replace(/([oOgG])[ʻ’ʼ'`]/g,'$1‘'),suf='';const m=w.match(SUF);if(m){suf=m[1];w=w.slice(0,m.index)}
+    if(!/^[A-Za-z‘’ ]+$/.test(w)||w.split(' ').length>2||/\b[IVX]+\b/.test(w))return;
+    const t=anTok(w),n=t.filter(x=>x!==' ').length;if(n<4||n>16)return;
+    const key=w.toLowerCase();if(seen.has(key))return;seen.add(key);
+    out.push({w,t,n,suf,src,clue:String(clue||'').replace(/^[^\n]*aniqlang\.\s*/,'').trim()})};
+  (sd('qz_tshaxs').topics||[]).forEach(t=>(t.questions||[]).forEach(q=>add(q.a&&q.a[0],q.q,'Tarixiy shaxs')));
+  (sd('qz_davlat').topics||[]).forEach(t=>(t.questions||[]).forEach(q=>add(q.a&&q.a[0],q.q,'Tarixiy davlat')));
+  (sd('qz_atama').cards||[]).forEach(c=>Array.isArray(c)&&add(c[0],c[1],'Atama'));
+  return AN.pool=out}
+function anagramScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'🔤 Anagramma'),h('div','sub','Harflar aralashib ketgan! Ta’rifga qarab tarixiy shaxs, davlat yoki atamani tuzing.'),cnBadgeRow());
+  const P=anPool(),l=h('div','gm-lv');
+  [0,1,2].forEach(i=>{const cnt=P.filter(x=>anLv(x.n)===i).length,done=cnCnt('an'+i),b=h('button','gm-lvb',null,()=>cnt?anStart(i):toast('So‘zlar topilmadi'));
+    b.append(h('b',null,['🙂','😐','😤'][i]+' '+CN_LV[i].n),h('span','gold',`${AN_N} ta so‘z · ${AN_CAP[i]} tangagacha 🪙`),
+      h('small','mute',`${AN_LVT[i]} · bazada ${cnt} ta`),h('small','mute',done?'bugungi tanga olingan – mashq rejimi':'bugun tanga beradi'));l.append(b)});
+  app.append(l,h('div','note sm','Harfni bosing – u bo‘sh katakka tushadi. To‘ldirilgan katakni bosing – harf qaytadi. «Yordam» bitta harfni ochadi, lekin shu so‘z uchun ball kamayadi.'));
+}
+function anStart(lv){
+  const P=anPool().filter(x=>anLv(x.n)===lv);
+  Object.assign(AN,{lv,ws:shuffle(P).slice(0,AN_N),i:0,sc:[]});anWord();
+}
+function anWord(){
+  const W=AN.ws[AN.i],tg2=W.t.filter(x=>x!==' ');
+  let tiles;do{tiles=shuffle(tg2.map((x,i)=>({x:x.toUpperCase(),i})))}while(tg2.length>1&&tiles.map(t=>t.x).join('')===tg2.join('').toUpperCase());
+  Object.assign(AN,{W,tg:tg2.map(x=>x.toUpperCase()),tiles,slots:Array(tg2.length).fill(-1),hint:0,busy:0});
+  screen(anagramScreen);
+  const top=h('div','an-top');top.append(h('b',null,`🔤 ${AN.i+1} / ${AN.ws.length}`),h('span','pill2',W.src));app.append(top);
+  const cl=h('div','card an-cl');cl.append(h('div',null,W.clue||'Ta’rif yo‘q'));if(W.suf)cl.append(h('div','gold sm',`Javob: «… ${W.suf}»`));app.append(cl);
+  AN.sl=h('div','an-sl');AN.tl=h('div','an-tl');AN.msg=h('div','mn-msg');
+  const bt=h('div','an-bt');bt.append(h('button','btn alt','💡 Yordam',anHint),h('button','btn alt','🧹 Tozalash',()=>{AN.slots.fill(-1);anDraw()}),h('button','btn alt','⏭ O‘tkazish',()=>anNext(0,'skip')));
+  app.append(AN.sl,AN.tl,AN.msg,bt);anDraw();
+}
+function anDraw(){
+  const W=AN.W;AN.sl.innerHTML='';let k=0,row=h('div','an-w');
+  W.t.forEach(x=>{if(x===' '){AN.sl.append(row);row=h('div','an-w');return}
+    const j=k,ti=AN.slots[j],b=h('button','an-s'+(ti>=0?' on':''),ti>=0?AN.tiles[ti].x:'',()=>{if(AN.busy||ti<0)return;AN.slots[j]=-1;anDraw()});row.append(b);k++});
+  AN.sl.append(row);AN.tl.innerHTML='';
+  AN.tiles.forEach((t,i)=>{const used=AN.slots.indexOf(i)>=0;AN.tl.append(h('button','an-t'+(used?' used':''),t.x,()=>{if(AN.busy||used)return;const e=AN.slots.indexOf(-1);if(e<0)return;AN.slots[e]=i;anDraw();anTry()}))});
+}
+function anTry(){
+  if(AN.slots.indexOf(-1)>=0)return;
+  const got=AN.slots.map(i=>AN.tiles[i].x).join('');
+  if(got===AN.tg.join('')){AN.busy=1;AN.sl.classList.add('ok');AN.msg.textContent=`✅ To‘g‘ri: ${AN.W.w}${AN.W.suf?' '+AN.W.suf:''}`;const sc=SCRN;setTimeout(()=>{if(sc===SCRN)anNext(Math.max(0,1-.25*AN.hint),'ok')},900)}
+  else{AN.sl.classList.add('bad');AN.msg.textContent='Noto‘g‘ri – harflarni almashtirib ko‘ring.';setTimeout(()=>AN.sl&&AN.sl.classList.remove('bad'),600)}
+}
+function anHint(){
+  if(AN.busy)return;const n=Math.min(AN.tg.length-1,AN.hint+1);AN.hint++;AN.slots.fill(-1);
+  for(let j=0;j<n;j++){const i=AN.tiles.findIndex((t,ix)=>t.x===AN.tg[j]&&AN.slots.indexOf(ix)<0);AN.slots[j]=i}
+  AN.msg.textContent=`💡 ${n} ta harf ochildi`;anDraw();
+}
+function anNext(v,st){AN.sc.push({w:AN.W.w+(AN.W.suf?' '+AN.W.suf:''),v,st});AN.i++;if(AN.i<AN.ws.length)anWord();else anEnd()}
+function anEnd(){
+  const lv=AN.lv,p=AN.sc.reduce((s,x)=>s+x.v,0)/AN.sc.length,ok=AN.sc.filter(x=>x.st==='ok').length;
+  let n=0,txt;if(cnCnt('an'+lv))txt='Bu daraja uchun bugun tanga olingan. Ertaga yana!';
+  else{n=Math.round(AN_CAP[lv]*p);if(n>0){cnCnt('an'+lv,1);cnAdd(n,`Anagramma · ${CN_LV[lv].n}`)}txt=n?`Anagramma: ${CN_LV[lv].n} daraja · natija ${Math.round(p*100)}%`:'Ko‘proq so‘z toping – tanga natijaga qarab beriladi.'}
+  const ov=h('div','jm-ov'),m=h('div','jm-md gm-end');ov.append(m);
+  m.append(h('div','gm-res',p>=1?'🏆':p>=.5?'🎉':'🙂'),h('b',null,`${ok} / ${AN.sc.length} ta so‘z topildi`),cnNote(n,txt));
+  AN.sc.forEach(x=>m.append(h('div','jm-rk',`${x.st==='ok'?(x.v<1?'💡':'✅'):'⏭'} ${x.w}`)));
+  m.append(h('button','jm-btn','🔄 Yana o‘ynash',()=>{ov.remove();anStart(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();anagramScreen()}));
+  document.body.append(ov);
+}
 
 // ===== 🏰 Tarixiy qal'a: tangaga yer sotib olib, davlat qurish (faqat kompyuterga qarshi, serversiz) =====
 // Xarita 5×5: d – dasht, v – vodiy, r – daryo bo'yi, s – dengiz sohili, t – tog', q – qal'a.

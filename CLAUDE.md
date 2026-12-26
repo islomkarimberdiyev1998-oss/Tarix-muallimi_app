@@ -23,3 +23,5 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   (`cnQuiz`, `cnGame` – `index.html`; server `in_rating()` va `leaderboard()` ham ularni chiqarib tashlaydi).
 - Tangalar: oddiy bo‘limlar 5 tagacha (100% – 10), yozma/xarita 20 tagacha (100% – 40),
   shaxmat/shashka g‘alabasi 10/20/40. «Tarixiy qal’a» (`qalaScreen`, `QA_ST`) – serversiz, kompyuterga qarshi.
+- Mantiq (`mantiqScreen`, ma’lumot `MN_D`: davlat–hukmdor–poytaxt–davr) – g‘alaba 10/20/40;
+  anagramma (`anagramScreen`, so‘zlar `qz_tshaxs`, `qz_davlat`, `qz_atama` dan) – 5/7/10 tangagacha.
