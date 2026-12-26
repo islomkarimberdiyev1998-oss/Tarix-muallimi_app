@@ -76,6 +76,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `jimi/ms_variant11..13.py` → `ms-11`…`ms-13` (umumiy yordamchi `jimi/ms_q.py`: `mc`, `map`, `venn`, `af`, `wq`, `save`).
 - `jimi/ms_pdf.py` ← `jimi/ms_pdf_data.json` → `ms-7`…`ms-10` (2025-yil may sinovlari: 23-may, 24-may va 2 ta namunaviy variant); xarita `img/q/msN-map1.jpg`, Venn `msN-venn1.svg` (skript chizadi). Muallif ismlari va havolalar yozilmaydi.
 
+- `python3 jimi/bank_var.py` – savollar bankidan (yangi darsliklar 6–11) takrorsiz variantlar: `ms-14…ms-17` va `att-y7…att-y10` (36–50 – `pedagogika` to‘plamlaridan).
 - `python3 jimi/ms_print.py [ms-7]` – ilovadagi variantni (35 test + 10 yozma) javobsiz PDF qiladi → `mita_out/msprint/` (+ `-kalit.txt`).
 
 ## «Mita» qo‘llanma kartalari
