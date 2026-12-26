@@ -306,8 +306,16 @@ def valid_pts(v):
     return isinstance(v, (int, float)) and 0 <= v <= PT_MAX
 
 
+def in_rating(topic):
+    # «Qiziqarli tarix» (qz_*, Jumanji – jm*) tanga beradi, umumiy reytingga qo'shilmaydi.
+    # Xronogame (xg-*) va Krossvord (kr-*) ham endi tanga beradi, lekin avval olingan ballari reytingda qoladi.
+    return not topic.startswith(("qz_", "jm"))
+
+
 def save_points(uid, topic, title, pts):
     # Reytingga faqat birinchi urinish yoziladi; u test davomida faqat o'sadi -> eng kattasi saqlanadi.
+    if not in_rating(topic):
+        return
     _db.execute(
         """INSERT INTO points(user_id,topic,title,pts,updated) VALUES(?,?,?,?,?)
            ON CONFLICT(user_id,topic) DO UPDATE SET title=excluded.title,
@@ -348,7 +356,8 @@ def leaderboard(limit=None, banned=False):
     _db.row_factory = sqlite3.Row
     rows = _db.execute(
         """SELECT u.*, COALESCE(SUM(p.pts),0) AS total, COUNT(p.topic) AS topics
-           FROM users u LEFT JOIN points p ON p.user_id=u.id"""
+           FROM users u LEFT JOIN points p ON p.user_id=u.id
+             AND p.topic NOT LIKE 'qz!_%' ESCAPE '!' AND p.topic NOT LIKE 'jm%'"""
         + ("" if banned else " WHERE COALESCE(u.banned,0)=0") +
         """ GROUP BY u.id ORDER BY total DESC, u.first_seen ASC"""
     ).fetchall()

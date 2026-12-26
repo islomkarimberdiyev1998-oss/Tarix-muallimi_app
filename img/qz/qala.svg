@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".62" stop-color="#fde68a"/><stop offset="1" stop-color="#a16207"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#g)"/>
+<circle cx="236" cy="70" r="30" fill="#fff7cc"/>
+<path d="M0 330 Q80 300 150 318 T300 312 V400 H0Z" fill="#65a30d"/>
+<path d="M0 352 Q90 335 170 350 T300 345 V400 H0Z" fill="#3a86c8" opacity=".85"/>
+<g stroke="#5b3a12" stroke-width="5" stroke-linejoin="round">
+<path d="M58 320 V180 H76 V196 H92 V180 H110 V320Z" fill="#e7c98f"/>
+<path d="M190 320 V180 H208 V196 H224 V180 H242 V320Z" fill="#e7c98f"/>
+<path d="M100 320 V140 H116 V156 H132 V140 H168 V156 H184 V140 H200 V320Z" fill="#f2d9a6"/>
+<path d="M132 320 V272 Q150 250 168 272 V320Z" fill="#5b3a12"/>
+</g>
+<g fill="#5b3a12"><rect x="140" y="182" width="20" height="30" rx="10"/><rect x="77" y="230" width="14" height="22" rx="7"/><rect x="209" y="230" width="14" height="22" rx="7"/></g>
+<path d="M150 140 V92" stroke="#5b3a12" stroke-width="5"/><path d="M152 94 H196 L186 106 L196 118 H152Z" fill="#dc2626" stroke="#5b3a12" stroke-width="4" stroke-linejoin="round"/>
+<g font-size="34" text-anchor="middle"><text x="48" y="376">🪙</text><text x="252" y="376">🪙</text></g>
+</svg>

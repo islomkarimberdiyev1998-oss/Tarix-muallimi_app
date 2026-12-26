@@ -18,6 +18,19 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Darslik testlari (`questions2.json`, shu sinf) bilan ustma-ust tushgan savollar olib tashlanadi.
 - Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod7u.py`, `jimi/metod10u.py`.
 
+## «Qiziqarli tarix»: tangalar va o‘yinlar
+- `qz_*` bo‘limlari va Jumanji (`jm1`) **umumiy reytingga qo‘shilmaydi** —
+  `🪙 tanga` beradi (`cnQuiz`, `cnGame` – `index.html`; server `in_rating()` va `leaderboard()` ham ularni chiqarib tashlaydi).
+  Xronogame va Krossvord ham endi faqat tanga beradi, lekin avval olingan `xg-*`/`kr-*` ballari reytingda qoladi.
+  Shaxmat/Shashka Elo reytingi alohida qoladi, g‘alabalar qo‘shimcha ravishda tanga beradi.
+- Tangalar: oddiy bo‘limlar, anagramma, cheynvord, Xronogame bosqichi 5 tagacha (100% – 10);
+  yozma/xarita/tarixiy mantiq (`CN_HARD`) 20 tagacha (100% – 40); krossvord 20, jon yo‘qotmasa 40;
+  shaxmat/shashka partiyasi 10/20/40 (durang – yarmi, har daraja kuniga 3 marta).
+- «Tarixiy qal’a» (`qalaScreen`, `QA_ST`) – tangalar sarflanadigan o‘yin, serversiz, kompyuterga qarshi.
+- «Mantiqiy jumboq» (`qz_jumboq`, `jumboqScreen`, ma’lumot `MN_D`: davlat–hukmdor–poytaxt–davr) – 10/20/40.
+- «So‘z zanjiri» (`qz_zanjir`, `zanjirScreen`, so‘zlar `wbAll()`: `qz_tshaxs`, `qz_davlat`, `qz_atama`, `MN_D`, `QA_ST`) – 5/7/10.
+
+
 ## «Tarix fani Olimpiadasi testlari» bo‘limi (`sections.olimpiada.topics`)
 - Generator va andoza: `jimi/olimp.py` (`TESTS` ga yangi olimpiada qo‘shiladi: ball oraliqlari + kalit).
 - Har savolda `b` (ball), testda `pm` = ballar yig‘indisi, `ord:1` (asl tartib), `fx:1` (variantlar A–D tartibida).
@@ -87,7 +100,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «tarix_muallimi Xronologiya Kitob» va «Xronogame»
 - `python3 jimi/xrono.py <PDF...>` ← xronologiya PDF’lari (6–11-sinf, yangi darsliklar) → `xrono.json` (faqat sana va voqea; mualliflar yozilmaydi), ilova ochganda yuklaydi.
 - Kurslar → 📚 Qo‘llanma → «tarix_muallimi Xronologiya Kitob» (`xrList`/`xrBook`: bo‘limlar, qidiruv).
-- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich reytingga 3 ball (`xg-K` yozuvi, `xgRate`, bir marta; «Yangi o‘yin» o‘chirmaydi). Holat `localStorage` `xg_st`.
+- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich tanga beradi (`xgCoin`: ⭐⭐⭐ – 10, kuniga bir marta; avval olingan `xg-K` ballari reytingda qoladi). Holat `localStorage` `xg_st`.
 
 ## «Zanjir» – kunlik 30 talik test PDF
 - `python3 jimi/zanjir/zanjir.py N` ← `jimi/zanjir/zanjir_data.py` (`DAYS[N] = (sana, 30 savol)`; savol: (tur, sinf, matn, [to‘g‘ri, xato×3])) → `mita_out/zanjir/Zanjir-N.pdf` + `-kalit.txt`.
@@ -98,7 +111,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## «Krossvord» (Qiziqarli tarix, `sections.qz_kross.puzzles`)
 - Generator: `jimi/kross.py` (so‘zlar ro‘yxati `P`: 6-sinf, 7j, 7u, 8j, 8u – atama / joy / shaxs) → gorizontal va vertikal kesishgan to‘r (≤15×15, o‘/g‘ – bitta katak).
-- Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); to‘liq yechilsa reytingga 10 ball (`kr-<id>`, bir marta). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
+- Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); yechilsa 20 tanga, jon yo‘qotmasa 40 (kuniga bir marta; avval olingan `kr-<id>` ballari reytingda qoladi). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
 - `jvBadge()` – 2026-yil 21-dekabrgacha test sahifalarida (`start`, `ask`) past burchakda `img/javohir.jpg` va «Javohir bizning faxrimiz».
 
 ## «CHEMPION» viktorinasi (29-dekabr, 09:00–10:00, o‘quvchilar uchun; avvalgi nomi «MITA viktorinasi»)
