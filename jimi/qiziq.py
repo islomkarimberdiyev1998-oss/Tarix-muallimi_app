@@ -1,7 +1,7 @@
 """Qiziqarli tarix: juftliklar (chap – o'ng) asosida o'rganish kartalari va testlar.
 
 Foydalanish (repo ildizidan):  python3 jimi/qiziq.py
-questions.json dagi sections.qz_yil / qz_obida / qz_shaxs / qz_atama ni qayta yozadi.
+questions.json dagi sections.qz_yil / qz_obida / qz_shaxs ni qayta yozadi (qz_atama – jimi/atama.py).
 Manba: yangi darslik 7- va 10-sinf Jahon tarixi matnlari.
 """
 import json, os, random
@@ -167,7 +167,6 @@ CATS = [
  ('qz_yil', YIL, "{l} yilda qanday voqea sodir bo‘lgan?", "«{r}» qachon sodir bo‘lgan?"),
  ('qz_obida', OBIDA, "«{l}» haqida qaysi ma’lumot to‘g‘ri?", "Ta’rifga mos tarixiy obidani toping:\n{r}"),
  ('qz_shaxs', SHAXS, "{l} qanday ish qilgan?", "Ta’rifga mos tarixiy shaxsni toping:\n{r}"),
- ('qz_atama', ATAMA, "«{l}» atamasining izohi qaysi?", "Izohga mos atamani toping:\n{r}"),
 ]
 
 def build():
@@ -199,6 +198,8 @@ if __name__ == '__main__':
     d = json.load(open(f, encoding='utf-8'))
     for k in ['qz_davlat', 'qz_hayoq', 'qz_yozma', 'qz_flesh']:
         d['sections'].pop(k, None)
+    keep = [t for t in d['sections'].get('qz_shaxs', {}).get('topics', []) if t['id'].startswith('qz_shaxs6_')]  # jimi/shaxs6.py
     d['sections'].update(build())
+    d['sections']['qz_shaxs']['topics'] += keep
     open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')
     print({k: (len(v['cards']), [len(t['questions']) for t in v['topics']]) for k, v in build().items()})

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Osw;src:url(fonts/Oswald.ttf);font-weight:200 700}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#fff;background:var(--bg);position:relative}
+.fr{position:absolute;inset:26px;border:3px solid var(--gold);border-radius:28px;pointer-events:none}
+.fr2{position:absolute;inset:40px;border:1.5px dashed color-mix(in srgb,var(--gold) 60%,transparent);border-radius:20px;pointer-events:none}
+.deco{position:absolute;right:-80px;top:120px;width:620px;opacity:.09}
+.in{position:absolute;inset:70px 76px 66px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tag{font:700 34px Inter;color:var(--gold);background:rgba(0,0,0,.28);border:2px solid var(--gold);border-radius:40px;padding:8px 26px}
+.mita{font:600 30px Osw;letter-spacing:6px;color:var(--gold);text-align:right;line-height:1.1}
+.mita small{display:block;font:500 22px Inter;letter-spacing:1px;opacity:.85}
+h1{font:600 70px/1.08 Osw;color:var(--gold);margin:56px 0 0;letter-spacing:.5px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.q{font:800 52px/1.22 Inter;margin:34px 0 0;letter-spacing:-.5px}
+.ops{margin-top:auto;display:flex;flex-direction:column;gap:20px}
+.op{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);border-radius:22px;padding:22px 30px;font:700 44px/1.15 Inter}
+.op i{font-style:normal;font-size:54px;width:64px;text-align:center;font-family:'Noto Color Emoji'}
+.foot{margin-top:40px;display:flex;justify-content:space-between;align-items:center;font:700 34px Inter}
+.foot .lk{color:var(--gold)}
+.foot .lk i{font-style:normal;font-family:'Noto Color Emoji'}
+.foot .ch{opacity:.9;font-weight:600}
+</style></head><body>
+<div class="fr"></div><div class="fr2"></div>
+<svg class="deco" viewBox="0 0 200 200" id="deco"></svg>
+<div class="in">
+ <div class="top"><div class="tag" id="tag"></div><div class="mita">MITA<small id="no"></small></div></div>
+ <h1 id="t"></h1>
+ <div class="q" id="q"></div>
+ <div class="ops" id="ops"></div>
+ <div class="foot"><span class="lk"><i>💬</i> Javobingizni izohda qoldiring</span><span class="ch">@tarix_muallimi</span></div>
+</div>
+<script>
+const TH={xitoy:{bg:'radial-gradient(ellipse at 30% 20%,#a3161a 0%,#6e0b0e 55%,#320405 100%)',gold:'#f5c451',
+ deco:'<g fill="none" stroke="#f5c451" stroke-width="6"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="62"/><path d="M100 10v180M10 100h180M36 36l128 128M164 36L36 164"/><rect x="70" y="70" width="60" height="60"/></g>'},
+ default:{bg:'radial-gradient(ellipse at 30% 20%,#1f4e9e 0%,#14336b 55%,#081733 100%)',gold:'#ffd27a',deco:'<g fill="none" stroke="#ffd27a" stroke-width="6"><circle cx="100" cy="100" r="90"/><path d="M100 20l20 55h58l-47 34 18 56-49-35-49 35 18-56-47-34h58z"/></g>'}};
+window.fill=d=>{const th=TH[d.tag]||TH.default;document.body.style.setProperty('--bg',th.bg);document.body.style.setProperty('--gold',th.gold);
+ document.getElementById('deco').innerHTML=th.deco;
+ document.getElementById('tag').textContent='#'+d.tag;document.getElementById('no').textContent=d.no;
+ document.getElementById('t').textContent=d.t;document.getElementById('q').textContent=d.q;
+ const E=['🔥','❤️‍🔥','❤️','⚡️'];document.getElementById('ops').innerHTML='';
+ d.a.forEach((a,i)=>{const r=document.createElement('div');r.className='op';const e=document.createElement('i');e.textContent=E[i];const s=document.createElement('span');s.textContent=a;r.append(e,s);document.getElementById('ops').append(r)});
+ // matn sig'masa – shriftni kichraytirish
+ const q=document.getElementById('q');let f=52;while(document.querySelector('.in').scrollHeight>document.querySelector('.in').clientHeight+2&&f>34){f-=2;q.style.fontSize=f+'px'}
+};
+</script></body></html>
