@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#g)"/>
+<g fill="#fff" opacity=".12"><circle cx="40" cy="50" r="28"/><circle cx="265" cy="355" r="46"/></g>
+<g stroke="#431407" stroke-width="4" fill="#fff7ed">
+<rect x="60" y="90" width="40" height="40"/><rect x="100" y="90" width="40" height="40"/><rect x="140" y="90" width="40" height="40"/><rect x="180" y="90" width="40" height="40"/><rect x="220" y="90" width="40" height="40"/>
+<rect x="140" y="130" width="40" height="40"/><rect x="140" y="170" width="40" height="40"/><rect x="140" y="210" width="40" height="40"/><rect x="140" y="250" width="40" height="40"/>
+<rect x="60" y="210" width="40" height="40"/><rect x="100" y="210" width="40" height="40"/><rect x="180" y="210" width="40" height="40"/>
+<rect x="60" y="170" width="40" height="40"/><rect x="60" y="250" width="40" height="40"/><rect x="60" y="290" width="40" height="40"/>
+</g>
+<g font-family="Georgia,serif" font-size="28" font-weight="700" fill="#9a3412" text-anchor="middle">
+<text x="80" y="120">B</text><text x="120" y="120">O</text><text x="160" y="120">B</text><text x="200" y="120">I</text><text x="240" y="120">L</text>
+<text x="160" y="160">U</text><text x="160" y="200">X</text><text x="160" y="240">O</text><text x="160" y="280">R</text>
+<text x="80" y="240">R</text><text x="120" y="240">I</text><text x="200" y="240">M</text></g>
+<path d="M210 300 L262 248 L276 262 L224 314 L204 320Z" fill="#facc15" stroke="#431407" stroke-width="4" stroke-linejoin="round"/>
+</svg>

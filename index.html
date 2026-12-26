@@ -531,6 +531,21 @@ body.wide .tabbar{max-width:1000px;margin:0 auto;border-left:1px solid var(--lin
 .an-t{min-width:42px;height:48px;padding:0 8px;border-radius:11px;background:var(--gold);color:var(--ongold);font:700 21px Georgia,serif;box-shadow:0 3px 0 #0005}
 .an-t.used{visibility:hidden}
 .an-bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.an-bt .btn{padding:11px 4px;font-size:14px}
+/* Klaviatura, krossvord, so'z zanjiri */
+.kb{display:grid;gap:6px;margin:10px 0;user-select:none}.kb-r{display:flex;gap:4px;justify-content:center}
+.kb-k{flex:1;max-width:38px;height:44px;padding:0;border-radius:8px;background:var(--panel);border:1px solid var(--line);font:700 17px system-ui;color:var(--ink)}
+.kb-k:active{background:var(--gold);color:var(--ongold)}.kb-w{max-width:44px;color:var(--gold)}.kb-d{max-width:50px;background:var(--nobg)}
+.kr-g{display:grid;gap:2px;margin:0 auto 10px;width:100%}
+.kr-c{position:relative;aspect-ratio:1;padding:0;border-radius:4px;background:#f6efdc;color:#14213d;font:700 clamp(12px,4.2vw,20px) Georgia,serif;display:grid;place-items:center}
+.kr-c.e{background:transparent}.kr-c i{position:absolute;left:2px;top:0;font:700 8px system-ui;font-style:normal;color:#5b6985}
+.kr-c.act{background:#cdeee8}.kr-c.cur{background:#f6c453;box-shadow:inset 0 0 0 2px #a8741a}.kr-c.bad span{color:#c0392b}.kr-c.hn span{color:#0e8576}
+.kr-cur{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:10px 12px}
+.kr-l{margin-top:14px}.kr-q{display:block;width:100%;text-align:left;background:none;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.kr-q.on{color:var(--gold)}.kr-q.ok{opacity:.55;text-decoration:line-through}
+.zn-tr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 12px;font-size:13px}.zn-tr.fin{display:block;margin:8px 0;line-height:1.5;font-weight:600}
+.zn-p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px 9px}.zn-p.ok{border-color:var(--tq);color:var(--tq)}.zn-p.no{border-color:var(--bad);color:var(--bad)}.zn-p.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+.zn-ar{color:var(--mute)}.an-cl .pill2{display:inline-block;margin-bottom:6px}.an-s.hn{color:var(--tq)}
+span.an-s{display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -801,6 +816,8 @@ const QZ=[
 {k:'qz_shashka',t:'Shashka',s:'Kompyuterga qarshi: oson, o‘rta, qiyin · g‘alaba 40 tangagacha',img:'img/qz/shashka.svg',fn:()=>draughtsScreen(),pl:'⛀ o‘yin'},
 {k:'qz_mantiq',t:'Mantiq',s:'Tarixiy mantiqiy jumboq: davlat, hukmdor, poytaxt va davrni ishoralar bo‘yicha toping',img:'img/qz/mantiq.svg',fn:()=>mantiqScreen(),pl:'🧩 o‘yin'},
 {k:'qz_anagramma',t:'Anagramma',s:'Aralashgan harflardan tarixiy shaxs, davlat yoki atamani tuzing',img:'img/qz/anagramma.svg',fn:()=>anagramScreen(),pl:'🔤 o‘yin'},
+{k:'qz_kross',t:'Krossvord',s:'Tarixiy shaxslar, davlatlar, poytaxtlar va atamalardan har safar yangi krossvord',img:'img/qz/kross.svg',fn:()=>krossScreen(),pl:'✏️ o‘yin'},
+{k:'qz_zanjir',t:'So‘z zanjiri',s:'Har bir so‘z oldingisining oxirgi harfi bilan boshlanadi: Bobil → Lyu Ban → …',img:'img/qz/zanjir.svg',fn:()=>zanjirScreen(),pl:'🔗 o‘yin'},
 {k:'qz_jumanji',t:'Tarixiy Jumanji',s:'70 katakli o‘yin maydoni: 5–7-sinf savollari, zar tashlang, FINISHga yeting',img:'img/qz/jumanji.svg',game:1},
 {k:'qz_davlat',t:'Tarixiy davlat',s:'Ta’rifiga qarab davlatni toping',img:'img/qz/davlat.svg'},
 {k:'qz_tshaxs',t:'Tarixiy shaxs',s:'Ta’rifiga qarab shaxsni toping',img:'img/qz/shaxs.svg'},
@@ -1849,9 +1866,10 @@ function cnCard(){
 function cnHelp(){
   const sh=exSheet(),c=h('div','card cn-help');
   c.append(h('b',null,'🪙 Tanga qanday topiladi'),
-    h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null));
+    h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null),h('div','row2',null));
   const rows=[['♟ Shaxmat, ⛀ shashka, 🧩 mantiq','g‘alaba: oson 10 · o‘rta 20 · qiyin 40; durang yoki xato bilan yechilsa – kamroq (har daraja kuniga 3 marta)'],
-    ['🔤 Anagramma','natijaga qarab: oson 5, o‘rta 7, qiyin 10 tagacha (har daraja kuniga 1 marta)'],
+    ['✏️ Krossvord','natijaga qarab: oson 10, o‘rta 20, qiyin 40 tagacha (har daraja kuniga 1 marta)'],
+    ['🔤 Anagramma, 🔗 so‘z zanjiri','natijaga qarab: oson 5, o‘rta 7, qiyin 10 tagacha (har daraja kuniga 1 marta)'],
     ['✍️ Yozma savollar, 🗺 xarita','natijaga qarab 20 tagacha, 100% – 40 tanga'],
     ['📚 Boshqa bo‘limlar','natijaga qarab 5 tagacha, 100% – 10 tanga (har mavzu kuniga 1 marta)'],
     ['🛤 Shaxslar yo‘lagi','har yangi ⭐⭐⭐ katak – 1 tanga'],
@@ -2212,6 +2230,168 @@ function anEnd(){
   m.append(h('div','gm-res',p>=1?'🏆':p>=.5?'🎉':'🙂'),h('b',null,`${ok} / ${AN.sc.length} ta so‘z topildi`),cnNote(n,txt));
   AN.sc.forEach(x=>m.append(h('div','jm-rk',`${x.st==='ok'?(x.v<1?'💡':'✅'):'⏭'} ${x.w}`)));
   m.append(h('button','jm-btn','🔄 Yana o‘ynash',()=>{ov.remove();anStart(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();anagramScreen()}));
+  document.body.append(ov);
+}
+// ===== Umumiy so'zlar bazasi (krossvord va so'z zanjiri uchun) =====
+// Manbalar: anagramma so'zlari (shaxs, davlat, atama), Mantiq jadvali (davlat, hukmdor, poytaxt) va Qal'a qo'shnilari.
+const WB={};
+function wbAll(){if(WB.all)return WB.all;const out=[],seen=new Set();
+  const SUF=/ (davlati|xonligi|imperiyasi|sultonligi|podsholigi|amirligi|xoqonligi|qirolligi|qo‘shini)$/;
+  const add=(w0,clue,src)=>{let w=String(w0||'').trim().replace(/([oOgG])[ʻ’ʼ'`]/g,'$1‘').replace(/\s*\(.*\)$/,''),suf='';
+    const m=w.match(SUF);if(m){suf=m[1];w=w.slice(0,m.index)}
+    if(!/^[A-Za-z‘ ]+$/.test(w)||w.split(' ').length>2||/\b[IVX]+\b/.test(w))return;
+    const t=anTok(w).map(x=>x.toUpperCase()),n=t.filter(x=>x!==' ').length;if(n<3||n>14)return;
+    const key=w.toLowerCase();if(seen.has(key))return;seen.add(key);
+    out.push({w,t,n,suf,src,one:t.indexOf(' ')<0,clue:String(clue||'').replace(/^[^\n]*aniqlang\.\s*/,'').trim()})};
+  anPool().forEach(x=>add(x.w+(x.suf?' '+x.suf:''),x.clue,x.src));
+  MN_D.forEach(r=>{add(r[0],`Hukmdori – ${r[1]}, poytaxti – ${r[2]}.`,'Tarixiy davlat');add(r[1],`${r[0]} hukmdori (${r[3]}).`,'Tarixiy shaxs');add(r[2],`${r[0]} poytaxti.`,'Poytaxt')});
+  QA_ST.forEach(S=>{add(S.r,S.nt,'Tarixiy shaxs');S.nb.forEach(x=>{add(x[0],x[2],x[1]?'Tarixiy davlat':'Qabila');if(x[1])add(x[1],`${x[0]} hukmdori. ${x[2]}`,'Tarixiy shaxs')})});
+  return WB.all=out}
+// Ekrandagi harf klaviaturasi (O‘ va G‘ – bitta harf)
+const KB_ROWS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+function kbBuild(onKey,onDel){const k=h('div','kb');
+  KB_ROWS.forEach((r,i)=>{const row=h('div','kb-r');r.split('').forEach(ch=>row.append(h('button','kb-k',ch,()=>onKey(ch))));
+    if(i===2){row.append(h('button','kb-k kb-w','O‘',()=>onKey('O‘')),h('button','kb-k kb-w','G‘',()=>onKey('G‘')),h('button','kb-k kb-d','⌫',onDel))}k.append(row)});
+  return k}
+function wlStr(t){return t.join('').replace(/ /g,' ')}
+
+// ===== ✏️ Krossvord: tarixiy so'zlardan har safar yangi krossvord tuziladi =====
+// Tanga: oson 10, o'rta 20, qiyin 40 tagacha (to'g'ri topilgan so'zlar ulushiga qarab; har daraja kuniga 1 marta).
+const KR={},KR_CAP=[10,20,40],KR_N=[6,9,12],KR_MAX=13;
+function krBuild(lv){
+  const pool=wbAll().filter(x=>x.one&&x.n>=3&&x.n<=[8,11,13][lv]);let best=null;
+  for(let at=0;at<40;at++){
+    const ws=shuffle(pool).slice(0,KR_N[lv]*4).sort((a,b)=>b.n-a.n),G=new Map(),pl=[];
+    const get=(r,c)=>G.get(r+','+c);
+    let r0=0,r1=0,c0=0,c1=0;
+    const fits=(t,r,c,d)=>{const dr=d?1:0,dc=d?0:1,n=t.length;let x=0;
+      if(get(r-dr,c-dc)||get(r+dr*n,c+dc*n))return -1;
+      for(let i=0;i<n;i++){const rr=r+dr*i,cc=c+dc*i,v=get(rr,cc);
+        if(v){if(v!==t[i])return -1;x++}else if(get(rr+dc,cc+dr)||get(rr-dc,cc-dr))return -1}
+      if(Math.max(r1,r+dr*(n-1))-Math.min(r0,r)>=KR_MAX||Math.max(c1,c+dc*(n-1))-Math.min(c0,c)>=KR_MAX)return -1;
+      return x};
+    const put=(W,r,c,d)=>{const dr=d?1:0,dc=d?0:1;W.t.forEach((ch,i)=>G.set((r+dr*i)+','+(c+dc*i),ch));
+      r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r+dr*(W.n-1));c1=Math.max(c1,c+dc*(W.n-1));pl.push({W,r,c,d})};
+    for(const W of ws){if(pl.length>=KR_N[lv])break;
+      if(!pl.length){put(W,0,0,0);continue}
+      let cand=[];
+      for(const P of pl)for(let i=0;i<P.W.n;i++)for(let j=0;j<W.n;j++){if(P.W.t[i]!==W.t[j])continue;
+        const d=1-P.d,pr=P.r+(P.d?i:0),pc=P.c+(P.d?0:i),r=pr-(d?j:0),c=pc-(d?0:j),x=fits(W.t,r,c,d);if(x>0)cand.push({r,c,d,x})}
+      if(!cand.length)continue;const mx=Math.max(...cand.map(z=>z.x));cand=shuffle(cand.filter(z=>z.x===mx));put(W,cand[0].r,cand[0].c,cand[0].d)}
+    const area=(r1-r0+1)*(c1-c0+1),sc=pl.length*1000-area;
+    if(!best||sc>best.sc)best={sc,pl:pl.map(p=>({W:p.W,r:p.r-r0,c:p.c-c0,d:p.d})),R:r1-r0+1,C:c1-c0+1};
+    if(pl.length>=KR_N[lv]&&at>8)break}
+  // raqamlash
+  const st=new Map();best.pl.forEach(p=>{const k=p.r*100+p.c;if(!st.has(k))st.set(k,0)});
+  let no=0;[...st.keys()].sort((a,b)=>a-b).forEach(k=>st.set(k,++no));
+  best.pl.forEach(p=>p.no=st.get(p.r*100+p.c));
+  return best}
+function krossScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'✏️ Krossvord'),h('div','sub','Tarixiy shaxslar, davlatlar, poytaxtlar va atamalardan tuzilgan krossvord. Har safar yangi!'),cnBadgeRow());
+  const l=h('div','gm-lv');
+  [0,1,2].forEach(i=>{const done=cnCnt('kr'+i),b=h('button','gm-lvb',null,()=>krStart(i));
+    b.append(h('b',null,['🙂','😐','😤'][i]+' '+CN_LV[i].n),h('span','gold',`${KR_N[i]} ta so‘zgacha · ${KR_CAP[i]} tangagacha 🪙`),
+      h('small','mute',done?'bugungi tanga olingan – mashq rejimi':'bugun tanga beradi'));l.append(b)});
+  app.append(l,h('div','note sm','Katakni bosing – so‘z tanlanadi (yana bossangiz – yo‘nalish almashadi). Harflarni pastdagi klaviaturadan kiriting. «Tekshirish» xato harflarni qizil qiladi, «Yordam» tanlangan katakni ochadi.'));
+}
+function krStart(lv){
+  const B=krBuild(lv);Object.assign(KR,B,{lv,v:{},hint:new Set(),cur:0,pos:0,chk:0,done:0,bad:null});
+  screen(krossScreen);app.append(h('h2',null,`✏️ Krossvord · ${CN_LV[lv].n}`));
+  KR.cl=h('div','kr-cur');KR.gr=h('div','kr-g');KR.gr.style.gridTemplateColumns=`repeat(${B.C},1fr)`;KR.gr.style.maxWidth=Math.min(480,B.C*40)+'px';
+  KR.kb=kbBuild(krKey,krDel);
+  const bt=h('div','an-bt');bt.append(h('button','btn alt','✅ Tekshirish',krCheck),h('button','btn alt','💡 Yordam',krHint),h('button','btn alt','🏁 Tugatish',()=>{if(confirm('Krossvordni tugatasizmi? Topilmagan so‘zlar hisobga olinmaydi.'))krEnd()}));
+  KR.lst=h('div','kr-l');
+  app.append(KR.gr,KR.cl,KR.kb,bt,KR.lst);krDraw();
+}
+const krCells=p=>p.W.t.map((_,i)=>(p.r+(p.d?i:0))+','+(p.c+(p.d?0:i)));
+function krDraw(){
+  const cells=new Map();KR.pl.forEach((p,pi)=>krCells(p).forEach((k,i)=>{const o=cells.get(k)||{ch:p.W.t[i],ws:[]};o.ws.push(pi);if(i===0)o.no=p.no;cells.set(k,o)}));
+  KR.cells=cells;const P=KR.pl[KR.cur],act=new Set(krCells(P)),curK=krCells(P)[KR.pos];
+  KR.gr.innerHTML='';
+  for(let r=0;r<KR.R;r++)for(let c=0;c<KR.C;c++){const k=r+','+c,o=cells.get(k);
+    if(!o){KR.gr.append(h('div','kr-c e'));continue}
+    const b=h('button','kr-c'+(act.has(k)?' act':'')+(k===curK?' cur':'')+(KR.bad&&KR.bad.has(k)?' bad':'')+(KR.hint.has(k)?' hn':''));
+    if(o.no)b.append(h('i',null,String(o.no)));b.append(h('span',null,KR.v[k]||''));
+    b.onclick=()=>{const w=o.ws;let pi=w[0];if(w.length>1&&act.has(k)&&k===curK)pi=w.find(x=>x!==KR.cur);else if(w.indexOf(KR.cur)>=0)pi=KR.cur;
+      KR.cur=pi;KR.pos=krCells(KR.pl[pi]).indexOf(k);krDraw()};KR.gr.append(b)}
+  KR.cl.innerHTML='';KR.cl.append(h('b',null,`${P.no}. ${P.d?'Vertikal':'Gorizontal'} · ${P.W.n} harf`),h('div','sm',P.W.clue+(P.W.suf?` (… ${P.W.suf})`:'')));
+  KR.lst.innerHTML='';[0,1].forEach(d=>{const ps=KR.pl.map((p,i)=>[p,i]).filter(([p])=>p.d===d).sort((a,b)=>a[0].no-b[0].no);if(!ps.length)return;
+    const c=h('div','card');c.append(h('b',null,d?'⬇️ Vertikal':'➡️ Gorizontal'));
+    ps.forEach(([p,i])=>{const ok=krCells(p).every((k,j)=>KR.v[k]===p.W.t[j]);const r=h('button','kr-q'+(i===KR.cur?' on':'')+(ok&&KR.chk?' ok':''),null,()=>{KR.cur=i;KR.pos=0;krDraw();window.scrollTo({top:0,behavior:'smooth'})});
+      r.append(h('b',null,p.no+'. '),`${p.W.clue}${p.W.suf?' (… '+p.W.suf+')':''} `,h('span','mute',`(${p.W.n})`));c.append(r)});KR.lst.append(c)});
+}
+function krKey(ch){if(KR.done)return;const ks=krCells(KR.pl[KR.cur]);KR.v[ks[KR.pos]]=ch;if(KR.bad)KR.bad.delete(ks[KR.pos]);
+  if(KR.pos<ks.length-1)KR.pos++;krDraw();krAuto()}
+function krDel(){const ks=krCells(KR.pl[KR.cur]);if(KR.v[ks[KR.pos]]&&!KR.hint.has(ks[KR.pos]))delete KR.v[ks[KR.pos]];else if(KR.pos>0){KR.pos--;if(!KR.hint.has(ks[KR.pos]))delete KR.v[ks[KR.pos]]}krDraw()}
+function krCheck(){KR.chk++;KR.bad=new Set();KR.cells.forEach((o,k)=>{if(KR.v[k]&&KR.v[k]!==o.ch)KR.bad.add(k)});krDraw();toast(KR.bad.size?`${KR.bad.size} ta harf noto‘g‘ri`:'Hozircha xato yo‘q 👍')}
+function krHint(){const k=krCells(KR.pl[KR.cur])[KR.pos];KR.v[k]=KR.cells.get(k).ch;KR.hint.add(k);if(KR.bad)KR.bad.delete(k);krKey(KR.v[k])}
+function krAuto(){let all=true;KR.cells.forEach((o,k)=>{if(KR.v[k]!==o.ch)all=false});if(all){const sc=SCRN;KR.done=1;setTimeout(()=>sc===SCRN&&krEnd(),500)}}
+function krEnd(){KR.done=1;const lv=KR.lv;
+  let ok=0;KR.pl.forEach(p=>{if(krCells(p).every((k,j)=>KR.v[k]===p.W.t[j]))ok++});
+  const p=Math.max(0,(ok-.25*KR.hint.size)/KR.pl.length);let n=0,txt;
+  if(cnCnt('kr'+lv))txt='Bu daraja uchun bugun tanga olingan. Ertaga yana!';
+  else{n=Math.round(KR_CAP[lv]*p);if(n>0){cnCnt('kr'+lv,1);cnAdd(n,`Krossvord · ${CN_LV[lv].n}`)}txt=n?`Krossvord: ${CN_LV[lv].n} daraja · natija ${Math.round(p*100)}%`:'Ko‘proq so‘z toping – tanga natijaga qarab beriladi.'}
+  const ov=h('div','jm-ov'),m=h('div','jm-md gm-end');ov.append(m);
+  m.append(h('div','gm-res',p>=1?'🏆':p>=.5?'🎉':'🙂'),h('b',null,`${ok} / ${KR.pl.length} ta so‘z to‘g‘ri`+(KR.hint.size?` · ${KR.hint.size} ta yordam`:'')),cnNote(n,txt));
+  KR.pl.forEach(p=>{const g=krCells(p).every((k,j)=>KR.v[k]===p.W.t[j]);m.append(h('div','jm-rk',`${g?'✅':'❌'} ${p.no}. ${p.W.w}`))});
+  m.append(h('button','jm-btn','🔄 Yangi krossvord',()=>{ov.remove();krStart(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();krossScreen()}));
+  document.body.append(ov);
+}
+
+// ===== 🔗 So'z zanjiri (chain words): har bir so'z oldingisining oxirgi harfi bilan boshlanadi =====
+// Ta'rifga qarab so'zni yozing; birinchi harf oldingi so'zdan ma'lum. Tanga: oson 5, o'rta 7, qiyin 10 tagacha.
+const ZN={},ZN_L=[5,7,9],ZN_CAP=[5,7,10];
+const znF=W=>W.t.find(x=>x!==' '),znE=W=>W.t[W.t.length-1];
+function znBuild(L){
+  const all=wbAll(),by={};all.forEach(W=>{(by[znF(W)]=by[znF(W)]||[]).push(W)});
+  let best=[];
+  for(let at=0;at<300&&best.length<L;at++){
+    const ch=[shuffle(all)[0]],used=new Set([ch[0].w]);
+    while(ch.length<L){const nx=shuffle((by[znE(ch[ch.length-1])]||[]).filter(W=>!used.has(W.w)));
+      // keyingi so'z davom ettirilishi mumkin bo'lganini afzal ko'ramiz
+      const good=nx.filter(W=>(by[znE(W)]||[]).some(V=>!used.has(V.w)&&V!==W));const W=(good[0]||nx[0]);if(!W)break;ch.push(W);used.add(W.w)}
+    if(ch.length>best.length)best=ch}
+  return best}
+function zanjirScreen(){
+  screen(qiziqScreen);
+  app.append(h('h2',null,'🔗 So‘z zanjiri'),h('div','sub','Har bir so‘z oldingi so‘zning oxirgi harfi bilan boshlanadi. Ta’rifga qarab tarixiy so‘zni toping va zanjirni uzmang!'),cnBadgeRow());
+  const l=h('div','gm-lv');
+  [0,1,2].forEach(i=>{const done=cnCnt('zn'+i),b=h('button','gm-lvb',null,()=>znStart(i));
+    b.append(h('b',null,['🙂','😐','😤'][i]+' '+CN_LV[i].n),h('span','gold',`${ZN_L[i]} halqali zanjir · ${ZN_CAP[i]} tangagacha 🪙`),
+      h('small','mute',done?'bugungi tanga olingan – mashq rejimi':'bugun tanga beradi'));l.append(b)});
+  app.append(l,h('div','note sm','Masalan: Bobil → Lyu Ban → Navuxodonosor… Birinchi harf avtomatik qo‘yiladi. «Yordam» keyingi harfni ochadi (ball kamayadi), «Javob» – so‘zni ochib, keyingisiga o‘tadi.'));
+}
+function znStart(lv){Object.assign(ZN,{lv,ch:znBuild(ZN_L[lv]),i:0,sc:[]});znLink()}
+function znLink(){
+  const W=ZN.ch[ZN.i],tg2=W.t.filter(x=>x!==' ');
+  Object.assign(ZN,{W,tg:tg2,v:[tg2[0]],hint:1,busy:0});
+  screen(zanjirScreen);app.append(h('h2',null,`🔗 So‘z zanjiri · ${CN_LV[ZN.lv].n}`));
+  const tr=h('div','zn-tr');ZN.ch.forEach((x,i)=>{if(i)tr.append(h('span','zn-ar','→'));
+    tr.append(h('span','zn-p'+(i<ZN.i?(ZN.sc[i].v>0?' ok':' no'):i===ZN.i?' on':''),i<ZN.i?x.w:i===ZN.i?znF(x)+'…':'?'))});
+  app.append(tr);
+  const cl=h('div','card an-cl');cl.append(h('span','pill2',W.src),h('div',null,W.clue||''));if(W.suf)cl.append(h('div','gold sm',`Javob: «… ${W.suf}»`));app.append(cl);
+  ZN.sl=h('div','an-sl');ZN.msg=h('div','mn-msg');
+  const bt=h('div','an-bt');bt.append(h('button','btn alt','💡 Yordam',znHint),h('button','btn alt','⌫ Tozalash',()=>{ZN.v=ZN.tg.slice(0,ZN.hint);znDraw()}),h('button','btn alt','👁 Javob',()=>{if(ZN.busy)return;ZN.v=ZN.tg.slice();znDraw();znNext(0)}));
+  app.append(ZN.sl,ZN.msg,kbBuild(znKey,znDel),bt);znDraw();
+}
+function znDraw(){ZN.sl.innerHTML='';let k=0,row=h('div','an-w');
+  ZN.W.t.forEach(x=>{if(x===' '){ZN.sl.append(row);row=h('div','an-w');return}const j=k++;row.append(h('span','an-s'+(ZN.v[j]?' on':'')+(j<ZN.hint?' hn':''),ZN.v[j]||''))});ZN.sl.append(row)}
+function znKey(ch){if(ZN.busy||ZN.v.length>=ZN.tg.length)return;ZN.v.push(ch);znDraw();
+  if(ZN.v.length===ZN.tg.length){if(ZN.v.join('')===ZN.tg.join(''))znNext(Math.max(0,1-.25*(ZN.hint-1)));
+    else{ZN.sl.classList.add('bad');ZN.msg.textContent='Noto‘g‘ri – qayta urinib ko‘ring.';setTimeout(()=>ZN.sl&&ZN.sl.classList.remove('bad'),600)}}}
+function znDel(){if(ZN.busy||ZN.v.length<=ZN.hint)return;ZN.v.pop();ZN.msg.textContent='';znDraw()}
+function znHint(){if(ZN.busy||ZN.hint>=ZN.tg.length-1)return;ZN.hint++;ZN.v=ZN.tg.slice(0,ZN.hint);ZN.msg.textContent=`💡 ${ZN.hint} ta harf ochildi`;znDraw()}
+function znNext(v){ZN.busy=1;ZN.sc.push({w:ZN.W.w+(ZN.W.suf?' '+ZN.W.suf:''),v});
+  ZN.sl.classList.add(v>0?'ok':'bad');ZN.msg.textContent=v>0?`✅ ${ZN.W.w}! Keyingi so‘z «${znE(ZN.W)}» harfi bilan boshlanadi`:`Javob: ${ZN.W.w}`;
+  const sc=SCRN;setTimeout(()=>{if(sc!==SCRN)return;ZN.i++;ZN.i<ZN.ch.length?znLink():znEnd()},v>0?1100:1800)}
+function znEnd(){const lv=ZN.lv,p=ZN.sc.reduce((s,x)=>s+x.v,0)/ZN.sc.length,ok=ZN.sc.filter(x=>x.v>0).length;
+  let n=0,txt;if(cnCnt('zn'+lv))txt='Bu daraja uchun bugun tanga olingan. Ertaga yana!';
+  else{n=Math.round(ZN_CAP[lv]*p);if(n>0){cnCnt('zn'+lv,1);cnAdd(n,`So‘z zanjiri · ${CN_LV[lv].n}`)}txt=n?`So‘z zanjiri: ${CN_LV[lv].n} daraja · natija ${Math.round(p*100)}%`:'Ko‘proq so‘z toping – tanga natijaga qarab beriladi.'}
+  const ov=h('div','jm-ov'),m=h('div','jm-md gm-end');ov.append(m);
+  m.append(h('div','gm-res',p>=1?'🏆':p>=.5?'🎉':'🙂'),h('b',null,`Zanjir: ${ok} / ${ZN.sc.length} ta so‘z topildi`),cnNote(n,txt));
+  m.append(h('div','zn-tr fin',ZN.ch.map(x=>x.w).join(' → ')));
+  m.append(h('button','jm-btn','🔄 Yangi zanjir',()=>{ov.remove();znStart(lv)}),h('button','jm-btn yl-alt','Darajani tanlash',()=>{ov.remove();zanjirScreen()}));
   document.body.append(ov);
 }
 

@@ -25,3 +25,5 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   shaxmat/shashka g‘alabasi 10/20/40. «Tarixiy qal’a» (`qalaScreen`, `QA_ST`) – serversiz, kompyuterga qarshi.
 - Mantiq (`mantiqScreen`, ma’lumot `MN_D`: davlat–hukmdor–poytaxt–davr) – g‘alaba 10/20/40;
   anagramma (`anagramScreen`, so‘zlar `qz_tshaxs`, `qz_davlat`, `qz_atama` dan) – 5/7/10 tangagacha.
+- Krossvord (`krossScreen`, har safar `krBuild` tuzadi) – 10/20/40; so‘z zanjiri (`zanjirScreen`) – 5/7/10.
+  Ikkalasi `wbAll()` so‘zlar bazasidan (anagramma + `MN_D` + `QA_ST` qo‘shnilari) foydalanadi.
