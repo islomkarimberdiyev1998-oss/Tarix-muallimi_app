@@ -1,0 +1,71 @@
+# 19-mavzu. Madaniy va ma’naviy hayot
+Maktabning turmush bilan aloqasini mustahkamlash qonunida yoshlarga qanday bilim berish vazifasi qo‘yildi?|umumiy politexnik bilim|diniy bilim|harbiy bilim|savdo bilimi
+Ishlab chiqarishdan ajralmay o‘qish imkonini bergan maktablar qaysi?|kechki va sirtqi maktablar|madrasalar|harbiy litseylar|elita gimnaziyalari
+Iste’dodli bolalarni rivojlantirgan o‘rta maktab-internatlardan biri kimning nomida?|Gliyer|Qobulov|Abdullayev|Rijov
+Maktablararo ishlab chiqarish ta’limi uchun nima tuzildi?|o‘quv-ishlab chiqarish kombinatlari|savdo birjalari|harbiy qismlar|xususiy sexlar
+Darsdan keyin o‘quvchilarni maktabda olib qoluvchi maktablar qanday atalgan?|kuni uzaytirilgan maktablar|sirtqi maktablar|kechki maktablar|kadet korpuslari
+Ta’lim mazmuni nimaga bo‘ysundirilgan edi?|kommunistik mafkuraga|diniy aqidaga|bozor talabiga|milliy qadriyatlarga
+Maktab islohotida yangi qanday fan kiritildi?|informatika va hisoblash texnikasi asoslari|xalq amaliy san’ati|harbiy tarix|bozor iqtisodiyoti
+Urushdan keyin Andijonda ochilgan tibbiy oliy o‘quv yurti qaysi?|meditsina instituti|arxitektura instituti|aloqa instituti|politexnika instituti
+Toshkentda ochilgan aloqa yo‘nalishidagi institut qaysi?|Elektrotexnik aloqa instituti|Paxtachilik instituti|Avtomobil yo‘llar instituti|Pediatriya instituti
+Farg‘onada ochilgan oliy o‘quv yurti qaysi?|politexnika instituti|arxitektura-qurilish instituti|tillar instituti|fizkultura instituti
+Samarqandda ochilgan oliy o‘quv yurti qaysi?|arxitektura-qurilish instituti|tibbiyot instituti|aviatsiya instituti|san’at instituti
+Nukusda ochilgan oliy o‘quv yurti qaysi?|davlat universiteti|avtomobil yo‘llar instituti|sirk maktabi|pediatriya instituti
+Andijonda ochilgan qishloq xo‘jaligiga oid institut qaysi?|paxtachilik instituti|ipakchilik instituti|g‘allachilik instituti|chorvachilik instituti
+Oliy o‘quv yurtlarida kadrlar sifatini pasaytirgan salbiy holatlardan biri qaysi?|poraxo‘rlik va tanish-bilishlik|imtihonlarning ko‘pligi|chet tili darslari|sport musobaqalari
+Talabalarning uzoq muddatli qaysi ishga jalb etilishi o‘quvga zarar yetkazdi?|qishloq xo‘jaligi ishlariga|harbiy mashqlarga|metro qurilishiga|kino syomkalariga
+Respublikada ilm-fan markazi bo‘lib qolgan muassasa qaysi?|O‘zbekiston Fanlar akademiyasi|Yozuvchilar uyushmasi|konservatoriya|«O‘zbekfilm»
+Akademiya tarkibida qaysi hudud filiali faoliyat ko‘rsatdi?|Qoraqalpog‘iston|Surxondaryo|Xorazm|Farg‘ona
+O‘zbekiston tuproqlarining tasnifi bilan bir qatorda nima amalga oshirildi?|iqlimiy rayonlashtirish va kartalashtirish|yerlarni xususiylashtirish|xorijga eksport|shahar qurilishi
+Zovur tizimlari va suv to‘g‘oni konstruksiyasini ishlab chiqqan olimlardan biri kim?|R. A. Alimov|V. Q. Qobulov|N. Majidov|H. Ahmarov
+G‘o‘zadan o‘stiruvchi moddalar va preparatlar sintez qilgan akademik kim?|A. S. Sodiqov|S. N. Rijov|M. T. O‘rozboyev|K. L. Boboyev
+Chigitni tuksizlantirish usullarini ishlab chiqqan olimlardan biri kim?|H. A. Rahmatullin|M. Qayumov|S. M. Mirahmedov|G‘. M. Mavlonov
+Paxtaning «Toshkent» turkumidagi navlarini yaratgan seleksioner kim?|S. M. Mirahmedov|S. S. Kanash|U. O. Oripov|H. U. Usmonov
+Yer po‘sti va foydali qazilmalarni o‘rgangan geolog olimlardan biri kim?|I. X. Hamraboyev|V. Q. Qobulov|R. P. Po‘latova|G. A. Kojevnikov
+Paxta terish mashinalari nazariyasi va mexanizmlar maktabiga asos solgan olim kim?|M. T. O‘rozboyev|S. Y. Yunusov|N. Majidov|M. H. Qoriyev
+Kibernetika institutiga yetakchilik qilgan akademik kim?|V. Q. Qobulov|H. U. Usmonov|O. S. Sodiqov|H. M. Abdullayev
+Paxta sellyulozasi olish texnologiyasini ishlab chiqqan kimyogar kim?|H. U. Usmonov|A. S. Sodiqov|M. T. O‘rozboyev|H. H. Usmonxo‘jayev
+O‘simlik alkaloidlarini o‘rganishda yetakchi kimyogar kim?|S. Y. Yunusov|S. N. Rijov|V. Q. Qobulov|R. A. Alimov
+Bioorganik kimyo fanining vujudga kelishiga hissa qo‘shgan olim kim?|O. S. Sodiqov|H. A. Rahmatullin|I. M. Isomuhamedov|N. Majidov
+Yurak qon-tomir kasalliklari bo‘yicha tadqiqot olib borgan muassasa qaysi?|O‘zbekiston kardiologiya instituti|pediatriya instituti|gidroliz instituti|seysmologiya instituti
+Asab tizimi qon tomir kasalliklarini o‘rgangan olim kim?|N. Majidov|S. M. Mirahmedov|K. L. Boboyev|X. T. To‘laganov
+Arxeolog va etnograflar qaysi masalaga oid asarlar yaratdi?|o‘zbek xalqi etnogenezi|bozor iqtisodiyoti|chet tillar|astronomiya
+«Nur qidirib» romani muallifi kim?|Oybek|Sharof Rashidov|Shuhrat|Said Ahmad
+«Qudratli to‘lqin» romani muallifi kim?|Sharof Rashidov|Said Ahmad|O. Yoqubov|Abdulla Qahhor
+«Shinelli yillar» romani muallifi kim?|Shuhrat|Oybek|H. G‘ulom|Said Ahmad
+«Ufq» trilogiyasi muallifi kim?|Said Ahmad|Shuhrat|O. Yoqubov|Parda Tursun
+«Oltin vodiydan shabadalar» romani muallifi kim?|Oybek|Abdulla Qahhor|Mirmuhsin|I. Rahim
+«Sinchalak» qissasi muallifi kim?|Abdulla Qahhor|Oybek|O‘. Hoshimov|Rahmat Fayziy
+«O‘qituvchi» romani muallifi kim?|Parda Tursun|Pirimqul Qodirov|Mirmuhsin|Rahmat Fayziy
+«Uch ildiz» romani muallifi kim?|Pirimqul Qodirov|O. Yoqubov|O‘. Umarbekov|O‘. Hoshimov
+«Diyonat» romani muallifi kim?|O. Yoqubov|Pirimqul Qodirov|Mirmuhsin|Said Ahmad
+«Hazrati inson» romani muallifi kim?|Rahmat Fayziy|O‘. Umarbekov|Parda Tursun|I. Rahim
+«Nur borki, soya bor» romani muallifi kim?|O‘. Hoshimov|O. Yoqubov|Rahmat Fayziy|Pirimqul Qodirov
+«Qiyomat qarz» asari muallifi kim?|O‘. Umarbekov|O‘. Hoshimov|Mirmuhsin|Shuhrat
+«Ulug‘bek xazinasi» asari muallifi kim?|O. Yoqubov|M. Shayxzoda|Uyg‘un|Pirimqul Qodirov
+«Mirzo Ulug‘bek» tragediyasi muallifi kim?|M. Shayxzoda|Uyg‘un|O. Yoqubov|S. Azimov
+«Abu Rayhon Beruniy» dramasi muallifi kim?|Uyg‘un|M. Shayxzoda|G‘afur G‘ulom|I. Sulton
+Adabiy asarlarda ijod erkinligi chegarasini nima belgilardi?|partiya organlari va senzura|o‘quvchilar ovozi|noshirlar uyushmasi|sud hay’ati
+«Shohi so‘zana» komediyasi muallifi kim?|Abdulla Qahhor|Uyg‘un|Said Ahmad|S. Azimov
+«Kelinlar qo‘zg‘oloni» asari muallifi kim?|Said Ahmad|Abdulla Qahhor|O‘. Umarbekov|I. Sulton
+Teatrda sahnalashtirilgan Shekspir asarlaridan biri qaysi?|«Qirol Lir»|«Revizor»|«Gamburg yuli»|«Alpomish»
+O‘zbek teatri rivojiga hissa qo‘shgan rejissyor kim?|M. Uyg‘ur|N. G‘aniyev|K. Yormatov|M. Qayumov
+Mashhur aktyorlardan biri kim?|Abror Hidoyatov|Yo‘ldosh Oxunboboyev|Q. Haydarov|M. Nabiyev
+«Bahor» nomi bilan qanday jamoa shuhrat qozondi?|xalq raqs ansambli|xor kapellasi|sirk truppasi|kino studiyasi
+Davlat orkestri kimning nomida edi?|T. Jalilov|M. Ashrafiy|Y. Rajabiy|M. Burhonov
+Konservatoriya kimning nomi bilan atalgan?|M. Ashrafiy|T. Jalilov|T. Sodiqov|M. Uyg‘ur
+«Tohir va Zuhra» filmi rejissyori kim?|N. G‘aniyev|K. Yormatov|Sh. Abbosov|L. Fayziyev
+«Alisher Navoiy» tarixiy filmi rejissyori kim?|K. Yormatov|N. G‘aniyev|A. Hamroyev|M. Qayumov
+«Ulug‘bek yulduzi» filmi rejissyori kim?|L. Fayziyev|K. Yormatov|E. Eshmuhamedov|R. Botirov
+«Mahallada duv-duv gap» filmi rejissyori kim?|Sh. Abbosov|A. Hamroyev|E. Eshmuhamedov|H. Ahmarov
+«Nafosat» va «Umid qushi» filmlarini yaratgan rejissyor kim?|E. Eshmuhamedov|R. Botirov|Sh. Abbosov|N. G‘aniyev
+Osiyo, Afrika va Lotin Amerikasi xalqaro kinofestivali qaysi shaharda o‘tkazildi?|Toshkentda|Moskvada|Samarqandda|Bokuda
+Devoriy rasm va mozaika yo‘nalishida ijod qilgan rassom kim?|Ch. Ahmarov|M. Usmonov|Q. Haydarov|A. Yusupov
+Sirk san’atida mashhur sulola qaysi?|Toshkenboyevlar|Rajabiylar|Yo‘ldoshevlar|G‘aniyevlar
+O‘zbekistonning birinchi rahbari sifatida o‘limigacha respublika kompartiyasini boshqargan arbob kim?|Sharof Rashidov|Usmon Yusupov|Nuritdin Muhitdinov|Inomjon Usmonxo‘jayev
+Rashidov rahbarligi davrida barpo etilgan shaharlardan biri qaysi?|Uchquduq|Bekobod|Kogon|Termiz
+Xalqaro maydonda Rashidov nomi bilan bog‘liq tushuncha qaysi?|«Toshkent ruhi»|«Samarqand ruhi»|«Sharq sadosi»|«Osiyo ovozi»
+Rashidov qaysi davlatlar o‘rtasida tinchlik sulhi imzolanishining tashabbuskori bo‘lgan?|Hindiston va Pokiston|Eron va Iroq|Xitoy va Vyetnam|Misr va Isroil
+Rashidov vafotidan so‘ng unga qarshi o‘ylab topilgan atama qaysi?|«sharof rashidovchilik»|«inog‘omovchilik»|«qosimovchilik»|«panturkizm»
+Rashidovning yozuvchi sifatida yaratgan romanlaridan biri qaysi?|«Bo‘rondan kuchli»|«Sarob»|«Kecha va kunduz»|«O‘tkan kunlar»
+Ma’naviy hayotni inqirozga olib kelgan omil nima?|sinfiylik va partiyaviylik siyosati|erkin ijod|xususiy nashriyotlar|chet el adabiyoti
