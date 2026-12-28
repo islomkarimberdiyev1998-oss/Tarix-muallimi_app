@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""«Majburiy fan» bo‘limi: Tarix, Ona tili, Matematika – Tarix va Matematika 7 tadan, Ona tili 3 variant × 10 test.
+"""«Majburiy fan» bo‘limi: Tarix, Ona tili, Matematika – Tarix va Matematika 7 tadan, Ona tili 4 variant × 10 test.
 
 python3 jimi/majburiy.py → questions.json sections.majburiy.topics (mj-t*, mj-o*, mj-m*), to‘liq qayta yoziladi.
 Tarix – yangi darsliklar: 6-sinf 1–5, 19–20, 21, 33–42-§ va 7–11-sinf O‘zbekiston tarixi (bankdan tanlangan).
@@ -9,7 +9,7 @@ import json, os, sys
 from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from majburiy_ona import V as ONA  # noqa: E402
-from majburiy_pdf import MAT as MAT_PDF  # noqa: E402
+from majburiy_pdf import MAT as MAT_PDF, ONA as ONA_PDF  # noqa: E402
 
 # mavzu:savol raqami (bankdagi), har variantda davrlar bo‘yicha: qadimgi – o‘rta asr – XVI–XIX – XX – mustaqillik
 TARIX = [
@@ -152,7 +152,7 @@ def main():
             assert len({q['q'] + q['a'][0] for q in qs}) == 10
             topics.append({'id': f'mj-{key}{v + 1}', 'title': f'{grp.split(" ", 1)[1]} · {v + 1}-variant', 'grp': grp, 'ord': 1, 'questions': qs})
         # Foydalanuvchi bergan namunaviy testlar – shu fanning davomida (A–D tartibida)
-        for n, rows in enumerate(MAT_PDF if key == 'm' else [], 4):
+        for n, rows in enumerate({'o': ONA_PDF, 'm': MAT_PDF}.get(key, []), 4):
             qs = []
             for s, opts, harf, izoh in rows:
                 assert len(set(opts)) == 4 and harf in 'ABCD', (s, opts)
