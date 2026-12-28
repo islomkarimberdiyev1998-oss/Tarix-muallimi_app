@@ -30,6 +30,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile.soon{opacity:.5}
 .back{background:none;color:var(--mute);padding:6px 0;margin-bottom:4px}
 .list{display:grid;gap:10px}
+.mjg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}.mjc{display:flex;flex-direction:column;gap:8px}.mjc .an-bk{text-align:center;white-space:nowrap;font-size:13px;margin:0}.mjc .item{flex-direction:column;justify-content:center;gap:4px;padding:12px 4px;text-align:center;font-size:13px;white-space:pre-line}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%}
 .item.soon{opacity:.5}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -3950,12 +3951,15 @@ function topicsScreen(k,g,b){
   const cards=sd(k).cards;
   if(k==='qz_shaxs'||k==='qz_tshaxs'){const yi=h('button','item',null,()=>ylScreen());yi.append(h('span',null,'🛤 Shaxslar yo‘lagi o‘yini'),h('span','gold','70 katak'));l.append(yi)}
   if(!g&&Array.isArray(cards)&&cards.length){const ci=h('button','item',null,()=>cardsScreen(k));ci.append(h('span',null,'📖 O‘rganish kartalari'),h('span','gold',`${cards.length} ta`));l.append(ci)}
+  // «Majburiy fan»: uchta fan yonma-yon ustunlarda
+  const cols=k==='majburiy'?{}:null;if(cols)l.className='mjg';
   let grp0=null;
   list.forEach(t=>{
-    if(t.grp&&t.grp!==grp0){grp0=t.grp;l.append(h('div','an-bk',t.grp))}
+    if(cols){if(!cols[t.grp]){cols[t.grp]=h('div','mjc');cols[t.grp].append(h('div','an-bk',t.grp));l.append(cols[t.grp])}}
+    else if(t.grp&&t.grp!==grp0){grp0=t.grp;l.append(h('div','an-bk',t.grp))}
     const n=t.questions.length,fp=t.exam?null:getPts(t.id),bs=t.exam?(+L((t.ms?'tmc_':'tm_')+t.id)||0):(fp||0);
     const i=h('button','item'+(n?'':' soon')+(lock?' lock':''),null,()=>lock?toast(`Avval ${REF_NEED} referal ball to‘plang`):n?(t.exam?examStart(k,t):start(k,g,b,t)):toast('Savollar tez orada'));
-    i.append(h('span',null,t.title),h('span',n?'gold':'mute',n?(t.exam?`${n} ta savol · ${t.min||120} daq`+(bs?(t.ms?` · ${bs}/${MS_N}`:` · ${bs} ball`):''):`${n} ta test`+(fp!=null?` · ✓ ${String(ptsOf(t,fp)).replace('.',',')}/${t.pm||PT_MAX}`:'')):'tez kunda'));l.append(i);
+    i.append(h('span',null,cols?t.title.split('· ')[1]:t.title),h('span',n?'gold':'mute',n?(t.exam?`${n} ta savol · ${t.min||120} daq`+(bs?(t.ms?` · ${bs}/${MS_N}`:` · ${bs} ball`):''):`${n} ta test`+(fp!=null?`${cols?'\n':' · '}✓ ${String(ptsOf(t,fp)).replace('.',',')}/${t.pm||PT_MAX}`:'')):'tez kunda'));(cols?cols[t.grp]:l).append(i);
   });
   app.append(l);
   if(!list.length)app.append(h('div','mute','Mavzular tez orada qo‘shiladi.'));
