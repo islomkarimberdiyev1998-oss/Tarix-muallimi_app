@@ -1154,6 +1154,7 @@ const COV={"yangi:5:main": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 const BT={jahon:'Jahon tarixi',uz:'O‘zbekiston tarixi',us1:'Qamariddin Usmonov 1-qism',us2:'Qamariddin Usmonov 2-qism',lf:'Mo‘yli Falsafa: Jahon tarixi'};
 // Qo‘shimcha kitoblar (kitoblar.json) – Yangilangan darsliklarda 11-sinf tagida
 const KIT={us1:'📘',us2:'📗',lf:'🌍'};
+Object.keys(KIT).forEach(b=>{COV['yangi:11:'+b]=`img/muqova/${b}.jpg`});
 // Metodik qo'llanma bo'limi muqovalari (img/met/*.svg)
 ['5','6'].forEach(g=>{COV['metodik:'+g+':main']=`img/met/${g}.svg`});
 for(let g=7;g<=11;g++){COV[`metodik:${g}:jahon`]=`img/met/${g}j.svg`;COV[`metodik:${g}:uz`]=`img/met/${g}u.svg`}
@@ -2234,7 +2235,8 @@ function gradesScreen(k){
     const q=qcount(gt(k,'11',b));if(!q)return;
     const x=h('button','bk',null,()=>topicsScreen(k,'11',b));
     const tx=h('div','tx');tx.append(h('b',null,BT[b]),h('small',null,'Qo‘shimcha kitob'));
-    x.append(h('div','th',KIT[b]),tx,h('span','pill2',`${q} ta test`));
+    const th=h('div','th'),im=document.createElement('img');im.alt='';im.src=cov(k,'11',b);th.append(im);
+    x.append(th,tx,h('span','pill2',`${q} ta test`));
     l.append(x);
   });
   app.append(l);
