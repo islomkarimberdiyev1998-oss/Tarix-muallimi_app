@@ -1,4 +1,4 @@
-# Majburiy fan: foydalanuvchi bergan namunaviy testlar (variantlar A–D tartibida).
+# Majburiy fan: foydalanuvchi bergan namunaviy matematika testlari (variantlar A–D tartibida).
 # Har savol: (savol, [A, B, C, D], to'g'ri harf, ishlanishi)
 MAT = [
  [
@@ -88,29 +88,5 @@ MAT = [
    '5 va 61 – tub sonlar, umumiy bo‘luvchisi faqat 1. Qolgan juftliklarning umumiy bo‘luvchisi bor (2, 2, 3).'),
   ('8/17 qismi 16 ga teng bo‘lgan sonning kvadratini toping.', ['1056', '1156', '1257', '1225'], 'B',
    'Son: 16 : 8/17 = 34. Kvadrati: 34² = 1156.'),
- ],
-]
-TARIX = [
- [
-  ('Numizmatika … o‘rganish bilan shug‘ullanuvchi maxsus fan hisoblanadi.', ['bitiklarni', 'suyak qoldiqlarini', 'tangalarni', 'sopol idishlarni'], 'C',
-   'Numizmatika – tangalarni o‘rganuvchi yordamchi tarix fani.'),
-  ('Xudoybergan Devonov kim bo‘lgan?', ['O‘zbek milliy teatri asoschisi', 'Birinchi o‘zbek kino va fotooperatori', 'Eng yosh jadidchi', 'Mashhur o‘zbek baxshisi'], 'B',
-   'Xivalik Xudoybergan Devonov – birinchi o‘zbek fotografi va kinooperatori.'),
-  ('Tarixda «Vabo isyoni» yoki «Toshotar voqeasi» nomi bilan qolgan xalq qo‘zg‘oloni qachon yuz bergan?', ['1892-yil', '1878-yil', '1898-yil', '1871-yil'], 'A',
-   '1892-yilda Toshkentda vabo tarqalgan paytda mustamlaka ma’muriyatining choralariga qarshi qo‘zg‘olon ko‘tarilgan.'),
-  ('Poykand va Varaxsha shaharlari quyidagi qaysi davlatning poytaxti bo‘lgan?', ['Eftaliylar', 'Xioniylar', 'Kidariylar', 'Sosoniylar'], 'A',
-   'Poykand va Varaxsha – Eftaliylar davlatining dastlabki poytaxtlari.'),
-  ('Ekologik partiya qachon tashkil topgan?', ['2017-yil', '1995-yil', '2003-yil', '2019-yil'], 'D',
-   'O‘zbekiston Ekologik partiyasi 2019-yilda ro‘yxatdan o‘tgan.'),
-  ('Eneolit davri qanday davr hisoblanadi?', ['Mis-tosh davri', 'O‘rta tosh davri', 'Yangi tosh davri', 'Qadimgi tosh davri'], 'A',
-   'Eneolit (lot. aeneus – mis, yun. litos – tosh) – mis-tosh davri.'),
-  ('Toshkentda Turkiston muzeyi (hozirgi O‘zbekiston tarixi davlat muzeyi) qachon tashkil etilgan?', ['1887-yil', '1878-yil', '1876-yil', '1897-yil'], 'C',
-   'Turkiston muzeyi 1876-yilda tashkil etilgan.'),
-  ('Samarqand qachon Muhammad Shayboniyxon tomonidan uzil-kesil egallangan?', ['1500-yil', '1501-yil', '1506-yil', '1505-yil'], 'B',
-   'Shayboniyxon Samarqandni 1500-yilda egallagan, Bobur uni qaytarib olgach, 1501-yilda uzil-kesil qo‘lga kiritgan.'),
-  ('Shavkat Mirziyoyev qaysi yillarda O‘zbekiston bosh vaziri lavozimida ishlagan?', ['1995–2003', '2003–2016', '2005–2016', '1992–1995'], 'B',
-   'Shavkat Mirziyoyev 2003–2016-yillarda Bosh vazir bo‘lgan.'),
-  ('Ilk o‘zbek milliy gazetasi qachondan va qaysi nom ostida nashr etila boshlangan?', ['1906-yil «Xurshid»', '1907-yil «Shuhrat»', '1907-yil «Osiyo»', '1906-yil «Taraqqiy»'], 'D',
-   '«Taraqqiy» 1906-yil iyunidan Ismoil Obidiy muharrirligida chiqqan.'),
  ],
 ]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""«Majburiy fan» bo‘limi: Tarix, Ona tili, Matematika – har biri 3 variant × 10 test.
+"""«Majburiy fan» bo‘limi: Tarix, Ona tili, Matematika – Tarix va Matematika 7 tadan, Ona tili 3 variant × 10 test.
 
 python3 jimi/majburiy.py → questions.json sections.majburiy.topics (mj-t*, mj-o*, mj-m*), to‘liq qayta yoziladi.
 Tarix – yangi darsliklar: 6-sinf 1–5, 19–20, 21, 33–42-§ va 7–11-sinf O‘zbekiston tarixi (bankdan tanlangan).
@@ -9,13 +9,18 @@ import json, os, sys
 from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from majburiy_ona import V as ONA  # noqa: E402
-from majburiy_pdf import MAT as MAT_PDF, TARIX as TARIX_PDF
+from majburiy_pdf import MAT as MAT_PDF  # noqa: E402
 
 # mavzu:savol raqami (bankdagi), har variantda davrlar bo‘yicha: qadimgi – o‘rta asr – XVI–XIX – XX – mustaqillik
 TARIX = [
     '6p19-20:13 6p33-34:12 y7u1:8 y7u24-25:0 y8u3:17 y9u9:13 y9u4:7 y10u2:16 y11u2:11 y11u14:12',
     '6p1:6 6p38-39:13 y7u14-15:0 y7u30-31:14 y8u19:2 y9u17:8 y10u17:0 y10u29:1 y11u4:10 y11u6:12',
     '6p1:9 6p19-20:9 y7u6-7:5 y7u28-29:16 y8u14:10 y9u16:20 y9u22:6 y10u11:11 y10u23:14 y11u22:14',
+    # 4–7: namunaviy qolip – atama, shaxs, sana, poytaxt, partiya/tashkilot, davr, muassasa, egallash, yillar, nashr
+    '6p4:1 6p33-34:10 y8u11:9 y7u24-25:5 y11u3:7 6p1:16 y7u45-46:7 y10u2:13 y8u26:6 y10u12:3',
+    'y8u15:5 y7u32-33:5 y11u1:13 y9u1-2:4 y11u3:6 6p1:17 y10u28:9 y8u3:6 y9u18:6 y11u16:14',
+    '6p1:13 y7u24-25:16 6p37:0 y8u6:1 y10u21:8 6p1:19 y10u11:3 y8u20:13 y9u10:11 y10u12:11',
+    'y7u24-25:13 y10u13:5 6p33-34:19 6p40:13 y10u12:10 6p4:6 y8u16:12 6p35-36:8 y7u28-29:0 y10u13:6',
 ]
 # har variantga 10 tadan: ona tili va matematika savollarining tartib raqamlari
 ONA_N = [0, 1, 2, 3, 4, 6, 7, 9, 13, 14]
@@ -137,7 +142,7 @@ def main():
     data = json.load(open(path))
     topics = []
     for key, grp, fn in (('t', '📜 Tarix', tarix), ('o', '✍️ Ona tili', lambda v: [ONA[v][i] for i in ONA_N]), ('m', '➗ Matematika', lambda v: [mat(v)[i] for i in MAT_N])):
-        for v in range(3):
+        for v in range(len(TARIX) if key == 't' else 3):
             rows = fn(v)
             assert len(rows) == 10, (key, v, len(rows))
             qs = []
@@ -147,7 +152,7 @@ def main():
             assert len({q['q'] + q['a'][0] for q in qs}) == 10
             topics.append({'id': f'mj-{key}{v + 1}', 'title': f'{grp.split(" ", 1)[1]} · {v + 1}-variant', 'grp': grp, 'ord': 1, 'questions': qs})
         # Foydalanuvchi bergan namunaviy testlar – shu fanning davomida (A–D tartibida)
-        for n, rows in enumerate({'t': TARIX_PDF, 'm': MAT_PDF}.get(key, []), 4):
+        for n, rows in enumerate(MAT_PDF if key == 'm' else [], 4):
             qs = []
             for s, opts, harf, izoh in rows:
                 assert len(set(opts)) == 4 and harf in 'ABCD', (s, opts)

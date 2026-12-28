@@ -137,9 +137,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `python3 jimi/savjav.py` → `savjav.json` (`{mavzu_id: [[savol, javob, izoh?]]}`, ilova bo‘limni ochganda yuklaydi): eski va yangi darsliklar mavzulari bo‘yicha oddiy savol–javob.
   Manbalar: mavzu testlari (oddiy bir qatorlilar, «Voqea natijasi» → «… Natijasi qanday bo‘ldi?»), boshqa nashrdagi mos mavzu, metodik/olimpiada/milliy/qiziqarli bo‘limlar, atamalar lug‘ati, xrono.json – TF-IDF moslik (`MIN_SC`). Soni: `target()` – kichik ~20, o‘rtacha 40–45, katta 60+.
 - Ilovada `sjScreen` (Yangi/Eski, muqovalar `cov`) → `sjTopics` → `sjTopic` («Javobni ko‘rish», «Hammasini ochish»).
-- «Majburiy fan» (`sections.majburiy`): `python3 jimi/majburiy.py` → Tarix, Ona tili, Matematika – har biri 3 variant × 10 test (`mj-t/o/m1..3`, `grp` – fan nomi); ball umumiy reytingga qo‘shiladi.
+- «Majburiy fan» (`sections.majburiy`): `python3 jimi/majburiy.py` → Tarix va Matematika 7 tadan, Ona tili 3 variant × 10 test (`mj-t/m1..7`, `mj-o1..3`, `grp` – fan nomi); ball umumiy reytingga qo‘shiladi.
   Tarix bankdan (6-sinf 1–5, 19–21, 33–42-§ va 7–11 O‘zbekiston tarixi), ona tili `jimi/majburiy_ona.py`, matematika javoblari skriptda hisoblanadi.
-  Foydalanuvchi bergan testlar – `jimi/majburiy_pdf.py` (`mj-m4..m7`, `mj-t4`; A–D tartibida `fx:1`, ishlanishi bilan; kanal nomlari yozilmaydi).
+  Foydalanuvchi bergan testlar – `jimi/majburiy_pdf.py` (faqat matematika, `mj-m4..m7`; A–D tartibida `fx:1`, ishlanishi bilan; kanal nomlari yozilmaydi).
 ## Soxta ballar – bloklash (admin)
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
 
