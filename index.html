@@ -31,6 +31,15 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .back{background:none;color:var(--mute);padding:6px 0;margin-bottom:4px}
 .list{display:grid;gap:10px}
 .mjg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}.mjc{display:flex;flex-direction:column;gap:8px}.mjc .an-bk{text-align:center;white-space:nowrap;font-size:13px;margin:0}.mjc .item{flex-direction:column;justify-content:center;gap:4px;padding:12px 4px;text-align:center;font-size:13px;white-space:pre-line}
+[data-mj=t]{--mj:#e6b445;--mjbg:rgba(230,180,69,.17);--mjln:rgba(230,180,69,.65)}
+[data-mj=o]{--mj:#b18cff;--mjbg:rgba(155,110,250,.2);--mjln:rgba(167,128,255,.7)}
+[data-mj=m]{--mj:#5aa9ff;--mjbg:rgba(56,139,253,.2);--mjln:rgba(90,169,255,.7)}
+:root[data-theme=light] [data-mj=t]{--mj:#96650f}
+:root[data-theme=light] [data-mj=o]{--mj:#6d28d9}
+:root[data-theme=light] [data-mj=m]{--mj:#1d5fd1}
+[data-mj]{--panel:var(--mjbg);--line:var(--mjln);--gold:var(--mj)}
+.mjc .an-bk,#app[data-mj] h2,#app[data-mj] h3{color:var(--mj)}
+#app[data-mj] .btn:not(.alt){background:var(--mj);color:var(--ongold)}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;width:100%}
 .item.soon{opacity:.5}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -1033,7 +1042,7 @@ function setBack(fn){
 function setTab(n){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===n))}
 let SCRN=0;
 function screen(back,tab){
-  SCRN++;clearInterval(timer);app.innerHTML='';document.querySelectorAll('.sheet,.ex-fs,.jm-ov').forEach(e=>e.remove());clearInterval(JM.t);document.body.classList.remove('exam');setBack(back);
+  SCRN++;clearInterval(timer);app.innerHTML='';delete app.dataset.mj;document.querySelectorAll('.sheet,.ex-fs,.jm-ov').forEach(e=>e.remove());clearInterval(JM.t);document.body.classList.remove('exam');setBack(back);
   tabbar.hidden=false;setTab(tab||'home');window.scrollTo(0,0);
   if(back)app.append(h('button','back','‹ Orqaga',back));
 }
@@ -3935,6 +3944,8 @@ function epOpen(k,t,no){
   m.append(h('button','jm-btn',v?'🔁 Qayta ishlash':'▶ Boshlash',()=>{ov.remove();examStart(k,t)}),h('button','jm-btn yl-alt','Yopish',()=>ov.remove()));
   ov.append(m);ov.onclick=x=>{if(x.target===ov)ov.remove()};document.body.append(ov);
 }
+// «Majburiy fan» ranglari: tarix (t) – tillarang, ona tili (o) – binafsha, matematika (m) – ko‘k
+function mjTint(k,t){if(k==='majburiy')app.dataset.mj=t.id[3]}
 function topicsScreen(k,g,b){
   if(!g&&EP[k])return epScreen(k);
   const d=SECS.find(x=>x.k===k)||QZ.find(x=>x.k===k);
@@ -3955,7 +3966,7 @@ function topicsScreen(k,g,b){
   const cols=k==='majburiy'?{}:null;if(cols)l.className='mjg';
   let grp0=null;
   list.forEach(t=>{
-    if(cols){if(!cols[t.grp]){cols[t.grp]=h('div','mjc');cols[t.grp].append(h('div','an-bk',t.grp));l.append(cols[t.grp])}}
+    if(cols){if(!cols[t.grp]){cols[t.grp]=h('div','mjc');cols[t.grp].dataset.mj=t.id[3];cols[t.grp].append(h('div','an-bk',t.grp));l.append(cols[t.grp])}}
     else if(t.grp&&t.grp!==grp0){grp0=t.grp;l.append(h('div','an-bk',t.grp))}
     const n=t.questions.length,fp=t.exam?null:getPts(t.id),bs=t.exam?(+L((t.ms?'tmc_':'tm_')+t.id)||0):(fp||0);
     const i=h('button','item'+(n?'':' soon')+(lock?' lock':''),null,()=>lock?toast(`Avval ${REF_NEED} referal ball to‘plang`):n?(t.exam?examStart(k,t):start(k,g,b,t)):toast('Savollar tez orada'));
@@ -3977,7 +3988,7 @@ function cardsScreen(k){
 // Testdan oldin: har bir savol uchun vaqtni tanlash (0 – vaqtsiz)
 const TSTEPS=[0,10,15,20,30,35];
 function start(k,g,b,t){
-  screen(()=>topicsScreen(k,g,b));
+  screen(()=>topicsScreen(k,g,b));mjTint(k,t);
   let i=+L('tstep');if(!(i>=0&&i<TSTEPS.length))i=3;
   const box=h('div','tset');
   const nq=t.questions.length;
@@ -4005,7 +4016,7 @@ function begin(k,g,b,t,sec){
 function ask(){
   const q=S.qs[S.i];S.locked=false;
   screen(()=>{if(confirm(S.first?'Testdan chiqasizmi? Birinchi urinish hisoblanadi – shu paytgacha to‘plangan ball saqlanadi.':'Testdan chiqasizmi?'))sBack()});
-  tabbar.hidden=true;jvBadge();
+  tabbar.hidden=true;jvBadge();mjTint(S.k,S.t);
   const top=h('div','row');
   S.ptsEl=h('span','gold',`${String(S.pts).replace('.',',')} ball`);const T=S.sec?Math.round(S.sec*(q.t||20)/20):0;
   S.timeEl=h('span','tm',T?String(T):'');
@@ -4092,7 +4103,7 @@ function result(){
   }
   const fp=getPts(id),lg1=lgIdx(myPoints()),qz=isQz(S.k),cn=qz?cnQuiz(S.k,id,p,S.t.title):null;
   const fmt=v=>String(v).replace('.',',');
-  screen(sBack);
+  screen(sBack);mjTint(S.k,S.t);
   const sc=h('div','score');
   sc.append(h('div','num',`${S.ok}/${n}`),h('div','gold',`${fmt(S.pts)} ball · ${S.pm} ballik tizim`),
     h('div','mute',S.wb?`Savollar bali: ${bandTxt(S.t)}`:`Har bir to‘g‘ri javob: ${fmt(Math.round(S.pm*10/n)/10)} ball`),
