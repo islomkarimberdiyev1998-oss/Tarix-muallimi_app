@@ -594,6 +594,183 @@ def run_award(force=False):
         _award_busy.release()
 
 
+# ===== «CHEMPION» viktorinasi g'oliblariga sertifikat =====
+# VK_DAY kuni 10:20 dan keyin (Toshkent) birinchi kelgan so'rovda (yoki `python3 server.py vkcert`) har fan × daraja
+# bo'yicha 1–3-o'rinlarga CHEMPION sertifikati, 4–7-o'rinlarga maqtov yorlig'i bot orqali shaxsiy xabarda yuboriladi.
+# Shablonlar: bot/vk_cert_<o'rin>.jpg (jimi/sertifikat/make.js); ism, maktab, fan/daraja/ball – Pillow bilan
+# (bot/cert_font*.ttf) yoziladi; Pillow bo'lmasa shablonning o'zi va matn yuboriladi. Har kishiga bir marta.
+VK_FAN_N = {"tarix": "Tarix", "ingliz": "Ingliz tili", "ona": "Ona tili", "rus": "Rus tili", "matem": "Matematika",
+            "fizika": "Fizika", "kimyo": "Kimyo", "bio": "Biologiya", "geo": "Geografiya", "huquq": "Huquq"}
+VK_CLS_N = {"68": "6–8-sinf", "69": "6–9-sinf", "610": "6–10-sinf", "611": "6–11-sinf"}
+VK_CERT_TOP = 7
+VK_CERT_MIN = VK_TO + 5  # 10:20
+_BOT_DIR = os.path.dirname(os.path.abspath(__file__))
+_db.executescript(
+    """CREATE TABLE IF NOT EXISTS vk_cert(
+  user_id INTEGER PRIMARY KEY, fan TEXT, cls TEXT, place INTEGER, ball REAL, sent INTEGER DEFAULT 0, at INTEGER);"""
+)
+_db.commit()
+_vkcert_busy = threading.Lock()
+
+
+def _num(v):
+    return format(round(float(v or 0), 2), "g").replace(".", ",")
+
+
+def vk_winners():
+    """[(uid, ism, maktab, fan, daraja, o'rin, ball, to'g'ri, jami)] – bloklanganlar va adminlar chiqarib tashlanadi."""
+    out = []
+    for g in vk_rank():
+        place = 0
+        for x in g["res"]:
+            if x["id"] in ADMIN_IDS or is_banned(x["id"]) or not x["ball"]:
+                continue
+            place += 1
+            if place > VK_CERT_TOP:
+                break
+            out.append((x["id"], x["name"].strip(), x["school"], g["fan"], g["cls"], place, x["ball"], x["ok"], x["n"]))
+    return out
+
+
+def vk_cert_text(name, fan, cls, place, ball, ok, n):
+    ch = place <= 3
+    medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(place, "🎖")
+    return (f"🏆 Tabriklaymiz, {name}!\n\n"
+            f"«CHEMPION» viktorinasi ({VK_DAY[8:10]}.{VK_DAY[5:7]}.{VK_DAY[:4]}) natijalariga ko'ra "
+            f"{VK_FAN_N.get(fan, fan)} fanidan, {VK_CLS_N.get(cls, cls)} darajasida {place}-o'rinni egalladingiz!\n\n"
+            f"{medal} O'rin: {place}\n⭐ Ball: {_num(ball)} / 50\n✅ To'g'ri javoblar: {ok} / {n}\n\n"
+            + ("Sizga «Tarix muallim» ilovasining CHEMPION SERTIFIKATI taqdim etiladi! 🎉"
+               if ch else "Sizga «Tarix muallim» ilovasining MAQTOV YORLIG'I taqdim etiladi! 👏")
+            + "\n\nBilim olishda davom eting! 📚")
+
+
+def vk_cert_img(place, name, school, line):
+    """Shablonga ism va ma'lumotlarni yozib, JPEG baytlarini qaytaradi (Pillow bo'lmasa – shablonning o'zi)."""
+    tpl = os.path.join(_BOT_DIR, f"vk_cert_{place}.jpg")
+    if not os.path.isfile(tpl):
+        return None
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        with open(tpl, "rb") as f:
+            return f.read()
+    import io
+    im = Image.open(tpl).convert("RGB")
+    d = ImageDraw.Draw(im)
+    ch = place <= 3
+    c_ink, c_sub = ("#fbe7b0", "#cfd9f2") if ch else ("#1c5438", "#5a4a2a")
+
+    def font(fn, size, var):
+        try:
+            f = ImageFont.truetype(os.path.join(_BOT_DIR, fn), size)
+            try:
+                f.set_variation_by_name(var)
+            except Exception:
+                pass
+            return f
+        except OSError:
+            return ImageFont.load_default()
+
+    def put(text, y, fn, size, var, col, maxw=900):
+        if not text:
+            return
+        while size > 18:
+            f = font(fn, size, var)
+            if d.textlength(text, font=f) <= maxw:
+                break
+            size -= 2
+        d.text((540, y), text, font=f, fill=col, anchor="mm")
+
+    put(name, 655, "cert_font.ttf", 62, "Bold Italic", c_ink)
+    put(school, 717, "cert_font2.ttf", 28, "Regular", c_sub)
+    put(line, 773, "cert_font2.ttf", 30, "Bold", c_ink)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=90)
+    return buf.getvalue()
+
+
+def send_photo_bytes(chat_id, img, caption, fname="sertifikat.jpg"):
+    bnd = "----tm" + hashlib.md5(str(time.time()).encode()).hexdigest()
+    parts = [f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+             for k, v in (("chat_id", str(chat_id)), ("caption", caption))]
+    parts.append(f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="{fname}"\r\n'
+                 f'Content-Type: image/jpeg\r\n\r\n'.encode() + img + b"\r\n")
+    parts.append(f"--{bnd}--\r\n".encode())
+    req = urllib.request.Request(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.load(resp)
+    except urllib.error.HTTPError as e:
+        try:
+            return json.load(e)
+        except ValueError:
+            return {"ok": False, "description": f"HTTP {e.code}"}
+    except OSError:
+        return {"ok": False, "description": "network"}
+
+
+def send_vk_cert(uid, w):
+    _u, name, school, fan, cls, place, ball, ok, n = w
+    text = vk_cert_text(name, fan, cls, place, ball, ok, n)
+    img = vk_cert_img(place, name, school, f"{VK_FAN_N.get(fan, fan)} · {VK_CLS_N.get(cls, cls)} · {_num(ball)} ball")
+    if img:
+        r = send_photo_bytes(uid, img, text)
+        if r.get("ok"):
+            return r
+    return send_message(uid, text)
+
+
+def vk_cert_due(t=None):
+    d = tash_day(t)
+    return d > VK_DAY or (d == VK_DAY and tash_min(t) >= VK_CERT_MIN)
+
+
+def run_vk_cert(force=False):
+    """G'oliblarga sertifikat yuboradi (yuborilganlarga qayta yubormaydi). force – vaqtni kutmaydi."""
+    if not BOT_TOKEN or not _vkcert_busy.acquire(blocking=False):
+        return {"skipped": "busy"}
+    try:
+        with _lock:
+            if not force and (not vk_cert_due() or _setting("vk_cert_done") == VK_DAY):
+                return {"skipped": "not_due"}
+            _setting("vk_cert_done", VK_DAY)
+            win = vk_winners()
+            done = {r[0] for r in _db.execute("SELECT user_id FROM vk_cert WHERE sent=1")}
+            now = int(time.time())
+            for w in win:
+                _db.execute("""INSERT INTO vk_cert(user_id,fan,cls,place,ball,at) VALUES(?,?,?,?,?,?)
+                               ON CONFLICT(user_id) DO UPDATE SET fan=excluded.fan,cls=excluded.cls,
+                               place=excluded.place,ball=excluded.ball WHERE vk_cert.sent=0""",
+                            (w[0], w[3], w[4], w[5], w[6], now))
+            _db.commit()
+        sent = failed = 0
+        for w in win:
+            if w[0] in done:
+                continue
+            r = send_vk_cert(w[0], w)
+            with _lock:
+                if r.get("ok"):
+                    sent += 1
+                    _db.execute("UPDATE vk_cert SET sent=1,at=? WHERE user_id=?", (int(time.time()), w[0]))
+                else:
+                    failed += 1
+                _db.commit()
+            time.sleep(0.1)
+        return {"sent": sent, "failed": failed, "total": len(win)}
+    finally:
+        _vkcert_busy.release()
+
+
+def maybe_vkcert():
+    if _vkcert_busy.locked() or not vk_cert_due():
+        return
+    with _lock:
+        if _setting("vk_cert_done") == VK_DAY:
+            return
+    threading.Thread(target=run_vk_cert, daemon=True).start()
+
+
 # ===== Kanalga kunlik avtomatik joylash (kanal/SANA/kanal.json – jimi/kanal.py yaratadi) =====
 # Har post o'z vaqtida (Toshkent) bir marta yuboriladi; 3 soatdan kechikkanlari tashlab ketiladi.
 KANAL_SRC = [x for x in os.environ.get("KANAL_SRC", (
@@ -867,6 +1044,7 @@ class Core:
             return self._send(200, {"ok": True})
         try:
             maybe_award()
+            maybe_vkcert()
         except Exception:  # taqdirlash xatosi asosiy so'rovga ta'sir qilmasin
             pass
         user = self._auth()
@@ -1127,7 +1305,27 @@ class Core:
                                     "top": AWARD_TOP, "min": AWARD_MIN, "img": os.path.isfile(AWARD_IMG)})
 
         if method == "GET" and path == "/api/admin/vk":
-            return self._send(200, {"day": VK_DAY, "today": tash_day(), "groups": vk_rank()})
+            cert = {r[0]: r[1] for r in _db.execute("SELECT user_id,sent FROM vk_cert")}
+            return self._send(200, {"day": VK_DAY, "today": tash_day(), "groups": vk_rank(), "cert": cert,
+                                    "cert_due": vk_cert_due(), "cert_done": _setting("vk_cert_done") == VK_DAY})
+
+        if method == "POST" and path == "/api/admin/vk/cert":
+            t = body.get("test")
+            if t:  # namuna: adminning o'ziga
+                try:
+                    p = min(max(int(t), 1), VK_CERT_TOP)
+                except (TypeError, ValueError):
+                    p = 1
+                w = (uid, "Aziza Karimova", "Toshkent shahar 110-maktab", "tarix", "69", p, 47.3, 37, 40)
+                _lock.release()
+                try:
+                    r = send_vk_cert(uid, w)
+                finally:
+                    _lock.acquire()
+                return self._send(200, {"ok": bool(r.get("ok")), "error": r.get("description")})
+            if not _vkcert_busy.locked():
+                threading.Thread(target=run_vk_cert, kwargs={"force": True}, daemon=True).start()
+            return self._send(200, {"ok": True, "started": True})
 
         if method == "GET" and path == "/api/admin/purchases":
             _db.row_factory = sqlite3.Row
@@ -1242,5 +1440,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:2] == ["award"]:  # PythonAnywhere «Tasks»: har kuni `python3 server.py award`
         print(run_award(force="--force" in sys.argv))
+    elif sys.argv[1:2] == ["vkcert"]:  # `python3 server.py vkcert [--force]` – CHEMPION sertifikatlari
+        print(run_vk_cert(force="--force" in sys.argv))
     else:
         main()

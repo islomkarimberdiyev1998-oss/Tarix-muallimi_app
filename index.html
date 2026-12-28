@@ -1898,13 +1898,16 @@ function vkFinish(timeout){
 }
 function vkAdmin(){
   const c=h('div','card');c.append(h('b',null,'👑 Admin: arizalar va natijalar'));const body=h('div','mute sm','Yuklanmoqda…');c.append(body);
-  api('/api/admin/vk').then(d=>{body.innerHTML='';
+  api('/api/admin/vk').then(d=>{body.innerHTML='';const ce=d.cert||{};
+    const cb=h('div','vkcb');cb.append(h('div','mute sm',d.cert_done?'🏆 Sertifikatlar yuborilgan (✅ – yetib bordi). Qayta bosilsa, faqat yetib bormaganlarga yuboriladi.':`🏆 Sertifikatlar viktorina kuni 10:20 da g‘oliblarga avtomatik yuboriladi (1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i).`),
+      h('button','btn alt','👁 Namunani menga yuborish (1-o‘rin va 4-o‘rin)',()=>Promise.all([1,4].map(p=>api('/api/admin/vk/cert',{test:p}))).then(r=>toast(r.every(x=>x.ok)?'Botda namunalarni ko‘ring':'Yuborilmadi: '+(r.find(x=>!x.ok).error||'botni /start qiling'))).catch(()=>toast('Xato'))),
+      h('button','btn alt','📨 Sertifikatlarni hozir yuborish',()=>{if(!confirm('G‘oliblarga sertifikatlar hozir yuborilsinmi?'))return;api('/api/admin/vk/cert',{}).then(()=>toast('Yuborish boshlandi')).catch(()=>toast('Xato'))}));body.append(cb);
     const G=d.groups||Object.keys(d.cls||{}).map(c=>({fan:'tarix',cls:c,...d.cls[c]}));
     if(!G.length)body.append(h('div',null,'Hozircha ariza yo‘q.'));
     G.forEach(x=>{
       body.append(h('div','gold',`${vkFanN(x.fan)} · ${vkName(x.cls)} · ${x.apps} ariza · ${x.res.length} natija`));
       x.res.forEach((u,i)=>{const r=h('div','vkr');r.append(h('span','md',i<3?['🥇','🥈','🥉'][i]:i<VK_TOP?'🏅':String(i+1)),
-        h('span','nm',u.name+(u.school?' · '+u.school:'')+(u.username?' · @'+u.username:'')+(i<3?' · CHEMPION sertifikati':i<VK_TOP?' · maqtov yorlig‘i':'')),
+        h('span','nm',u.name+(u.school?' · '+u.school:'')+(u.username?' · @'+u.username:'')+(i<3?' · CHEMPION sertifikati':i<VK_TOP?' · maqtov yorlig‘i':'')+(ce[u.id]===1?' ✅':ce[u.id]===0?' ⏳':'')),
         h('span','gold',`${vkB(u.ball)} b · ${u.ok}/${u.n} · ${vkT(u.secs)}`));body.append(r)})});
   }).catch(()=>{body.textContent='Server bilan aloqa yo‘q (server.py yangilanganmi?)'});
   return c;
