@@ -1282,3 +1282,99 @@ DAYS[13] = ('2026-12-27', [
     ('ortiqcha', 11, "Ortiqcha javobni toping: O‘zbekiston Respublikasi viloyatlari.",
      ["O‘sh", "Navoiy", "Jizzax", "Sirdaryo"]),
 ])
+
+DAYS[14] = ('2026-12-28', [
+    # ---- 5-sinf ----
+    ('hisob', 5, "XXI asr 2001-yildan boshlangan. 2026-yil XXI asrning nechanchi yili hisoblanadi?",
+     ["26-yili", "25-yili", "27-yili", "21-yili"]),
+    ('oddiy', 5, "Hijriy yil hisobi qaysi yildan boshlanadi?",
+     ["622-yildan", "570-yildan", "632-yildan", "751-yildan"]),
+    ('tanlash', 5, "Tarixiy manbalar saqlanadigan va o‘rganiladigan joylarni tanlang.\n"
+     "1) muzey; 2) arxiv; 3) kutubxona; 4) stadion.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    ('ortiqcha', 5, "Ortiqcha javobni toping: tarix faniga yordam beruvchi fanlar.",
+     ["geometriya", "arxeologiya", "numizmatika", "etnografiya"]),
+    # ---- 6-sinf ----
+    ('oddiy', 6, "Qadimgi yunon mualliflari Amudaryo va Sirdaryoni qanday nomlar bilan atashgan?",
+     ["Oks va Yaksart", "Dajla va Furot", "Ind va Gang", "Nil va Iordan"]),
+    ('nuqta', 6, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "Qadimgi Farg‘ona davlati Xitoy manbalarida … A … deb atalgan; Xitoy imperatorlari u yerning mashhur … B … ni qo‘lga kiritishga intilgan.",
+     ["A – Davan; B – «samoviy» otlari (arg‘umoqlar)", "A – Qang‘; B – ipak gazlamalari", "A – Davan; B – oltin konlari", "A – Baqtriya; B – «samoviy» otlari"]),
+    ('moslash', 6, "Qadimgi davlatlarni ular joylashgan hududlar bilan moslashtiring.\n"
+     "1) Qang‘ davlati; 2) Davan; 3) Baqtriya; 4) Xorazm.\n"
+     "a) Farg‘ona vodiysi; b) Amudaryoning quyi oqimi; c) Sirdaryoning o‘rta oqimi; d) Amudaryoning yuqori oqimi.",
+     ["1-c, 2-a, 3-d, 4-b", "1-a, 2-c, 3-d, 4-b", "1-c, 2-a, 3-b, 4-d", "1-d, 2-a, 3-c, 4-b"]),
+    ('xron', 6, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Aleksandr Makedonskiyning O‘rta Osiyoga yurishi; 2) Yunon-Baqtriya podsholigining tashkil topishi; "
+     "3) Kir II ning massagetlarga qarshi yurishi; 4) Kushon podsholigining tashkil topishi.",
+     ["3, 1, 2, 4", "1, 3, 2, 4", "3, 2, 1, 4", "3, 1, 4, 2"]),
+    # ---- 7-sinf ----
+    ('oddiy', 7, "VI asr o‘rtalarida Turk xoqonligiga asos solgan hukmdor kim?",
+     ["Bumin", "Istami", "Muqanxon", "Tardu"]),
+    ('tn', 7, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) 1141-yildagi Katvon jangida qoraxitoylar yengilgan.\n"
+     "2) Sotuq Bug‘roxon islomni qabul qilgan ilk qoraxoniy hukmdor bo‘lgan.\n"
+     "3) Sulton Sanjar Saljuqiylar davlatining sultoni bo‘lgan.",
+     ["N, T, T", "T, T, T", "N, N, T", "N, T, N"]),
+    ('sabab', 7, "1365-yilda Samarqandda sarbadorlar harakati ko‘tarilishining asosiy sababi nima edi?",
+     ["mo‘g‘ul qo‘shinlarining Samarqandga hujumi va bosqinchilar zulmi", "Amir Temurning Samarqandni qamal qilishi",
+      "arab xalifaligining yangi soliqlar joriy qilishi", "Oltin O‘rda xonining Samarqandni poytaxt qilishi"]),
+    ('ortiqcha', 7, "Ortiqcha javobni toping: Chig‘atoy ulusi xonlari.",
+     ["Botuxon", "Kebekxon", "Tarmashirin", "Qozonxon"]),
+    # ---- 8-sinf ----
+    ('hisob', 8, "Grigoriy taqvimi Yevropada 1582-yilda, Rossiyada esa 1918-yilda joriy etilgan. Oradan necha yil o‘tgan?",
+     ["336 yil", "326 yil", "346 yil", "236 yil"]),
+    ('xron', 8, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Martin Lyuterning 95 tezisi; 2) Parijda Varfolomey kechasi; 3) Vestfaliya sulhi; 4) Fransiyada Nant ediktining qabul qilinishi.",
+     ["1, 2, 4, 3", "2, 1, 4, 3", "1, 4, 2, 3", "1, 2, 3, 4"]),
+    ('tanlash', 8, "XVI asrda Movarounnahrda bunyod etilgan obidalarni tanlang.\n"
+     "1) Buxorodagi Mir Arab madrasasi; 2) Toshkentdagi Ko‘kaldosh madrasasi; 3) Bibixonim masjidi; "
+     "4) Buxorodagi Abdullaxon madrasasi.",
+     ["1, 2, 4", "1, 2, 3", "2, 3, 4", "1, 3, 4"]),
+    ('oddiy', 8, "1526-yilda Mohach jangida Usmonli qo‘shinlari qaysi davlat qo‘shinini tor-mor etgan?",
+     ["Vengriya", "Polsha", "Rossiya", "Ispaniya"]),
+    # ---- 9-sinf ----
+    ('oddiy', 9, "Munis boshlagan «Firdavs ul-iqbol» tarixiy asarini davom ettirgan xivalik tarixchi va shoir kim?",
+     ["Muhammad Rizo Ogahiy", "Bayoniy", "Feruz", "Furqat"]),
+    ('moslash', 9, "XIX asr ixtirolarini ularning mualliflari bilan moslashtiring.\n"
+     "1) telefon; 2) telegraf alifbosi; 3) radio; 4) benzinli avtomobil.\n"
+     "a) S. Morze; b) K. Bens; c) A. Bell; d) A. Popov.",
+     ["1-c, 2-a, 3-d, 4-b", "1-a, 2-c, 3-d, 4-b", "1-c, 2-d, 3-a, 4-b", "1-c, 2-a, 3-b, 4-d"]),
+    ('tn', 9, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) 1861-yilda Rossiyada krepostnoylik huquqi bekor qilingan.\n"
+     "2) Italiyaning birlashuvi 1918-yilda yakunlangan.\n"
+     "3) Germaniya imperiyasi 1871-yilda Versal saroyida e’lon qilingan.",
+     ["T, N, T", "T, T, T", "N, N, T", "T, N, N"]),
+    ('ortiqcha', 9, "Ortiqcha javobni toping: XIX asr ixtirolari.",
+     ["internet", "telefon", "fotografiya", "bug‘ parovozi"]),
+    ('sabab', 9, "AQShda 1861–1865-yillardagi Fuqarolar urushining asosiy sababi nima edi?",
+     ["Shimol va Janub shtatlari o‘rtasidagi qullik masalasidagi kelishmovchilik", "Angliyaning AQShga hujumi",
+      "Meksika bilan chegara nizosi", "Fransiyaning Luizianani qaytarib olishga urinishi"]),
+    # ---- 10-sinf ----
+    ('nuqta', 10, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "1943-yilgi … A … konferensiyasida SSSR, AQSh va Buyuk Britaniya rahbarlari Yevropada … B … ochish to‘g‘risida kelishib oldi.",
+     ["A – Tehron; B – ikkinchi frontni", "A – Potsdam; B – ikkinchi frontni", "A – Tehron; B – BMTni", "A – Myunxen; B – harbiy bazalarni"]),
+    ('hisob', 10, "O‘zbekiston SSR 1924-yilda tuzilgan, O‘zbekiston 1991-yilda mustaqillikka erishgan. O‘zbekiston necha yil SSSR tarkibida bo‘lgan?",
+     ["67 yil", "77 yil", "57 yil", "69 yil"]),
+    ('tanlash', 10, "1945–1950-yillarda mustaqillikka erishgan davlatlarni tanlang.\n"
+     "1) Hindiston; 2) Indoneziya; 3) Kanada; 4) Pokiston.",
+     ["1, 2, 4", "1, 2, 3", "2, 3, 4", "1, 3, 4"]),
+    ('sabab', 10, "1920–1930-yillarda O‘zbekistonda paxta yakkahokimligi kuchayishining asosiy sababi nima edi?",
+     ["markazning SSSRni «paxta mustaqilligi»ga erishtirish siyosati", "o‘zbek dehqonlarining g‘allani yoqtirmasligi",
+      "paxtaning faqat O‘zbekistonda o‘sishi", "Angliyaning paxtaga bo‘lgan buyurtmalari"]),
+    ('oddiy', 10, "Ikkinchi jahon urushi yillarida 14 nafar yetim bolani asrab olgan toshkentlik oila kimlarning oilasi edi?",
+     ["Shoahmad va Bahri Shomahmudovlar", "Yo‘ldosh va Saodat Oxunboboyevlar", "Usmon va Zulfiya Yusupovlar", "Sobir va Halima Rahimovlar"]),
+    # ---- 11-sinf ----
+    ('xron', 11, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Shanxay hamkorlik tashkilotining tuzilishi; 2) MDHning tuzilishi; 3) Samarqanddagi ShHT sammiti; "
+     "4) Toshkentning «Islom madaniyati poytaxti» deb e’lon qilinishi.",
+     ["2, 1, 4, 3", "1, 2, 4, 3", "2, 4, 1, 3", "2, 1, 3, 4"]),
+    ('moslash', 11, "BMT Bosh kotiblarini ularning vatani bilan moslashtiring.\n"
+     "1) Kofi Annan; 2) Pan Gi Mun; 3) Antoniu Guterrish; 4) Butros Butros-G‘oliy.\n"
+     "a) Portugaliya; b) Misr; c) Gana; d) Janubiy Koreya.",
+     ["1-c, 2-d, 3-a, 4-b", "1-d, 2-c, 3-a, 4-b", "1-c, 2-a, 3-d, 4-b", "1-c, 2-d, 3-b, 4-a"]),
+    ('ortiqcha', 11, "Ortiqcha javobni toping: Yevropa Ittifoqiga a’zo davlatlar.",
+     ["Norvegiya", "Germaniya", "Fransiya", "Italiya"]),
+    ('oddiy', 11, "Toshkent shahrining 2200 yilligi qaysi yili keng nishonlangan?",
+     ["2009-yilda", "2007-yilda", "2011-yilda", "2001-yilda"]),
+])
