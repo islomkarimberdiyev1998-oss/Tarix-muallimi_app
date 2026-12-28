@@ -1,0 +1,71 @@
+# 2-mavzu. O‘zbekiston Respublikasining Konstitutsiyasi va davlat ramzlarining qabul qilinishi
+Mustaqil davlatning Asosiy qonuni qanday nomlanadi?|Konstitutsiya|kodeks|deklaratsiya|nizom
+Konstitutsiya loyihasini tayyorlash bo‘yicha komissiyaga kim boshchilik qildi?|Islom Karimov|Sh. Rashidov|M. Solih|A. Mutalov
+Konstitutsiya komissiyasi tuzish haqida qaror qaysi hujjat qabul qilingan sessiyada olingan?|Mustaqillik Deklaratsiyasi|davlat tili qonuni|davlat bayrog‘i qonuni|referendum qarori
+Konstitutsiyaga asos qilib olingan milliy davlatchilik g‘oyalari kimning merosidan olindi?|Amir Temur va allomalar|Chingizxon|Iskandar Zulqarnayn|Pyotr I
+Konstitutsiya loyihasi kimlar muhokamasiga qo‘yildi?|umumxalq muhokamasiga|faqat deputatlar muhokamasiga|chet el ekspertlariga|sud hay’atiga
+Konstitutsiyani qabul qilgan organ qaysi?|Oliy Kengash sessiyasi|Oliy sud|Vazirlar Mahkamasi|referendum komissiyasi
+Konstitutsiya yaratishda qaysi xalqaro tashkilot hujjatlariga amal qilindi?|Birlashgan Millatlar Tashkiloti|NATO|Varshava shartnomasi|Arab ligasi
+Konstitutsiyaga asos bo‘lgan xalqaro hujjat qaysi?|Inson huquqlari umumjahon Deklaratsiyasi|Versal shartnomasi|Jeneva savdo bitimi|Varshava pakti
+Konstitutsiya tajribasidan foydalanilgan Sharq davlatlaridan biri qaysi?|Misr|Iroq|Yaman|Birma
+Konstitutsiyasi tajribasi o‘rganilgan G‘arb davlatlaridan biri qaysi?|Portugaliya|Albaniya|Ruminiya|Kuba
+Konstitutsiya qabul qilingan kun qanday e’lon qilingan?|umumxalq bayrami va dam olish kuni|ish kuni|motam kuni|sport kuni
+Konstitutsiya kuni qaysi oyda nishonlanadi?|dekabrda|sentabrda|mayda|iyulda
+Mustaqil O‘zbekistonning Konstitutsiyasi sovet konstitutsiyalaridan qanday farq qiladi?|haqiqiy mustaqillik g‘oyasiga asoslangan|Markaz namunasidan ko‘chirilgan|qog‘ozda qoladigan rasmiy hujjat|faqat harbiy qoidalardan iborat
+Sovet davridagi konstitutsiyalar asosan nimadan ko‘chirilardi?|Ittifoq Konstitutsiyasi nusxalaridan|sharqiy qozilik kitoblaridan|Yevropa hujjatlaridan|xalq urf-odatlaridan
+Konstitutsiyaning birinchi tamoyili qaysi?|davlat suvereniteti|qonuniylik|mahalliy boshqaruv|tashqi siyosat
+Konstitutsiyada davlat tili qaysi deb belgilangan?|o‘zbek tili|rus tili|tojik tili|ingliz tili
+Konstitutsiyaga ko‘ra davlat hokimiyatining birdan-bir manbai kim?|xalq|Prezident|partiya|Oliy sud
+Davlat hokimiyati qaysi tarmoqlarga bo‘linadi?|qonun chiqaruvchi, ijro etuvchi, sud|partiyaviy, harbiy, sud|markaziy, viloyat, mahalla|moliyaviy, savdo, sanoat
+Konstitutsiyaga ko‘ra qonun chiqaruvchi hokimiyat organi qaysi?|Oliy Majlis|Vazirlar Mahkamasi|Konstitutsiyaviy sud|xalq deputatlari kengashi
+Prezident rahbarligida ijro hokimiyatini qaysi organ yuritadi?|Vazirlar Mahkamasi|Oliy Majlis|prokuratura|adliya sudi
+Sud hokimiyati tarkibiga kiruvchi organ qaysi?|Konstitutsiyaviy sud|Markaziy bank|saylov komissiyasi|Fanlar akademiyasi
+Konstitutsiyada iqtisodiy ishlar bo‘yicha qaysi sud nomlangan?|Oliy xo‘jalik sudi|Harbiy tribunal|Arbitraj palatasi|qozilik sudi
+Davlat va ijro hokimiyati boshlig‘i kim deb belgilangan?|Prezident|Oliy Majlis Spikeri|Bosh prokuror|Bosh hokim
+Demokratiya bilan bir qatorda Konstitutsiyada nimaga sadoqat e’lon qilingan?|ijtimoiy adolatga|harbiy quvvatga|partiya ideologiyasiga|imperiyaga
+Konstitutsiyada qaysi qoidalar ustunligi tan olingan?|xalqaro huquq umume’tirof qoidalari|partiya qarorlari|Markaz farmonlari|diniy fatvolar
+Insonning qaysi huquqlari eng oliy qadriyat deb belgilangan?|hayoti, erkinligi, sha’ni va qadr-qimmati|mulk solig‘i|chet elga chiqish|harbiy unvonlari
+Konstitutsiya va qonunlar ustuvorligi nimani anglatadi?|hamma ular asosida ish ko‘rishi shart|faqat fuqarolar bo‘ysunishi|davlat ulardan ustun turishi|partiya ularni o‘zgartirishi
+Qonun yoki me’yoriy hujjat nimaga zid kelishi mumkin emas?|Konstitutsiya normalariga|partiya nizomiga|vazirlik ko‘rsatmasiga|hokim qaroriga
+Fuqarolar huquqlariga oid xalqaro hujjatlardan biri qaysi?|Fuqarolik va siyosiy huquqlar to‘g‘risida xalqaro Pakt|Bern konvensiyasi|Versal sulhi|Jeneva savdo kelishuvi
+Har bir shaxs o‘z huquqini qayerda himoya qilishi kafolatlanadi?|sud orqali|partiya qo‘mitasida|harbiy komissarlikda|bank orqali
+Konstitutsiyaga ko‘ra iqtisodiyot negizini nima tashkil etadi?|xilma-xil shakldagi mulk|faqat davlat mulki|faqat kolxoz mulki|chet el kapitali
+O‘zbekiston hududida qanday fuqarolik o‘rnatilgan?|yagona fuqarolik|ikki tomonlama fuqarolik|viloyat fuqaroligi|ittifoq fuqaroligi
+Tashqi siyosatning asosiy qoidalaridan biri qaysi?|boshqa davlatlar ichki ishlariga aralashmaslik|harbiy blokka majburiy qo‘shilish|chegaralarni o‘zgartirish|kuch bilan tahdid qilish
+Tashqi siyosat nizolarni qanday hal etishni belgilaydi?|tinch yo‘l bilan|qurolli kuch bilan|iqtisodiy qamal bilan|referendumsiz
+Mahalliy hokimiyat boshlig‘i sifatida qaysi institut joriy etildi?|hokim instituti|prokurator instituti|gubernator kengashi|starosta lavozimi
+Viloyat va tumanlarda vakillik organlari qaysi?|xalq deputatlari kengashlari|zemstvolar|kurultoylar|senatlar
+Mahallalarda o‘zini o‘zi boshqarish organi qaysi?|fuqarolar yig‘ini|uyushma|artel|qo‘mita
+Fuqarolar yig‘ini kimni saylaydi?|raisni (oqsoqolni) va maslahatchilarini|hokimni|sudyani|deputatni
+Sud tizimida sudyaning asosiy tamoyili nima?|faqat qonunga bo‘ysunadi|hokimga bo‘ysunadi|partiyaga hisobot beradi|vazirga xizmat qiladi
+Sudya nima bo‘la olmaydi?|deputat va partiya a’zosi|fuqaro|oila boshlig‘i|huquqshunos
+Sud ishlari asosan qaysi tilda yuritiladi?|davlat tilida|rus tilida|fors tilida|arab tilida
+O‘zbekiston tarkibida o‘z Konstitutsiyasi va parlamenti bor respublika qaysi?|Qoraqalpog‘iston|Surxondaryo|Xorazm|Samarqand
+Konstitutsiyaga keyingi o‘zgartishlar parlamentni qanday shaklga o‘tkazish zaruriyatidan kelib chiqqan?|ikki palatali|bir palatali|uch palatali|maslahat kengashi
+O‘zgartishlardan so‘ng qaysi lavozim bilan Vazirlar Mahkamasi raisligi ajratildi?|Prezident|Oliy sud raisi|Bosh prokuror|Markaziy bank raisi
+Davlat bayrog‘idagi moviy rang nimaning ramzi?|mangu osmon va musaffo suv|tabiat va boylik|hayotiy kuch|tinchlik va poklik
+Davlat bayrog‘idagi oq rang nimaning timsoli?|tinchlik va poklik|mangu osmon|serne’mat tabiat|boylik va farovonlik
+Bayroqdagi qizil yo‘llar nimani bildiradi?|hayotiy kuch, tiriklik|paxta hosili|milliy musiqa|tog‘ cho‘qqilari
+Bayroqdagi yashil rang nimaning timsoli?|serne’mat va orombaxsh tabiat|qahramonlik qoni|oltin boylik|mangu osmon
+Moviy rangni o‘z bayrog‘iga kim ham tanlagan?|Amir Temur|Bobur|Chingizxon|Xorazmshoh
+Bayroqdagi yarim oy va yulduzlar nimaning ramzi?|musaffo osmon va tinchlik|dengiz savdosi|harbiy quvvat|yer osti boyligi
+Davlat gerbidagi Humo qushi nimaning ramzi?|baxt-saodat va erksevarlik|harbiy g‘alaba|savdo boyligi|hosildorlik
+Humo qushini eng saxovatli deb ta’riflagan shoir kim?|Alisher Navoiy|Bobur|Mashrab|Ogahiy
+Gerbning yuqori qismida nima tasvirlangan?|sakkiz qirrali yulduz|ikki boshli burgut|minora|kitob
+Gerbdagi quyosh nimaning timsoli?|davlat yo‘li nurli bo‘lishi niyati|urush g‘alabasi|soliq tizimi|sanoat quvvati
+Gerbdagi boshoqlar nimaning timsoli?|rizq-ro‘zimiz g‘allaning|savdo yo‘lining|tinchlikning|ilm-fanning
+Gerbdagi paxta chanoqlari nimani ifodalaydi?|yurtning asosiy boyligini|harbiy xizmatni|mahalliy o‘zini o‘zi boshqaruvni|tashqi siyosatni
+Boshoq va chanoqlarni o‘rab turgan lenta nimani bildiradi?|xalqlar yakdilligini|savdo ittifoqini|harbiy birlikni|partiya birligini
+Davlat madhiyasi so‘zlari muallifi kim?|Abdulla Oripov|Erkin Vohidov|G‘afur G‘ulom|Hamid Olimjon
+Davlat madhiyasi musiqasi muallifi kim?|Mutal Burhonov|Yunus Rajabiy|Muxtor Ashrafiy|Komil Yormatov
+Madhiya ijro etilganda ishtirokchilar qanday turadi?|tik turib, qo‘lini ko‘ksiga qo‘yib|o‘tirgan holda|bosh egib cho‘kkalab|qarsak chalib
+Mustaqil davlatning asosiy belgisi va poydevorlaridan biri qaysi?|milliy valuta|xorijiy kredit|soliq imtiyozi|rubl zonasi
+O‘zbekiston mustaqillikning dastlabki davrida qaysi valuta hududida turdi?|rubl zonasida|dollar zonasida|yevro hududida|oltin standartida
+Rubl zonasida qolish uchun Rossiya qanday shartlardan birini qo‘ydi?|dollar yoki oltinni garovga qo‘yish|rus tilini davlat tili qilish|armiyani birlashtirish|chegaralarni ochish
+Milliy valutadan oldin muomalaga kiritilgan pul qaysi?|so‘m-kupon|tanga|veksel|chervon
+Milliy valutamiz qanday nomlanadi?|so‘m|dinor|tenge|manat
+So‘m-kuponni almashtirish qaysi tashkilotlar orqali amalga oshirildi?|jamg‘arma banklari|savdo do‘konlari|kolxozlar|pochta bo‘limlari
+So‘m qisman qanday valuta maqomiga ko‘tarildi?|konvertatsiyalanadigan|zaxira|sun’iy|yopiq
+So‘mda davlatning qaysi ramzi o‘z ifodasini topgan?|davlat gerbi|bayroq|madhiya|Konstitutsiya matni
+Quyidagilardan qaysi biri davlat ordeni?|«Jaloliddin Manguberdi»|«Sharq yulduzi»|«Ipak yo‘li»|«Oltin vodiy»
+«O‘zbekiston Qahramoni» unvoniga qaysi medal qo‘shib topshiriladi?|«Oltin Yulduz»|«Jasorat»|«Shuhrat»|«Sog‘lom avlod»

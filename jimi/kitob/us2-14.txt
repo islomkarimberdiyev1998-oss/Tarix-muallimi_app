@@ -1,0 +1,71 @@
+# 14-mavzu. Respublika iqtisodiyotining barqarorlashuvi va taraqqiyoti
+Ittifoq parchalangach, respublika korxonalari o‘rtasida nima yuz berdi?|aloqalar uzildi|hamkorlik kuchaydi|yagona reja tuzildi|rubl mintaqasi mustahkamlandi
+Islohot boshida iqtisodiy siyosatning ustuvor vazifasi qaysi edi?|iqtisodiyotni barqarorlashtirish|harbiy sanoatni rivojlantirish|importni taqiqlash|kolxozlashtirish
+Barqarorlashtirish siyosati eng avvalo nimani saqlashdir?|makroiqtisodiy muvozanatni|sinfiy tafovutni|yakka mafkurani|eski rejani
+Pul massasini kamaytirishga asoslangan yondashuv qanday ataladi?|monetar yondashuv|agrar yondashuv|mustamlaka yondashuvi|institutsional yondashuv
+O‘zbekiston qaysi siyosat yo‘lidan bordi?|muvozanatlashgan monetar va tarkibiy siyosat|faqat qattiq monetarizm|to‘liq davlat rejasi|shok terapiyasi
+Xomashyo iqtisodiyotidan tayyor mahsulotga o‘tish qanday ataladi?|tarkibiy o‘zgarishlar|ommaviy kollektivlashtirish|industrlashtirishni to‘xtatish|natsionalizatsiya
+Tarkibiy o‘zgarishga nima kiradi?|norentabel korxonalarni tugatish|hamma korxonani yopish|importni taqiqlash|yerni davlatlashtirish
+Modernizatsiya qilinadigan o‘zak tarmoqlardan biri qaysi?|neft va gaz sanoati|sirk san’ati|turizm agentliklari|matbaa do‘konlari
+Qora metall ishlab chiqaruvchi qaysi kombinat ta’mirlandi?|Bekobod metallurgiya kombinati|Olmaliq kon-metallurgiya kombinati|Chirchiq kombinati|Navoiy kombinati
+O‘zbekiston uchun butunlay yangi bo‘lgan sanoat tarmog‘i qaysi?|avtomobilsozlik|paxtachilik|ipakchilik|qorako‘lchilik
+Tarkibiy qayta qurishda rivojlantirilgan sohalardan biri qaysi?|samolyotsozlik|kemasozlik|koinot turizmi|dengiz baliqchiligi
+Sarmoya manbalaridan biri qaysi?|aholi sarmoyalari|qimorxona daromadi|o‘lja|reket
+Investorlar huquqini mustahkamlagan qonun qaysi?|«Chet el investitsiyalari to‘g‘risida»|«Saylov to‘g‘risida»|«Arxivlar to‘g‘risida»|«Matbuot to‘g‘risida»
+Investorlar uchun kafolat beruvchi qonun nomi qaysi?|«Chet ellik investorlar va investitsiyalarga kafolat berish to‘g‘risida»|«Banklar to‘g‘risida»|«Birjalar to‘g‘risida»|«Soliq to‘g‘risida»
+Qonunga ko‘ra kimlar investor bo‘lishi mumkin?|davlatlar, tashkilotlar, firmalar va shaxslar|faqat davlatlar|faqat mahalliy hokimlar|faqat harbiylar
+Chet ellik tadbirkorlar qanday korxona ochishi mumkin?|qo‘shma korxona|sovxoz|kolxoz|artel
+Chet el investorlariga qanday imtiyozlar berildi?|soliq va bojxona imtiyozlari|harbiy unvonlar|saylov huquqi|sud immuniteti
+Xorijiy hamkor topishga yordam beruvchi agentlik qanday ataladi?|Xorijiy sarmoyalar bo‘yicha agentlik|Mehnat agentligi|Axborot agentligi|Turizm agentligi
+Investitsiyalarni siyosiy xatardan sug‘urtalovchi kompaniya qaysi?|«O‘zbekinvest Interneyshnl»|«Agrosug‘urta»|«Kafolat Express»|«Ekosan»
+O‘zbekistonga eng ko‘p sarmoya kiritgan davlatlar qatorida qaysi bor?|Yaponiya|Somali|Kuba|Mongoliya
+Sarmoyador davlatlardan yana biri qaysi?|Germaniya|Venesuela|Chad|Nepal
+Dastlab chet el investitsiyalari qayerga jalb qilindi?|og‘ir sanoat korxonalariga|kichik savdo do‘konlariga|teatrlarga|sport maktablariga
+Keyingi bosqichda investitsiyalar qaysi sektorga keng kirdi?|kichik biznes va xususiy sektorga|faqat harbiy sektorga|diniy sohaga|sud tizimiga
+Mashinasozlik korxonalari uyushmasi qanday ataladi?|«O‘zmashsanoat»|«O‘zyog‘moy»|«O‘zdonmahsulot»|«O‘zsuvqurilish»
+Neft-gaz mashinasozligi bo‘yicha tuzilgan korporatsiya qaysi?|«O‘zneftgazmash»|«O‘zpaxtasanoat»|«O‘zavtotrans»|«O‘zbekipagi»
+Andijondagi qayta qurilgan zavodlardan biri qaysi?|«Andijonirmash»|«Sino»|«Kinop»|«Zarafshon»
+Samarqanddagi korxonalardan biri qaysi?|«Sino»|«Andijonirmash»|«Topoz»|««Zenit»»
+Toshkentda qayta ta’mirlangan zavodlardan biri qaysi?|ekskavator zavodi|kema zavodi|samovar zavodi|soat zavodi
+Qishloq xo‘jaligi mashinasozligi xolding kompaniyasi nima ishlab chiqaradi?|paxta terish mashinalari|dengiz kemalari|reaktiv dvigatel|metro vagonlari
+Xolding tasarrufidagi aksiyadorlik jamiyati qaysi?|Toshkent traktor zavodi|Toshkent aviatsiya zavodi|Olmaliq kombinati|Sirdaryo GRES
+Paxta terish mashinalarining yangi avlodini yaratgan qo‘shma korxona qaysi?|«UzIzmash»|«O‘zDAEWOOavto»|«Zarafshon—Nyumont»|«O‘zmashsanoat»
+«UzIzmash» qaysi davlat bilan qo‘shma korxona?|Isroil|Xitoy|Fransiya|Hindiston
+«O‘zKeysmash» qaysi davlat kompaniyasi ishtirokida ochildi?|AQSH|Germaniya|Yaponiya|Angliya
+Traktor va kombayn ishlab chiqarish uchun hamkor bo‘lgan AQSH kompaniyasi qaysi?|«Keys Nyu-Xolland»|«Jon Dir»|«Ford»|«Simens»
+Toshkent aviatsiya zavodi kim nomida?|V. Chkalov|Yu. Gagarin|A. Tupolev|S. Ilyushin
+Toshkent aviazavodida qaysi rusumdagi samolyotlar ishlab chiqarilgan?|«Il»|«Boing»|«Aerobus»|«Tu»
+«Il» rusumli samolyotlar qanday vazifani bajaradi?|yuk va yo‘lovchi tashish|koinotni tadqiq etish|dengizda suzish|yer qazish
+Olmaliqda qaysi yirik korxona qayta ta’mirlandi?|kon-metallurgiya kombinati|aviazavod|traktor zavodi|sement zavodi
+Zarafshonda qayta ta’mirlangan zavod qanday?|gidrometallurgiya zavodi|neft zavodi|to‘qimachilik kombinati|shisha zavodi
+Uchquduqda qanday korxona barpo etildi?|gidrometallurgiya zavodi|avtomobil zavodi|qand zavodi|yog‘ zavodi
+Chirchiqda qaysi turdagi kombinat ta’mirlandi?|qiyin eruvchan metallar kombinati|paxta tozalash kombinati|ip-gazlama kombinati|un kombinati
+Navoiy chiqitlaridan oltin oluvchi qo‘shma korxona qaysi?|«Zarafshon—Nyumont»|«UzIzmash»|«O‘zKeystraktor»|«O‘z-Dong Ko»
+«Zarafshon—Nyumont» korxonasida hamkor qaysi davlat kompaniyasi?|Amerika|Germaniya|Koreya|Yaponiya
+Elektroenergetika sohasidagi davlat aksiyadorlik kompaniyasi qaysi?|«O‘zbekenergo»|«O‘zbekneftgaz»|«O‘zbektelekom»|«O‘zbekturizm»
+Sirdaryo GRES bloklarini ta’mirlagan nemis firmasi qaysi?|«Simens»|«Bosch»|«Daimler»|«Krupp»
+GRES ta’mirida kredit bergan bank qaysi?|Yevropa tiklanish va taraqqiyot banki|Jahon savdo banki|Osiyo pochta banki|Markaziy sovet banki
+O‘zbekiston elektr energiyasi qaysi mamlakatga uzatiladi?|Qirg‘iziston|Yaponiya|Fransiya|Braziliya
+Janubiy Koreyaning qaysi korporatsiyasi bilan avtomobil korxonasi ochildi?|«DAEWOO»|«Toyota»|«Honda»|«Hyundai»
+«DAEWOO» korporatsiyasi raisi kim bo‘lgan?|Kim U Jung|Li Ken Xi|Pak Chon Xi|Chon Mong Gu
+Avtomobil qo‘shma korxonasi qaysi shaharda qurildi?|Asakada|Qo‘qonda|Angrenda|Gulistonda
+«O‘zDAEWOOavto»ni qurishda o‘zbek tomondan qaysi uyushma ta’sischi?|«O‘zavtosanoat»|«O‘zpaxtasanoat»|«O‘zkimyosanoat»|«O‘zbeksavdo»
+Koreyada tajriba o‘rganib qaytganlar kimlar edi?|o‘zbekistonlik yoshlar|chet el harbiylari|nafaqaxo‘rlar|sudyalar
+Asakada ishlab chiqarilgan avtomobil rusumlaridan biri qaysi?|«Damas»|«Volga»|«Moskvich»|«Zaporojets»
+Yana qaysi rusum Asakada ishlab chiqarilgan?|«Tiko»|«Jiguli»|«Niva»|«Chayka»
+Asakada ishlab chiqarilgan yengil avtomobil rusumi qaysi?|«Neksiya»|«Pobeda»|«UAZ»|«Ikarus»
+Butlovchi qismlar ishlab chiqarishni respublikada o‘zlashtirish dasturi qanday ataladi?|mahalliylashtirish dasturi|kollektivlashtirish dasturi|qayta qurish dasturi|harbiylashtirish dasturi
+Butlovchi qismlar korxonalaridan biri qaysi?|«Elektromash»|«Sino»|«Topoz»|«Kinop»
+Korxonaning ochilish marosimida kim qatnashdi?|Prezident Islom Karimov|AQSH prezidenti|Germaniya kansleri|Koreya armiya generali
+«O‘zDAEWOOavto»ga qism yetkazib beruvchi qanday korxonalar tashkil etildi?|o‘zbek-koreys qo‘shma korxonalari|sovxozlar|harbiy lagerlar|savdo uylari
+Butlovchi qismlardan qaysi biri mahalliy ishlab chiqarildi?|shinalar va disklar|samolyot qanotlari|kema yakorlari|raketa dvigateli
+Sobiq tuzumdan qanday moliyaviy tizim meros qoldi?|barbod bo‘lgan tizim|mustahkam va erkin tizim|milliy valutali tizim|zamonaviy bozor tizimi
+Xomashyo taqchilligi qaysi korxonada ishlab chiqarishni pasaytirdi?|Toshkent aviatsiya ishlab chiqarish birlashmasi|«O‘zbekturizm»|Toshkent fond birjasi|Milliy matbuot klubi
+Barqarorlashtirish siyosati ommaviy nimaga yo‘l qo‘ymaslikni ko‘zlagan?|ishsizlikka|savdoga|xususiylashtirishga|investitsiyaga
+Sarmoyaning davlatga bog‘liq manbasi qaysi?|davlat budjeti mablag‘lari|fuqarolar shaxsiy sovg‘asi|chet el xayriyasi|diniy sadaqa
+Xorijdan kelgan qarzlar qanday manbaga kiradi?|qarz beruvchi mamlakatlardan davlat qarzi|aholi omonati|korxona jamg‘armasi|soliq tushumi
+Qishloq xo‘jalik mahsulotini qayta ishlashda qaysi mahsulot sanab o‘tilgan?|pilla|kakao|kauchuk|kofe
+Iqtisodiyotda tarkibiy o‘zgarish uchun korxonalar nima bilan qayta jihozlanadi?|zamonaviy texnika va asbob-uskunalar bilan|eski dastgohlar bilan|qo‘l mehnati qurollari bilan|harbiy anjomlar bilan
+Korxonalarga ajratiladigan kreditlar manbasi qaysi?|respublika banklari|diniy jamg‘armalar|sud idoralari|matbuot nashrlari
+«O‘zqishloqxo‘jalikmash-xolding» paxtani tashish uchun nima ishlab chiqaradi?|ag‘dargich tirkamalar|temir yo‘l vagonlari|yuk kemalari|havo sharlari
+Minitraktorlar ko‘proq qayerda qo‘llanilmoqda?|fermer va dehqon xo‘jaliklarida|aviazavodlarda|shaxtalarda|dengiz portlarida

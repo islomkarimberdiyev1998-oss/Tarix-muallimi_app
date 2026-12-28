@@ -1,0 +1,71 @@
+# 16-mavzu. Vatan xavfsizligining mustahkamlanishi
+Ittifoq parchalangach, xavfsizlikka tahdid solgan qo‘shni davlatlardagi holatlardan biri qaysi?|Tojikistondagi notinchlik|Qozog‘istondagi saylov|Xitoydagi bayram|Hindistondagi karnaval
+Qaysi qo‘shni davlatdagi mojarolar chegarani mustahkamlashni taqozo etdi?|Afg‘oniston|Mongoliya|Koreya|Armaniston
+Prezident huzurida tuzilgan maslahat organi qaysi?|Milliy xavfsizlik kengashi|Iqtisodiy kengash|Madaniyat kengashi|Matbuot kengashi
+Qaysi hujjat milliy xavfsizlikning samarali tizimini vazifa qilib belgiladi?|milliy xavfsizlik konsepsiyasi to‘g‘risidagi qonun|saylov kodeksi|oila kodeksi|arxiv nizomi
+Konsepsiyada xavf sifatida nima qayd etilgan?|diniy ekstremizm va xalqaro terrorizm|erkin savdo|ko‘ppartiyaviylik|sport raqobati
+Konsepsiyada yana qaysi xavf sanalgan?|uyushgan jinoyatchilik|qishloq xo‘jaligi|turizm|ta’lim
+Mamlakatda eng xavfli deb ko‘rsatilgan tahdid qaysi?|ichki yovuz kuchlar|ilmiy kashfiyotlar|tashqi savdo|ommaviy sport
+Terroristik urinishlar sodir bo‘lgan shaharlardan biri qaysi?|Namangan|Guliston|Termiz|Xiva
+Toshkentda portlatishlar uyushtirgan kuchlar kimlar?|siyosiy va diniy ekstremistlar|sport muxlislari|talabalar|tadbirkorlar
+Portlatishlarda terrorchilar nimadan foydalandi?|qo‘lbola bombalar qo‘yilgan mashinalar|yadro qurollari|kemalar|samolyotlar
+Toshkentdagi fojiadan keyin qaysi organ yig‘ilishida Prezident murojaat qildi?|Vazirlar Mahkamasi|Sud kengashi|Kasaba uyushmasi|Fanlar akademiyasi
+Prezident murojaatida xalqni nimaga chaqirdi?|ogohlikka|savdoga|sayohatga|bayramga
+Jinoyatchilikning kamayishi nimaga bog‘liq deb ko‘rsatilgan?|qonunchilikning izchil tizimi|jazoning og‘irligi|aholining kamligi|chegaralarning ochiqligi
+Fuqarolar hayoti va mulkini himoya qiluvchi idoralardan biri qaysi?|Milliy xavfsizlik xizmati|Davlat arxivi|Bozor qo‘mitasi|Sport qo‘mitasi
+O‘zbekiston xavfsizlik uchun qaysi tashkilot bilan hamkorlik qiladi?|Birlashgan Millatlar Tashkiloti|Varshava shartnomasi|Kommunistik internatsional|O‘zaro iqtisodiy yordam kengashi
+Yevropadagi qaysi tashkilot bilan hamkorlik qilinadi?|Yevropada Xavfsizlik va Hamkorlik Tashkiloti|Yevropa sport ittifoqi|Yevropa paxta uyushmasi|Yevropa savdo birjasi
+Milliy xavfsizlik avvalo nimaga bog‘liq?|mudofaa qobiliyatiga|turizm rivojiga|teatrlar soniga|bayramlarga
+Mustaqillik e’lon qilingan yili kuzda qanday vazirlik tuzildi?|Mudofaa vazirligi|Turizm vazirligi|Paxta vazirligi|Sport vazirligi
+Harbiy qismlar va o‘quv yurtlari nimaga olindi?|respublika tasarrufiga|xususiy mulkka|xorijiy qo‘mondonlikka|MDH idorasiga
+Vatan himoyachilari kuni qaysi qurolli tuzilma bilan bog‘liq?|O‘zbekiston Qurolli Kuchlari|Qizil armiya|NATO qo‘shinlari|chet el legioni
+Qurolli Kuchlar tarkibiga nima kiradi?|havo hujumidan mudofaa qo‘shinlari|dengiz floti|kosmik qo‘shinlar|yevropa legioni
+Qurolli Kuchlar tarkibida yana qaysi tuzilma bor?|Milliy gvardiya|Qizil gvardiya|Muxoliflar otryadi|Bosmachi dastalari
+Qurolli Kuchlar Oliy Bosh Qo‘mondoni kim?|Prezident|Mudofaa vaziri|Bosh vazir|Senat raisi
+Umumqo‘shin komandirlari qayerda tayyorlanadi?|Toshkentda|Urganchda|Qarshida|Navoiyda
+Tankchi komandir-muhandislar qaysi shaharda tayyorlanadi?|Chirchiqda|Angrenda|Olmaliqda|Gulistonda
+Avtomobilchi komandir-muhandislar qaysi shaharda tayyorlanadi?|Samarqandda|Termizda|Nukusda|Buxoroda
+Harbiy aviatsiya oliy bilim yurti qaysi shaharda?|Jizzaxda|Andijonda|Qo‘qonda|Namanganda
+Oliy qo‘mondonlar tayyorlovchi muassasa qaysi?|Qurolli Kuchlar Akademiyasi|Davlat boshqaruvi akademiyasi|Milliy matbuot klubi|Diplomatiya universiteti
+Harbiy Akademiyada kimning harbiy san’ati o‘rgatiladi?|Amir Temur|Iskandar Zulqarnayn|Buxoro amiri|Xiva xoni
+O‘zbekiston qanday armiya tuzish yo‘lini tanladi?|professional armiya|yollanma legion|ko‘ngilli to‘dalar|majburiy ulkan qo‘shin
+Armiya jangovarligini oshirish uchun nima tashkil etildi?|harbiy okruglar|savdo uylari|sud palatalari|diniy kengashlar
+Armiyada yangi tashkil etilgan qo‘shin turi qaysi?|chegara qo‘shinlari|dengiz qo‘shinlari|fazo qo‘shinlari|temir qo‘shinlar
+Bosh shtab nima etib qayta tashkil etildi?|Birlashgan shtab|Harbiy vazirlik|Gvardiya mahkamasi|Qo‘mondonlik sudi
+Kichik komandirlar tayyorlash uchun qanday maktablar ochildi?|serjantlar maktablari|yozuvchilar maktablari|savdo maktablari|diniy maktablar
+Armiyani professionallashtirishga yordam bergan xizmat turi qaysi?|shartnoma (kontrakt) asosidagi xizmat|majburiy umrbod xizmat|yollanma xorijiy xizmat|bepul xizmat
+Harbiy hamkorlik qilingan davlatlardan biri qaysi?|Germaniya|Kuba|Somali|Chad
+Harbiy hamkorlik yo‘lga qo‘yilgan turkiy davlat qaysi?|Turkiya|Koreya|Braziliya|Ispaniya
+NATOning qaysi dasturiga O‘zbekiston qo‘shildi?|«Tinchlik yo‘lida hamkorlik»|«Marshall rejasi»|«Sharq tashabbusi»|«Yulduzli urushlar»
+Kemp Lejyun poligoni qaysi davlatda?|AQSH|Norvegiya|Fransiya|Turkiya
+Kemp Lejyun qaysi qo‘shinlar poligoni?|dengiz piyodalari|tank qo‘shinlari|raketa qo‘shinlari|otliqlar
+O‘zbek desantchilari amerikaliklar bilan qaysi mashqda qatnashdi?|«Ultrabalans»|«Kooperativ bankers»|«Zapad»|«Shanxay»
+Harbiy bilim yurtlari kursantlari qaysi davlatdagi mashqda qatnashdi?|Norvegiya|Italiya|Ispaniya|Hindiston
+Norvegiyadagi mashq nomi qaysi?|«Kooperativ bankers»|«Ultrabalans»|«Kemp»|«Vostok»
+Butun dunyo tinchligiga tahdid soluvchi yovuz kuch nima?|xalqaro terrorizm|xalqaro sport|diplomatiya|savdo
+Xalqaro terroristik markaz sifatida nom qilingan tashkilot qaysi?|«Al-Qoida»|«Qizil Xoch»|«Yunesko»|«Interpol»
+Afg‘onistonda qonuniy hokimiyatni ag‘dargan guruh qaysi?|«Tolibon»|«Erk»|«Birlik»|«Adolat»
+«Tolibon»ni qo‘llab-quvvatlagan markaz qaysi?|«Al-Qoida»|«Oq uy»|«Kreml»|«Ansorlar»
+Terrorchilar bostirib kirgan tumanlardan biri qaysi?|Sariosiyo|Zarafshon|Urgut|Chust
+Jangarilar yana qaysi tumanga bostirib kirishga urindi?|Uzun|Shahrisabz|Xonqa|Pop
+Jangarilar bosqin qilgan Toshkent viloyatidagi hudud qaysi?|Yangiobod|Guliston|Chirchiq|Bekobod
+Toshkentda qaysi elchixonalar yonida terrorchilik harakati bo‘ldi?|AQSH va Isroil|Rossiya va Xitoy|Turkiya va Eron|Germaniya va Fransiya
+Elchixonalar bilan bir vaqtda yana qaysi idora binosi yaqinida portlash bo‘ldi?|Prokuratura|Milliy bank|Universitet|Muzey
+Andijonda tashkil etilgan voqealar qanday baholandi?|terrorchilik harakati|diniy bayram|saylov marosimi|sport musobaqasi
+Terrorizmga qarshi kurash markazi taklifini kim ilgari surgan?|Islom Karimov|Ziyovuddin Akramov|Kofi Annan|Bill Klinton
+Terrorchilikka qarshi shartnomani Toshkentda qaysi hamjamiyat davlatlari imzoladi?|Markaziy Osiyo iqtisodiy hamjamiyati|Yevropa hamjamiyati|Arab hamjamiyati|Osiyo-Tinch okeani hamjamiyati
+Mintaqaviy shartnomaga qo‘shilgan davlatlardan biri qaysi?|Qirg‘iziston|Belarus|Gruziya|Ozarbayjon
+MDH davlatlari terrorizmga qarshi markaz tuzish to‘g‘risida qaysi shaharda qaror qildi?|Moskvada|Bishkekda|Ashxobodda|Bokuda
+MDH sammitida jinoyatchilik va ekstremizm masalasi muhokama qilingan shahar qaysi?|Minsk|Kiyev|Yerevan|Kishinyov
+Ekstremizmga qarshi konvensiya imzolangan tashkilot qaysi?|Shanxay hamkorlik tashkiloti|Sharqiy Osiyo ittifoqi|Varshava tashkiloti|Umumiy bozor
+AQSHdagi terror hujumlari sodir bo‘lgan shaharlardan biri qaysi?|Nyu-York|Boston|Chikago|Mayami
+AQSH aksilterror operatsiyasiga O‘zbekiston nima ajratdi?|aviabazalaridan birini|harbiy flotini|oltin zaxirasini|yadro poligonini
+AQSH kontingentiga berilgan baza nima maqsadda ishlatildi?|insonparvarlik yordami va qidiruv-qutqaruv uchun|savdo ko‘rgazmasi uchun|sport musobaqasi uchun|ta’lim uchun
+Terrorizmga qarshi kurash davlatning qayerdagi obro‘sini oshirdi?|xalqaro maydonda|faqat mahallada|faqat bozorda|faqat matbuotda
+Harbiy-texnik hamkorlik qilinayotgan davlatlardan biri qaysi?|Rossiya Federatsiyasi|Portugaliya|Meksika|Avstraliya
+Milliy xavfsizlik bilan bir qatorda davlat diqqat markazida turgan masala qaysi?|hududiy butunlikni saqlash|kino festivallari|mehmonxona qurish|savdo yarmarkalari
+Xalqaro terrorizm dastlab qanday shaklda vujudga kelgan?|kichik guruhlarning uyushuvi|yirik davlat armiyasi|parlament partiyasi|savdo ittifoqi
+Yovuz guruhlar birlashib, qanday tizim hosil qildi?|bir markazdan boshqarish va moliyalash|ochiq saylov|sud nazorati|erkin savdo
+Afg‘oniston hududidan bostirib kirgan jangarilarni kim tor-mor etdi?|O‘zbekiston Qurolli Kuchlari|chet el yollanmalari|bojxona xodimlari|ko‘ngilli talabalar
+Terrorizm transport vositalari va binolarga nisbatan qanday usullarni qo‘llaydi?|garovga olish va portlatish|savdo va ayirboshlash|saylov va so‘rov|ta’mir va qurilish
+AQSHdagi mudhish hujumlardan keyin dushmanga qarshi kurashga kim boshchilik qildi?|AQSH|Xitoy|Hindiston|Braziliya

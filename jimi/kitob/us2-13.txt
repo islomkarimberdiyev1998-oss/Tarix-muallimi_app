@@ -1,0 +1,71 @@
+# 13-mavzu. Ko‘p ukladli iqtisodiyot va mulkdorlar tabaqasining shakllanishi
+Bozor iqtisodiyoti qanday iqtisodiyotga asoslanadi?|ko‘p ukladli iqtisodiyotga|yagona davlat mulkiga|natural xo‘jalikka|harbiy rejaga
+Islohotlarda birinchi o‘rinda turgan vazifa qaysi?|xususiylashtirish va mulkdorlar tabaqasini shakllantirish|harbiy sanoatni ko‘paytirish|kolxozlashtirish|savdoni taqiqlash
+Konstitutsiyaga ko‘ra xususiy mulk qanday?|daxlsiz va davlat himoyasida|vaqtinchalik|taqiqlangan|faqat davlat ruxsati bilan
+O‘zbekistonda qanday xususiylashtirishga yo‘l qo‘yilmadi?|chek (vaucher) asosida|imtiyozli aksiya sotishga|auksion orqali sotishga|mulkni sotishga
+Davlat mulkini xususiylashtirish asosan qaysi usulda tutildi?|sotish orqali|tekin taqsimlash orqali|musodara orqali|qur’a orqali
+Xususiylashtirishda mehnat jamoasi xodimlariga qanday imkoniyat berildi?|aksiyani imtiyozli shartda sotib olish|ishdan bo‘shash|soliqdan ozod bo‘lish|chet elga ko‘chish
+Eskirgan fondlar va ijtimoiy infratuzilma obyektlari yangi egaga qanday berildi?|tekinga|auksionda qimmat narxda|chet el valyutasiga|sud orqali
+Xususiylashtirishga rahbarlik qilgan qo‘mita qaysi?|Davlat mulkini boshqarish va xususiylashtirish davlat qo‘mitasi|Davlat reja qo‘mitasi|Narx qo‘mitasi|Bojxona qo‘mitasi
+Savdo va xizmat korxonalarini davlat tasarrufidan chiqarish qanday nom oldi?|kichik xususiylashtirish|katta industrlashtirish|kollektivlashtirish|natsionalizatsiya
+Uy-joy fondini xususiylashtirishda kimlarga kvartiralar bepul berildi?|urush faxriylari va o‘qituvchilarga|yirik savdogarlarga|chet el sarmoyadorlariga|bank egalariga
+Kvartirani bepul olganlar qatorida yana kimlar bor?|tibbiyot va ilmiy xodimlar|hokim va deputatlar|harbiy attashelar|birja brokerlari
+Xususiylashtirishga yangi turtki bergan hujjat qaysi?|Prezident farmoni|sud qarori|partiya qarori|Markaz direktivasi
+Xususiylashtirilgan korxonalar qaysi mulk shaklini oldi?|aksiyadorlik, jamoa va ijara|faqat davlat|faqat harbiy|faqat diniy
+Yakka tartibda mehnat faoliyati qaysi hujjat asosida olib boriladi?|patent|pasport|diplom|orden
+Meros qolgan markaziy organlardan qaysi biri tugatildi?|Davlat agrosanoat qo‘mitasi|Markaziy bank|Konstitutsiyaviy sud|Oliy Majlis
+Yangi tuzilgan boshqaruv organlaridan biri qaysi?|Tashqi iqtisodiy aloqalar vazirligi|Davlat reja qo‘mitasi|Davlat ta’minot qo‘mitasi|Davlat narxlar qo‘mitasi
+Uyushma qanday birlashma?|paychilik asosidagi ixtiyoriy birlashma|majburiy harbiy birlashma|davlat sud organi|diniy tashkilot
+Uyushmani kim boshqaradi?|muassislar kengashi|Vazirlar Mahkamasi|Oliy Majlis|prokuror
+Quyidagilardan qaysi biri uyushma?|«O‘zeltexsanoat»|«O‘zbekneftgaz»|«O‘zdonmahsulot»|«O‘zbekturizm»
+Konsern qanday belgiga qarab tuziladi?|ishlab chiqarish belgilariga|diniy belgilarga|yosh belgilariga|harbiy unvonlarga
+Quyidagi konsernlardan biri qaysi?|«Qizilqumnodirmetalloltin»|«O‘zbekturizm»|«O‘zbekiston havo yo‘llari»|«O‘zagromashservis»
+Aksiyadorlik asosidagi ko‘ngilli birlashma, investitsiyani jamlashga yordam beruvchi shakl qaysi?|korporatsiya|uyushma|artel|shirkat
+Korporatsiyaning xususiyatlaridan biri qaysi?|cheklangan javobgarlik|cheksiz majburiyat|mulksizlik|foydasizlik
+Quyidagilardan qaysi biri korporatsiya?|«O‘zdonmahsulot»|«O‘zsuvqurilish»|«Qizilqumnodirmetalloltin»|«O‘zbekcharmpoyabzal»
+Aksiyalarining nazorat paketi kompaniya ixtiyorida bo‘lgan tuzilma qanday ataladi?|xolding kompaniyasi|jamoa xo‘jaligi|uyushma|palata
+Quyidagilardan qaysi biri xolding kompaniyasi?|«O‘zqishloqxo‘jalikmash-xolding»|«O‘zparrandasanoat»|«O‘zmahalliysanoat»|«O‘zbekipagi»
+Milliy xolding kompaniyasi qaysi?|«O‘zbekneftgaz»|«O‘zzooveterinar»|«O‘zbeksavdo»|«O‘zkimyosanoat»
+Milliy kompaniya qanday tarmoqlarni birlashtiradi?|transport, aloqa va ijodiy sohani|harbiy sohani|sud tizimini|saylov tizimini
+Quyidagilardan qaysi biri milliy aviakompaniya?|«O‘zbekiston havo yo‘llari»|«O‘zbekturizm»|«O‘zavtotrans»|«O‘ztransgaz»
+Turizm sohasidagi milliy kompaniya qaysi?|«O‘zbekturizm»|«O‘zagrosanoat»|«O‘zsuvqurilish»|«O‘zfarmsanoat»
+Aksiyadorlik jamiyati nima maqsadda pul mablag‘larini birlashtiradi?|foyda olish maqsadida|sud o‘tkazish uchun|soliq to‘lamaslik uchun|harbiy maqsadda
+Aksiyalarni sotish uchun qaysi birja tashkil etildi?|Respublika fond birjasi|mehnat birjasi|tovar birjasi|ko‘chmas mulk birjasi
+Aksiyalarning bir qismi ajratilgan guruh qaysi?|chet ellik investorlar|diniy uyushmalar|partiya qo‘mitalari|sud xodimlari
+Aksiyalarning erkin sotilishini kengaytirish uchun nima tuzildi?|xususiylashtirish investitsiya fondlari|harbiy fondlar|pensiya fondlari|diniy fondlar
+Aksiyaning nazorat paketi nimani ta’minlaydi?|jamiyatda amaldagi hukmronlikni|soliqdan ozodlikni|davlat unvonini|sud immunitetini
+Aksiyadorning olgan daromadi qanday ataladi?|dividend|divizion|ssuda|transfert
+Kichik biznesning rivojlanishi qanday tabaqani paydo qiladi?|o‘rta tadbirkorlar|zodagonlar|kambag‘allar|harbiy aristokratiya
+Kichik biznes nima yaratadi?|yangi ish o‘rinlari|monopoliya|davlat qarzi|sinfiy adovat
+Kichik biznes rivojlangan mamlakatlar qatorida misol qilingan davlat qaysi?|Yaponiya|Afg‘oniston|Somali|Mongoliya
+Tadbirkorlik shakllaridan biri qaysi?|jamoa yoki qo‘shma tadbirkorlik|majburiy tadbirkorlik|yashirin tadbirkorlik|davlat qaramog‘idagi savdo
+Xususiy tadbirkorlikni qo‘llab-quvvatlovchi fond qanday atalgan?|Biznes-fond|Sog‘lom avlod fondi|Nuroniy fondi|Ekosan
+Tovar ishlab chiqaruvchilar va tadbirkorlar uchun qanday palata tashkil etildi?|Tovar ishlab chiqaruvchilar va tadbirkorlar palatasi|Senat|Hisob palatasi|Qonunchilik palatasi
+Tadbirkor ayollar uchun qanday tuzilma faoliyat yuritadi?|Tadbirkor ayollar assotsiatsiyasi|Ayollar harbiy ittifoqi|Onalar sudi|Ayollar birjasi
+Kichik biznesga ko‘maklashgan hunarmandlar tuzilmasi qaysi?|«Hunarmand» assotsiatsiyasi|«Mahalla» jamg‘armasi|«Kamolot» harakati|«Nuroniy» jamg‘armasi
+Kichik biznesga kredit jalb qilgan banklardan biri qaysi?|Yevropa tiklanish va taraqqiyot banki|Volga banki|London omonat kassasi|Sovet davlat banki
+Kichik biznesga kredit jalb qilingan Osiyo tashkiloti qaysi?|Osiyo taraqqiyot banki|Osiyo parlament ittifoqi|Markaziy Osiyo harbiy bloki|Arab ligasi
+Markaziy Osiyoda tadbirkorlarga yordam bergan Amerika tuzilmasi qaysi?|Amerika tadbirkorlik fondi|Amerika ovozi|Rokfeller universiteti|Pentagon
+Tadbirkorlarning huquqini himoya qilish uchun korxonalarda nima joriy etildi?|tekshirishlarni ro‘yxatga olish daftari|sud jurnali|harbiy bilet|savdo litsenziyasi taqiqi
+Tadbirkorlikni ro‘yxatdan o‘tkazish tartibi qanday o‘zgardi?|soddalashtirildi|murakkablashtirildi|bekor qilindi|faqat poytaxtga ko‘chirildi
+Kichik biznesga mahsulotni nima uchun xorijiy valutaga sotishga ruxsat berildi?|eksport qilish uchun|soliqdan qochish uchun|chegarani yopish uchun|pul chiqarish uchun
+Nima sababdan agrar islohotlarga ustuvorlik berildi?|aholining ko‘pchiligi qishloqda yashashi|sanoat yo‘qligi|dengiz portlari ko‘pligi|neft tugagani
+Qishloqda davlat korxonalarining qaysi shakli xususiylashtirildi?|sovxoz va fermalar|zavod va fabrikalar|aeroportlar|teatrlar
+Sovxoz va kolxozlar dastlab qanday xo‘jaliklarga aylantirildi?|jamoa xo‘jaliklariga|harbiy xo‘jaliklarga|xususiy banklarga|savdo uylariga
+Qishloq xo‘jalik kooperativi qanday ataladi?|shirkat|jamg‘arma|konsern|xolding
+Shirkatning iqtisodiy asosi nima?|jamoa kooperativ mulkchilik|faqat davlat mulki|xorijiy mulk|diniy mulk
+Shirkatda oila bilan qanday munosabat joriy etildi?|pudrat shartnomasi|soliq qarzi|harbiy qasam|meros nizosi
+Oila pudratiga nimalar birkitildi?|ekin maydonlari, bog‘ va uzumzorlar|zavod va fabrikalar|aeroportlar|banklar
+Dehqon xo‘jaligi qanday xo‘jalik?|oilaviy mayda tovar xo‘jaligi|davlat sanoat korxonasi|harbiy lager|birja agentligi
+Dehqon xo‘jaligida tomorqa kimga umrbod meros qilinadi?|oila boshlig‘iga|hokimga|bankka|davlat qo‘mitasiga
+Yangi agrar yo‘nalishlar qaysi hujjatda belgilandi?|Prezident farmonida|sud hukmida|saylov qonunida|diniy fatvoda
+Ayrim shirkatlar tugatilib o‘rniga nima tashkil etildi?|fermer xo‘jaliklari|kolxozlar|sovxozlar|artellar
+Qishloqda dehqon va fermer mehnatga qanday qaraydigan bo‘ldi?|yerning egasi sifatida|yollanma qul sifatida|befarq|majburiyat sifatida
+Dehqon xo‘jaliklari yuqori ulush beradigan mahsulot qaysi?|kartoshka va chorvachilik mahsulotlari|neft va gaz|po‘lat|sement
+Yangi mulk tizimida qaysi mulk shakli ustunlik qiladi?|nodavlat mulk shakllari|davlat mulki|harbiy mulk|xorijiy mustamlaka mulki
+Iqtisodiy islohotlar natijasida qanday iqtisodiyot tugatildi?|davlatlashtirilgan iqtisodiyot|bozor iqtisodiyoti|xususiy sektor|birja savdosi
+Qishloqda mulk paylari asosida nima tuzildi?|qishloq xo‘jalik shirkatlari|xolding banklari|kasaba uyushmalari|partiya kengashlari
+Kichik xususiylashtirish nimalardan boshlandi?|savdo, xizmat ko‘rsatish va uy-joydan|yirik harbiy zavodlardan|oltin konlaridan|temir yo‘llardan
+Ko‘chmas mulk bozori orqali kichik korxonalar fuqarolarga qanday sotildi?|kimoshdi savdosi va tanlov asosida|tekin taqsimlab|qur’a bilan|partiya yo‘llanmasi bilan
+Mahsulot yetishtiruvchi a’zo bilan shirkat o‘rtasidagi hisob uchun nima berildi?|hisob-kitob chek daftarchalari|diplom|medal|vaucher
+Aksiyalar qaysi bozorda sotilgan?|qimmatli qog‘ozlar bozorida|mehnat bozorida|qora bozorda|paxta bozorida
