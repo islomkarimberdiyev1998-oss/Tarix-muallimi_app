@@ -105,7 +105,7 @@ ONA = [
   ('Ergashgan qo‘shma gap berilmagan javobni toping.', ['Bahor havosi ajoyib-da, dam yomg‘ir yog‘adi, dam quyosh chiqadi.', 'Mashina davonda qizib ketaverdi, chunki ustiga ortilgan yuk og‘ir edi.', 'Roziya orqamdan tinimsiz chaqirsa ham, eshitmaganlikka olib ketaverdim.', 'Ovqat qilolmasa, kir yuvolmasa, boshiga uradimi bunaqa xotinni.'], 'A',
    'A javobda teng bog‘langan qismlar; qolganlarida sabab, to‘siqsizlik va shart ergash gaplar bor.'),
   ('To‘g‘ri yozilgan so‘zni aniqlang.', ['Texnalogiya', 'Hamroh', 'Isquvarlik', 'Jarrox'], 'B',
-   'To‘g‘ri yozilishi: texnologiya, hamroh, iskovuchlik, jarroh.'),
+   '«Hamroh» to‘g‘ri yozilgan. Boshqalarining to‘g‘risi: texnologiya, jarroh.'),
   ('Yopiq bo‘g‘inlardan biri faqat lab undoshlaridan tashkil topgan so‘zni belgilang.', ['Mafkura', 'Bodom', 'Do‘st', 'Tog‘lik'], 'A',
    'Maf-ku-ra: «maf» yopiq bo‘g‘inidagi m va f – lab undoshlari.'),
   ('Qaysi javobda zid ma’noli so‘zlar juftligi berilmagan?', ['Chiroyli – ko‘rk', 'Eski – yangi', 'Falak – zamin', 'Sog‘ – xasta'], 'A',
