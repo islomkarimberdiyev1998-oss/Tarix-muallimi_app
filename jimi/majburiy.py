@@ -9,6 +9,7 @@ import json, os, sys
 from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from majburiy_ona import V as ONA  # noqa: E402
+from majburiy_pdf import MAT as MAT_PDF, TARIX as TARIX_PDF
 
 # mavzu:savol raqami (bankdagi), har variantda davrlar bo‘yicha: qadimgi – o‘rta asr – XVI–XIX – XX – mustaqillik
 TARIX = [
@@ -145,6 +146,14 @@ def main():
                 qs.append({'q': s, 'a': opts, 'c': 0, 'e': izoh})
             assert len({q['q'] + q['a'][0] for q in qs}) == 10
             topics.append({'id': f'mj-{key}{v + 1}', 'title': f'{grp.split(" ", 1)[1]} · {v + 1}-variant', 'grp': grp, 'ord': 1, 'questions': qs})
+        # Foydalanuvchi bergan namunaviy testlar – shu fanning davomida (A–D tartibida)
+        for n, rows in enumerate({'t': TARIX_PDF, 'm': MAT_PDF}.get(key, []), 4):
+            qs = []
+            for s, opts, harf, izoh in rows:
+                assert len(set(opts)) == 4 and harf in 'ABCD', (s, opts)
+                qs.append({'q': s, 'a': opts, 'c': 'ABCD'.index(harf), 'fx': 1, 'e': izoh})
+            assert len(qs) == 10
+            topics.append({'id': f'mj-{key}{n}', 'title': f'{grp.split(" ", 1)[1]} · {n}-variant', 'grp': grp, 'ord': 1, 'questions': qs})
     data['sections']['majburiy'] = {'topics': topics}
     json.dump(data, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(topics), 'ta variant')
