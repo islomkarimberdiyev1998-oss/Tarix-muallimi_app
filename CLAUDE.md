@@ -180,3 +180,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## «Mario» – mavzulashgan testlar (5–11-sinf)
 - `python3 jimi/mario.py [5 6 7j 7u … 11j 11u]` → `mita_out/mario/[kitob/]`: javobsiz PDF (40 test, mavzu sarlavhalari bilan) + kalit; 6-sinf – 9 guruh (1–5, 6–10 … 46–50), 7–11 – ketma-ket 5–7 mavzu (7u da 11–12).
+
+## Qo‘shimcha kitoblar – «Yangilangan darsliklar», 11-sinf tagida (`kitoblar.json`)
+- `us1` – «Qamariddin Usmonov 1-qism» (O‘zbekiston 1917–1991, 19 mavzu), `us2` – «Qamariddin Usmonov 2-qism» (istiqlol davri, 22), `lf` – «Mo‘yli Falsafa: Jahon tarixi» (1918–2008, 36).
+- `python3 jimi/kitob/build.py` ← `jimi/kitob/<kitob>-NN.txt` (`# mavzu nomi`, keyin `savol|to‘g‘ri|xato|xato|xato`) → `kitoblar.json`; har mavzuga 70 test. Mavzu fayli yo‘q bo‘lsa – hali tuzilmagan.
+- Qoida: son, foiz, yil, sana va voqea-hikoya savol qilinmaydi – faqat joy nomlari, ismlar, atamalar, tashkilotlar, shartnomalar. Skript raqamli qatorni rad etadi.
