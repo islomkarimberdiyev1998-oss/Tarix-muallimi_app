@@ -1,0 +1,71 @@
+# 15-mavzu. Aholini ijtimoiy himoyalash va millatlararo totuvlikning mustahkamlanishi
+Ijtimoiy muammolarga e’tiborsizlik nimaga xavf tug‘diradi?|barqarorlik va milliy xavfsizlikka|dengiz transportiga|ilmiy kashfiyotlarga|sport musobaqalariga
+Islohotlarda davlat siyosatining ustuvor yo‘nalishlaridan biri qaysi?|aholini oldindan ijtimoiy himoyalash|harbiy bosqinchilik|importni to‘xtatish|diniy davlat qurish
+Ish haqi to‘lashda joriy etilgan yagona tizim qanday ataladi?|yagona tarif setkasi|talon tizimi|kartochka tizimi|vaucher tizimi
+Tarif setkasida ish haqi nima bilan bog‘landi?|eng kam ish haqi bilan|oltin kursi bilan|chet el valutasi bilan|paxta narxi bilan
+Davlat nogironlar va mehnat qobiliyatini yo‘qotganlarga nima to‘laydi?|nafaqa|dividend|kontribusiya|boj
+Oliy o‘quv yurti talabalariga beriladigan to‘lov qanday ataladi?|stipendiya|dotatsiya|grant krediti|pensiya
+Narxlarni erkinlashtirish to‘g‘risidagi qaror qaysi idoraniki?|Vazirlar Mahkamasining|Konstitutsiyaviy sudning|Xalq deputatlarining|Senatning
+Erkinlashtirish davrida davlat aholini himoyalash uchun nima belgiladi?|ayrim tovarlar narx chegarasini|narxni butunlay taqiqlash|talon bekor qilish|savdoni to‘xtatish
+O‘quvchi va talabalarga qanday imtiyoz berildi?|bepul nonushta va imtiyozli ovqat|harbiy xizmatdan ozodlik|chet elga bepul safar|soliqdan ozodlik
+Davlat ayrim tovar ishlab chiqaruvchi korxonalarga nima berdi?|dotatsiya|kontribusiya|jarima|boj
+Aholidan to‘la haqi yuklanmagan mahsulot qaysi?|non va un|oltin buyumlar|avtomobil|gilam
+Davlat narxlardagi tafovutni nima hisobidan qopladi?|davlat budjeti|xorijiy xayriya|diniy jamg‘arma|sud tushumi
+Ijtimoiy himoyalanadiganlar qatorida kimlar bor?|pensionerlar va ko‘p bolali oilalar|yirik bankirlar|birja brokerlari|elchilar
+Yolg‘iz pensionerlarga qanday yengillik berildi?|kommunal haqdan ozodlik|chet el safari|harbiy unvon|ko‘chmas mulk sotish
+Kelin-kuyovlar uchun qanday imtiyozli tartib bo‘lgan?|mebel va gilam sotib olish|avtomobil sovg‘a qilish|yer taqsimlash|chet elga yuborish
+Kam ta’minlangan oilalarni himoya qilish tadbirlari qaysi hujjat bilan belgilandi?|Prezident farmoni|sud qarori|partiya nizomi|parlament deklaratsiyasi
+Ijtimoiy himoyaning yangi tizimi qanday tamoyilga o‘tdi?|aniq maqsadli va aniq tabaqalarga|tenglashtirish|partiyaviylik|mahalliy tanish-bilishchilik
+Yangi tizimda moddiy yordam kim orqali beriladigan bo‘ldi?|mahalla|sud|prokuratura|matbuot
+Mahallalarda yordam uchun nima tuzildi?|maxsus jamg‘armalar|harbiy kassalar|birjalar|boj idoralari
+Bola boquvchi oilalarga qanday yordam berildi?|nafaqa|yuk mashinasi|yer uchastkasi|chet el granti
+Davlat jamiyat negizi deb nimani mustahkamlashni ko‘zladi?|oilani|armiyani|birjani|partiyani
+Ayollarning mavqeini ko‘tarish bilan bog‘liq yil qanday nomlangan?|«Ayollar yili»|«Mehnat yili»|«Ilm yili»|«Yoshlar yili»
+Mahalla faoliyatini jonlantirishga bag‘ishlangan yil nomi qaysi?|«Obod mahalla yili»|«Oila yili»|«Qariyalarni qadrlash yili»|«Sog‘lom avlod yili»
+Keksalarni ulug‘lashga bag‘ishlangan yil nomi qaysi?|«Qariyalarni qadrlash yili»|«Mehr va muruvvat yili»|«Sihat-salomatlik yili»|«Ayollar yili»
+Qadrsizlangan omonatlarga nisbatan qanday chora ko‘rildi?|indeksatsiya qilindi|musodara qilindi|taqiqlandi|chetga o‘tkazildi
+Omonatlar indeksatsiyasi qaysi bankdagi omonatchilarga tegishli edi?|jamg‘arma banki|markaziy bank|savdo banki|sanoat banki
+Qishloq aholisini nima bilan ta’minlash dasturi ishlab chiqildi?|ichimlik suvi va tabiiy gaz|neft va ko‘mir|metro|dengiz porti
+Maishiy xizmat korxonalari bilan nima qilindi?|to‘liq xususiylashtirildi|davlatlashtirildi|yopildi|harbiylashtirildi
+Ijtimoiy siyosat mamlakatni qaysi holatdan asrab qoldi?|ijtimoiy mojarolardan|toshqinlardan|dengiz urushidan|mustamlakadan
+Fuqarolar salomatligini muhofaza qilish qaysi sohaga oid qonun?|sog‘liqni saqlash|matbuot|bank|saylov
+Dori vositalari sohasidagi qonun nima haqida?|dori vositalari va farmatsevtika faoliyati|paxta davlat buyurtmasi|arxivlar|soliq
+OITS bilan kurash qanday hujjatda tartibga solingan?|qonunda|matbuot bayonotida|fatvoda|partiya dasturida
+Aholiga tibbiy xizmatga kim bosh-qosh bo‘ladi?|Sog‘liqni saqlash vazirligi|Madaniyat vazirligi|Moliya vazirligi|Mudofaa vazirligi
+Sog‘liqni saqlashga ko‘maklashuvchi jamiyat qaysi?|Qizil Yarimoy jamiyati|«Adolat» partiyasi|Toshkent fond birjasi|Milliy matbuot klubi
+Onalar va bolalar uchun shahar va tumanlarda qanday markazlar ochildi?|«Ona va bola»|«Nuroniy»|«Kamolot»|«Xotira»
+Akusherlik instituti filiallari ochilgan shaharlardan biri qaysi?|Qarshi|Urganch|Xiva|Guliston
+Yana qaysi shaharda bu institutning filiali ochildi?|Jizzax|Termiz|Qo‘qon|Andijon
+Yetim bolalar uchun loyiha qaysi davlatdan?|Avstriya|Shvetsiya|Fransiya|Yaponiya
+Avstriya loyihasi qanday ataladi?|«Kinderdorf»|«Humo»|«Sharq yulduzi»|«Tempus»
+Sog‘liqni saqlash tizimini isloh qilish hujjati qanday ataladi?|Davlat dasturi|Harbiy doktrina|Matbuot nizomi|Bojxona kodeksi
+Tez tibbiy yordam bo‘yicha qanday markaz tashkil etildi?|shoshilinch tibbiy yordam ilmiy markazi|sport tibbiyoti markazi|diniy shifo markazi|birja shifoxonasi
+Shoshilinch yordam markazi asbob-uskunalariga kredit bergan davlat qaysi?|Ispaniya|Mongoliya|Somali|Chili
+Markazga grant ajratgan Osiyo davlati qaysi?|Yaponiya|Nepal|Afg‘oniston|Vyetnam
+Qishloqlarda tibbiy yordam uchun qanday muassasalar ochildi?|vrachlik punktlari|harbiy gospitallar|sport saroylari|sanatoriyalar
+Dori-darmon ishlab chiqarish maqsadida tuzilgan konsern qaysi?|«O‘zfarmsanoat»|«O‘zkimyosanoat»|«Dori-darmon»|«O‘zyog‘moy»
+Dorixonalar tizimi uchun tuzilgan uyushma qaysi?|«Dori-darmon»|«O‘zbekturizm»|«O‘zmashsanoat»|«Hunarmand»
+Farmatsevtikaga sarmoya kiritgan Yevropa davlati qaysi?|Shvetsiya|Albaniya|Portugaliya|Islandiya
+Farmatsevtika qo‘shma korxonalarida ishtirok etgan Osiyo davlati qaysi?|Hindiston|Nepal|Kambodja|Butan
+Tashqaridan dori keltiruvchilar qaysi soliqdan ozod qilindi?|qo‘shimcha qiymat solig‘idan|yer solig‘idan|suv solig‘idan|mol-mulk solig‘idan
+Chor Rossiyasi va sovet migratsiya siyosati aholi tarkibiga qanday ta’sir qildi?|polietnik qildi|bir millatli qildi|aholini yo‘qotdi|qishloqni kengaytirdi
+Ko‘p millatli jamiyatda O‘zbekiston qaysi yo‘lni tanladi?|millatlararo totuvlik|millatlarni ajratish|majburiy assimilyatsiya|cheklash
+Konstitutsiyaga ko‘ra fuqarolar qonun oldida qanday?|teng|millatiga qarab farqli|diniga qarab farqli|boyligiga qarab farqli
+Konstitutsiyaga ko‘ra O‘zbekiston xalqini kimlar tashkil etadi?|millatidan qat’i nazar fuqarolar|faqat o‘zbeklar|faqat mahalliy ziyolilar|faqat saylovchilar
+Millatlarning jamoat tashkilotlari qanday ataladi?|milliy-madaniy markazlar|sovxozlar|xolding kompaniyalari|birjalar
+Dastlab millatlararo markaz qaysi vazirlik qoshida tuzildi?|Madaniyat vazirligi|Mudofaa vazirligi|Moliya vazirligi|Adliya vazirligi
+Millatlararo markaz nimaga aylantirildi?|Respublika Baynalmilal madaniyat markazi|Milliy matbuot klubi|Davlat tarix muzeyi|Kasaba uyushmasi
+Markazlar joylashgan muhtasham saroy qanday nom oldi?|Millatlar saroyi|Tinchlik saroyi|San’at saroyi|Turkiston saroyi
+Milliy-madaniy markazlar yo‘nalishlaridan biri nima?|tarixiy Vatani bilan aloqani jonlantirish|davlatdan ajralib chiqish|harbiy tuzilma tuzish|o‘zga tillarni taqiqlash
+Barcha millatlar faol ishtirok etadigan bayramlardan biri qaysi?|Navro‘z|Pasxa|Haloveen|Maslenitsa
+Millatlar o‘rtasida totuvlik nimaga xizmat qiladi?|barqaror o‘sishga zamin|chegaralarni yopishga|bozorni buzishga|adovatga
+Bozorga o‘tishning dastlabki bosqichida qanday qatlam vujudga kelishi mumkin?|nochor aholi qatlami|zodagonlar qatlami|harbiy tabaqa|sarkardalar
+Ichki iste’mol bozorini kim nazorat qildi?|davlat|xorijiy firmalar|diniy boshqarma|kasaba qo‘mitasi
+Uy-joyni bepul xususiy mulk qilib olgan toifaga kim kiradi?|ilmiy va tibbiyot xodimlari|chet el sarmoyadorlari|yirik savdogarlar|birja xodimlari
+Xususiylashtirilgan tibbiy muassasalarga nima kiradi?|tish protezlash muassasalari|harbiy gospitallar|davlat arxivlari|universitet binolari
+Aholi salomatligiga g‘amxo‘rlik nimaning tarkibiy qismi?|kuchli ijtimoiy siyosatning|harbiy doktrinaning|tashqi savdoning|bojxona siyosatining
+Nikoh va oila markazlarida qanday maslahat beriladi?|tibbiy-genetik|bank-moliyaviy|harbiy-texnik|sport-turizm
+Sog‘lom avlodni tarbiyalashga qaratilgan dastur qanday ataladi?|«Yosh avlodni sog‘lomlashtirish» kompleks dasturi|«Paxta mustaqilligi» dasturi|«Qayta qurish» dasturi|«Don mustaqilligi» dasturi
+Milliy-madaniy markazlar O‘zbekistonni qanday biladi?|o‘zining umumiy uyi va Vatani|vaqtinchalik turar joy|begona davlat|mustamlaka
+Aholiga maishiy xizmat ko‘rsatishda buyurtmachilar uchun qanday qulaylik yo‘lga qo‘yildi?|uyga borib xizmat ko‘rsatish|faqat markazda qabul qilish|chet elda xizmat|talon bilan navbat
+Milliy-madaniy markazlar rahbarlari rasmiy tashriflarda qayerda ishtirok etadi?|hukumat delegatsiyasi safida|sud majlisida|harbiy mashqda|bojxona nazoratida
