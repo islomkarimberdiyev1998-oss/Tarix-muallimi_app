@@ -185,3 +185,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `us1` – «Qamariddin Usmonov 1-qism» (O‘zbekiston 1917–1991, 19 mavzu), `us2` – «Qamariddin Usmonov 2-qism» (istiqlol davri, 22), `lf` – «Mo‘yli Falsafa: Jahon tarixi» (1918–2008, 36).
 - `python3 jimi/kitob/build.py` ← `jimi/kitob/<kitob>-NN.txt` (`# mavzu nomi`, keyin `savol|to‘g‘ri|xato|xato|xato`) → `kitoblar.json`; har mavzuga 70 test. Mavzu fayli yo‘q bo‘lsa – hali tuzilmagan.
 - Qoida: son, foiz, yil, sana va voqea-hikoya savol qilinmaydi – faqat joy nomlari, ismlar, atamalar, tashkilotlar, shartnomalar. Skript raqamli qatorni rad etadi.
+
+## Bolalar videosi – «Kim yashiringan?» (YouTube @uzbekbabystv)
+- `bash jimi/bolalar/build.sh [papka]` → `mita_out/bolalar/kim-yashiringan-1.mp4` (40 s, 1080×1920, kreditsiz): `scene.js` (SVG sahna `frame(t)`: `Q` topishmoqlar, `NM`/`AN` hayvonlar, `CL` ko‘rinib turgan qismi, `BG` fonlar), `render.js` (Playwright kadrlar), `tts.py` (edge-tts, Madina), `audio.py` (o‘z musiqamiz va effektlar).
+- Kanalga joylash – faqat foydalanuvchi videoni ko‘rib tasdiqlagach.
