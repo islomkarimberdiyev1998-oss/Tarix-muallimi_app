@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""«Mario» – 6-sinf mavzulashgan testlari, paragraflar guruhi bo‘yicha alohida javobsiz PDF.
+"""«Mario» – mavzulashgan testlar (6, 7j, 7u, 8j, 8u), paragraflar guruhi bo‘yicha alohida javobsiz PDF.
 
-python3 jimi/mario.py → mita_out/mario/Mario-NN-(a-b)-mavzu.pdf + Mario-kalit.txt
+python3 jimi/mario.py [6 7j 7u 8j 8u] → mita_out/mario/[kitob/]Mario-NN-(a-b)-mavzu.pdf + Mario-kalit.txt
 Har guruhga 40 test, mavzulardan teng; tanlov va variantlar tartibi barqaror.
 """
 import json, os, random, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bobtest as B  # noqa: E402
+from msguruh import split  # noqa: E402
 
 GROUPS = [(1, 5), (6, 10), (11, 16), (17, 21), (22, 28), (29, 34), (35, 39), (40, 45), (46, 50)]
 NQ = 40
@@ -28,13 +29,28 @@ def pnum(t):
     return int(m.group(1)) if m else 0
 
 
-def main():
-    topics = B.BOOKS['6'][2]
-    out = os.path.join(B.ROOT, 'mita_out', 'mario'); os.makedirs(out, exist_ok=True)
+def groups(key):
+    """[(yorliq, mavzular)] – 6-sinfda paragraflar bo‘yicha, 7–8 da ketma-ket 5–7 mavzu (savollar soni teng)."""
+    topics = B.BOOKS[key][2]
+    if key == '6':
+        return [(f'{a}-{b}', [t for t in topics if a <= pnum(t) <= b]) for a, b in GROUPS]
+    res = []
+    for i, j in split(topics):
+        part = topics[i:j]
+        first = re.match(r'\d+', part[0]['title']).group()
+        last = re.findall(r'\d+', re.match(r'[\d–-]+', part[-1]['title']).group())[-1]
+        res.append((f'{first}-{last}', part))
+    return res
+
+
+def main(key):
+    title, fn, _ = B.BOOKS[key]
+    out = os.path.join(B.ROOT, 'mita_out', 'mario', '' if key == '6' else fn); os.makedirs(out, exist_ok=True)
+    name = 'Mario' if key == '6' else f'Mario-{fn}'
     jobs, keys = [], []
-    for n, (a, b) in enumerate(GROUPS, 1):
-        part = [t for t in topics if a <= pnum(t) <= b]
-        rnd = random.Random(f'mario-{n}')
+    for n, (lab, part) in enumerate(groups(key), 1):
+        a, b = lab.split('-')
+        rnd = random.Random(f'mario-{n}' if key == '6' else f'mario-{key}-{n}')
         pools = [[q for q in t['questions'] if B.ok(q) and not BAD.search(q['q'])] for t in part]
         for p in pools:
             rnd.shuffle(p)
@@ -44,7 +60,7 @@ def main():
                 if p and sum(map(len, sel)) < NQ:
                     s.append(p.pop())
         assert sum(map(len, sel)) == NQ, (a, b)
-        body, key, i = '', [], 0
+        body, ans, i = '', [], 0
         for t, qs in zip(part, sel):
             body += f'<h3>{e(t["title"])}</h3>'
             for q in qs:
@@ -52,29 +68,30 @@ def main():
                 opts = list(q['a'])
                 if len(opts) > 2:
                     rnd.shuffle(opts)
-                key.append(f'{i}-{"ABCD"[opts.index(q["a"][q["c"]])]}')
+                ans.append(f'{i}-{"ABCD"[opts.index(q["a"][q["c"]])]}')
                 lines = q['q'].split('\n')
                 body += f'<div class="q"><div class="qt">{i}. {e(lines[0])}</div>' + ''.join(f'<div class="ql">{e(x)}</div>' for x in lines[1:])
                 if q.get('img'):
                     body += f'<img class="qi" src="file://{os.path.join(B.ROOT, q["img"])}">'
                 body += ''.join(f'<div class="op"><b>{L})</b>{e(str(o))}</div>' for L, o in zip('ABCD', opts)) + '</div>'
         doc = (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-               f'<div class="hdr"><div><h1>MARIO</h1><div>6-sinf · Qadimgi dunyo tarixi · {NQ} ta test</div></div>'
+               f'<div class="hdr"><div><h1>MARIO</h1><div>{e(title)} · {NQ} ta test</div></div>'
                f'<div class="r">{a}–{b}-mavzu<div>@tarix_muallimi</div></div></div>'
                f'<div class="nm"><span>F.I.Sh.:</span><span>Sinf:</span><span>Natija: ____ / {NQ}</span></div><div class="cols">{body}</div></body></html>')
-        base = os.path.join(out, f'Mario-{n:02d}-({a}-{b})-mavzu')
+        base = os.path.join(out, f'{name}-{n:02d}-({a}-{b})-mavzu')
         open(base + '.html', 'w', encoding='utf-8').write(doc)
         jobs.append(base)
-        keys.append(f'Mario · {a}–{b}-mavzu\n' + '  '.join(key) + '\n')
+        keys.append(f'Mario · {title} · {a}–{b}-mavzu\n' + '  '.join(ans) + '\n')
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();for(const h of " + json.dumps(jobs) +
           "){await p.goto('file://'+h+'.html');await p.waitForTimeout(250);await p.pdf({path:h+'.pdf',format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',"
           "footerTemplate:'<div style=\"width:100%;text-align:center;font:8px sans-serif;color:#8a96b3\">Mario · @tarix_muallimi · <span class=pageNumber></span>/<span class=totalPages></span></div>',margin:{top:'12mm',bottom:'14mm',left:'12mm',right:'12mm'}})}await b.close()})()")
     subprocess.run(['node', '-e', js], check=True)
     for x in jobs:
         os.remove(x + '.html')
-    open(os.path.join(out, 'Mario-kalit.txt'), 'w', encoding='utf-8').write('\n'.join(keys))
-    print(len(jobs), 'ta PDF')
+    open(os.path.join(out, f'{name}-kalit.txt'), 'w', encoding='utf-8').write('\n'.join(keys))
+    print(key, len(jobs), 'ta PDF', [j.split('(')[1].split(')')[0] for j in jobs])
 
 
 if __name__ == '__main__':
-    main()
+    for k in sys.argv[1:] or ['6']:
+        main(k)

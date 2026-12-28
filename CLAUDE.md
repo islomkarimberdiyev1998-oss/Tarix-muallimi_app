@@ -173,5 +173,5 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `jimi/reklama/src/`: `cap.js` (playwright – ilova ekranlari, `node cap.js <papka>`), `tts.py` (o‘zbekcha ovoz – edge-tts `uz-UZ-SardorNeural`, proxy CA `/root/.ccr/ca-bundle.crt`), `lines.txt` (har qator – bitta sahna), `music.py` (128 BPM shiddatli musiqa, «BEPUL» oldidan riser), `render.py` (PIL kadrlar + ffmpeg → `reklama.mp4`, ovoz ostida musiqa pasayadi). Ekran suratlari `jimi/reklama/*.jpg`.
 - «Orbita» videosi: `python3 jimi/reklama/src/orbita.py <papka>` – qahramon reaksiyalari (`boy0..3`, `old0..3` + rembg `isnet-anime` niqoblari `*_m.png`) atrofida darslik muqovalari (`COV`) va bo‘lim kartalari aylanadi → `<papka>/orbita.mp4` (29,5 s). To‘liq 7 sahnali variant (61 s): `orbita2.py <papka>`. O‘zbekcha ovoz: `voice.py <papka>`.
 
-## «Mario» – 6-sinf mavzulashgan testlar
-- `python3 jimi/mario.py` → `mita_out/mario/`: paragraflar guruhi (1–5, 6–10, 11–16 … 46–50) bo‘yicha 9 ta javobsiz PDF (40 test, mavzu sarlavhalari bilan) + `Mario-kalit.txt`.
+## «Mario» – mavzulashgan testlar (6, 7, 8-sinf)
+- `python3 jimi/mario.py [6 7j 7u 8j 8u]` → `mita_out/mario/[kitob/]`: javobsiz PDF (40 test, mavzu sarlavhalari bilan) + kalit; 6-sinf – 9 guruh (1–5, 6–10 … 46–50), 7–8 – ketma-ket 5–7 mavzu (7u da 11–12).
