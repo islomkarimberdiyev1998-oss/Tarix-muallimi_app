@@ -28,8 +28,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   shaxmat/shashka partiyasi 10/20/40 (durang – yarmi, har daraja kuniga 3 marta).
 - «Tarixiy qal’a» (`qalaScreen`, `QA_ST`) – tangalar sarflanadigan o‘yin, serversiz, kompyuterga qarshi.
   Ko‘rinish: hukmdorlar – animatsion multfilm portretlari (`QA_FACE`, `qaFace`: ko‘z qisadi, bosh tebranadi), davlat bayroqlari (`QA_FL`, `qaFlag`, hilpiraydi), `qaCrest`/`qaRuler`;
-  xarita – bitta SVG (`qaMapSvg`): har yer loy devorli alohida qo‘rg‘on (`qaPlotPath`), olinmagan – qora, sotib olinadigan – yorug‘roq (oltin chiziq), keyingi bosqichdagi – xira 🔒;
-  binolarda ishlayotgan aholi (`qaScene`, odam `qaP`, CSS animatsiyalar `.qa-sv .a*`).
+  xarita – izometrik orol, bitta SVG (`qaMapSvg`, proyeksiya `qaJ`, 3D bloklar `qaBox`/`qaRoofG`/`qaCyl`/`qaDome`): har yer bloklardan devorli alohida qo‘rg‘on (`qaWalls`), olinmagan – qora, sotib olinadigan – yorug‘roq (oltin chiziq, narx), keyingi bosqichdagi – xira 🔒; atrofi o‘rmon; 🔍 – yaqinlashtirish (`QA_ZM`);
+  binolarda ishlayotgan aholi (`qaScene` → `{g: yer, s: [[x,y,svg]]}` chuqurlik bo‘yicha saralanadi, odam `qaP`/`qaM`, CSS animatsiyalar `.qa-sv .a*`).
 - «Mantiqiy jumboq» (`qz_jumboq`, `jumboqScreen`, ma’lumot `MN_D`: davlat–hukmdor–poytaxt–davr) – 10/20/40.
 - «So‘z zanjiri» (`qz_zanjir`, `zanjirScreen`, so‘zlar `wbAll()`: `qz_tshaxs`, `qz_davlat`, `qz_atama`, `MN_D`, `QA_ST`) – 5/7/10.
 
