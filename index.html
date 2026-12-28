@@ -722,6 +722,75 @@ body.wide .tabbar{max-width:1000px;margin:0 auto;border-left:1px solid var(--lin
 .qa-atk{flex:none;background:var(--bad);color:#fff;font-weight:700;border-radius:10px;padding:8px 10px;white-space:nowrap}
 .qa-opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:8px}
 .qa-opt>div{flex:1;min-width:0}.qa-opt small{display:block;font-size:12px}.qa-opt.lk{opacity:.5}
+.qa-por{width:58px;height:58px;border-radius:50%;flex:none;filter:drop-shadow(0 3px 6px #0007)}.qa-por svg{width:100%;height:100%;display:block}.qa-por.big{width:116px;height:116px}
+.qa-crest{position:relative;flex:none;width:76px;height:66px;cursor:pointer}.qa-crest .qa-por{position:absolute;left:0;top:6px}
+.qa-flw{position:absolute;right:-4px;top:-6px;width:36px}.qa-crest.big{width:156px;height:128px;margin:0 auto 8px}.qa-crest.big .qa-flw{width:66px;right:-2px;top:-8px}
+.qa-fg{width:100%;height:auto;display:block;overflow:visible}
+.qa-wv{animation:qaWave 2.6s ease-in-out infinite;transform-origin:6px 24px}.qa-vx{transform-origin:36px 10px;animation-name:qaVx}
+.qa-sh{animation:qaShine 3.2s linear infinite}
+@keyframes qaWave{0%,100%{transform:skewY(0) scaleX(1)}30%{transform:skewY(-4deg) scaleX(.97)}70%{transform:skewY(3deg) scaleX(.99)}}
+@keyframes qaVx{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes qaShine{from{transform:translateX(0)}to{transform:translateX(130px)}}
+.qa-st .qa-crest{width:70px;height:62px}.qa-st .qa-crest .qa-por{width:54px;height:54px}.qa-st .qa-flw{width:32px}
+.qa-hdb{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px 10px 10px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,var(--qac,#333) 0%,var(--panel) 75%)}
+.qa-hdb>div:nth-child(2){flex:1;min-width:0}.qa-hdb b{font-family:Georgia,serif;font-size:18px;display:block}.qa-hdb .sm{font-size:12.5px}
+.qa-fn{margin-top:6px}
+.qa-mw{position:relative;margin-bottom:4px}.qa-mp{border-radius:18px;overflow:auto;box-shadow:0 6px 20px #0008,inset 0 0 0 2px #ffffff22;background:#2f6b2c;aspect-ratio:700/480;-webkit-overflow-scrolling:touch;scrollbar-width:none}.qa-mp::-webkit-scrollbar{display:none}
+.qa-sv{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}.qa-mp.zm .qa-sv{width:190%;max-width:none}
+.qa-zm{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:12px;font-size:18px;background:linear-gradient(#ffe27a,#f2b42c);border:2px solid #7a4a10;box-shadow:0 3px 0 #7a4a10;color:#3a2410}
+.qa-tx2{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:900;fill:#fff;stroke:#2a1a0c;stroke-width:3;paint-order:stroke;stroke-linejoin:round}
+.qa-sv .aWkI{animation-name:qaWkI;animation-timing-function:linear}.qa-sv .aWkJ{animation-name:qaWkJ;animation-timing-function:linear}
+@keyframes qaWkI{0%{transform:translate(-13px,-6.5px) scaleX(1)}49.6%{transform:translate(13px,6.5px) scaleX(1)}50%{transform:translate(13px,6.5px) scaleX(-1)}99.6%{transform:translate(-13px,-6.5px) scaleX(-1)}100%{transform:translate(-13px,-6.5px) scaleX(1)}}
+@keyframes qaWkJ{0%{transform:translate(13px,-6.5px) scaleX(-1)}49.6%{transform:translate(-13px,6.5px) scaleX(-1)}50%{transform:translate(-13px,6.5px) scaleX(1)}99.6%{transform:translate(13px,-6.5px) scaleX(1)}100%{transform:translate(13px,-6.5px) scaleX(-1)}}
+.qa-pl{cursor:pointer;-webkit-tap-highlight-color:transparent}.qa-pl:active{filter:brightness(1.18)}.qa-pl.lk{cursor:default}
+.qa-sv .a{transform-origin:0 0;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-duration:2s}
+.qa-sv .aHoe,.qa-fc .aHoe{animation-name:qaHoe}.qa-sv .aSt{animation-name:qaSt}.qa-sv .aHam{animation-name:qaHam;animation-timing-function:cubic-bezier(.6,0,.9,.4)}
+.qa-sv .aNet{animation-name:qaNet}.qa-sv .aSell{animation-name:qaSell}.qa-sv .aRub{animation-name:qaRub}.qa-sv .aMarch{animation-name:qaMarch}
+.qa-sv .aBob{animation-name:qaBob}.qa-sv .aWk{animation-name:qaWk;animation-timing-function:linear}.qa-sv .aGr{animation-name:qaGr}
+.qa-sv .aSw,.qa-fc .aSw{animation-name:qaSw}.qa-sv .aLg{animation-name:qaLg}.qa-sv .aWv{animation-name:qaDash;animation-timing-function:linear}
+.qa-sv .aWv2{animation-name:qaFlg}.qa-sv .aSm{animation-name:qaSmk;animation-timing-function:ease-out}.qa-sv .aFl{animation-name:qaFlk}
+.qa-sv .aSp{animation-name:qaSpk;animation-timing-function:ease-out}.qa-sv .aJp{animation-name:qaJmp}.qa-sv .aSpin{animation-name:qaSpin;animation-timing-function:linear}
+.qa-sv .aSh2{animation-name:qaSht}.qa-sv .aGl{animation-name:qaGlw;animation-timing-function:linear}
+.qa-fc .a{transform-origin:0 0;animation-iteration-count:infinite;animation-timing-function:ease-in-out}.qa-fc .aBl{animation-name:qaBlk;animation-timing-function:linear}.qa-fc .aHd{animation-name:qaHd}
+@keyframes qaHoe{0%,100%{transform:rotate(-38deg)}55%{transform:rotate(18deg)}}
+@keyframes qaSt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}}
+@keyframes qaHam{0%,100%{transform:rotate(-70deg)}60%{transform:rotate(14deg)}}
+@keyframes qaNet{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(22deg)}}
+@keyframes qaSell{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(16deg)}}
+@keyframes qaRub{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}
+@keyframes qaMarch{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes qaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+@keyframes qaWk{0%{transform:translateX(-16px)}48%{transform:translateX(16px) scaleX(1)}50%{transform:translateX(16px) scaleX(-1)}98%{transform:translateX(-16px) scaleX(-1)}100%{transform:translateX(-16px) scaleX(1)}}
+@keyframes qaGr{0%,100%{transform:rotate(0)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}}
+@keyframes qaSw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes qaLg{0%,100%{transform:skewX(-22deg)}50%{transform:skewX(22deg)}}
+@keyframes qaDash{to{stroke-dashoffset:-36}}
+@keyframes qaFlg{0%,100%{transform:skewY(-7deg) scaleX(1)}50%{transform:skewY(6deg) scaleX(.9)}}
+@keyframes qaSmk{0%{transform:translate(0,0) scale(.5);opacity:.8}100%{transform:translate(5px,-18px) scale(1.6);opacity:0}}
+@keyframes qaFlk{0%,100%{opacity:1}35%{opacity:.55}60%{opacity:.85}}
+@keyframes qaSpk{0%{transform:translate(0,0);opacity:1}100%{transform:translate(4px,-9px);opacity:0}}
+@keyframes qaJmp{0%,55%{transform:translate(0,0) rotate(0);opacity:0}60%{opacity:1}78%{transform:translate(7px,-10px) rotate(-40deg)}96%{transform:translate(14px,0) rotate(-120deg);opacity:1}100%{opacity:0}}
+@keyframes qaSpin{to{transform:rotate(360deg)}}
+@keyframes qaSht{0%,100%{transform:translateX(-11px)}50%{transform:translateX(11px)}}
+@keyframes qaGlw{0%{stroke-dashoffset:0;opacity:.95}50%{opacity:.45}100%{stroke-dashoffset:-22;opacity:.95}}
+@keyframes qaBlk{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes qaHd{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg)}}
+.qa-hdb,.qa-rc,.qa-xz,.qa-pr{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.qa-hdb{background:linear-gradient(180deg,#3b5fa8 0%,#24386b 100%);border:2px solid #0d1630;box-shadow:inset 0 2px 0 #ffffff33,0 4px 0 #0d1630;color:#fff}
+.qa-hdb b{font-family:inherit!important;font-weight:900;font-size:17px!important;line-height:1.2;text-shadow:0 2px 0 #0d1630,0 0 2px #0d1630}
+.qa-hdb .gold{color:#ffd84a}.qa-hdb .mute{color:#cfe0ff}
+.qa-pr{background:#00000040;border-radius:14px;padding:8px 10px}.qa-pr b{color:#ffd84a}
+.qa-bar{height:14px!important;border-radius:8px!important;background:#1a1408!important;border:2px solid #0d0a04;box-shadow:inset 0 2px 3px #0008}
+.qa-bar i{background:linear-gradient(180deg,#ffe27a,#f2b42c 55%,#d58c12)!important;box-shadow:inset 0 2px 0 #fff6;border-radius:6px}
+.qa-rc{background:linear-gradient(180deg,#2c2416,#1c160c)!important;border:2px solid #0d0a04!important;border-radius:14px!important;box-shadow:inset 0 1px 0 #ffffff1f}
+.qa-rc b{font-weight:900;font-size:18px!important;color:#fff;text-shadow:0 2px 0 #000,0 0 2px #000}.qa-rc small{color:#e9d7a8!important}
+.qa-xz{background:linear-gradient(180deg,#5a3d14,#3a2709)!important;border:2px solid #ffd84a!important;box-shadow:0 4px 0 #1f1405;color:#fff}.qa-xz b{font-weight:900;text-shadow:0 2px 0 #000}.qa-xz .mute{color:#f0dca8}
+.qa-col{background:linear-gradient(180deg,#9be15d,#4caf2a)!important;color:#fff!important;font-weight:900;border:2px solid #1e4d0e!important;box-shadow:inset 0 2px 0 #ffffff66,0 4px 0 #1e4d0e;text-shadow:0 2px 0 #1e4d0e;border-radius:12px}
+.qa-col:active,.qa-atk:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #ffffff66,0 1px 0 #1e4d0e}
+.qa-atk{background:linear-gradient(180deg,#ff7a5c,#d9341c)!important;border:2px solid #6a1408;box-shadow:inset 0 2px 0 #ffffff55,0 4px 0 #6a1408;text-shadow:0 2px 0 #6a1408;font-weight:900!important}
+.qa-leg{justify-content:center}
+.qa-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 2px 12px;font-size:12px;color:var(--mute)}.qa-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+@media (prefers-reduced-motion:reduce){.qa-sv .a,.qa-fc .a,.qa-wv,.qa-sh{animation:none!important}}
 
 /* Mantiqiy jumboq, klaviatura, so'z zanjiri */
 .mn-cl{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}.mn-cl li{cursor:pointer;line-height:1.35}.mn-cl li.dn{opacity:.4;text-decoration:line-through}
@@ -2777,6 +2846,244 @@ function qaNew(k){const S=QA_ST.find(x=>x.k===k),pl=[];
   S.m.join('').split('').forEach((t,i)=>pl.push({t,o:i===12?1:0,b:null,l:0}));
   QA={k,pl,don:20,mol:0,xz:0,sol:3,wl:0,cq:[0,0,0,0,0,0],fame:0,ts:Date.now(),nr:0,best:0,lg:[],ev:[],at:Date.now()};
   qaNextRaid(Date.now()+12*QA_H);qaLog(`🏰 ${S.r} ${S.n}da birinchi qo‘rg‘onni qurdi.`);QA.ev=[];qaSave()}
+// --- Tarixiy qal'a: ko'rinish (hukmdor surati, bayroq, qo'rg'onli xarita, harakatlanuvchi aholi) ---
+// Bayroq matosi (x 6..66, y 5..43). Tarixiy timsollar asosida chizilgan.
+const QA_FC='M6 5Q21 2 36 5T66 5L66 43Q51 40 36 43T6 43Z';
+const QA_FL={
+ sogd:{n:'Qanotli quyosh – So‘g‘d ibodatxonalari va tangalaridagi timsol',c:'#8e1b1b',s:`<circle cx="36" cy="24" r="5.5" fill="#f2c14e"/><path d="M29 24Q22 17 13 19Q20 22 18 25Q23 24 29 27ZM43 24Q50 17 59 19Q52 22 54 25Q49 24 43 27Z" fill="#f2c14e"/><path d="M33 31l3 6 3-6" fill="#f2c14e"/>`},
+ xorazm:{n:'Xorazmshohlar tamg‘asi – Afrig‘iylar tangalaridagi belgi',c:'#17605c',s:`<g fill="none" stroke="#f6f1e2" stroke-width="2.6" stroke-linecap="round"><path d="M36 11V35"/><path d="M28 14Q36 22 44 14"/><path d="M29 35H43"/><path d="M31 25H41"/></g><circle cx="36" cy="10" r="2" fill="#f6f1e2"/>`},
+ kushon:{n:'Kushon tamg‘asi – Kanishka tangalaridagi belgi',c:'#5a1631',s:`<g fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round"><path d="M36 36V20"/><path d="M27 31Q36 21 45 31"/><path d="M27 31V19M45 31V19"/><path d="M32 15L36 20L40 15"/></g><circle cx="36" cy="37" r="2.4" fill="#f2c14e"/>`},
+ massaget:{n:'Oltin ot – dasht chorvadorlarining «hayvon uslubi» timsoli',c:'#c58b2a',sh:'M6 5L66 24L6 43Z',s:`<path d="M13 24Q13 19 18 19L27 19Q29 15 31 13L34 11.5L35.5 13.5L33.5 15.5Q33.5 19 31.5 21L30.5 25L32 33H30L28.5 26.5L24.5 26.5L24 33H22L21.5 26.5Q17 26.5 15.5 25.5L15 33H13L13.5 26Q10.5 27 9.5 30Q9 25 13 24Z" fill="#2a1a0c"/><path d="M27 19Q29 14 32 13" stroke="#2a1a0c" stroke-width="2.4" fill="none"/><circle cx="18" cy="11" r="3.2" fill="#fff3c4"/>`},
+ somoniy:{n:'Oy va yulduz, oltin hoshiya – Somoniylar dirhamlari uslubida',c:'#1d5b3a',s:`<circle cx="27" cy="24" r="9" fill="#f6f1e2"/><circle cx="31" cy="22.5" r="8" fill="#1d5b3a"/><path d="M43 18l1.6 4.4 4.6.2-3.6 2.9 1.3 4.5-3.9-2.6-3.9 2.6 1.3-4.5-3.6-2.9 4.6-.2Z" fill="#f2c14e"/><path d="M8 7H64M8 41H64" stroke="#f2c14e" stroke-width="1.6" stroke-dasharray="2 2"/>`},
+ temur:{n:'Uch halqa – Amir Temurning muhri va bayroqlaridagi belgi',c:'#1b3a7a',s:`<g fill="none" stroke="#f2c14e" stroke-width="2.6"><circle cx="29.5" cy="18" r="5"/><circle cx="42.5" cy="18" r="5"/><circle cx="36" cy="30" r="5"/></g>`},
+ rim:{n:'Vexillum: oltin burgut va SPQR («Rim senati va xalqi»)',c:'#9b1c1c',vx:1,s:`<text x="36" y="28" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#f2c14e">SPQR</text><path d="M18 33H54" stroke="#f2c14e" stroke-width="1.4"/><path d="M14 9H58" stroke="#f2c14e" stroke-width="1.4"/>`},
+ misr:{n:'Horus ko‘zi (Udjat) – fir’avnlar homiysi timsoli',c:'#1d4f91',s:`<path d="M6 5H16V43H6ZM26 5H36V43H26ZM46 5H56V43H46Z" fill="#e2b545" opacity=".9"/><path d="M24 22Q36 13 48 22Q36 29 24 22Z" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="36" cy="21.5" r="3.6" fill="#111"/><path d="M30 26L28 34M34 27Q36 33 41 31" stroke="#111" stroke-width="1.6" fill="none"/>`},
+ xitoy:{n:'Qora bayroq va 秦 (Sin) belgisi – Sin sulolasining rangi qora edi',c:'#121212',s:`<path d="M9 8H63V40H9Z" fill="none" stroke="#b3261e" stroke-width="2"/><text x="36" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#f2c14e">秦</text>`}};
+let qaUid=0;
+function qaFlag(k){const F=QA_FL[k],id='qf'+(++qaUid),sh=F.sh||QA_FC;
+  if(F.vx)return `<svg class="qa-fg" viewBox="0 0 72 62" aria-label="${F.n}"><path d="M36 4V60" stroke="#6b4a2b" stroke-width="2.6"/><path d="M14 9H58" stroke="#6b4a2b" stroke-width="2.4"/><path d="M36 1l-5 4 5-1 5 1Z" fill="#e6b445"/><g class="qa-wv qa-vx"><path d="M16 10H56V44L52 48 48 44 44 48 40 44 36 48 32 44 28 48 24 44 20 48 16 44Z" fill="${F.c}"/>${F.s}<path d="M16 44L20 48 24 44 28 48 32 44 36 48 40 44 44 48 48 44 52 48 56 44" fill="none" stroke="#f2c14e" stroke-width="1.6"/></g></svg>`;
+  return `<svg class="qa-fg" viewBox="0 0 70 62" aria-label="${F.n}"><defs><clipPath id="${id}"><path d="${sh}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<rect x="2.6" y="2" width="2.8" height="58" rx="1.4" fill="#6b4a2b"/><circle cx="4" cy="2.6" r="2.6" fill="#e6b445"/>
+<g class="qa-wv"><g clip-path="url(#${id})"><rect x="5" y="0" width="64" height="50" fill="${F.c}"/>${F.s}<rect class="qa-sh" x="-60" y="0" width="60" height="50" fill="url(#${id}g)"/></g></g></svg>`}
+// Hukmdorlar – multfilm uslubidagi animatsion tasvirlar (ko'z qisadi, bosh tebranadi). Tarixiy bosh kiyim va libos asosida o'ylab topilgan.
+const QA_FACE={
+ sogd:{n:'so‘g‘d jangchisining dubulg‘asi va zirhi',bg:['#f3d9a4','#c9873d'],robe:'#7c2a1e',tr:'#e6b445',sk:'#e2ab7f',bd:'full',bc:'#2b1b12',
+  hat:'<path d="M29 41Q29 17 50 11Q71 17 71 41Z" fill="#9aa3ad"/><path d="M29 41Q29 20 50 13" stroke="#c9ced6" stroke-width="2" fill="none"/><path d="M28 36H72V41H28Z" fill="#e6b445"/><path d="M50 11V3" stroke="#7a2e22" stroke-width="3" stroke-linecap="round"/><path d="M28 40Q25 56 31 64L36 58Q33 50 34 41ZM72 40Q75 56 69 64L64 58Q67 50 66 41Z" fill="#7d858f"/><path d="M29 46h5M29 51h5M66 46h5M66 51h5" stroke="#5f666e" stroke-width="1"/>'},
+ xorazm:{n:'Afrig‘iylar tangalaridagi oyli oltin toj',bg:['#cfe9e4','#2f8f86'],robe:'#17605c',tr:'#f2c14e',sk:'#dfa57a',bd:'curl',bc:'#3a2516',hair:'#3a2516',
+  hat:'<path d="M31 34L31 22L38 28L44 17L50 25L56 17L62 28L69 22L69 34Z" fill="#f2c14e"/><path d="M31 32H69V37H31Z" fill="#d49a1e"/><circle cx="50" cy="34.5" r="2" fill="#c0392b"/><circle cx="40" cy="34.5" r="1.4" fill="#2e86c1"/><circle cx="60" cy="34.5" r="1.4" fill="#2e86c1"/><path d="M45 10A6 6 0 1 0 55 10A4.6 4.6 0 1 1 45 10Z" fill="#f2c14e"/>'},
+ kushon:{n:'Kushon hukmdorlarining baland qalpog‘i va diadema',bg:['#f1d2dc','#a4486b'],robe:'#5a1631',tr:'#f2c14e',sk:'#d99a6e',bd:'mus',bc:'#2b1b12',
+  hat:'<path d="M32 34Q34 7 53 3Q67 9 68 34Z" fill="#efe6d2"/><path d="M32 30H68V35H32Z" fill="#f2c14e"/><circle cx="50" cy="32.5" r="1.8" fill="#c0392b"/>',
+  rib:'<path d="M69 33Q80 40 78 54" stroke="#f2c14e" stroke-width="2.4" fill="none"/><path d="M68 35Q76 44 72 56" stroke="#e6b445" stroke-width="2" fill="none"/>'},
+ massaget:{n:'sak malikalarining oltin pilakchali baland qalpog‘i',bg:['#f6e2b3','#c58b2a'],robe:'#8a3b16',tr:'#f2c14e',sk:'#e7b48a',bd:'',fem:1,hair:'#2a1a10',
+  hat:'<path d="M34 34L50 1L66 34Z" fill="#c9771f"/><path d="M38 30L50 6L62 30" stroke="#f2c14e" stroke-width="1.6" fill="none"/><path d="M41 22h18M44 15h12" stroke="#f2c14e" stroke-width="1.4"/><path d="M32 31H68V36H32Z" fill="#f2c14e"/><circle cx="50" cy="12" r="1.8" fill="#f2c14e"/>'},
+ somoniy:{n:'oq salla va to‘n – Movarounnahr amirlari libosi',bg:['#d9ecd9','#3c8a4a'],robe:'#1d5b3a',tr:'#f2c14e',sk:'#dda57b',bd:'long',bc:'#22160e',
+  hat:'<ellipse cx="50" cy="28" rx="23" ry="12" fill="#f6f1e2"/><path d="M28 30Q50 18 72 30M30 24Q50 14 70 25M33 19Q50 10 67 20" stroke="#d8d0bd" stroke-width="1.4" fill="none"/><ellipse cx="50" cy="20" rx="9" ry="6" fill="#2e7d4f"/><circle cx="50" cy="28" r="2.4" fill="#2e86c1" stroke="#f2c14e"/>'},
+ temur:{n:'Temuriylar miniatyuralaridagi oltin toj va pat',bg:['#dbe4f6','#2f55a4'],robe:'#1b3a7a',tr:'#f2c14e',sk:'#dca77d',bd:'full',bc:'#3b2414',
+  hat:'<path d="M31 36V22L37 27L43 14L50 23L57 14L63 27L69 22V36Z" fill="#f2c14e"/><path d="M31 32H69V37H31Z" fill="#c0392b"/><path d="M31 32H69" stroke="#f2c14e" stroke-width="1.2"/><circle cx="43" cy="17" r="1.6" fill="#c0392b"/><circle cx="57" cy="17" r="1.6" fill="#c0392b"/><circle cx="50" cy="34.5" r="2" fill="#2ecc71"/>',
+  plume:'<path d="M50 23Q46 6 56 -1Q55 10 52 23Z" fill="#f6f1e2"/><path d="M50.5 22Q49 10 55 1" stroke="#d8d0bd" stroke-width=".8" fill="none"/>'},
+ rim:{n:'qizil tojli Rim dubulg‘asi (galea)',bg:['#f4d6d0','#a33a2e'],robe:'#9b1c1c',tr:'#f2c14e',sk:'#e5b08a',bd:'',hair:'#5a3a22',
+  hat:'<path d="M30 40Q30 19 50 15Q70 19 70 40L66 40Q65 24 50 22Q35 24 34 40Z" fill="#c9a24a"/><path d="M30 40Q28 52 32 58L36 56L35 40ZM70 40Q72 52 68 58L64 56L65 40Z" fill="#b38b3a"/><path d="M33 33H67" stroke="#8a6a24" stroke-width="1.4"/>',
+  plume:'<path d="M32 18Q50 -4 68 18Q50 8 32 18Z" fill="#c0392b"/><path d="M36 15Q50 0 64 15" stroke="#e05a4a" stroke-width="1.2" fill="none"/>'},
+ misr:{n:'qo‘sh toj (pshent) – Yuqori va Quyi Misr birligi ramzi',bg:['#f3e2b4','#c99a3a'],robe:'#f6f1e2',tr:'#1d4f91',sk:'#c48a5c',bd:'egy',bc:'#2a1a10',kohl:1,
+  hat:'<path d="M31 38V22H41V10H45V22H69V38Z" fill="#c0392b"/><path d="M41 10Q34 6 36 2" stroke="#e6b445" stroke-width="2" fill="none"/><path d="M45 26Q44 6 52 0Q60 6 59 26Z" fill="#f6f1e2"/><path d="M31 34H69" stroke="#e6b445" stroke-width="1.4"/><path d="M50 33q-3 -4 0 -7q3 3 0 7" fill="#e6b445"/>'},
+ xitoy:{n:'imperator mianguan toji (marjon iplari bilan)',bg:['#e8dcc8','#5a4632'],robe:'#121212',tr:'#b3261e',sk:'#e2b083',bd:'long',bc:'#1a1a1a',hair:'#1a1a1a',
+  hat:'<path d="M35 32Q35 20 50 19Q65 20 65 32Z" fill="#1a1a1a"/><path d="M24 16L76 13L77 18L25 21Z" fill="#1a1a1a"/><path d="M24 16L76 13" stroke="#b3261e" stroke-width="1.2"/><path d="M48 21V32" stroke="#e6b445" stroke-width="1.4"/>',
+  beads:'<g fill="#e6b445">'+[30,36,42,48,54,60,66,72].map(x=>`<path d="M${x} ${20-(x-24)*.06}V${30-(x-24)*.06}" stroke="#e6b445" stroke-width=".5"/><circle cx="${x}" cy="${24-(x-24)*.06}" r="1"/><circle cx="${x}" cy="${28-(x-24)*.06}" r="1.1" fill="#c0392b"/>`).join('')+'</g>'}};
+function qaFace(k){const F=QA_FACE[k],id='fc'+(++qaUid);
+  const beard={full:`<path d="M33 50Q34 72 50 75Q66 72 67 50Q62 60 50 60Q38 60 33 50Z" fill="${F.bc}"/>`,
+   long:`<path d="M34 51Q34 76 50 86Q66 76 66 51Q61 61 50 61Q39 61 34 51Z" fill="${F.bc}"/><path d="M44 66Q50 80 56 66" stroke="#0003" fill="none"/>`,
+   curl:`<path d="M33 50Q34 70 50 73Q66 70 67 50Q62 59 50 59Q38 59 33 50Z" fill="${F.bc}"/><g fill="#0002"><circle cx="42" cy="66" r="2"/><circle cx="50" cy="69" r="2"/><circle cx="58" cy="66" r="2"/></g>`,
+   egy:`<path d="M47 63H53L52 76H48Z" fill="${F.bc}"/><path d="M47 67H53M47 71H53" stroke="#e6b445" stroke-width=".8"/>`,mus:''}[F.bd]||'';
+  const mus=F.bd&&F.bd!=='egy'?`<path d="M41 57Q46 53 50 56Q54 53 59 57Q54 56 50 58Q46 56 41 57Z" fill="${F.bc}"/>`:'';
+  const hairB=F.fem?`<path d="M31 36Q27 60 33 78L38 76Q34 58 35 40ZM69 36Q73 60 67 78L62 76Q66 58 65 40Z" fill="${F.hair}"/>`+qaA('aSw',`<path d="M0 0Q-2 10 0 18" stroke="${F.hair}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cy="19" r="2" fill="#f2c14e"/>`,3,0,'translate(34 74)')+qaA('aSw',`<path d="M0 0Q2 10 0 18" stroke="${F.hair}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cy="19" r="2" fill="#f2c14e"/>`,3,1.5,'translate(66 74)'):F.hair?`<path d="M31 40Q31 30 36 28H64Q69 30 69 40L67 44Q66 34 50 33Q34 34 33 44Z" fill="${F.hair}"/>`:'';
+  const eye=x=>qaA('aBl',`<ellipse rx="3.7" ry="2.8" fill="#fff"/><circle cx=".4" cy=".2" r="2" fill="#2a1a10"/><circle cx="1.1" cy="-.6" r=".7" fill="#fff"/>${F.kohl?'<path d="M-4 0Q0 -3.6 4 0L7 -1" stroke="#111" stroke-width="1.1" fill="none"/>':''}`,4.6,x>50?0:0,`translate(${x} 46)`);
+  const brow=F.fem?'<path d="M38 40Q42 38 46 40M54 40Q58 38 62 40" stroke="#2a1a10" stroke-width="1.3" fill="none"/>':`<path d="M37 41Q42 37 47 40M53 40Q58 37 63 41" stroke="${F.bc||'#2a1a10'}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const mouth=F.fem?'<path d="M45.5 59Q50 62 54.5 59Q50 60.4 45.5 59Z" fill="#c0392b"/>':'<path d="M45.5 59.5Q50 62 54.5 59.5" stroke="#7a3b2a" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+  const ear=F.fem?`<circle cx="31.5" cy="55" r="1.8" fill="#f2c14e"/><circle cx="68.5" cy="55" r="1.8" fill="#f2c14e"/>`:'';
+  const head=`${F.rib||''}<ellipse cx="31.5" cy="48" rx="3.6" ry="5" fill="${F.sk}"/><ellipse cx="68.5" cy="48" rx="3.6" ry="5" fill="${F.sk}"/>${ear}<ellipse cx="50" cy="48" rx="18.5" ry="21" fill="${F.sk}"/><ellipse cx="44" cy="40" rx="9" ry="6" fill="#fff" opacity=".16"/>
+   <ellipse cx="41" cy="53" rx="3" ry="1.8" fill="#e0785a" opacity=".35"/><ellipse cx="59" cy="53" rx="3" ry="1.8" fill="#e0785a" opacity=".35"/>${brow}${eye(42)}${eye(58)}<path d="M50 47Q48 53 50 54.5Q52 55 53 53.5" stroke="#00000040" stroke-width="1.3" fill="none"/>${beard}${mus}${mouth}${F.plume?qaA('aSw',F.plume,3.4,0,'translate(0 0)'):''}${F.hat}${F.beads?qaA('aSw',F.beads,2.2,.4,'translate(0 0)'):''}`;
+  return `<svg viewBox="0 0 100 100" class="qa-fc" aria-hidden="true"><defs><radialGradient id="${id}" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${F.bg[0]}"/><stop offset="1" stop-color="${F.bg[1]}"/></radialGradient><clipPath id="${id}c"><circle cx="50" cy="50" r="48"/></clipPath></defs>
+<circle cx="50" cy="50" r="48" fill="url(#${id})"/><g clip-path="url(#${id}c)">${hairB}<path d="M12 104Q14 76 50 71Q86 76 88 104Z" fill="${F.robe}"/><path d="M40 72L50 86L60 72" fill="none" stroke="${F.tr}" stroke-width="2.6"/><path d="M50 86V104" stroke="${F.tr}" stroke-width="2"/><rect x="45" y="64" width="10" height="9" fill="${F.sk}"/>
+${qaA('aHd',`<g transform="translate(-50 -70)">${head}</g>`,5,0,'translate(50 70)')}</g><circle cx="50" cy="50" r="47" fill="none" stroke="#f2c14e" stroke-width="2.4"/></svg>`}
+function qaPortrait(k,big){const S=QA_ST.find(x=>x.k===k),d=h('div','qa-por'+(big?' big':''));d.innerHTML=qaFace(k);d.title=S.r;d.setAttribute('role','img');d.setAttribute('aria-label',S.r);return d}
+
+function qaCrest(k,big){const w=h('div','qa-crest'+(big?' big':''));w.append(qaPortrait(k,big));const f=h('div','qa-flw');f.innerHTML=qaFlag(k);w.append(f);return w}
+function qaRuler(S){ // hukmdor haqida
+  const sh=exSheet(),c=h('div','card qa-pk');sh.append(c);
+  c.append(qaCrest(S.k,1),h('b',null,S.r),h('div','gold sm',`${S.n} · ${S.era}`),h('div','sm',S.nt),
+    h('div','mute sm qa-fn',`🚩 Bayroq: ${QA_FL[S.k].n}.`),h('div','mute sm',`👑 Bosh kiyimi: ${QA_FACE[S.k].n}.`),
+    h('button','btn alt','Yopish',()=>sh.remove()))}
+
+// ===== Xarita: har bir yer – loy devorli alohida qo'rg'on =====
+const qaR=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
+const qaA=(cls,inner,dur,dl,tf)=>`<g${tf?` transform="${tf}"`:''}><g class="a ${cls}" style="animation-duration:${dur}s;animation-delay:-${dl||0}s">${inner}</g></g>`;
+// Odam: oyoq uchi (x,y) da, bo'yi ~26
+function qaP(x,y,o){o=o||{};const c=o.c||'#2f6fb0',sk=o.sk||'#d9a77c',hat={t:'<ellipse cy="-24.6" rx="4.6" ry="2.7" fill="#f3efe4"/><path d="M-4.4 -24.4Q0 -22.6 4.4 -24.4" stroke="#d8d0bd" stroke-width=".8" fill="none"/>',h:'<path d="M-4.2 -23.4Q0 -31 4.2 -23.4Z" fill="#a5aeb8"/><path d="M0 -30.4V-32.5" stroke="#a5aeb8" stroke-width="1.2"/>',w:'<path d="M-4 -22.4Q0 -29 4 -22.4L4.4 -19.2L-4.4 -19.2Z" fill="#e9e2d0"/>',k:'<path d="M-4 -23.6Q0 -28.6 4 -23.6Z" fill="#4a3426"/><path d="M-5 -23.5H5" stroke="#4a3426" stroke-width="1.4"/>'}[o.hat||'k'] || '<path d="M-3.7 -23.3Q0 -27.4 3.7 -23.3Z" fill="#1d1d1d"/>';
+  const lg=o.walk?qaA('aLg','<path d="M-2 0L-3 9M2 0L3 9" stroke="#3b2a1c" stroke-width="2.2" stroke-linecap="round"/>',.6,0,'translate(0 -9)')+qaA('aLg','<path d="M2 0L3 9" stroke="#3b2a1c" stroke-width="2.2" stroke-linecap="round"/>',.6,.3,'translate(0 -9) scale(-1 1)'):'<path d="M-2 -9L-2.8 0M2 -9L2.8 0" stroke="#3b2a1c" stroke-width="2.2" stroke-linecap="round"/>';
+  const tool=o.t?qaA(o.ta||'aHoe',o.t,o.td||1.3,o.dl||0,'translate(3 -16.5)'):`<path d="M3 -16.5L5 -10" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y})${o.f?' scale(-1 1)':''}"><ellipse cy="0.6" rx="5" ry="1.4" fill="#0003"/>${lg}<path d="M-5 -8L-4.2 -18Q0 -20.4 4.2 -18L5 -8Z" fill="${c}"/><path d="M-4.6 -12.5H4.6" stroke="${o.b||'#e6b445'}" stroke-width="1.3"/><path d="M-3 -16.5L-5 -10.5" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cy="-21.6" r="3.5" fill="${sk}"/>${o.beard?'<path d="M-3 -20.5Q0 -15.8 3 -20.5Z" fill="#3a2a1d"/>':''}${hat}${tool}</g>`}
+const QA_TL={ // asboblar (yelka atrofida aylanadi)
+ hoe:'<path d="M0 0L5 6" stroke="#c0392b" stroke-width="0"/><path d="M0 0L5 6" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M4 5L9 15" stroke="#7a5230" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 14.5L13 13L12 17Z" fill="#8a8f96"/>',
+ staff:'<path d="M0 0L4 6" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M5 -4L4 17" stroke="#7a5230" stroke-width="1.5"/><path d="M5 -4Q8 -6 7 -2" stroke="#7a5230" stroke-width="1.5" fill="none"/>',
+ ham:'<path d="M0 0L5 3" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M4 3L10 -2" stroke="#6b4a2b" stroke-width="1.6"/><rect x="8.5" y="-5" width="4" height="5" rx=".6" fill="#555b62" transform="rotate(40 10 -2)"/>',
+ spear:'<path d="M0 0L4 4" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M5 18V-16" stroke="#6b4a2b" stroke-width="1.4"/><path d="M5 -21L3 -15H7Z" fill="#c9ced6"/>',
+ net:'<path d="M0 0L6 2" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M6 2L13 -6" stroke="#7a5230" stroke-width="1.3"/><path d="M13 -6Q19 2 13 9Q9 3 13 -6Z" fill="none" stroke="#e9e2d0" stroke-width=".8" stroke-dasharray="1.3 1"/>',
+ sell:'<path d="M0 0L6 -3" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><circle cx="7.5" cy="-4" r="2.6" fill="#f2c14e"/>',
+ rein:'<path d="M0 0L6 4" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M6 4Q12 8 18 3" stroke="#5b3a22" stroke-width=".9" fill="none"/>',
+ shut:'<path d="M0 0L6 2" stroke="#d9a77c" stroke-width="2.2" stroke-linecap="round"/><path d="M5 1H10" stroke="#8a5a2b" stroke-width="2"/>'};
+const qaSheep=(x,y,o)=>{o=o||{};const s=`<ellipse rx="6" ry="4.2" fill="#f4f1e8"/><circle cx="-3" cy="-2.6" r="2.4" fill="#f4f1e8"/><circle cx="1" cy="-3.4" r="2.6" fill="#f4f1e8"/><circle cx="4" cy="-2" r="2" fill="#f4f1e8"/><ellipse cx="6.4" cy="-1" rx="2.4" ry="1.9" fill="#3a3a3a"/><path d="M-3 3.5V6.5M3 3.5V6.5" stroke="#3a3a3a" stroke-width="1.2"/>`;
+  return o.w?qaA('aWk',s,o.d||9,o.dl,`translate(${x} ${y})`):qaA('aGr',s,o.d||2.6,o.dl,`translate(${x} ${y})`)};
+const qaCow=(x,y,dl)=>qaA('aGr',`<ellipse rx="8" ry="4.8" fill="#8a5a3c"/><ellipse cx="-2" cy="-1" rx="2.4" ry="1.8" fill="#f1e6d4"/><ellipse cx="8.6" cy="-2" rx="3" ry="2.4" fill="#7a4c30"/><path d="M8 -4.4L7 -6.6M10 -4L11.4 -6" stroke="#e9e2d0" stroke-width=".9"/><path d="M-5 4V8M-1 4V8M3 4V8M6 4V8" stroke="#5b3a22" stroke-width="1.4"/><path d="M-8 -1Q-11 2 -10 5" stroke="#5b3a22" stroke-width=".9" fill="none"/>`,3.4,dl,`translate(${x} ${y})`);
+const qaCamel=(x,y,o)=>qaA('aWkI',`<g transform="scale(.62)"><ellipse cy="1" rx="14" ry="3.4" fill="#0003"/><g stroke="#2a1a0c" stroke-opacity=".6" stroke-width="1" stroke-linejoin="round"><path d="M-8 -12V0M-4 -12V0M5 -12V0M9 -12V0" stroke="#a87a45" stroke-width="2.6" stroke-linecap="round"/><path d="M-12 -14Q-13 -22 -6 -24Q-2 -33 4 -25Q8 -24 10 -18L14 -30Q15 -35 19 -34L22 -32L21 -29L17 -29L14 -14Q12 -10 6 -10H-8Q-12 -10 -12 -14Z" fill="#d6a463"/><path d="M-6 -24Q-2 -31 3 -25L4 -19H-7Z" fill="#c0392b"/><path d="M-7 -19H4" stroke="#f2c14e" stroke-width="1.4"/></g><circle cx="19.5" cy="-32" r=".9" fill="#2a1a0c"/><path d="M-12 -14Q-16 -10 -14 -6" stroke="#a87a45" stroke-width="1.4" fill="none"/></g>`,(o&&o.d)||14,o&&o.dl,`translate(${x} ${y})`);
+// ===== Izometrik xarita: yashil orol, har yer – devorli alohida qo'rg'on =====
+const QK=.7,f1=v=>Math.round(v*10)/10;
+const qaJ=(x,y,z)=>f1((x-y)*QK)+' '+f1((x+y)*QK/2-(z||0)); // lokal (x,y,balandlik) -> ekran
+const QA_OL='stroke="#2a1a0c" stroke-opacity=".6" stroke-width=".8" stroke-linejoin="round"';
+const QA_C={W:['#f6e6c4','#dcc193','#bb9c69'],R:['#e0603f','#c14a2f','#9c3a24'],TH:['#e9c158','#cba03b','#a8822a'],BL:['#5a9be0','#3f7fc6','#2f629c'],
+ ST:['#f0ebe0','#cfc7b6','#aaa190'],DK:['#857a72','#665d57','#4f4843'],WD:['#c38a4f','#9e6c3a','#7b5229'],CL:['#d98b5a','#b86d40','#94552f'],GR:['#9c8d7c','#7d7062','#665b4f']};
+function qaBox(x,y,w,d,h,c,z){z=z||0;const J=qaJ;
+  return `<g ${QA_OL}><path d="M${J(x,y+d,z)}L${J(x+w,y+d,z)}L${J(x+w,y+d,z+h)}L${J(x,y+d,z+h)}Z" fill="${c[1]}"/><path d="M${J(x+w,y+d,z)}L${J(x+w,y,z)}L${J(x+w,y,z+h)}L${J(x+w,y+d,z+h)}Z" fill="${c[2]}"/><path d="M${J(x,y,z+h)}L${J(x+w,y,z+h)}L${J(x+w,y+d,z+h)}L${J(x,y+d,z+h)}Z" fill="${c[0]}"/></g>`}
+function qaRoofP(x,y,w,d,h,rh,c){const J=qaJ,T=J(x+w/2,y+d/2,h+rh);
+  return `<g ${QA_OL}><path d="M${J(x,y,h)}L${J(x+w,y,h)}L${T}Z" fill="${c[2]}"/><path d="M${J(x,y,h)}L${J(x,y+d,h)}L${T}Z" fill="${c[2]}"/><path d="M${J(x,y+d,h)}L${J(x+w,y+d,h)}L${T}Z" fill="${c[0]}"/><path d="M${J(x+w,y+d,h)}L${J(x+w,y,h)}L${T}Z" fill="${c[1]}"/></g>`}
+function qaRoofG(x,y,w,d,h,rh,c,str){const J=qaJ,m=y+d/2;let l='';if(str)for(let a=x+4;a<x+w;a+=4)l+=`<path d="M${J(a,y+d,h)}L${J(a,m,h+rh)}" stroke="${str}" stroke-width="1.6"/>`;
+  return `<g ${QA_OL}><path d="M${J(x,y,h)}L${J(x+w,y,h)}L${J(x+w,m,h+rh)}L${J(x,m,h+rh)}Z" fill="${c[2]}"/><path d="M${J(x,y+d,h)}L${J(x+w,y+d,h)}L${J(x+w,m,h+rh)}L${J(x,m,h+rh)}Z" fill="${c[0]}"/>${l}<path d="M${J(x+w,y,h)}L${J(x+w,y+d,h)}L${J(x+w,m,h+rh)}Z" fill="${c[1]}"/></g>`}
+const qaDoorL=(x0,x1,Y,h,f)=>`<path d="M${qaJ(x0,Y,0)}L${qaJ(x0,Y,h*.7)}Q${qaJ((x0+x1)/2,Y,h*1.2)} ${qaJ(x1,Y,h*.7)}L${qaJ(x1,Y,0)}Z" fill="${f||'#4a2a14'}" ${QA_OL}/>`;
+const qaWinR=(X,y0,y1,z0,z1,f)=>`<path d="M${qaJ(X,y0,z0)}L${qaJ(X,y1,z0)}L${qaJ(X,y1,z1)}L${qaJ(X,y0,z1)}Z" fill="${f||'#3a2412'}"/>`;
+const qaWinL=(x0,x1,Y,z0,z1,f)=>`<path d="M${qaJ(x0,Y,z0)}L${qaJ(x1,Y,z0)}L${qaJ(x1,Y,z1)}L${qaJ(x0,Y,z1)}Z" fill="${f||'#3a2412'}"/>`;
+function qaCyl(r,h,c,cr){let m='';if(cr)for(let k=-2;k<=2;k++){const x=k*r*.42,y=-h+(r/2)*Math.sqrt(1-Math.pow(x/r,2));m+=`<rect x="${f1(x-r*.15)}" y="${f1(y-4)}" width="${f1(r*.3)}" height="4" fill="${c[0]}"/>`}
+  return `<g ${QA_OL}><path d="M${-r} ${-h}V0A${r} ${r/2} 0 0 0 ${r} 0V${-h}Z" fill="${c[1]}"/><path d="M${-r} ${-h}V0A${r} ${r/2} 0 0 0 ${r} 0V${-h}Z" fill="url(#qaCyS)" stroke="none"/><ellipse cy="${-h}" rx="${r}" ry="${r/2}" fill="${c[0]}"/>${m}</g>`}
+const qaCone=(r,h,rh,c)=>`<g ${QA_OL}><path d="M${-r-1.5} ${-h}L0 ${-h-rh}L${r+1.5} ${-h}A${r+1.5} ${(r+1.5)/2} 0 0 1 ${-r-1.5} ${-h}Z" fill="${c}"/><path d="M${-r-1.5} ${-h}L0 ${-h-rh}L${r+1.5} ${-h}A${r+1.5} ${(r+1.5)/2} 0 0 1 ${-r-1.5} ${-h}Z" fill="url(#qaCyS)" stroke="none"/></g>`;
+const qaDome=(r,c,z)=>`<g transform="translate(0 ${-z})" ${QA_OL}><path d="M${-r} 0A${r} ${r*1.15} 0 0 1 ${r} 0A${r} ${r/2} 0 0 1 ${-r} 0Z" fill="${c}"/><path d="M${-r} 0A${r} ${r*1.15} 0 0 1 ${r} 0A${r} ${r/2} 0 0 1 ${-r} 0Z" fill="url(#qaCyS)" stroke="none"/><ellipse cx="${-r*.35}" cy="${-r*.65}" rx="${r*.22}" ry="${r*.32}" fill="#fff" opacity=".35" stroke="none"/><path d="M0 ${-r*1.15}V${-r*1.15-6}" stroke="#f2c14e" stroke-width="1.6"/><circle cy="${-r*1.15-6.5}" r="1.8" fill="#f2c14e" stroke="none"/></g>`;
+const qaM=o=>`<g transform="scale(.6)">${qaP(0,0,o)}</g>`;
+const qaTree=(v,s,sw)=>{const t=v?`<ellipse cy="1" rx="8" ry="3" fill="#0003"/><rect x="-1.6" y="-6" width="3.2" height="7" fill="#7a4a24"/><g ${QA_OL}><path d="M0 -34L-10 -18H-6L-12 -6H12L6 -18H10Z" fill="#2e7a3a"/><path d="M0 -34L-4 -20L2 -22L0 -14L6 -18H10Z" fill="#3f9a4a" stroke="none"/></g>`:
+  `<ellipse cy="1" rx="10" ry="3.6" fill="#0003"/><rect x="-1.8" y="-9" width="3.6" height="10" fill="#7a4a24" ${QA_OL}/><g ${QA_OL}><circle cx="-6" cy="-13" r="7.5" fill="#3d8a33"/><circle cx="6" cy="-13" r="7.5" fill="#3d8a33"/><circle cy="-20" r="8.5" fill="#52a83c"/></g><circle cx="-3" cy="-23" r="3.6" fill="#86d062"/><circle cx="5" cy="-15" r="2.2" fill="#6cbb4c"/>`;
+  return sw?qaA('aSw',t,3+sw,sw,`scale(${s||1})`):`<g transform="scale(${s||1})">${t}</g>`};
+const qaRock=s=>`<g transform="scale(${s||1})" ${QA_OL}><path d="M-10 0L-8 -8L-2 -12L6 -10L10 -3L8 1Z" fill="#9a958a"/><path d="M-2 -12L6 -10L10 -3L2 -5Z" fill="#b9b4a8"/><path d="M-8 -8L-2 -12L2 -5L-10 0Z" fill="#87827a" stroke="none"/></g>`;
+const qaRow=(x,y,len,col,hh,dl)=>{let s='';for(let k=0;k<=len;k+=4.5){const [X,Y]=qaJ(k-len/2,0).split(' ').map(Number);s+=`<path d="M${X} ${Y}v${-hh}M${X+1.6} ${Y+.8}v${-hh+1}" stroke="#a48a2a" stroke-width=".9"/><ellipse cx="${X}" cy="${f1(Y-hh-2)}" rx="1.5" ry="2.8" fill="${col}"/><ellipse cx="${X+1.6}" cy="${f1(Y-hh-1)}" rx="1.4" ry="2.5" fill="${col}"/>`}
+  return [x+len/2,y,qaA('aSw',s,2.6+(dl||0)%1.2,dl||0,'')]};
+const qaFence=(x0,y0,x1,y1)=>{const mx=(x0+x1)/2,my=(y0+y1)/2,L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/9));let s='';
+  for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n-mx,y=y0+(y1-y0)*k/n-my;s+=`<path d="M${qaJ(x,y,0)}L${qaJ(x,y,8)}" stroke="#6b4422" stroke-width="2" stroke-linecap="round"/>`}
+  s+=[3.5,6.5].map(z=>`<path d="M${qaJ(x0-mx,y0-my,z)}L${qaJ(x1-mx,y1-my,z)}" stroke="#a7713d" stroke-width="1.5"/>`).join('');return [mx,my,s]};
+const qaSign=t=>`<path d="M0 0V-16" stroke="#6b4422" stroke-width="2.4"/><g ${QA_OL}><rect x="-25" y="-30" width="50" height="16" rx="4" fill="#d89a52"/></g><path d="M-22 -27H22" stroke="#f0c487" stroke-width="1.2"/><text y="-18.5" text-anchor="middle" font-size="10" class="qa-tx2">${t}</text>`;
+function qaGround(t,i){const R=j=>qaR(i,j),base={d:'#e7c886',v:'#9fd25c',r:'#9fd25c',s:'#ead296',t:'#bdb39b',q:'#e2d2ad'}[t];
+  let s=`<rect x="-46" y="-46" width="92" height="92" rx="10" fill="${base}"/><rect x="-46" y="-46" width="92" height="92" rx="10" fill="url(#${t==='q'?'qaPv':'qaChk'})"/>`;
+  if(t==='d')for(let k=0;k<5;k++)s+=`<ellipse cx="${f1(-34+R(k)*68)}" cy="${f1(-34+R(k+7)*68)}" rx="${f1(6+R(k+3)*8)}" ry="${f1(4+R(k+4)*5)}" fill="#d8b46f" opacity=".7"/>`;
+  if(t==='t')for(let k=0;k<5;k++)s+=`<ellipse cx="${f1(-34+R(k)*68)}" cy="${f1(-34+R(k+7)*68)}" rx="${f1(6+R(k+3)*9)}" ry="${f1(5+R(k+4)*6)}" fill="#a39a83" opacity=".8"/>`;
+  if(t==='r'){const p=`M-50 ${f1(-26+R(3)*12)}C-14 ${f1(-12+R(4)*10)} -6 ${f1(10-R(5)*10)} 50 ${f1(16+R(6)*10)}`;s+=`<path d="${p}" stroke="#bfe8f8" stroke-width="20" fill="none"/><path d="${p}" stroke="#4db3ea" stroke-width="15" fill="none"/><path d="${p}" class="a aWv" stroke="#e6f7ff" stroke-width="1.4" fill="none" stroke-dasharray="4 10" style="animation-duration:3s"/>`}
+  if(t==='s')s+=`<path d="M-46 0Q-20 -8 4 0T46 -4V36Q46 46 36 46H-36Q-46 46 -46 36Z" fill="#3aa3e0"/><path d="M-46 0Q-20 -8 4 0T46 -4" stroke="#fff" stroke-width="2.4" fill="none" opacity=".85"/><path class="a aWv" d="M-40 18q4 -3 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0" stroke="#c9ecff" stroke-width="1.3" fill="none" stroke-dasharray="5 6" style="animation-duration:2.6s"/>`;
+  return s}
+// Bo'sh yer bezaklari
+function qaDecor(t,i){const s=[[0,4,qaSign('＋ qurish')]];
+  if(t==='v'||t==='r')s.push([-32,-30,qaTree(0,1,1)],[30,-32,qaTree(0,.85)],[-30,26,qaTree(1,.8)]);
+  if(t==='t')s.push([-28,-26,qaRock(1.4)],[26,-30,qaRock(1)],[28,20,qaRock(1.2)]);
+  if(t==='d')s.push([-26,-28,`<g ${QA_OL}><path d="M-6 0Q-8 -8 0 -9Q8 -8 6 0Z" fill="#8aa04a"/></g>`],[28,18,`<g ${QA_OL}><path d="M-5 0Q-6 -6 0 -7Q6 -6 5 0Z" fill="#8aa04a"/></g>`]);
+  return {g:'',s}}
+// Devor: bloklardan, oldi va orqa alohida (chuqurlik uchun)
+function qaWalls(cs,front,wl){const I=41,T=4.4,H=cs&&wl>=3?11:8,L=10.25,c=cs&&wl>=1?QA_C.ST:['#ecd29c','#cfa86a','#ab8550'],cap=cs&&wl>=1?QA_C.ST:['#f5e2b5','#d8b47a','#b38e58'];
+  const pil=(x,y)=>qaBox(x-4,y-4,8,8,H+4,cap);let s='';
+  if(!front){for(let x=-I+4;x<I-4;x+=L)s+=qaBox(-I-T/2,x,T,L-1.2,H,c);for(let x=-I+4;x<I-4;x+=L)s+=qaBox(x,-I-T/2,L-1.2,T,H,c);return pil(-I,-I)+s}
+  s+=pil(-I,I)+pil(I,-I);for(let x=-I+4;x<I-4;x+=L){if(Math.abs(x+L/2)<9)continue;s+=qaBox(x,I-T/2,L-1.2,T,H,c)}
+  for(let y=-I+4;y<I-4;y+=L)s+=qaBox(I-T/2,y,T,L-1.2,H,c);
+  s+=qaBox(-11,I-3,5,6,H+6,cap)+qaBox(6,I-3,5,6,H+6,cap)+qaBox(-11,I-3,22,6,3,cap,H+6)+pil(I,I);return s}
+// Bino sahnalari: {g: yerga chiziladigan (lokal), s: [[x,y,svg]] tik turgan narsalar}
+function qaScene(b,l,t,i,k){const C=['#2f6fb0','#c0392b','#3c8a4a','#8a4fb0','#d07a1e'],c=j=>C[(i+j)%5],S=[],more=(n,f)=>{if(l>=n)f()};let g='';
+  const fur=(x,y,w,h,col)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${col}"/>`;for(let yy=y+4;yy<y+h-1;yy+=5)s+=`<path d="M${x+2} ${yy}H${x+w-2}" stroke="#00000030" stroke-width="1.6"/>`;return s};
+  switch(b){
+  case'dala':g=fur(-38,-38,46,40,'#a06a35');for(let y=-34;y<0;y+=5)S.push(qaRow(-35,y,38,'#f4cd48',6,(y+40)*.11));
+    more(2,()=>{g+=fur(-38,8,46,30,'#8f5d2e');for(let y=12;y<36;y+=5)S.push(qaRow(-35,y,38,'#8fd44f',4,(y)*.1))});
+    S.push([26,-24,qaBox(-9,-8,18,16,15,QA_C.W)+qaDoorL(-3,3,8,9)+qaWinR(9,-4,0,6,10)+qaRoofG(-11,-10,22,20,15,11,QA_C.TH,'#b98e2e')],[14,-8,qaM({c:c(0),t:QA_TL.hoe,ta:'aHoe',td:1.2})]);
+    more(2,()=>S.push([18,26,qaM({c:c(1),hat:'w',t:QA_TL.hoe,ta:'aHoe',td:1.4,dl:.5,f:1})]));
+    more(3,()=>S.push([30,8,`<g ${QA_OL}><path d="M-9 0Q-10 -16 0 -18Q10 -16 9 0Z" fill="#e9c158"/></g><path d="M-6 -6H6M-7 -11H7" stroke="#b98e2e"/>`],[-12,38,qaM({c:c(2),t:QA_TL.hoe,ta:'aHoe',td:1.1,dl:.8})]));break;
+  case'chorva':g=`<rect x="-38" y="-34" width="52" height="60" rx="8" fill="#d2b06c"/><ellipse cx="-14" cy="-4" rx="14" ry="10" fill="#c39f5c"/>`;
+    S.push(qaFence(-38,-34,14,-34),qaFence(-38,-34,-38,26),[qaFence(-38,26,14,26)[0],26.5,qaFence(-38,26,14,26)[2],60],[14,-4,qaFence(14,-34,14,26)[2],60]);
+    S.push([28,-22,qaBox(-8,-10,16,20,16,['#d9573c','#c0472f','#9a3822'])+`<path d="M${qaJ(-4,10,0)}L${qaJ(4,10,11)}M${qaJ(4,10,0)}L${qaJ(-4,10,11)}" stroke="#f6e6c4" stroke-width="1.6"/>`+qaRoofG(-10,-12,20,24,16,9,['#8e7f70','#726457','#5c5046'])]);
+    S.push([-22,-14,qaA('aWkI',`<g transform="scale(.75)">${qaSheep(0,0,{})}</g>`,11,0)],[-4,8,`<g transform="scale(.75)">${qaSheep(0,0,{dl:1})}</g>`]);
+    more(2,()=>S.push([-24,12,`<g transform="scale(.7)">${qaCow(0,0,.6)}</g>`],[-6,-20,qaA('aWkI',`<g transform="scale(.75)">${qaSheep(0,0,{})}</g>`,13,5)]));
+    more(3,()=>S.push([4,-6,`<g transform="scale(.75)">${qaSheep(0,0,{dl:.4})}</g>`],[30,4,qaBox(-6,-3,12,6,4,QA_C.WD)+`<path d="M${qaJ(-5,0,4)}L${qaJ(5,0,4)}" stroke="#e9c158" stroke-width="2"/>`]));
+    S.push([28,22,qaM({c:c(1),hat:'t',beard:1,t:QA_TL.staff,ta:'aSt',td:3,f:1})]);break;
+  case'baliq':g=`<rect x="-40" y="-40" width="64" height="58" rx="20" fill="#bfe8f8"/><rect x="-37" y="-37" width="58" height="52" rx="18" fill="#3aa3e0"/><path class="a aWv" d="M-34 -20q4 -3 8 0t8 0t8 0t8 0t8 0t8 0" stroke="#d6f2ff" stroke-width="1.3" fill="none" stroke-dasharray="5 6" style="animation-duration:2.4s"/><path class="a aWv" d="M-30 2q4 -3 8 0t8 0t8 0t8 0t8 0" stroke="#d6f2ff" stroke-width="1.3" fill="none" stroke-dasharray="5 6" style="animation-duration:3s"/>`;
+    S.push([-10,-12,qaA('aBob',`<g ${QA_OL}><path d="M-15 -2H15L10 5H-10Z" fill="#8a5428"/></g><path d="M-14 -1H14" stroke="#c98d4a" stroke-width="1.2"/>`+`<g transform="translate(-3 -1)">${qaM({c:c(2),t:QA_TL.net,ta:'aNet',td:2.4})}</g>`,2.6,0,'')],
+      [6,-28,qaA('aJp','<path d="M0 0Q3 -3 6 0Q3 3 0 0ZM6 0L9 -2V2Z" fill="#e8f4fb" stroke="#2a1a0c" stroke-width=".5"/>',2.2,.3,'')]);
+    S.push([28,26,qaBox(-8,-7,16,14,13,QA_C.WD)+qaDoorL(-3,3,7,8,'#3a2412')+qaRoofG(-10,-9,20,18,13,8,QA_C.TH,'#b98e2e')]);
+    more(2,()=>S.push([-26,6,qaA('aBob',`<g ${QA_OL}><path d="M-12 -2H12L8 4H-8Z" fill="#7a4a24"/></g>`+`<g transform="translate(2 -1)">${qaM({c:c(3),hat:'t',f:1})}</g>`,3,1.2,'')]));
+    more(3,()=>S.push([-22,32,`<path d="M${qaJ(-8,0,0)}V${-14}M${qaJ(8,0,0)}" stroke="#6b4422"/>`+`<path d="M-6 1V-13M6 -7V-21" stroke="#6b4422" stroke-width="1.8"/><path d="M-6 -12L6 -20" stroke="#6b4422" stroke-width="1.2"/>`+[0,1,2].map(j=>`<path d="M${-3+j*3.5} ${-11-j*2.4}v5" stroke="#b9d3e2" stroke-width="2"/>`).join('')],[14,30,qaM({c:c(4),hat:'w',t:QA_TL.net,ta:'aNet',td:2,f:1})]));break;
+  case'kulol':g=`<ellipse cx="-4" cy="-4" rx="34" ry="30" fill="#d9a46b" opacity=".8"/>`;
+    S.push([-16,-16,qaBox(-12,-12,24,24,6,QA_C.CL)+qaDome(12,'#c46f40',6)+`<path d="M${qaJ(-4,12,0)}L${qaJ(-4,12,7)}Q${qaJ(0,12,12)} ${qaJ(4,12,7)}L${qaJ(4,12,0)}Z" fill="#2b130a"/>`+`<path class="a aFl" d="M${qaJ(-2.5,12,0)}L${qaJ(-2.5,12,4)}L${qaJ(2.5,12,4)}L${qaJ(2.5,12,0)}Z" fill="#ff9a2e" style="animation-duration:.9s"/>`
+      +qaA('aSm','<circle r="3.6" fill="#e6e0d2" opacity=".75"/>',2.6,0,'translate(0 -26)')+qaA('aSm','<circle r="3.2" fill="#e6e0d2" opacity=".75"/>',2.6,1.3,'translate(2 -26)')]);
+    S.push([16,10,`<ellipse rx="8" ry="3.6" fill="#6b4422" ${QA_OL}/>`+qaA('aSpin','<path d="M-6 0H6M0 -2V2" stroke="#3a2412" stroke-width="1"/>',1,0,'scale(1 .45)')+`<path d="M-3 -1Q-5 -7 -2 -9H2Q5 -7 3 -1Z" fill="#c8794a" ${QA_OL}/>`],[22,16,qaM({c:c(3),t:QA_TL.shut,ta:'aRub',td:.8})]);
+    [[-26,20],[-18,26],[-10,30]].forEach(([x,y],j)=>S.push([x,y,`<path d="M-3.5 0Q-6 -6 -2.6 -9H2.6Q6 -6 3.5 0Z" fill="${['#c8794a','#b5653a','#d08a55'][j]}" ${QA_OL}/><path d="M-2.5 -9H2.5" stroke="#7a4a24"/>`]));
+    more(2,()=>S.push([28,-24,qaBox(-8,-4,16,8,10,QA_C.WD)+[0,1,2].map(j=>`<g transform="translate(${qaJ(-5+j*5,0,10)})"><path d="M-2.4 0Q-4 -4 -1.8 -6H1.8Q4 -4 2.4 0Z" fill="#c8794a" ${QA_OL}/></g>`).join('')]));
+    more(3,()=>S.push([-30,-2,qaM({c:c(1),hat:'w',t:QA_TL.shut,ta:'aRub',td:1})]));break;
+  case'toquv':S.push([-16,-18,qaBox(-12,-10,24,20,17,QA_C.W)+qaDoorL(-4,2,10,10)+qaWinR(12,-6,-1,7,12)+qaWinR(12,2,6,7,12)+qaRoofG(-14,-12,28,24,17,10,QA_C.BL,'#2f629c')]);
+    S.push([18,-2,`<path d="M-10 0V-20M10 0V-20M-11 -20H11M-11 -2H11" stroke="#7a4a24" stroke-width="2"/>${[...Array(9)].map((_,j)=>`<path d="M${-8+j*2} -19V-3" stroke="${['#c0392b','#e6b445','#2e86c1','#f6f1e2'][j%4]}" stroke-width="1.1"/>`).join('')}`+qaA('aSh2','<rect x="-3" y="-1.2" width="6" height="2.4" rx="1" fill="#8a5a2b"/>',1.4,0,'translate(0 -11)')],[16,10,qaM({c:c(4),hat:'w',t:QA_TL.shut,ta:'aRub',td:1.4})]);
+    S.push([28,-28,`<path d="M-11 0V-22M11 0V-22M-12 -22H12" stroke="#6b4422" stroke-width="2"/>`+qaA('aSw',`<rect x="-9" y="0" width="18" height="17" fill="#b3261e" ${QA_OL}/><path d="M-7 2h14v13h-14z" fill="none" stroke="#f2c14e"/><path d="M0 4l4 4.5-4 4.5-4-4.5z" fill="#1b3a7a"/>`,3,0,'translate(0 -21)')]);
+    more(2,()=>S.push([-24,24,`<g transform="scale(.75)">${qaSheep(0,0,{})}</g>`]));more(3,()=>S.push([-4,30,qaM({c:c(1),hat:'w',t:QA_TL.shut,ta:'aRub',td:1.1,f:1})]));break;
+  case'temir':S.push([-16,-16,qaBox(-12,-11,24,22,18,QA_C.DK)+`<path d="M${qaJ(-6,11,0)}L${qaJ(-6,11,9)}L${qaJ(4,11,9)}L${qaJ(4,11,0)}Z" fill="#1d1410"/>`+`<path class="a aFl" d="M${qaJ(-5,11,0)}L${qaJ(-5,11,6)}L${qaJ(3,11,6)}L${qaJ(3,11,0)}Z" fill="#ff7a1a" style="animation-duration:.7s"/>`+qaRoofP(-14,-13,28,26,18,9,['#5c534d','#49423d','#3a3430'])+qaBox(4,-8,6,6,14,QA_C.GR,22)
+      +qaA('aSm','<circle r="3.6" fill="#9a9a9a" opacity=".7"/>',2.2,0,`translate(${qaJ(7,-5,38)})`)+qaA('aSm','<circle r="3" fill="#9a9a9a" opacity=".7"/>',2.2,1.1,`translate(${qaJ(7,-5,38)})`)]);
+    S.push([16,8,qaBox(-4,-2,8,4,5,QA_C.GR)+`<path d="M${qaJ(-6,0,5)}L${qaJ(6,0,5)}" stroke="#555b62" stroke-width="3"/>`+[0,1,2].map(j=>qaA('aSp','<circle r="1.2" fill="#ffd166"/>',.7,j*.23,`translate(${j*2} -6)`)).join('')],[10,18,qaM({c:'#5b3a22',hat:'k',beard:1,t:QA_TL.ham,ta:'aHam',td:.7})]);
+    more(2,()=>S.push([28,-18,`<path d="M-6 0V-12M6 0V-12M-7 -10H7" stroke="#6b4422" stroke-width="1.8"/>`+[-4,0,4].map(x=>`<path d="M${x} -2V-24" stroke="#9aa3ad" stroke-width="1.3"/><path d="M${x-1.6} -22L${x} -27L${x+1.6} -22Z" fill="#d6dbe1"/>`).join('')]));
+    more(3,()=>S.push([28,26,qaM({c:c(0),hat:'h',t:QA_TL.spear,ta:'aBob',td:2,f:1})]));break;
+  case'bozor':{const st=(col,gd)=>qaBox(-9,-5,18,10,6,QA_C.WD)+gd+[[-9,-5],[9,-5],[-9,5],[9,5]].map(([x,y])=>`<path d="M${qaJ(x,y,0)}L${qaJ(x,y,15)}" stroke="#6b4422" stroke-width="1.4"/>`).join('')+qaRoofG(-11,-7,22,14,15,4,[col,'#f6f1e2',col],'#fff');
+    const fr=`<g transform="translate(${qaJ(0,0,6)})"><circle cx="-6" cy="-1" r="2.6" fill="#f4c542" ${QA_OL}/><circle cx="0" cy="-2" r="2.4" fill="#7fb24a" ${QA_OL}/><circle cx="6" cy="-1" r="2.6" fill="#e2603f" ${QA_OL}/></g>`,
+      pt=`<g transform="translate(${qaJ(0,0,6)})"><path d="M-6 0Q-8 -5 -5 -7H-2Q1 -5 -1 0ZM2 0Q0 -5 3 -7H6Q9 -5 7 0Z" fill="#c8794a" ${QA_OL}/></g>`;
+    S.push([-22,-30,qaM({c:c(1),hat:'t',beard:1,t:QA_TL.sell,ta:'aSell',td:1.6})],[-20,-20,st('#d9483b',fr)],[18,-28,qaM({c:c(3),hat:'w',t:QA_TL.sell,ta:'aSell',td:1.9,dl:.6})],[20,-18,st('#3f7fc6',pt)],
+      [4,6,qaA('aWkI',qaM({c:c(2),hat:'w',walk:1}),10,2,'')]);
+    more(2,()=>S.push([-20,10,qaM({c:c(0),t:QA_TL.sell,ta:'aSell',td:1.4})],[-18,20,st('#3c9a4a',`<g transform="translate(${qaJ(0,0,6)})"><rect x="-7" y="-4" width="14" height="4" fill="#b3261e" ${QA_OL}/><rect x="-5" y="-7" width="10" height="3" fill="#1b3a7a" ${QA_OL}/></g>`)],[10,30,qaA('aWkJ',qaM({c:c(4),walk:1}),9,5,'')]));
+    more(3,()=>S.push([24,18,qaBox(-7,-7,14,14,5,['#b3261e','#8f1f18','#741912'])+qaBox(-6,-6,12,12,3,['#1b3a7a','#152e61','#10244c'],5)]));break}
+  case'karvon':S.push([-8,-12,qaBox(-22,-16,44,32,18,['#efd8a8','#d4b47f','#b3925d'])+[...Array(7)].map((_,j)=>qaBox(-22+j*6.6,14,3.4,2,3,['#efd8a8','#d4b47f','#b3925d'],18)).join('')
+      +`<path d="M${qaJ(-7,16,0)}L${qaJ(-7,16,11)}Q${qaJ(0,16,19)} ${qaJ(7,16,11)}L${qaJ(7,16,0)}Z" fill="#3f7fc6" ${QA_OL}/><path d="M${qaJ(-5,16,0)}L${qaJ(-5,16,10)}Q${qaJ(0,16,16)} ${qaJ(5,16,10)}L${qaJ(5,16,0)}Z" fill="#4a2a14"/>`+qaWinR(22,-10,-4,8,13)+qaWinR(22,2,8,8,13)+`<g transform="translate(${qaJ(-4,-4,18)})">${qaDome(10,'#3f9fd6',0)}</g>`]);
+    S.push([10,30,qaCamel(0,0,{d:16})],[26,10,qaM({c:c(1),hat:'t',beard:1,walk:1})]);more(2,()=>S.push([-14,32,qaCamel(0,0,{d:16,dl:5})]));more(3,()=>S.push([28,-24,`<g ${QA_OL}><rect x="-7" y="-8" width="14" height="8" rx="2" fill="#b3261e"/><rect x="-5" y="-14" width="10" height="6" rx="2" fill="#d8b46f"/></g>`],[-30,20,qaCamel(0,0,{d:16,dl:10})]));break;
+  case'kazarma':{const fk=QA_FL[k],tent=(r,h,col)=>`<ellipse cy="1" rx="${r+2}" ry="${r/2+1}" fill="#0003"/><g ${QA_OL}><path d="M${-r} 0L0 ${-h}L${r} 0A${r} ${r/2} 0 0 1 ${-r} 0Z" fill="${col}"/></g><path d="M${-r/2} 1.5L0 ${-h}M${r/2} 1.5L0 ${-h}" stroke="#0002" stroke-width="2.4"/><path d="M-3 2.4L0 -8L3 2.4Z" fill="#3a2412"/><path d="M0 ${-h}V${-h-5}" stroke="#6b4422" stroke-width="1.4"/>`;
+    S.push([-24,-24,tent(13,24,'#efe2c4')],[6,-30,tent(11,20,'#e2cfa6')],[26,-20,`<path d="M0 0V-38" stroke="#6b4422" stroke-width="2"/>`+qaA('aWv2',`<path d="M0 -38h16l-3 4.5 3 4.5h-16z" fill="${fk.c}" ${QA_OL}/>`,1.6,0,'')]);
+    [-18,-4,10].forEach((x,j)=>S.push([x,16,qaM({c:'#8a2e22',hat:'h',t:QA_TL.spear,ta:'aMarch',td:1,dl:j*.33})]));
+    more(2,()=>S.push([-30,4,tent(10,18,'#efe2c4')],[24,16,qaM({c:'#8a2e22',hat:'h',t:QA_TL.spear,ta:'aMarch',td:1,dl:.5})]));
+    more(3,()=>S.push([28,34,`<path d="M0 0V-12" stroke="#6b4422" stroke-width="1.6"/><circle cy="-16" r="6" fill="#f6f1e2" stroke="#8a5a2b" stroke-width="1.4"/><circle cy="-16" r="3.4" fill="#e2603f"/><circle cy="-16" r="1.3" fill="#f6f1e2"/>`],[6,34,qaM({c:c(2),hat:'h',t:QA_TL.spear,ta:'aMarch',td:1.2,f:1})]));break}
+  }return {g,s:S}}
+function qaCastle(k,wl){const F=QA_FL[k],S=[],h=30+wl*4,c=QA_C.ST;let g='';
+  const tower=(H)=>qaCyl(7.5,H,c,1)+`<g transform="translate(0 ${-H})">${qaCone(7.5,0,15,F.c)}</g><path d="M0 ${-H-15}V${-H-21}" stroke="#6b4422" stroke-width="1.2"/>`+qaA('aWv2',`<path d="M0 ${-H-21}h7l-1.5 2 1.5 2h-7z" fill="#f2c14e"/>`,1.5,0,'');
+  if(wl>=2)S.push([-30,-30,tower(30+wl*2)],[30,-30,tower(30+wl*2)],[-30,30,tower(30+wl*2)]);
+  let mer='';for(let x=-15;x<13;x+=6.2)mer+=qaBox(x,-15,3.6,3.4,4.5,c,h)+qaBox(-15,x,3.4,3.6,4.5,c,h);for(let x=-15;x<13;x+=6.2)mer+=qaBox(x,11.6,3.6,3.4,4.5,c,h)+qaBox(11.6,x,3.4,3.6,4.5,c,h);
+  const top=wl>=4?`<g transform="translate(${qaJ(0,0,h)})">${qaDome(11,F.c,0)}</g>`:'',ph=wl>=4?h+14:h;
+  S.push([0,0,qaBox(-15,-15,30,30,h,c)+qaDoorL(-6,6,15,15,'#4a2a14')+`<path d="M${qaJ(-6,15,0)}L${qaJ(-6,15,10)}Q${qaJ(0,15,18)} ${qaJ(6,15,10)}L${qaJ(6,15,0)}" fill="none" stroke="#f2c14e" stroke-width="1.4"/>`
+    +qaWinR(15,-8,-3,h-14,h-6)+qaWinR(15,3,8,h-14,h-6)+qaWinL(-11,-7,15,h-14,h-6)+qaWinL(7,11,15,h-14,h-6)+mer+top
+    +`<path d="M${qaJ(0,0,ph)}V${f1(+qaJ(0,0,ph).split(' ')[1]-26)}" stroke="#6b4422" stroke-width="1.8"/>`+`<g transform="translate(${qaJ(0,0,ph)})">${qaA('aWv2',`<path d="M0 -26h20l-4 5.5 4 5.5h-20z" fill="${F.c}" ${QA_OL}/><path d="M3 -23h14" stroke="#f2c14e" stroke-width="1"/>`,1.8,0,'')}</g>`]);
+  if(wl>=2)S.push([30,30,tower(30+wl*2)]);
+  S.push([-8,32,qaM({c:'#8a2e22',hat:'h',t:QA_TL.spear,ta:'aBob',td:2.2})],[12,30,qaM({c:'#8a2e22',hat:'h',t:QA_TL.spear,ta:'aBob',td:2.2,dl:1,f:1})]);
+  if(wl<2)S.push([-28,-26,qaTree(0,.8,1)],[28,-28,qaTree(1,.8)]);
+  return {g,s:S}}
+function qaMapSvg(){const cap=qaCapPl(),own=i=>QA.pl[i].o,OY=96;
+  const adjOf=i=>{const r=(i/5)|0,c=i%5;return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<5&&x>=0&&x<5).map(([y,x])=>y*5+x)};
+  const ctr=i=>{const r=(i/5)|0,c=i%5;return[350+(c-r)*70,OY+(c+r+1)*35]};
+  let roads='',plots='',lbl='',tb='',tf='';
+  QA.pl.forEach((p,i)=>adjOf(i).forEach(j=>{if(j>i&&own(i)&&own(j)){const a=[(i%5)*100+50,((i/5)|0)*100+50],b=[(j%5)*100+50,((j/5)|0)*100+50];
+    roads+=`<path d="M${a}L${b}" stroke="#c9a265" stroke-width="18" stroke-linecap="round"/><path d="M${a}L${b}" stroke="#e2c58e" stroke-width="12" stroke-linecap="round"/>`}}));
+  [...Array(25).keys()].sort((a,b)=>((a/5|0)+a%5)-((b/5|0)+b%5)||a-b).forEach(i=>{const p=QA.pl[i],[X,Y]=ctr(i),adj=adjOf(i).some(own),cs=i===12;
+    const st=own(i)?'own':(adj&&qaOwn()<cap?'buy':adj?'near':'lk');let G=qaGround(cs?'q':p.t,i),D={g:'',s:[]};
+    if(st==='own')D=cs?qaCastle(QA.k,QA.wl):p.b?qaScene(p.b,p.l,p.t,i,QA.k):qaDecor(p.t,i);
+    G+=D.g;
+    if(st==='buy')G+=`<rect x="-46" y="-46" width="92" height="92" rx="10" fill="#1a1408" opacity=".38"/><rect class="a aGl" x="-44" y="-44" width="88" height="88" rx="9" fill="none" stroke="#ffd84a" stroke-width="3.4" stroke-dasharray="9 6" style="animation-duration:2.2s"/>`;
+    if(st==='near')G+=`<rect x="-46" y="-46" width="92" height="92" rx="10" fill="#07090e" opacity=".66"/>`;
+    if(st==='lk')G+=`<rect x="-46" y="-46" width="92" height="92" rx="10" fill="#05070b" opacity=".9"/>`;
+    const sp=D.s.sort((a,b)=>(a[3]!=null?a[3]:a[0]+a[1])-(b[3]!=null?b[3]:b[0]+b[1])).map(e=>`<g transform="translate(${qaJ(e[0],e[1])})">${e[2]}</g>`).join('');
+    plots+=`<g class="qa-pl ${st}${cs?' cs':''}" data-i="${i}" transform="translate(${X} ${Y})" role="button" aria-label="${cs?'Qal’a':QA_T[p.t][0]}"><g transform="matrix(.7 .35 -.7 .35 0 0)">${G}</g>${st==='own'?qaWalls(cs,0,QA.wl):''}${sp}${st==='own'?qaWalls(cs,1,QA.wl):''}</g>`;
+    if(st==='buy')lbl+=`<g class="qa-pl buy" data-i="${i}" transform="translate(${X} ${Y-2})"><rect x="-24" y="-11" width="48" height="22" rx="9" fill="#3a2a10e6" stroke="#ffd84a" stroke-width="2"/><circle cx="-12" cy="0" r="6.4" fill="#f7c531" stroke="#9c6a12" stroke-width="1.4"/><path d="M-12 -3.5V3.5" stroke="#9c6a12" stroke-width="1.4"/><text x="5" y="5.4" text-anchor="middle" font-size="15" class="qa-tx2">${qaPlotPrice()}</text></g>`;
+    if(st==='near')lbl+=`<g transform="translate(${X} ${Y})" pointer-events="none"><circle r="12" fill="#000a" stroke="#777" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="13">🔒</text></g>`;
+    if(st==='own'&&p.b&&!cs)lbl+=`<g transform="translate(${X} ${Y+35})" pointer-events="none"><rect x="${-4-p.l*3.6}" y="-6" width="${8+p.l*7.2}" height="12" rx="6" fill="#2a1a0cdd" stroke="#ffd84a" stroke-width="1"/><text y="3.6" text-anchor="middle" font-size="8" fill="#ffd84a">${'★'.repeat(p.l)}</text></g>`;
+    if(cs)lbl+=`<g transform="translate(${X} ${Y+36})" pointer-events="none"><rect x="-15" y="-8" width="30" height="16" rx="8" fill="#2a1a0c" stroke="#ffd84a" stroke-width="1.4"/><text y="5" text-anchor="middle" font-size="12" class="qa-tx2">🧱${QA.wl}</text></g>`;
+  });
+  // atrofdagi o'rmon
+  const T=[];for(let y=6;y<480;y+=24)for(let x=-10;x<720;x+=30){const j=qaR(x,y),xx=x+(j-.5)*20,yy=y+(qaR(y,x)-.5)*14;if(Math.abs(xx-350)/350+Math.abs(yy-271)/175<1.08)continue;T.push([xx,yy,j])}
+  T.forEach(([x,y,j])=>{const s=`<g transform="translate(${f1(x)} ${f1(y)})">${qaTree(j>.55,.8+j*.45)}</g>`;if(y<271)tb+=s;else tf+=s});
+  return `<svg viewBox="0 0 700 480" class="qa-sv" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="qaBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b2c"/><stop offset="1" stop-color="#3f8a35"/></linearGradient>
+<linearGradient id="qaCyS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<pattern id="qaChk" width="23" height="23" patternUnits="userSpaceOnUse"><rect width="11.5" height="11.5" fill="#fff" opacity=".09"/><rect x="11.5" y="11.5" width="11.5" height="11.5" fill="#fff" opacity=".09"/></pattern>
+<pattern id="qaChk2" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="#fff" opacity=".06"/><rect x="25" y="25" width="25" height="25" fill="#fff" opacity=".06"/></pattern>
+<pattern id="qaPv" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H12M0 0V12M6 6H12M6 6V12" stroke="#a8946c" stroke-width=".8" opacity=".6"/></pattern></defs>
+<rect width="700" height="480" fill="url(#qaBg)"/>${tb}
+<path d="M0 ${OY+175}L350 ${OY+350}L350 ${OY+372}L0 ${OY+197}Z" fill="#9b7446"/><path d="M350 ${OY+350}L700 ${OY+175}L700 ${OY+197}L350 ${OY+372}Z" fill="#7b5a35"/><path d="M0 ${OY+186}L350 ${OY+361}L700 ${OY+186}" stroke="#6b4c2a" stroke-width="1.4" fill="none" opacity=".6"/>
+<g transform="matrix(.7 .35 -.7 .35 350 ${OY})"><rect width="500" height="500" fill="#86c64f" stroke="#5f9e36" stroke-width="5"/><rect width="500" height="500" fill="url(#qaChk2)"/>${roads}</g>
+${plots}${tf}${lbl}</svg>`}
 function qalaScreen(){
   QA=qaLoad();
   if(!QA)return qaChoose();
@@ -2789,13 +3096,13 @@ function qaChoose(){
   const n=h('div','note');n.append(h('b',null,`Birinchi yer – ${QA_START} 🪙`),h('div','mute sm',have>=QA_START?'Tangangiz yetarli – davlatni tanlang!':`Sizda ${have} tanga bor. Shaxmat, shashka va Qiziqarli tarix testlarida tanga to‘plang.`));app.append(n);
   const l=h('div','qa-ch');
   QA_ST.forEach(S=>{const b=h('button','qa-st',null,()=>qaPick(S));
-    b.append(h('div','qa-ic',S.ic),h('div','qa-tx',null),h('span','pill2',S.bt.split(' (')[0]));
+    b.append(qaCrest(S.k),h('div','qa-tx',null),h('span','pill2',S.bt.split(' (')[0]));
     b.children[1].append(h('b',null,S.n),h('div','gold sm',`${S.r} · ${S.era}`),h('small','mute',S.nt));l.append(b)});
   app.append(l);
 }
 function qaPick(S){
   const sh=exSheet(),c=h('div','card qa-pk');
-  c.append(h('div','qa-ic big',S.ic),h('b',null,`${S.n} — ${S.r}`),h('div','mute sm',S.nt),h('div','gold sm',`Hukmdor ustunligi: ${S.bt}`));
+  c.append(qaCrest(S.k,1),h('b',null,`${S.n} — ${S.r}`),h('div','mute sm',S.nt),h('div','gold sm',`Hukmdor ustunligi: ${S.bt}`),h('div','mute sm qa-fn',`🚩 Bayroq: ${QA_FL[S.k].n}.`));
   c.append(h('b',null,'Qo‘shnilar'));const u=h('div','qa-nbl');
   S.nb.forEach((x,i)=>u.append(h('div',null,`${i<3?'⛺':'🏰'} ${x[0]}${x[1]?' ('+x[1]+')':''}`)));c.append(u);
   const ok=cnGet()>=QA_START;
@@ -2804,11 +3111,12 @@ function qaPick(S){
     h('button','btn alt','Yopish',()=>sh.remove()));
   sh.append(c);
 }
+let QA_ZM=1;const qaZc=m=>{m.scrollLeft=(m.scrollWidth-m.clientWidth)/2;m.scrollTop=(m.scrollHeight-m.clientHeight)/2};
 function qaMain(){
   const S=qaS(),st=qaStage();
   screen(qiziqScreen);
-  const hd=h('div','qa-hd');hd.append(h('div','qa-ic',S.ic),h('div',null,null),cnBadge());
-  hd.children[1].append(h('b',null,`${S.n} · ${QA_LV[st].n}`),h('div','mute sm',`Hukmdor: ${S.r} · ${S.bt}`));app.append(hd);
+  const hd=h('div','qa-hdb'),cr=qaCrest(S.k);cr.onclick=()=>qaRuler(S);hd.style.setProperty('--qac',QA_FL[S.k].c);hd.append(cr,h('div',null,null),cnBadge());
+  hd.children[1].append(h('b',null,`${S.n}`),h('div','gold sm',`${QA_LV[st].n} · Hukmdor: ${S.r}`),h('div','mute sm',S.bt));app.append(hd);
   // bosqich
   const nx=QA_LV[st+1],pr=h('div','qa-pr');
   if(nx){pr.append(h('div','sm',null));pr.firstChild.append(`Keyingi bosqich – `,h('b',null,nx.n),`: ${Math.min(qaOwn(),nx.pl)}/${nx.pl} yer · ${Math.min(qaWins(),nx.w)}/${nx.w} g‘alaba`);
@@ -2829,15 +3137,13 @@ function qaMain(){
   xz.append(xi,h('button','btn qa-col','Yig‘ish',()=>{const n=Math.floor(QA.xz);if(n<1){toast('Xazinada hali tanga yo‘q');return}QA.xz-=n;cnAdd(n,`Qal’a xazinasi: ${S.n}`);qaSave();toast(`+${n} 🪙 hamyonga o‘tdi`);qaMain()}));
   app.append(xz);
   // xarita
-  const mp=h('div','qa-map'),cap=qaCapPl();
-  QA.pl.forEach((p,i)=>{const r=(i/5)|0,c=i%5,T=QA_T[p.t],b=h('button','qa-tl t-'+p.t);
-    const adj=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].some(([y,x])=>y>=0&&y<5&&x>=0&&x<5&&QA.pl[y*5+x].o);
-    if(i===12){b.classList.add('own','cs');b.append(h('span','qa-e',QA.wl>=3?'🏯':'🏰'),h('small',null,`devor ${QA.wl}`))}
-    else if(p.o){b.classList.add('own');if(p.b){b.append(h('span','qa-e',QA_B[p.b].ic),h('small',null,`${p.l}-daraja`))}else b.append(h('span','qa-e','＋'),h('small',null,'bo‘sh'))}
-    else if(adj&&qaOwn()<cap){b.classList.add('buy');b.append(h('small',null,T[0]),h('b',null,`${qaPlotPrice()} 🪙`))}
-    else{b.classList.add('lk');b.append(h('small',null,T[0]))}
-    b.onclick=()=>qaTile(i,adj);mp.append(b)});
-  app.append(mp,h('div','mute sm qa-lg2',qaOwn()>=cap&&st<6?`🔒 Yangi yer olish uchun «${QA_LV[st+1].n}» bosqichiga chiqing: qo‘shnilarni bo‘ysundiring.`:'Qo‘shni katakni bosib, yer sotib oling. Bo‘sh yerga kasb egalari uchun bino quring.'));
+  const mw=h('div','qa-mw'),mp=h('div','qa-mp'+(QA_ZM?' zm':'')),cap=qaCapPl();mp.innerHTML=qaMapSvg();
+  const zb=h('button','qa-zm',QA_ZM?'➖':'🔍',()=>{QA_ZM=!QA_ZM;mp.classList.toggle('zm',QA_ZM);zb.textContent=QA_ZM?'➖':'🔍';qaZc(mp)});mw.append(mp,zb);
+  mp.onclick=e=>{const g=e.target.closest&&e.target.closest('.qa-pl');if(!g)return;const i=+g.dataset.i,r=(i/5)|0,c=i%5;
+    qaTile(i,[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].some(([y,x])=>y>=0&&y<5&&x>=0&&x<5&&QA.pl[y*5+x].o))};
+  const lgd=h('div','qa-leg');[['#9fd25c','sizning yeringiz'],['#ffd84a','sotib olish mumkin'],['#3a3d33','keyingi bosqichda'],['#07090e','hali olinmagan']].forEach(([c,t])=>{const x=h('span',null,null),q=h('i');q.style.background=c;x.append(q,t);lgd.append(x)});
+  app.append(mw,lgd,h('div','mute sm qa-lg2',qaOwn()>=cap&&st<6?`🔒 Yangi yer olish uchun «${QA_LV[st+1].n}» bosqichiga chiqing: qo‘shnilarni bo‘ysundiring.`:'Oltin chiziqli qo‘rg‘onni bosib, yer sotib oling. Bo‘sh yerga kasb egalari uchun bino quring – aholi ishga tushadi.'));
+  if(QA_ZM){requestAnimationFrame(()=>qaZc(mp));setTimeout(()=>qaZc(mp),120)}
   // aholi
   const jobs={};QA.pl.forEach(p=>{if(p.b){const j=QA_B[p.b].j;jobs[j]=(jobs[j]||0)+5*p.l}});
   const pop=h('div','card');pop.append(h('b',null,'👥 Aholi'));const pl=h('div','qa-pop');
