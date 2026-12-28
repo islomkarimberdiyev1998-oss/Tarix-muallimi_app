@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""«Mario» – mavzulashgan testlar (6–11-sinf), paragraflar guruhi bo‘yicha alohida javobsiz PDF.
+"""«Mario» – mavzulashgan testlar (5–11-sinf), paragraflar guruhi bo‘yicha alohida javobsiz PDF.
 
-python3 jimi/mario.py [6 7j 7u 8j 8u 9j 9u 10j 10u 11j 11u] → mita_out/mario/[kitob/]Mario-NN-(a-b)-mavzu.pdf + Mario-kalit.txt
+python3 jimi/mario.py [5 6 7j 7u 8j 8u 9j 9u 10j 10u 11j 11u] → mita_out/mario/[kitob/]Mario-NN-(a-b)-mavzu.pdf + Mario-kalit.txt
 Har guruhga 40 test, mavzulardan teng; tanlov va variantlar tartibi barqaror.
 """
 import json, os, random, re, subprocess, sys
@@ -23,6 +23,7 @@ h3{margin:0 0 2.5mm;padding:1.8mm 3mm;border-radius:2mm;background:#1d3a7a;color
 .q{break-inside:avoid;margin:0 0 3.5mm}.qt{font-weight:700}.ql{font-size:9.6pt}
 .qi{display:block;max-width:100%;max-height:55mm;margin:1.5mm auto}.op{margin:.6mm 0 0 3mm;font-size:9.7pt}.op b{color:#c2321a;margin-right:1mm}'''
 
+B.BOOKS['5'] = ('5-sinf · Tarixdan hikoyalar', '5-sinf', B.Q1['yangi']['grades']['5']['topics'])
 # 9–11-sinf kitoblari
 for g in ('9', '10', '11'):
     for k, bk, fn, nom in (('j', 'jahon', 'Jahon', 'Jahon tarixi'), ('u', 'uz', 'Uzbek', 'O‘zbekiston tarixi')):
