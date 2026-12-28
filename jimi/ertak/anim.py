@@ -1,8 +1,8 @@
 """Rasmli ertak dvigateli: kadr (panel) → jonli video. python3 anim.py <W> <chiqish.mp4|jpg papka> [t0 t1 | t,t,...]
 Qatlamlar: fon (inpaint) + qahramonlar (isnet niqobi); shamol/bulut/nur/qush/suv/olov/ko'z qisish/lab."""
-import sys,json,subprocess,numpy as np,cv2
+import sys,os,json,subprocess,importlib,numpy as np,cv2
 from functools import lru_cache
-from zumrad import SHOTS
+TALE=os.environ.get('ERTAK','zumrad');TM=importlib.import_module(TALE);SHOTS=TM.SHOTS;ZQ=TALE=='zumrad'
 cv2.setNumThreads(1)
 W=sys.argv[1];OW,OH,F=1920,1080,25;PH,PW=1384,1696
 pi=np.pi;sin,cos=np.sin,np.cos
@@ -40,13 +40,16 @@ P={
 'B6':dict(sun=(1210,110,1),cloud=1,fg=[NOD(460,430,130,150,560,1.8,.25),NOD(730,420,130,140,530,2,.25,1),NOD(620,560,110,110,650,2,.25,2),M((600,850,360,330),4,0,.2),R((1040,1000,130,110),(1100,1110),7,.4),M((1230,1130,300,120),7,4,.5,1)],
   bg=[NOD(1185,440,90,90,520,3,.3),NOD(1265,630,80,80,700,3,.35,1),NOD(1410,500,100,100,590,3,.3,2),R((1190,640,100,110),(1180,520),3,.5)],eyes=[],mouth={'z':(717,470,14,8,'c'),'q':(632,617,14,8,'c')},birds=3,leaf=(80,190,230)),
 }
+if not ZQ:P=TM.P
 def noise1(x,s):  # silliq 1D shovqin
     i=np.floor(x);f=x-i;f=f*f*(3-2*f);h=lambda k:np.modf(np.abs(sin(k*127.1+s*31.7)*43758.55))[0];return h(i)*(1-f)+h(i+1)*f
 rnd=lambda k,s=0:float(np.modf(abs(sin(k*91.3+s*17.9)*4758.545))[0])
 @lru_cache(3)
 def load(k):
     im=cv2.imread(f'{W}/p/{k}.png');m=cv2.imread(f'{W}/p/{k}_m.png',0).astype(np.float32)/255;m=np.clip((m-.25)/.5,0,1)
-    if k=='B1':  # rasmdagi «Vov-vov!» yozuvi olib tashlanadi
+    for x0,y0,x1,y1 in P[k].get('tuzat',[]):  # rasmdagi ortiqcha dog'lar (1000 px o'lchamda; x0<0 – oq dog')
+        oq=x0<0;x0,y0,x1,y1=[int(abs(v)*1.696) for v in(x0,y0,x1,y1)];q=im[y0-30:y1+30,x0-30:x1+30];z=np.zeros(q.shape[:2],np.uint8);g=(q.min(2)>120) if oq else q.max(2)<105;z[30:-30,30:-30]=g[30:-30,30:-30]*255;z=cv2.dilate(z,np.ones((13,13),np.uint8));q[:]=cv2.inpaint(q,z,7,cv2.INPAINT_TELEA);m[y0-30:y1+30,x0-30:x1+30][z>0]=float(oq)
+    if ZQ and k=='B1':  # rasmdagi «Vov-vov!» yozuvi olib tashlanadi
         z=np.zeros((PH,PW),np.uint8);cv2.fillPoly(z,[np.array([(195,865),(420,828),(440,925),(205,965)])],255);roi=im[800:990,170:460];im[800:990,170:460]=cv2.inpaint(roi,z[800:990,170:460],7,cv2.INPAINT_TELEA);m[z>0]=0
     # ramka chetlari tashqariga chiqmasligi uchun ichki rasm chetga cho'ziladi
     x0,x1,y0,y1=44,1624,40,1282
@@ -56,9 +59,10 @@ def load(k):
     a=cv2.GaussianBlur(cv2.resize(d,(PW,PH)),(0,0),3)[...,None].clip(0,1);bg=(im*(1-a)+cv2.resize(fill,(PW,PH),interpolation=cv2.INTER_CUBIC)*a).astype(np.uint8)
     hs=cv2.cvtColor(sm,cv2.COLOR_BGR2HSV);H,S,V=[hs[...,i].astype(int) for i in range(3)];ch=cv2.resize(m,(PW//4,PH//4))
     gr=((H>=24)&(H<=95)&(S>38)&(GY<620)).astype(np.float32)+.55*((H>=26)&(H<=90)&(S>60)&(GY>=620))
-    if k in('B4',):gr*=(GX<650)&(GY<620)
-    if k in('A4','A5','A6','B3'):gr*=~((H<30)&(GY<420)&(S>60))
-    if k=='A3':gr=((GY<430)&(S>25)).astype(np.float32)*.8+.5*((GX>1150)&(GY>950))
+    if ZQ and k in('B4',):gr*=(GX<650)&(GY<620)
+    if ZQ and k in('A4','A5','A6','B3'):gr*=~((H<30)&(GY<420)&(S>60))
+    if ZQ and k=='A3':gr=((GY<430)&(S>25)).astype(np.float32)*.8+.5*((GX>1150)&(GY>950))
+    if P[k].get('yashil',1)==0:gr*=0
     leaf=cv2.GaussianBlur(cv2.GaussianBlur(gr.astype(np.float32),(0,0),3)*(1-cv2.dilate(ch,np.ones((9,9)))),(0,0),4)
     sky=((sm[...,0].astype(int)>sm[...,2]+3)&(V>185)&(GY<470)&(S<110)).astype(np.float32)*(1-ch);sky=cv2.resize(cv2.GaussianBlur(sky,(0,0),1.6),(PW,PH))
     prim={l:[(p,ell(*p[1])) for p in P[k][l]] for l in('fg','bg')}
@@ -80,7 +84,8 @@ def cloudspr():
     for n in range(4):
         c=np.zeros((150,380),np.float32)
         for i in range(15):cv2.ellipse(c,(int(190+r.normal()*75),int(92-r.random()*42)),(int(26+r.random()*38),int(16+r.random()*22)),0,0,360,1,-1)
-        out.append(cv2.GaussianBlur(c,(0,0),9)*.72)
+        wx=np.clip(np.minimum(np.arange(380),379-np.arange(380))/70,0,1);wy=np.clip(np.minimum(np.arange(150),149-np.arange(150))/35,0,1);wn=np.outer(wy*wy*(3-2*wy),wx*wx*(3-2*wx)).astype(np.float32)
+        out.append(cv2.GaussianBlur(c,(0,0),9)*.72*wn)
     return out
 CL=cloudspr()
 def flow(img,poly,t,k=0):  # oqayotgan suv: poligon bo'ylab yorug' chiziqlar
@@ -123,7 +128,7 @@ def shot(i,t,T,env):
     for po in p.get('water',[]):
         for L in(b,f):flow(L,po,t)
     if 'pool' in p:
-        x,y,rx,ry=p['pool']
+        x,y,rx,ry=map(int,p['pool'])
         for n in range(3):
             q=(t*.55+n/3)%1;ov=b[y-ry-8:y+ry+8,x-rx-8:x+rx+8];z=np.zeros(ov.shape[:2],np.float32);cv2.ellipse(z,(rx+8-15,ry+8),(int(rx*q)+4,int(ry*q)+2),0,0,360,1,3,cv2.LINE_AA);ov[:]=np.clip(ov+z[...,None]*110*(1-q),0,255)
     for n,e in enumerate(p['eyes']):
@@ -135,15 +140,21 @@ def shot(i,t,T,env):
     def warp(L,D,al=None):
         dx,dy=[cv2.remap(np.float32(d),BX/4,BY/4,cv2.INTER_LINEAR) for d in D];mx=cv2.resize(BX+dx,(OW,OH));my=cv2.resize(BY+dy,(OW,OH));o=cv2.remap(L,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
         return o if al is None else (o,cv2.remap(al,mx,my,cv2.INTER_LINEAR))
-    o=warp(b,disp(prim['bg'],t,leaf));fo,al=warp(f,disp(prim['fg'],t),m);al=al[...,None];o=(o*(1-al)+fo*al).astype(np.uint8)
-    # qushlar va barglar
+    o=warp(b,disp(prim['bg'],t,leaf))
     for n in range(p.get('birds',0)):
         per=9+n*3.1;q=((t+n*4.3+i*2.1)%per)/per;d=1 if n%2==0 else -1;x=-80+(PW+160)*(q if d>0 else 1-q);y=130+n*75+45*sin(q*7+n);X,Yv=to(x,y);z=sc*(.62-.1*n)
         if -120<X<OW+120 and -90<Yv<OH:bird(o,X,Yv,z,t,d,BC[(n+i)%4],n)
+    fo,al=warp(f,disp(prim['fg'],t),m);al=al[...,None];o=(o*(1-al)+fo*al).astype(np.uint8)
+    # barglar
     if 'leaf' in p:
         for n in range(11):
             per=6+rnd(n)*5;q=((t+rnd(n,1)*per)%per)/per;X=(rnd(n,int((t+rnd(n,1)*per)//per)+2)*1.3-.25+q*.28)*OW+40*sin(t*1.7+n);Yv=-40+q*(OH+80);an=t*(1.2+rnd(n,5))+n;s=11+rnd(n,3)*9;c=np.array(p['leaf'])*(.8+.4*rnd(n,4))
             pts=np.array([(s*cos(a),s*.42*sin(a)*cos(t*2+n)) for a in np.linspace(0,2*pi,14)])@np.array([[cos(an),sin(an)],[-sin(an),cos(an)]])+[X,Yv];cv2.fillPoly(o,[np.round(pts*16).astype(np.int32)],tuple(float(min(255,v)) for v in c),cv2.LINE_AA,4)
+    if 'coins' in p:  # ko'zachadan otilayotgan tangalar
+        x0,y0,x1,y1=p['coins']
+        for n in range(26):
+            q=(t*.75+rnd(n))%1;e=int(t*.75+rnd(n));X,Yv=to(x0+(x1-x0)*q-(rnd(n,e)-.25)*420*q,y0-(170+130*rnd(n,e+5))*4*q*(1-q)*.8+(y1-y0+90*rnd(n,e+7))*q);s=sc*15;w_=abs(cos(t*7+n*2))*.8+.2
+            cv2.ellipse(o,(int(X*16),int(Yv*16)),(int(s*w_*16),int(s*16)),n*31,0,360,(20,110,190),-1,cv2.LINE_AA,4);cv2.ellipse(o,(int(X*16),int(Yv*16)),(int(s*w_*12.5),int(s*12.5)),n*31,0,360,(70,215,255),-1,cv2.LINE_AA,4)
     # yorug'lik (1/4 o'lcham, qo'shiluvchi)
     L=np.zeros((OH//4,OW//4,3),np.float32);sx,sy,I=p['sun'];SX,SY=to(sx,sy);ax,ay=QX-SX,QY-SY;D=np.sqrt(ax*ax+ay*ay)/sc;th=np.arctan2(ax,ay+1e-3)
     nt=p.get('night');col=np.array([255,150,130] if nt else [120,205,255],np.float32)/255
@@ -151,7 +162,7 @@ def shot(i,t,T,env):
     def gb(x,y,r,c,a):
         X,Yv=to(x,y);L[:]+=(a*np.exp(-((QX-X)**2+(QY-Yv)**2)/(r*sc)**2))[...,None]*np.array(c,np.float32)/255
     for x,y in p.get('win',[]):gb(x,y,75,(40,150,255),150*(.8+.2*noise1(np.float64(t*5+x),3)));gb(x,y,230,(30,110,220),45)
-    if nt:
+    if nt and not p.get('tinch'):
         for n in range(16):gb(100+rnd(n)*1450+60*sin(t*.5+n)+30*sin(t*1.3+n*2),500+rnd(n,1)*700+45*sin(t*.7+n*3),8,(90,240,220),230*max(0,sin(t*1.6+n*2.1))**2)
     if 'fire' in p:
         x,y=p['fire'];fl=.75+.35*noise1(np.float64(t*8),1);gb(x,y,150,(25,110,255),130*fl);gb(x,y-10*fl,60,(60,190,255),110*fl)

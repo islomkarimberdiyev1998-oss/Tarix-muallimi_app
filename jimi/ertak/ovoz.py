@@ -1,6 +1,6 @@
 """python3 ovoz.py <papka> → s<shot>_<seg>.mp3 va vaqt.json (vaqtinchalik sun'iy ovoz)."""
 import asyncio,ssl,edge_tts,sys,os,subprocess,json,numpy as np,edge_tts.communicate as c
-from zumrad import SHOTS,VOX
+import importlib;_m=importlib.import_module(os.environ.get('ERTAK','zumrad'));SHOTS,VOX=_m.SHOTS,_m.VOX
 c._SSL_CTX=ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt');O=sys.argv[1];os.makedirs(O,exist_ok=True);SR=44100
 async def one(sem,p,v,t):
     async with sem:
