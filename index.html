@@ -881,7 +881,7 @@ function api(p,body){
   return fetch(API_URL.replace(/\/$/,'')+p,{method:body?'POST':'GET',headers:hd,body:body?JSON.stringify(body):undefined,cache:'no-store'})
     .then(r=>{if(!r.ok)throw r.status;return r.json()});
 }
-const SEC_N={eski:'Eski darslik',yangi:'Yangi darslik',metodik:'Metodik'},BOOK_N={jahon:'Jahon tarixi',uz:'O‘zbekiston tarixi'};
+const SEC_N={eski:'Eski darslik',yangi:'Yangi darslik',metodik:'Metodik',majburiy:'Majburiy fan'},BOOK_N={jahon:'Jahon tarixi',uz:'O‘zbekiston tarixi'};
 function topicLabels(){
   const m={},S2=(DATA&&DATA.sections)||{};
   Object.keys(S2).forEach(k=>{const x=S2[k],pre=SEC_N[k]||k,f=p=>t=>{m[t.id]=p+' · '+t.title};
@@ -1047,7 +1047,7 @@ const SECS=[
 {k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat'},
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1},
-{k:'majburiy',ic:'📘',c:'#60a5fa',t:'Majburiy fan',s:'Tarix · Ona tili · Matematika',mj:1},
+{k:'majburiy',ic:'📘',c:'#60a5fa',t:'Majburiy fan',s:'Tarix · Ona tili · Matematika'},
 {k:'savjav',ic:'💬',c:'#22d3ee',t:'Savol-javob',s:'Eski va yangi darsliklar · mavzular bo‘yicha',sj:1},
 {k:'tezkor',ic:'⚡',c:'#fb7185',t:'Tezkor quiz',s:'1–5, 6–10 … mavzular · o‘rin, ball va vaqt reytingi',tq:1}];
 // "Qiziqarli tarix" ichidagi bo'limlar (savollar questions.json -> sections.qz_*)
@@ -1155,7 +1155,6 @@ const qcount=a=>a.reduce((n,t)=>n+(t.hide?0:t.questions.length),0);
 const gt=(k,g,b)=>b?(((((sd(k).grades||{})[g]||{}).books||{})[b]||{}).topics||[]):(((sd(k).grades||{})[g]||{}).topics||[]);
 function info(d){
   if(d.dx)return{has:true,q:DX_N};
-  if(d.mj)return{has:true,q:0};
   if(d.sj)return{has:true,q:+L('sj_n')||0};
   if(d.tq)return{has:true,q:+L('tq_n')||0};
   if(d.sub){let q=0;QZ.forEach(x=>{q+=qcount(sd(x.k).topics||[])});return{has:true,q}}
@@ -2190,11 +2189,11 @@ function home(){
   const l=h('div','secs');
   SECS.forEach(d=>{
     const f=info(d);
-    const x=h('button','sec'+(f.has?'':' soon'),null,()=>vkLock()?0:f.has?payGate(d,()=>d.dx?diagScreen():d.mj?mjScreen():d.sj?sjScreen():d.tq?tqScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
+    const x=h('button','sec'+(f.has?'':' soon'),null,()=>vkLock()?0:f.has?payGate(d,()=>d.dx?diagScreen():d.sj?sjScreen():d.tq?tqScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
     x.style.setProperty('--c',d.c);
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
     if(PAY_ON)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
-    x.append(h('div','ic',d.ic),tx,h('span','pill',d.mj?'tez orada':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
+    x.append(h('div','ic',d.ic),tx,h('span','pill',d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });
   app.append(l);
@@ -3429,17 +3428,6 @@ function sozPlay(p){
 }
 // ===== Xronologiya kitobi (Kurslar → Qo‘llanma) va «Xronogame» (Qiziqarli tarix) ← xrono.json (jimi/xrono.py) =====
 let XR=null,XRK=null;
-// ===== Majburiy fan (tez orada) =====
-function mjScreen(){
-  screen(home);
-  app.append(h('h2',null,'Majburiy fan'),h('div','sub','Majburiy fanlar bo‘yicha testlar va tayyorgarlik'));
-  const l=h('div','mj');
-  [['📜','Tarix','#e6b445'],['✍️','Ona tili','#34b8a6'],['➗','Matematika','#6aa7ff']].forEach(([ic,t,c])=>{
-    const x=h('button','it',null,()=>toast('Tez orada'));const i=h('div','ic',ic);i.style.background=c+'33';
-    const tx=h('div','tx');tx.append(h('b',null,t),h('small','mute','Tez orada'));
-    x.append(i,tx,h('span','pill2 z','tez orada'));l.append(x)});
-  app.append(l);
-}
 // ===== Savol-javob: eski va yangi darsliklar mavzulari bo'yicha oddiy savol–javoblar (savjav.json, jimi/savjav.py) =====
 let SJ=null,SJED='yangi';
 function sjLoad(cb){if(SJ)return cb();const w=h('div','loadmsg');w.append(h('div','spin'),h('p','mute','Yuklanmoqda…'));app.append(w);

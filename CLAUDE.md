@@ -137,7 +137,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `python3 jimi/savjav.py` → `savjav.json` (`{mavzu_id: [[savol, javob, izoh?]]}`, ilova bo‘limni ochganda yuklaydi): eski va yangi darsliklar mavzulari bo‘yicha oddiy savol–javob.
   Manbalar: mavzu testlari (oddiy bir qatorlilar, «Voqea natijasi» → «… Natijasi qanday bo‘ldi?»), boshqa nashrdagi mos mavzu, metodik/olimpiada/milliy/qiziqarli bo‘limlar, atamalar lug‘ati, xrono.json – TF-IDF moslik (`MIN_SC`). Soni: `target()` – kichik ~20, o‘rtacha 40–45, katta 60+.
 - Ilovada `sjScreen` (Yangi/Eski, muqovalar `cov`) → `sjTopics` → `sjTopic` («Javobni ko‘rish», «Hammasini ochish»).
-- «Majburiy fan» (`mjScreen`): Tarix, Ona tili, Matematika – «tez orada».
+- «Majburiy fan» (`sections.majburiy`): `python3 jimi/majburiy.py` → Tarix, Ona tili, Matematika – har biri 3 variant × 10 test (`mj-t/o/m1..3`, `grp` – fan nomi); ball umumiy reytingga qo‘shiladi.
+  Tarix bankdan (6-sinf 1–5, 19–21, 33–42-§ va 7–11 O‘zbekiston tarixi), ona tili `jimi/majburiy_ona.py`, matematika javoblari skriptda hisoblanadi.
 ## Soxta ballar – bloklash (admin)
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
 
@@ -175,3 +176,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## Reklama videosi (Mini App)
 - `jimi/reklama/src/`: `cap.js` (playwright – ilova ekranlari, `node cap.js <papka>`), `tts.py` (o‘zbekcha ovoz – edge-tts `uz-UZ-SardorNeural`, proxy CA `/root/.ccr/ca-bundle.crt`), `lines.txt` (har qator – bitta sahna), `music.py` (128 BPM shiddatli musiqa, «BEPUL» oldidan riser), `render.py` (PIL kadrlar + ffmpeg → `reklama.mp4`, ovoz ostida musiqa pasayadi). Ekran suratlari `jimi/reklama/*.jpg`.
 - «Orbita» videosi: `python3 jimi/reklama/src/orbita.py <papka>` – qahramon reaksiyalari (`boy0..3`, `old0..3` + rembg `isnet-anime` niqoblari `*_m.png`) atrofida darslik muqovalari (`COV`) va bo‘lim kartalari aylanadi → `<papka>/orbita.mp4` (29,5 s). To‘liq 7 sahnali variant (61 s): `orbita2.py <papka>`. O‘zbekcha ovoz: `voice.py <papka>`.
+
+## «Mario» – mavzulashgan testlar (5–11-sinf)
+- `python3 jimi/mario.py [5 6 7j 7u … 11j 11u]` → `mita_out/mario/[kitob/]`: javobsiz PDF (40 test, mavzu sarlavhalari bilan) + kalit; 6-sinf – 9 guruh (1–5, 6–10 … 46–50), 7–11 – ketma-ket 5–7 mavzu (7u da 11–12).

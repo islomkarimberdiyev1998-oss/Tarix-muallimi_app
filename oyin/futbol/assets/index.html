@@ -1,0 +1,36 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tarix Futbol</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b1630;font-family:sans-serif;color:#fff;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,16,40,.94);padding:12px;text-align:center;overflow:auto}
+.scr.on{display:flex}
+h1{font-size:clamp(26px,9vh,46px);color:#ffc93c;letter-spacing:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{border:2px solid #fff3;border-radius:12px;background:#1d3a7a;color:#fff;font:bold 16px sans-serif;padding:10px 18px}
+button.on{background:#ffc93c;color:#0b1630;border-color:#fff}
+button.big{background:#22a06b;font-size:22px;padding:13px 46px}
+.mute{color:#9fb0d8;font-size:13px;max-width:560px}
+#qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(640px,96%)}
+#qa button{font-size:15px}
+#qa button.ok{background:#22a06b}#qa button.no{background:#d04545}
+#qt{font:bold 18px sans-serif;max-width:640px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="scr on" id="menu">
+  <h1>⚽ TARIX FUTBOL</h1>
+  <div class="row" id="mode"><button data-v="0" class="on">Oddiy futbol</button><button data-v="1">📜 Tarix futboli</button></div>
+  <div class="row" id="lvl"><button data-v="0">Oson</button><button data-v="1" class="on">O‘rta</button><button data-v="2">Qiyin</button></div>
+  <div class="row" id="len"><button data-v="120" class="on">2 daqiqa</button><button data-v="240">4 daqiqa</button></div>
+  <button class="big" id="go">O‘YNASH</button>
+  <div class="mute">Chapda – joystik. O‘ngda – PAS, ZARBA (bosib tursangiz kuchliroq) va TEZ.<br>Tarix futbolida to‘g‘ri javob jamoangizga 15 soniya KUCH beradi.</div>
+  <div class="mute" id="rec"></div>
+</div>
+<div class="scr" id="quiz"><div class="mute">📜 Tarix savoli</div><div id="qt"></div><div id="qa"></div></div>
+<div class="scr" id="pause"><h1>TANAFFUS</h1><button class="big" id="resume">Davom etish</button><button id="quit">Bosh menyu</button></div>
+<div class="scr" id="end"><h1 id="et"></h1><div id="es" style="font-size:34px;font-weight:bold"></div><button class="big" id="again">Yana o‘ynash</button><button id="home">Bosh menyu</button></div>
+<script src="savollar.js"></script>
+<script src="game.js"></script>
+</body></html>
