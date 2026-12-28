@@ -1,0 +1,71 @@
+# 7-mavzu. O‘zbekiston Respublikasi Oliy Majlisining qonun ijodkorligi
+Konstitutsiyaning qonunchilik tashabbusi moddasi nimani belgilaydi?|tashabbus huquqiga ega subyektlarni|soliq stavkalarini|viloyat chegaralarini|sud jazolarini
+Quyidagilardan kim qonunchilik tashabbusi huquqiga ega?|Bosh prokuror|mahalla oqsoqoli|bank boshqaruvchisi|fabrika direktori
+Qoraqalpog‘iston Respublikasi qonun tashabbusini qaysi organi orqali amalga oshiradi?|davlat hokimiyatining oliy organi orqali|mahalla yig‘ini orqali|prokuratura orqali|kasaba uyushmasi orqali
+Oliy Majlis qonun loyihalarini dastlabki ko‘rib chiqish uchun deputatlardan nima saylaydi?|qo‘mita va komissiyalar|harbiy kengashlar|sud hay’atlari|savdo palatalari
+Sessiyaga tayyorgarlik uchun qo‘mita rahbarlaridan qanday guruh tuziladi?|maxsus ishchi guruhi|maslahat kollegiyasi|harbiy shtab|tergov brigadasi
+Komissiyalar ishiga kimlar jalb etiladi?|olimlar va mutaxassislar|chet el harbiylari|faqat talabalar|savdogarlar
+Qonun loyihalari doimiy ishlamaydigan deputatlarga qanday yuboriladi?|oldindan|sessiyadan keyin|maxfiy|faqat og‘zaki
+Loyihalar bo‘yicha kimlarning xulosasi olinadi?|vazirlik, idora va mehnat jamoalarining|faqat sudlarning|faqat xorij bankining|faqat maktablarning
+Loyihalar qaysi tashqi ekspertizadan o‘tkaziladi?|xalqaro tashkilotlar ekspertizasi|sport federatsiyasi ekspertizasi|harbiy tribunal|diniy kengash
+Sessiyalar ishida kimning bevosita ishtiroki parlament faoliyatini takomillashtirgani aytiladi?|Prezidentning|Bosh prokurorning|hokimlarning|elchilarning
+Birinchi chaqiriq Oliy Majlisning yakunlovchi sessiyasida kim ma’ruza qildi?|Islom Karimov|E. H. Xalilov|M. Sharifxo‘jayev|B. I. Bugrov
+Prezident birinchi chaqiriq parlamentini nimani saqlashda ishonchli omil bo‘ldi deb baholadi?|siyosiy muvozanat, tinchlik va barqarorlikni|harbiy ustunlikni|valyuta zaxirasini|chet el qarzini
+Xalqaro shartnomalarni parlament tomonidan tasdiqlash qanday ataladi?|ratifikatsiya|promulgatsiya|denonsatsiya|annulyatsiya
+Ikkinchi chaqiriq Oliy Majlisga saylovni belgilash qarorini qaysi organ qabul qildi?|birinchi chaqiriq Oliy Majlis|Vazirlar Mahkamasi|Markaziy saylov komissiyasi|Oliy sud
+Ovoz olinmagan okruglarda nima o‘tkazildi?|takroriy saylov|referendum|tayinlov|qur’a
+Ikkinchi chaqiriq saylovida nomzodlarni siyosiy partiyalardan tashqari kim ko‘rsatgan?|hokimiyat vakillik organi va tashabbuskor guruhlar|chet el fondlari|sud hay’atlari|harbiy okruglar
+Ikkinchi chaqiriqda qaysi partiya fraksiyasi birinchi chaqiriqda bo‘lmagan yangi partiyalardan biri edi?|«Fidokorlar»|«Adolat»|«Vatan taraqqiyoti»|Xalq demokratik
+Ikkinchi chaqiriq parlamentida yana qaysi partiya fraksiyasi paydo bo‘ldi?|«Milliy tiklanish»|«Erk»|«Birlik»|Liberal-demokratik
+Ikkinchi chaqiriqda qonunchilik va sud-huquq bilan bir qatorda nodavlat tashkilotlar uchun qaysi qo‘mita tuzildi?|Demokratik institutlar qo‘mitasi|Savdo qo‘mitasi|Harbiy sanoat qo‘mitasi|Kosmos qo‘mitasi
+Yoshlar ishlari komissiyasi keyinchalik nimaga aylantirildi?|Yoshlar ishlari qo‘mitasiga|vazirlikka|jamg‘armaga|partiyaga
+Parlamentda oila masalalari bo‘yicha qanday komissiya tuzildi?|Oila va ayollar muammolari komissiyasi|Keksalar mehnati komissiyasi|Bolalar sudi komissiyasi|Nikoh tribunali
+Huquqiy atamalar bo‘yicha qaysi komissiya tuzildi?|Normativ-huquqiy atamalar komissiyasi|Terminologik akademiya|Lug‘atshunoslik qo‘mitasi|Matbuot sudi
+Yoshlar ishlari komissiyasi kimning tashabbusi bilan tuzildi?|Prezident Islom Karimovning|Bosh vazirning|Xalqaro fondning|deputatlar blokining
+Mustaqillikdan keyin vujudga kelgan qonunchilikdagi bo‘shliq qanday atalgan?|huquqiy vakuum|huquqiy portlash|sud inqirozi|qonun urushi
+Qabul qilingan qonunlarni mazmuniga ko‘ra necha yo‘nalishga bo‘lish mumkin?|besh yo‘nalishga|ikki yo‘nalishga|o‘n yo‘nalishga|bitta yo‘nalishga
+Davlat mustaqilligini mustahkamlashga oid qonunlar nechanchi yo‘nalishda?|birinchi|uchinchi|to‘rtinchi|beshinchi
+Harbiy xizmatga muqobil xizmat haqida ham qonun qabul qilingan. U qanday ataladi?|«Muqobil xizmat to‘g‘risida»|«Ixtiyoriy mehnat to‘g‘risida»|«Fuqaro mudofaasi to‘g‘risida»|«Zaxira askarlari to‘g‘risida»
+Quyidagilardan qaysi qonun davlat boshqaruvi tizimiga oid?|«Vazirlar Mahkamasi to‘g‘risida»|«Arxivlar to‘g‘risida»|«Bankrotlik haqida»|«Dehqon xo‘jaligi to‘g‘risida»
+Terrorizmga oid qabul qilingan qonun qanday ataladi?|«Terrorizmga qarshi kurash to‘g‘risida»|«Favqulodda holat to‘g‘risida»|«Xavfsiz shahar to‘g‘risida»|«Bosqinchilikka qarshi to‘g‘risida»
+Inson huquqlari va partiyalarga oid qonunlar qaysi yo‘nalishga kiradi?|ikkinchi|birinchi|uchinchi|beshinchi
+Fuqarolar ariza bilan murojaat qilishiga oid qonun qanday ataladi?|«Fuqarolarning murojaatlari to‘g‘risida»|«Sud shikoyatlari kodeksi»|«Arizalar ro‘yxati to‘g‘risida»|«Ovoz berish to‘g‘risida»
+Matbuot sohasida qaysi qonun jurnalistlarni himoya qiladi?|«Jurnalistning kasb faoliyatini himoya qilish to‘g‘risida»|«Noshirlik faoliyati to‘g‘risida»|«Arxivlar to‘g‘risida»|«Advokatura to‘g‘risida»
+Axborot sohasida qaysi qonun fuqaroga kafolat beradi?|«Axborot olish kafolatlari va erkinligi to‘g‘risida»|«Davlat sirlarini saqlash to‘g‘risida»|«Yer kadastri to‘g‘risida»|«Soliq kodeksi»
+Muallif huquqiga oid qonun qanday nomlanadi?|«Mualliflik huquqi va turdosh huquqlar to‘g‘risida»|«Ijod erkinligi kodeksi»|«Kitob savdosi to‘g‘risida»|«San’at bozorlari to‘g‘risida»
+Bozor iqtisodiyotiga oid qonunlar qaysi yo‘nalishga kiradi?|uchinchi|birinchi|ikkinchi|to‘rtinchi
+Davlat mulkini xususiy qo‘lga o‘tkazishga oid qonun qaysi?|«Davlat tasarrufidan chiqarish va xususiylashtirish to‘g‘risida»|«Mulkchilik to‘g‘risida»|«Korxonalar to‘g‘risida»|«Tashqi iqtisodiy faoliyat to‘g‘risida»
+Raqobatni himoya qiluvchi qonun monopolistik faoliyatni nima qiladi?|cheklaydi|rag‘batlantiradi|majburiy qiladi|soliqdan ozod qiladi
+Banklar faoliyatiga oid qonunlar qatorida qaysi tashkilot haqida alohida qonun bor?|Markaziy bank|savdo palatasi|jamg‘arma kassasi|sug‘urta jamiyati
+Qishloqda xususiy xo‘jalik yuritish uchun qaysi qonunlar qabul qilindi?|fermer va dehqon xo‘jaligi to‘g‘risida|kolxoz va sovxoz to‘g‘risida|o‘rmon tresti to‘g‘risida|jamoa mehnati to‘g‘risida
+Korxona to‘lovga qodir bo‘lmay qolsa, qaysi qonun qo‘llanadi?|«Bankrotlik haqida»|«Birjalar to‘g‘risida»|«Auditorlik to‘g‘risida»|«Soliq kodeksi»
+Moliyaviy hisobotni tekshiruvchi faoliyatni tartibga soluvchi qonun qaysi?|«Auditorlik faoliyati to‘g‘risida»|«Advokatura to‘g‘risida»|«Arxivlar to‘g‘risida»|«Sudlar to‘g‘risida»
+Yer hisobi va ro‘yxatiga oid qonun qanday ataladi?|«Yer kadastri to‘g‘risida»|«Yer osti boyliklari to‘g‘risida»|«Sug‘orish kodeksi»|«Qurilish to‘g‘risida»
+Ma’naviyat, ta’lim va sog‘liqqa oid qonunlar qaysi yo‘nalishga kiradi?|to‘rtinchi|birinchi|uchinchi|beshinchi
+Ta’lim sohasida kadrlar haqida qaysi muhim dastur qonun bilan qabul qilingan?|Kadrlar tayyorlash milliy dasturi|Uch bosqichli sanoat dasturi|Harbiy ta’lim rejasi|Savdoni rivojlantirish dasturi
+Yozuv islohotiga oid qonun qaysi alifboga o‘tishni belgilaydi?|lotin yozuviga|kirill yozuviga|arab yozuviga|yunon yozuviga
+Ijtimoiy himoyaga oid qonunlardan biri kimlarga bag‘ishlangan?|nogironlarga|banknoylarga|sayyohlarga|harbiy attashelarga
+Madaniy merosga oid qonun nimani muhofaza qiladi?|madaniy meros obyektlarini|savdo sirlarini|bank omonatlarini|harbiy bazalarni
+Xalqaro munosabatlarga oid qonunlar nechanchi yo‘nalishda?|beshinchi|ikkinchi|uchinchi|to‘rtinchi
+Chet davlatlardagi elchixona boshliqlarini tayinlash qonuni nima haqida?|diplomatiya vakolatxonalari boshliqlari|harbiy attashelar|savdo vakillari|konsullik soliqlari
+Chet el sarmoyasini jalb etishga oid qonun qaysi?|«Chet el investitsiyalari to‘g‘risida»|«Banklar to‘g‘risida»|«Dori vositalari to‘g‘risida»|«Arxivlar to‘g‘risida»
+Imtiyozli sharoitli hududlar haqida qaysi qonun qabul qilingan?|«Erkin iqtisodiy zonalar to‘g‘risida»|«Bojxona savdosi kodeksi»|«Sanoat shaharlari to‘g‘risida»|«Konsessiya kodeksi»
+Ikki palatali parlament g‘oyasini kim ilgari surdi?|Islom Karimov|E. H. Xalilov|M. Sharifxo‘jayev|S. Rashidova
+Ikki palatali parlament masalasi qaysi tadbirga qo‘yildi?|referendumga|sud muhokamasiga|partiya syezdiga|hokimlar yig‘iniga
+Ikki palatali parlament foydasiga qaysi manfaatlar to‘laroq inobatga olinishi aytilgan?|mintaqalar manfaatlari|faqat markaz manfaati|chet el manfaati|savdogarlar manfaati
+Ikki palatali tizim qanday qonunlar qabul qilinishiga to‘sqinlik qiladi?|populistik va guruh manfaatini ko‘zlagan qonunlarga|barcha iqtisodiy qonunlarga|inson huquqlari qonunlariga|xalqaro shartnomalarga
+Parlament yuqori palatasi qanday ataladi?|Senat|Qonunchilik palatasi|Lordlar palatasi|Xalq palatasi
+Parlament quyi palatasi qanday ataladi?|Qonunchilik palatasi|Senat|Seym|Bundestag
+Parlamentning umumiy nomi qanday bo‘lib qoldi?|Oliy Majlis|Oliy Kengash|Qurultoy|Xalq kongressi
+Quyi palataga deputatlar qanday saylanadi?|okruglar bo‘yicha ko‘ppartiyaviylik asosida|Prezident tayinlashi bilan|hokimlar taklifi bilan|sud tanlovi bilan
+Senat a’zolarining bir qismi kim tomonidan tayinlanadi?|Prezident|Bosh vazir|Oliy sud|hokimlar
+Senatga Prezident tayinlaydigan a’zolar qanday shaxslardan?|fan, san’at va ishlab chiqarishda xizmat ko‘rsatgan obro‘li fuqarolar|faqat harbiylar|partiya funksionerlari|chet ellik mutaxassislar
+Qonunchilik palatasining birinchi Spikeri kim bo‘lgan?|E. H. Xalilov|M. Sharifxo‘jayev|B. I. Bugrov|A. Jalolov
+Senatning birinchi raisi kim etib saylandi?|M. Sharifxo‘jayev|E. H. Xalilov|U. Ashirbekov|S. Rashidova
+Ikki palatali parlamentda qonun loyihasi dastlab qayerda ko‘rib chiqiladi?|Qonunchilik palatasida|Senatda|Vazirlar Mahkamasida|Konstitutsiyaviy sudda
+Qonunchilik palatasi qabul qilgan loyihani keyin kim tasdiqlaydi?|Senat|Oliy sud|Vazirlar Mahkamasi|Markaziy saylov komissiyasi
+Qonun Prezident imzolagandan so‘ng qachon kuchga kiradi?|matbuotda e’lon qilingan kundan|referendumdan keyin|sud qarori bilan|sessiya oxirida
+Prezidentning davlat va sud rahbarlarini tayinlash bo‘yicha vakolatlarining bir qismi qaysi organga o‘tkazildi?|Senatga|Qonunchilik palatasiga|Vazirlar Mahkamasiga|Oliy sudga
+Ikki palatali parlament tashkil etilishi hokimiyatlar o‘rtasida nimaga olib keldi?|vakolatlar demokratik qayta taqsimlandi|hokimiyat birlashdi|sud tugatildi|Prezidentlik bekor qilindi
+Referendum yakunlari ijrosi uchun qaysi turdagi qonun qabul qilindi?|Konstitutsiyaviy qonun|oddiy farmoyish|hokim qarori|vazirlik nizomi
+Senat va Qonunchilik palatasi haqidagi hujjatlar qanday qonunlar edi?|konstitutsiyaviy qonunlar|hukumat qarorlari|kodekslar|idoraviy yo‘riqnomalar
