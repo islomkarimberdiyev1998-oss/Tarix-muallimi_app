@@ -189,3 +189,8 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## Bolalar videosi – «Kim yashiringan?» (YouTube @uzbekbabystv)
 - `bash jimi/bolalar/build.sh [papka]` → `mita_out/bolalar/kim-yashiringan-1.mp4` (40 s, 1080×1920, kreditsiz): `scene.js` (SVG sahna `frame(t)`: `Q` topishmoqlar, `NM`/`AN` hayvonlar, `CL` ko‘rinib turgan qismi, `BG` fonlar), `render.js` (Playwright kadrlar), `tts.py` (edge-tts, Madina), `audio.py` (o‘z musiqamiz va effektlar).
 - Kanalga joylash – faqat foydalanuvchi videoni ko‘rib tasdiqlagach.
+
+## Rasmli ertaklar (YouTube @uzbekbabystv, 16:9, ~5 daqiqa)
+- `jimi/ertak/` – foydalanuvchi bergan rasmli kadrlar jonlantiriladi (yozuv va ramkalar ko‘rinmaydi). Ishchi papka `W`: `in/A.jpg`, `in/B.jpg` (6 tadan kadr), `m/` (Real-ESRGAN anime6b.pth, isnet.onnx – GitHub release).
+- Tartib: `up.py A B` (W ichida; kadrlarni kesib 4× kattalashtiradi → `p/A1.png`) → `niqob.py A B` (isnet, `p/A1_m.png`) → `ovoz.py W/v` (vaqtinchalik ovoz, `vaqt.json`) → `render.sh W` (`anim.py`: shamol, bulut, nur, qush, suv, olov, ko‘z qisish, lab) → `musiqa.py W` → ffmpeg bilan birlashtiriladi. Tekshirish: `sheet.sh W out.jpg t1…t12`.
+- `zumrad.py` – sahnalar (kamera + matn); ovozni foydalanuvchining o‘zi aytadi, sun’iy ovoz faqat vaqtinchalik. Rasmlar repoga qo‘yilmagan.
