@@ -1,4 +1,4 @@
-# Majburiy fan: foydalanuvchi bergan namunaviy matematika testlari (variantlar A–D tartibida).
+# Majburiy fan: foydalanuvchi bergan namunaviy matematika va ona tili testlari (variantlar A–D tartibida).
 # Har savol: (savol, [A, B, C, D], to'g'ri harf, ishlanishi)
 MAT = [
  [
@@ -88,5 +88,29 @@ MAT = [
    '5 va 61 – tub sonlar, umumiy bo‘luvchisi faqat 1. Qolgan juftliklarning umumiy bo‘luvchisi bor (2, 2, 3).'),
   ('8/17 qismi 16 ga teng bo‘lgan sonning kvadratini toping.', ['1056', '1156', '1257', '1225'], 'B',
    'Son: 16 : 8/17 = 34. Kvadrati: 34² = 1156.'),
+ ],
+]
+ONA = [
+ [
+  ('Qaysi qatorda bosh harflar imlosi bilan bog‘liq xatolik kuzatiladi?', ['Mudofaa vaziri', 'Oliy sud', 'Rossiya Federatsiyasi', 'Fanlar akademiyasi'], 'B',
+   'Test kaliti bo‘yicha: oliy davlat tashkiloti nomidagi har bir so‘z bosh harf bilan yoziladi – «Oliy Sud».'),
+  ('Qaysi javobda orttirma darajadagi sifat berilgan?', ['Hovlimizda ko‘cha eshikdan kiraverishda kichkina, g‘ishtin uycha bor.', 'Behi atirguldoshlar oilasiga mansub, bo‘yi o‘n ikki metrga boradigan sershox daraxt.', 'Dunyoda eng orzumand xalq o‘zbek bo‘lsa ajabmas.', 'Men unga hazillashgan edim, ishonib o‘tiribdi-ya.'], 'C',
+   'Orttirma daraja «eng» so‘zi bilan hosil qilingan: eng orzumand.'),
+  ('Qaysi qatorda tub so‘z berilgan?', ['Devsifat', 'Olishmoq', 'Qo‘llamoq', 'Kuzgi'], 'B',
+   '«Olishmoq»da -ish nisbat shakli, so‘z yasovchi emas. Qolganlari yasama: dev+sifat, qo‘l+la, kuz+gi.'),
+  ('Qaysi javobda o‘zlik nisbatidagi fe’l berilgan?', ['Sir taftishchi tomonidan ochildi.', 'Bolalar hikoyani miriqib tinglashdi.', 'O‘qituvchi bizga insho yozdirdi.', 'Shoira darsga tayyorlandi.'], 'D',
+   'Tayyorlandi – harakat bajaruvchining o‘ziga qaytgan (o‘zini tayyorladi): o‘zlik nisbati.'),
+  ('Zamonaviy bilim… ega, odobli, ilmli, barkamol va shijoatli farzandlar biz… kelajagimiz. Nuqtalar o‘rniga qaysi kelishik qo‘shimchalarini qo‘llash uslubiy jihatdan to‘g‘ri?', ['Jo‘nalish, qaratqich', 'Chiqish, tushum', 'Jo‘nalish, tushum', 'O‘rin-payt, qaratqich'], 'A',
+   'Bilimga ega (jo‘nalish), bizning kelajagimiz (qaratqich).'),
+  ('Ergashgan qo‘shma gap berilmagan javobni toping.', ['Bahor havosi ajoyib-da, dam yomg‘ir yog‘adi, dam quyosh chiqadi.', 'Mashina davonda qizib ketaverdi, chunki ustiga ortilgan yuk og‘ir edi.', 'Roziya orqamdan tinimsiz chaqirsa ham, eshitmaganlikka olib ketaverdim.', 'Ovqat qilolmasa, kir yuvolmasa, boshiga uradimi bunaqa xotinni.'], 'A',
+   'A javobda teng bog‘langan qismlar; qolganlarida sabab, to‘siqsizlik va shart ergash gaplar bor.'),
+  ('To‘g‘ri yozilgan so‘zni aniqlang.', ['Texnalogiya', 'Hamroh', 'Isquvarlik', 'Jarrox'], 'B',
+   '«Hamroh» to‘g‘ri yozilgan. Boshqalarining to‘g‘risi: texnologiya, jarroh.'),
+  ('Yopiq bo‘g‘inlardan biri faqat lab undoshlaridan tashkil topgan so‘zni belgilang.', ['Mafkura', 'Bodom', 'Do‘st', 'Tog‘lik'], 'A',
+   'Maf-ku-ra: «maf» yopiq bo‘g‘inidagi m va f – lab undoshlari.'),
+  ('Qaysi javobda zid ma’noli so‘zlar juftligi berilmagan?', ['Chiroyli – ko‘rk', 'Eski – yangi', 'Falak – zamin', 'Sog‘ – xasta'], 'A',
+   'Chiroyli va ko‘rk ma’no jihatdan yaqin, zid emas.'),
+  ('Qo‘shma gap turini aniqlang: «Maqtamasman moziyni, biroq o‘tmishingni o‘ylayman bir zum».', ['Bog‘lovchisiz qo‘shma gap', 'Ergashgan qo‘shma gap', 'Bog‘langan qo‘shma gap', 'Ko‘chirma gapli qo‘shma gap'], 'C',
+   'Qismlar «biroq» zidlov bog‘lovchisi bilan bog‘langan – bog‘langan qo‘shma gap.'),
  ],
 ]
