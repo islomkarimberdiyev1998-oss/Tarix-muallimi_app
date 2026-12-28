@@ -61,3 +61,15 @@ shaxsiy xabarda **faxriy yorliq** yuboradi: `bot/faxriy.jpg` rasmi + ism, o‘ri
    natijasi va «Shu haftanikini hozir yuborish» tugmasi bor.
 
 Yorliq faqat botni ishga tushirgan (/start) foydalanuvchiga yetib boradi.
+
+## «CHEMPION» viktorinasi – g‘oliblarga sertifikat
+Viktorina kuni (`VK_DAY`) soat 10:20 dan keyin (Toshkent) serverga kelgan birinchi so‘rovda har fan × daraja bo‘yicha
+1–3-o‘rinlarga **CHEMPION sertifikati**, 4–7-o‘rinlarga **maqtov yorlig‘i** bot orqali shaxsiy xabarda yuboriladi
+(bloklanganlar va adminlar hisobga olinmaydi; har kishiga bir marta, yetib bormaganlarga qayta bosganda yuboriladi).
+
+1. `server.py` bilan birga shu fayllarni serverdagi o‘sha papkaga yuklang: `vk_cert_1.jpg` … `vk_cert_7.jpg`, `cert_font.ttf`, `cert_font2.ttf`.
+2. Rasmga ism, maktab, fan, daraja va ball **Pillow** bilan yoziladi (PythonAnywhere’da o‘rnatilgan). Pillow bo‘lmasa – shablon va matn yuboriladi.
+3. Admin: **Reyting → Ishtirokchilar natijalari → CHEMPION viktorinasi**: «Namunani menga yuborish» (o‘zingizga 1- va 4-o‘rin namunasi),
+   «Sertifikatlarni hozir yuborish»; ro‘yxatda ✅ – yetib bordi, ⏳ – hali yo‘q.
+4. Qo‘lda: `python3 server.py vkcert [--force]`.
+Shablonlar `jimi/sertifikat/make.js` bilan yaratiladi (shriftlar – Playfair Display, Cinzel, SIL Open Font License).
