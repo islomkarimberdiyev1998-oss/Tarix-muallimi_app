@@ -21,6 +21,7 @@ from zanjir_data import DAYS as ZAN  # noqa: E402
 KEEP = 7
 BASE = dt.date(2026, 12, 15)  # Zanjir № 1
 SIGN = '#mini_sertifikat_time\n@tarix_muallimi'
+TIMER = '⏱ Rasmga qarang, o‘zingizga 5 soniya vaqt belgilang, keyin javobingizni izohda yozing 👇'
 
 
 def bank():
@@ -114,9 +115,10 @@ body{{margin:0;width:1080px;height:1350px;background:radial-gradient(ellipse at 
 .c{{margin:8px 90px 0;padding:26px 34px;background:#fffdf5ee;border:4px solid #16110a;border-radius:28px;font-size:{size}px;line-height:1.35;box-shadow:0 8px 0 #16110a}}
 .g{{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:34px 90px 0}}.o{{background:#16110a;color:#fff;border-radius:22px;padding:22px 18px;font-size:38px;font-weight:700;display:flex;align-items:center;gap:14px;text-align:left}}
 .o b{{flex:none;width:52px;height:52px;border-radius:50%;background:#ffd76a;color:#16110a;display:grid;place-items:center;font-family:CZ;font-size:30px}}
+.tm{{position:fixed;top:250px;right:110px;width:120px;height:120px;border-radius:50%;background:#c0262d;color:#fff;border:6px solid #16110a;display:grid;place-items:center;font-family:CZ;font-weight:900;line-height:1;box-shadow:0 6px 0 #16110a}}.tm i{{font-style:normal;font-size:58px}}.tm small{{font-size:20px;font-family:PF;margin-top:-26px}}
 .b{{position:fixed;bottom:58px;left:0;right:0;font-size:32px;font-weight:700}}
-</style><div class="f"></div><div class="t">{title}</div><div class="n">{no}</div><div class="fig">{fig}</div>
-<div class="c">{html.escape(clue)}</div><div class="g">{li}</div><div class="b">@tarix_muallimi · javobni izohda yozing 👇</div>'''
+</style><div class="f"></div><div class="tm"><i>5</i><small>soniya</small></div><div class="t">{title}</div><div class="n">{no}</div><div class="fig">{fig}</div>
+<div class="c">{html.escape(clue)}</div><div class="g">{li}</div><div class="b">⏱ 5 soniyada toping · javobni izohda yozing 👇 · @tarix_muallimi</div>'''
 
 
 def text_q(no, g, q, opts, head='❓ SAVOL'):
@@ -171,8 +173,9 @@ def build(day, pool, aph, tmp):
     js = [{'tag': it[0], 't': it[1], 'q': it[2], 'a': it[3], 'no': qno(k), 'file': f'{k:02d}.jpg'} for k, it in ((3, items[0]), (7, items[1]))]
     jp = os.path.join(tmp, 'm.json'); json.dump(js, open(jp, 'w'), ensure_ascii=False)
     subprocess.run(['node', os.path.join(HERE, 'mita', 'render.js'), jp, out], check=True)
-    posts.append({'at': '11:00', 'type': 'photo', 'file': '03.jpg', 'caption': caption(items[0])})
-    posts.append({'at': '16:00', 'type': 'photo', 'file': '07.jpg', 'caption': caption(items[1])})
+    cap5 = lambda it: caption(it).replace('Javobingizni izohda qoldiring 👇', TIMER)
+    posts.append({'at': '11:00', 'type': 'photo', 'file': '03.jpg', 'caption': cap5(items[0])})
+    posts.append({'at': '16:00', 'type': 'photo', 'file': '07.jpg', 'caption': cap5(items[1])})
     SH, DV = guess_pool('qz_tshaxs'), guess_pool('qz_davlat')
     for k, at, kind, (clue, ans) in ((1, '09:00', 'shaxs', SH[(no * 2) % len(SH)]), (5, '13:00', 'davlat', DV[no % len(DV)]),
                                      (9, '18:00', 'shaxs', SH[(no * 2 + 1) % len(SH)])):
@@ -183,7 +186,7 @@ def build(day, pool, aph, tmp):
         emo = ('🔥', '❤️‍🔥', '❤️', '⚡️')
         posts.append({'at': at, 'type': 'photo', 'file': f'{k:02d}.jpg',
                       'caption': f'{head}\n\n{clue}\n\n' + '\n'.join(f'{emo[j]} {x}' for j, x in enumerate(o))
-                                 + f'\n\nJavobingizni izohda qoldiring 👇\n\n{SIGN}'})
+                                 + f'\n\n{TIMER}\n\n{SIGN}'})
     tx = []
     for k, at, it in zip((2, 4, 6, 8, 10), ('10:00', '12:00', '15:00', '17:00', '19:00'), items[2:7]):
         body = text_q(qno(k), it[1].split(' ·')[0] if '·' in it[1] else it[1], it[2], it[3])
