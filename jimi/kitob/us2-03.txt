@@ -1,0 +1,71 @@
+# 3-mavzu. O‘zbekistonning ma’muriy-hududiy tuzilishi, aholisi va moddiy imkoniyatlari
+O‘zbekiston qaysi ikki daryo oralig‘ida joylashgan?|Amudaryo va Sirdaryo|Zarafshon va Chirchiq|Ili va Chu|Dajla va Furot
+Respublika hududi shimoli-g‘arbda qaysi pasttekislikni egallaydi?|Turon pasttekisligi|G‘arbiy Sibir pasttekisligi|Kaspiybo‘yi pasttekisligi|Amazon pasttekisligi
+Janubi-sharqda hududga qaysi tog‘ tizimlari kirib keladi?|Tyanshan va Olay|Kavkaz va Ural|Himolay va Altay|Zagros va Elburs
+Janubi-g‘arbda hududning bir qismini qaysi cho‘l egallaydi?|Qizilqum|Gobi|Taklamakon|Sahroi Kabir
+Viloyat va tumanlarni tashkil qilish yoki tugatish kimning roziligi bilan amalga oshiriladi?|Oliy Majlis|Vazirlar Mahkamasi|Oliy sud|viloyat hokimi
+O‘zbekiston tarkibidagi respublika qaysi?|Qoraqalpog‘iston|Turkiston|Buxoro|Xorazm
+O‘zbekiston poytaxti qaysi shahar?|Toshkent|Samarqand|Buxoro|Nukus
+Qoraqalpog‘istonning poytaxti qaysi shahar?|Nukus|Mo‘ynoq|Xo‘jayli|Qo‘ng‘irot
+Qoraqalpog‘iston tarkibidagi tumanlardan biri qaysi?|Ellikqal’a|G‘ijduvon|Shahrisabz|Boysun
+Andijon viloyatining markazi qaysi shahar?|Andijon|Asaka|Xonobod|Shahrixon
+Andijon viloyatiga kiruvchi tuman qaysi?|Marhamat|Romiton|Forish|Chust
+Buxoro viloyatiga kiruvchi tuman qaysi?|Shofirkon|Uychi|Dehqonobod|Hazorasp
+Buxoro viloyatidagi gaz konlari bilan mashhur shahar qaysi?|Gazli|Shirin|Angren|Muborak
+Jizzax viloyatiga kiruvchi tuman qaysi?|Zomin|Oltiariq|Payariq|Vobkent
+Viloyat markazi Navoiy shahri bo‘lgan viloyat qaysi?|Navoiy viloyati|Sirdaryo viloyati|Jizzax viloyati|Namangan viloyati
+Navoiy viloyatidagi tumanlardan biri qaysi?|Uchquduq|Urgut|Denov|Parkent
+Namangan viloyatiga kiruvchi tuman qaysi?|Kosonsoy|Izboskan|Bulung‘ur|Muzrabod
+Samarqand viloyatiga kiruvchi tuman qaysi?|Ishtixon|Koson|Bog‘ot|Rishton
+Sirdaryo viloyatining markazi qaysi shahar?|Guliston|Yangiyer|Shirin|Baxt
+Surxondaryo viloyatining markazi qaysi shahar?|Termiz|Denov|Boysun|Sherobod
+Surxondaryo viloyatiga kiruvchi tuman qaysi?|Sariosiyo|Qamashi|Xonqa|Zarbdor
+Toshkent viloyatiga kiruvchi shahar qaysi?|Olmaliq|Zarafshon|Kogon|Marg‘ilon
+Farg‘ona viloyatiga kiruvchi shahar qaysi?|Qo‘qon|Chirchiq|G‘azalkent|Xalqobod
+Farg‘ona viloyatidagi tumanlardan biri qaysi?|So‘x|Nurota|Kasbi|Shovot
+Xorazm viloyatining markazi qaysi shahar?|Urganch|Xiva|Gurlan|Shovot
+Xorazm viloyatidagi qadimiy shahar qaysi?|Xiva|Qarshi|Jizzax|Nurota
+Qashqadaryo viloyatining markazi qaysi shahar?|Qarshi|Shahrisabz|Koson|Muborak
+Qashqadaryo viloyatiga kiruvchi shahar qaysi?|Shahrisabz|Rishton|Juma|Yaypan
+Toshkent shahri tumanlaridan biri qaysi?|Chilonzor|Zangiota|Qibray|Bo‘stonliq
+Toshkent shahri tumanlaridan yana biri qaysi?|Yakkasaroy|Ohangaron|Parkent|Chinoz
+O‘zbekiston aholisi qanday sur’atda o‘sib borayotgan mamlakatlar qatoriga kiradi?|tez|juda sekin|kamayib|o‘zgarmasdan
+Aholi tarkibida qaysi millat salmog‘i yildan yilga ortib bordi?|o‘zbeklar|ruslar|tatarlar|koreyslar
+Aholining aksar qismi yoshlardan iboratligi sababli O‘zbekistonni qanday mamlakat deyish mumkin?|yoshlar mamlakati|keksalar yurti|dengiz mamlakati|sanoat shahri
+Respublikaning qaysi salohiyati qudratli deb ta’riflangan?|mehnat salohiyati|dengiz floti|harbiy blok|savdo floti
+Aholining bilim darajasiga ko‘ra respublika qanday mamlakatlar qatorida?|o‘qimishli|savodsiz|qoloq|chekka
+Yoqilg‘i sifatida qidirib topilgan strategik boyliklar qaysi?|neft, gaz kondensati va tabiiy gaz|torf va slanes|dengiz tuzi|yog‘och ko‘mir
+Eng yirik gaz va neft konlari joylashgan hudud qaysi?|Ustyurt va Buxoro-Xiva|Toshkent tog‘lari|Zomin o‘rmonlari|Sirdaryo sohili
+Neftni qayta ishlash zavodlari joylashgan joylardan biri qaysi?|Oltiariq|Zarafshon|Bulung‘ur|Guliston
+Ko‘mir qazib chiqariladigan kon qaysi?|Angren|Muruntov|Qalmoqqir|G‘ozg‘on
+Surxondaryodagi ko‘mir konlaridan biri qaysi?|Sharg‘un|Oqtepa|Uchquloch|Nurota
+Quyidagilardan qaysi biri gidroelektrostansiya?|Chorvoq GES|Muruntov GES|Sirdaryo GES|Navoiy GES
+Issiqlik elektrostansiyasi mavjud joylardan biri qaysi?|Sirdaryo|Chorvoq|Farhod|G‘azalkent
+Toshkent viloyatidagi gidroelektrostansiya qaysi?|G‘azalkent GES|Angren GES|Navoiy GES|Olmaliq GES
+Oltinning asosiy zaxiralari qayerda joylashgan?|Markaziy Qizilqumda|Surxondaryo vodiysida|Ustyurtda|Farg‘ona vodiysida
+Dunyodagi eng yirik oltin konlaridan biri qaysi?|Muruntov|Qalmoqqir|Xondiza|Uchquloch
+Eng yirik kumush koni qaysi?|Oqtepa|Muruntov|Forish|Zarband
+Oqtepa kumush koni qaysi viloyatda?|Namangan|Jizzax|Navoiy|Sirdaryo
+Rangli metallar zaxiralari ko‘proq qayerda jamlangan?|Olmaliq konlarida|Gazli konida|Boysun tog‘ida|Zomin yerlarida
+Olmaliqdagi rangli metallarni qayta ishlaydigan inshoot qaysi?|kon-metallurgiya kombinati|soda zavodi|fosforit kombinati|to‘qimachilik kombinati
+Olmaliq kombinati qayta ishlaydigan konlardan biri qaysi?|Qalmoqqir|Muruntov|Oqtepa|G‘ozg‘on
+Qo‘rg‘oshin-rux qazib olinadigan konlardan biri qaysi?|Uchquloch|Sharg‘un|Nurota|Angren
+Surxondaryodagi qo‘rg‘oshin-rux koni qaysi?|Xondiza|Forish|Zarband|Oqtepa
+Marmar va granit konlaridan biri qaysi?|G‘ozg‘on|Muruntov|Qalmoqqir|Oltiariq
+Jizzax viloyati bilan bog‘liq bezakbop tosh koni qaysi?|Forish|Gazli|Xondiza|Buxoro
+Qizilqum fosforit kombinati qanday mahsulot uchun xomashyo beradi?|fosfat o‘g‘itlari|po‘lat quvurlar|yog‘och materiallar|shisha idishlar
+Fosfat o‘g‘itlaridan biri qaysi?|ammofos|kaprolaktam|sement|kerosin
+Eng yirik soda korxonalaridan biri qaysi?|Qo‘ng‘irot soda zavodi|Angren soda zavodi|Termiz soda zavodi|Guliston soda zavodi
+Kaprolaktam qayta ishlansa, qanday mahsulot olinadi?|kapron tolalari va iplari|oltin quymalari|fosfat o‘g‘iti|marmar plita
+Yer osti boyliklari haqida davriy sistema bo‘yicha qanday fikr bildirilgan?|deyarli barcha elementlar topilgan|faqat gazlar topilgan|metallar yo‘q|faqat tuz bor
+Davriy sistema kimning nomi bilan ataladi?|Mendeleyev|Lomonosov|Nyuton|Eynshteyn
+Sug‘oriladigan yerlarning asosiy qismi joylashgan vodiylardan biri qaysi?|Zarafshon vodiysi|Ili vodiysi|Volga vodiysi|Nil vodiysi
+Katta sug‘oriladigan massivlardan biri qaysi?|Mirzacho‘l|Qizilqum|Ustyurt|Turon
+Tashqi bozorda katta talabga ega qishloq xo‘jalik mahsuloti qaysi?|paxta tolasi|kofe|choy bargi|shakarqamish
+To‘qimachilik kombinati joylashgan shaharlardan biri qaysi?|Buxoro|Nukus|Termiz|Guliston
+Chorvachilik mahsuloti sifatida dunyoda yetakchilik qilinadigan teri qaysi?|qorako‘l teri|timsoh terisi|bug‘u terisi|ot terisi
+Ekologik toza va xaridorgir mevalardan biri qaysi?|anor|banan|ananas|mango
+Qishloq xo‘jalik yerlarining katta qismi nimadan iborat?|o‘tloq va yaylovlar|o‘rmonzorlar|dengiz sohili|botqoqlar
+Tabiiy-mineral resurslar xorij bilan qanday hamkorlikka imkon beradi?|o‘zaro manfaatli|bir tomonlama qaram|faqat harbiy|yopiq
+Paxtani qayta ishlash bilan bir qatorda qaysi zavodlar ishlaydi?|yog‘ zavodlari|kema zavodlari|po‘lat zavodlari|samolyot zavodlari
+Qoraqalpog‘istonning sobiq maqomi qanday edi?|muxtor respublika|viloyat|okrug|amirlik
