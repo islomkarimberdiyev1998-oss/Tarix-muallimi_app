@@ -47,6 +47,7 @@ rnd=lambda k,s=0:float(np.modf(abs(sin(k*91.3+s*17.9)*4758.545))[0])
 @lru_cache(3)
 def load(k):
     im=cv2.imread(f'{W}/p/{k}.png');m=cv2.imread(f'{W}/p/{k}_m.png',0).astype(np.float32)/255;m=np.clip((m-.25)/.5,0,1)
+    if P[k].get('yaxlit'):m*=0  # niqob sifatsiz: butun kadr bitta qatlam
     for x0,y0,x1,y1 in P[k].get('tuzat',[]):  # rasmdagi ortiqcha dog'lar (1000 px o'lchamda; x0<0 – oq dog')
         oq=x0<0;x0,y0,x1,y1=[int(abs(v)*1.696) for v in(x0,y0,x1,y1)];q=im[y0-30:y1+30,x0-30:x1+30];z=np.zeros(q.shape[:2],np.uint8);g=(q.min(2)>120) if oq else q.max(2)<105;z[30:-30,30:-30]=g[30:-30,30:-30]*255;z=cv2.dilate(z,np.ones((13,13),np.uint8));q[:]=cv2.inpaint(q,z,7,cv2.INPAINT_TELEA);m[y0-30:y1+30,x0-30:x1+30][z>0]=float(oq)
     if ZQ and k=='B1':  # rasmdagi «Vov-vov!» yozuvi olib tashlanadi
@@ -65,7 +66,7 @@ def load(k):
     if P[k].get('yashil',1)==0:gr*=0
     leaf=cv2.GaussianBlur(cv2.GaussianBlur(gr.astype(np.float32),(0,0),3)*(1-cv2.dilate(ch,np.ones((9,9)))),(0,0),4)
     sky=((sm[...,0].astype(int)>sm[...,2]+3)&(V>185)&(GY<470)&(S<110)).astype(np.float32)*(1-ch);sky=cv2.resize(cv2.GaussianBlur(sky,(0,0),1.6),(PW,PH))
-    prim={l:[(p,ell(*p[1])) for p in P[k][l]] for l in('fg','bg')}
+    prim={l:[(p,ell(*p[1])) for p in (P[k]['bg']+P[k]['fg'] if P[k].get('yaxlit') and l=='bg' else P[k][l])] for l in('fg','bg')}
     return im,m,bg,leaf,sky,prim
 def disp(prim,t,leaf=None,seed=0):
     dx=np.zeros_like(GX);dy=np.zeros_like(GX)
@@ -118,7 +119,7 @@ def shot(i,t,T,env):
     k,c0,c1,_,_=SHOTS[i];r=T['shots'][i];p=P[k];u=np.clip((t-r['start'])/(r['end']-r['start']),0,1);u=u*u*(3-2*u);im,m,bg,leaf,sky,prim=load(k)
     w=c0[2]+(c1[2]-c0[2])*u;w=min(w,1572);h=w*9/16;cx=np.clip(c0[0]+(c1[0]-c0[0])*u+3*sin(t*.4),50+w/2,1618-w/2);cy=np.clip(c0[1]+(c1[1]-c0[1])*u+2*sin(t*.53),46+h/2,1276-h/2);sc=OW/w;X0,Y0=cx-w/2,cy-h/2
     to=lambda x,y:((x-X0)*sc,(y-Y0)*sc)
-    b=bg.copy();f=im.copy()
+    b=bg.copy();f=b if p.get('yaxlit') else im.copy()
     if p.get('cloud'):
         for n in range(4):
             sp=CL[n];sw,sh=sp.shape[1],sp.shape[0];x=int((n*520+t*(13+n*4)+i*90)%(PW+sw)-sw);y=35+n*62%190
@@ -126,7 +127,7 @@ def shot(i,t,T,env):
             if xb-xa>8:
                 a=(sp[:,xa-x:xb-x]*sky[y:y+sh,xa:xb])[...,None];q=b[y:y+sh,xa:xb];q[:]=q*(1-a)+np.array([252,253,255])*a
     for po in p.get('water',[]):
-        for L in(b,f):flow(L,po,t)
+        for L in((b,) if f is b else (b,f)):flow(L,po,t)
     if 'pool' in p:
         x,y,rx,ry=map(int,p['pool'])
         for n in range(3):

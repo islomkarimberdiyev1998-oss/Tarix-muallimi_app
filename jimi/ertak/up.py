@@ -36,13 +36,21 @@ m=H.make_model(g,opset_imports=[H.make_opsetid('',17)]);m.ir_version=9
 s=ort.InferenceSession(m.SerializeToString(),providers=['CPUExecutionProvider'])
 # 2048x1152 varaq (vidIQ, 3x2, ramkasiz) – 'katta'; eski 1351x756 rasm – 'kichik'
 XS=[(20,444),(463,887),(907,1331)];YS=[(20,366),(392,738)]
+# D: 2x3 keng kadrlar – (kalit, x0, y0, eni, bo'yi); W/in/D.json bo'lsa o'sha ishlatiladi
+import os,json
+def yoz(k,a,katta,keng=0):
+    t=time.time();r_=s.run(None,{'x':(a[...,::-1].transpose(2,0,1)[None]/255).astype(np.float32)})[0][0].clip(0,1).transpose(1,2,0)[...,::-1]*255
+    if katta:
+        h=round(r_.shape[0]*1584/r_.shape[1]);r_=cv2.resize(r_,(1584,h),interpolation=cv2.INTER_AREA)
+        if keng:r_=cv2.copyMakeBorder(r_,38,max(0,1346-h),42,70,cv2.BORDER_REFLECT)   # pasti ko'rsatilmaydi (P: ymax)
+        else:d=(h-1246)//2;r_=cv2.copyMakeBorder(r_[d:d+1246],38,100,42,70,cv2.BORDER_REFLECT)
+    cv2.imwrite(f'p/{k}.png',r_.round().astype(np.uint8));print(k,r_.shape,round(time.time()-t,1),flush=True)
 SEL=[int(a) for a in sys.argv[1:] if a.isdigit()] or range(1,7)
 for F in [a for a in sys.argv[1:] if not a.isdigit()]:
     im=cv2.imread(f'in/{F}.jpg');big=im.shape[1]>1900
+    if os.path.exists(f'in/{F}.json'):
+        for k,x,y,w,h in json.load(open(f'in/{F}.json')):yoz(k,im[y:y+h,x:x+w],1,1)
+        continue
     for q in range(6):
         if q+1 not in SEL:continue
-        t=time.time();x,y=([(4,672),(692,1358),(1380,2044)][q%3],[(6,564),(588,1146)][q//3]) if big else (XS[q%3],YS[q//3]);a=im[y[0]:y[1],x[0]:x[1]]
-        r_=s.run(None,{'x':(a[...,::-1].transpose(2,0,1)[None]/255).astype(np.float32)})[0][0].clip(0,1).transpose(1,2,0)[...,::-1]*255
-        if big:  # ichki qism 1580x1242 ga: eni to'liq, bo'yi ozgina kesiladi
-            h=round(r_.shape[0]*1584/r_.shape[1]);r_=cv2.resize(r_,(1584,h),interpolation=cv2.INTER_AREA);d=(h-1246)//2;r_=cv2.copyMakeBorder(r_[d:d+1246],38,100,42,70,cv2.BORDER_REFLECT)
-        cv2.imwrite(f'p/{F}{q+1}.png',r_.round().astype(np.uint8));print(F,q+1,r_.shape,round(time.time()-t,1),flush=True)
+        x,y=([(4,672),(692,1358),(1380,2044)][q%3],[(6,564),(588,1146)][q//3]) if big else (XS[q%3],YS[q//3]);yoz(f'{F}{q+1}',im[y[0]:y[1],x[0]:x[1]],big)
