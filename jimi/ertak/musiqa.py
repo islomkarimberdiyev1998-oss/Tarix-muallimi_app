@@ -51,6 +51,9 @@ if ZQ:
     i=next(j for j,s in enumerate(SHOTS) if s[0]=='B5' and 'Ichidan' in s[3][0][1]);a=S[i]['start'];x=tt(1.3);h=r.standard_normal(len(x));h=h-lp(h,6);add(fx,a-.75,h*np.sin(np.pi*np.minimum(1,x/1.3))**.7,.22)
     x=tt(1.5);add(fx,a-.8,np.sin(2*np.pi*(70*x+6*(1-np.exp(-x*9))))*np.exp(-x*3),.5)
 else:
+    for i,s in enumerate(S):   # arilar g'uvillashi
+        if SHOTS[i][0] in getattr(TM,'ARI',()):
+            d=s['end']-s['start'];q=tt(d);b_=sum(np.sin(2*np.pi*(h*q+3*np.sin(2*np.pi*(.7+.2*n)*q+n)))*(.6+.4*np.sin(2*np.pi*(1.1+.3*n)*q+n*2)) for n,h in enumerate((205,222,238,251)));add(fx,s['start'],np.tanh(b_)*np.clip(np.minimum(q,d-q)/.4,0,1),.045)
     def yog(t0,g=.3):x=tt(.16);add(fx,t0,(np.sin(2*np.pi*620*x)+.6*np.sin(2*np.pi*930*x)+.3*r.standard_normal(len(x)))*np.exp(-x*38),g)   # yog'och «taq»
     for i,s in enumerate(S):
         k=SHOTS[i][0]

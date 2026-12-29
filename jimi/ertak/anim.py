@@ -47,6 +47,7 @@ rnd=lambda k,s=0:float(np.modf(abs(sin(k*91.3+s*17.9)*4758.545))[0])
 @lru_cache(3)
 def load(k):
     im=cv2.imread(f'{W}/p/{k}.png');m=cv2.imread(f'{W}/p/{k}_m.png',0).astype(np.float32)/255;m=np.clip((m-.25)/.5,0,1)
+    m0=m
     if P[k].get('yaxlit'):m*=0  # niqob sifatsiz: butun kadr bitta qatlam
     for x0,y0,x1,y1 in P[k].get('tuzat',[]):  # rasmdagi ortiqcha dog'lar (1000 px o'lchamda; x0<0 – oq dog')
         oq=x0<0;x0,y0,x1,y1=[int(abs(v)*1.696) for v in(x0,y0,x1,y1)];q=im[y0-30:y1+30,x0-30:x1+30];z=np.zeros(q.shape[:2],np.uint8);g=(q.min(2)>120) if oq else q.max(2)<105;z[30:-30,30:-30]=g[30:-30,30:-30]*255;z=cv2.dilate(z,np.ones((13,13),np.uint8));q[:]=cv2.inpaint(q,z,7,cv2.INPAINT_TELEA);m[y0-30:y1+30,x0-30:x1+30][z>0]=float(oq)
@@ -55,10 +56,10 @@ def load(k):
     # ramka chetlari tashqariga chiqmasligi uchun ichki rasm chetga cho'ziladi
     x0,x1,y0,y1=44,1624,40,1282
     pad=lambda a:cv2.copyMakeBorder(a[y0:y1,x0:x1],y0,PH-y1,x0,PW-x1,cv2.BORDER_REFLECT)
-    im,m=pad(im),pad(m)
+    im,m,m0=pad(im),pad(m),pad(m0)
     sm=cv2.resize(im,(PW//4,PH//4),interpolation=cv2.INTER_AREA);d=cv2.dilate(cv2.resize(m,(PW//4,PH//4)),np.ones((7,7)));fill=cv2.inpaint(sm,(d>.08).astype(np.uint8)*255,5,cv2.INPAINT_TELEA)
     a=cv2.GaussianBlur(cv2.resize(d,(PW,PH)),(0,0),3)[...,None].clip(0,1);bg=(im*(1-a)+cv2.resize(fill,(PW,PH),interpolation=cv2.INTER_CUBIC)*a).astype(np.uint8)
-    hs=cv2.cvtColor(sm,cv2.COLOR_BGR2HSV);H,S,V=[hs[...,i].astype(int) for i in range(3)];ch=cv2.resize(m,(PW//4,PH//4))
+    hs=cv2.cvtColor(sm,cv2.COLOR_BGR2HSV);H,S,V=[hs[...,i].astype(int) for i in range(3)];ch=cv2.resize(m0,(PW//4,PH//4))  # yaxlit kadrda ham qahramonlar barg/bulutdan ajraladi
     gr=((H>=24)&(H<=95)&(S>38)&(GY<620)).astype(np.float32)+.55*((H>=26)&(H<=90)&(S>60)&(GY>=620))
     if ZQ and k in('B4',):gr*=(GX<650)&(GY<620)
     if ZQ and k in('A4','A5','A6','B3'):gr*=~((H<30)&(GY<420)&(S>60))
