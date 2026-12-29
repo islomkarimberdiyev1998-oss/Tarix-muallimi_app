@@ -34,9 +34,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 [data-mj=t]{--mj:#e6b445;--mjbg:rgba(230,180,69,.17);--mjln:rgba(230,180,69,.65)}
 [data-mj=o]{--mj:#b18cff;--mjbg:rgba(155,110,250,.2);--mjln:rgba(167,128,255,.7)}
 [data-mj=m]{--mj:#5aa9ff;--mjbg:rgba(56,139,253,.2);--mjln:rgba(90,169,255,.7)}
+[data-mj=k]{--mj:#3fd07f;--mjbg:rgba(40,190,100,.2);--mjln:rgba(63,208,127,.7)}
 :root[data-theme=light] [data-mj=t]{--mj:#96650f}
 :root[data-theme=light] [data-mj=o]{--mj:#6d28d9}
 :root[data-theme=light] [data-mj=m]{--mj:#1d5fd1}
+:root[data-theme=light] [data-mj=k]{--mj:#127a43}
 [data-mj]{--panel:var(--mjbg);--line:var(--mjln);--gold:var(--mj)}
 .mjc .an-bk,#app[data-mj] h2,#app[data-mj] h3{color:var(--mj)}
 #app[data-mj] .btn:not(.alt){background:var(--mj);color:var(--ongold)}
@@ -2236,7 +2238,7 @@ function gradesScreen(k){
     const x=h('button','bk',null,()=>topicsScreen(k,'11',b));
     const tx=h('div','tx');tx.append(h('b',null,BT[b]),h('small',null,'Qo‘shimcha kitob'));
     const th=h('div','th'),im=document.createElement('img');im.alt='';im.src=cov(k,'11',b);th.append(im);
-    x.append(th,tx,h('span','pill2',`${q} ta test`));
+    x.dataset.mj='k';x.append(th,tx,h('span','pill2',`${q} ta test`));
     l.append(x);
   });
   app.append(l);
@@ -3959,13 +3961,14 @@ function epOpen(k,t,no){
   ov.append(m);ov.onclick=x=>{if(x.target===ov)ov.remove()};document.body.append(ov);
 }
 // «Majburiy fan» ranglari: tarix (t) – tillarang, ona tili (o) – binafsha, matematika (m) – ko‘k
-function mjTint(k,t){if(k==='majburiy')app.dataset.mj=t.id[3]}
+function mjTint(k,t){if(k==='majburiy')app.dataset.mj=t.id[3];else if(KIT[t.id.split('-')[0]])app.dataset.mj='k'}
 function topicsScreen(k,g,b){
   if(!g&&EP[k])return epScreen(k);
   const d=SECS.find(x=>x.k===k)||QZ.find(x=>x.k===k);
   screen(g?()=>gradesScreen(k):(QZ.some(x=>x.k===k)?qiziqScreen:home));
   const list=(g?gt(k,g,b):(sd(k).topics||[])).filter(t=>!t.hide);
   const c=g?cov(k,g,b):null;
+  if(KIT[b])app.dataset.mj='k';
   if(c){
     const hd=h('div','bh'),im=document.createElement('img');im.alt='';im.src=c;
     const tx=h('div');tx.append(h('b',null,btitle(k,g,b)),h('div','mute',`${g}-sinf · ${d.t}`));
