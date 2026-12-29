@@ -201,3 +201,4 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## «Ertakchi bobo» avatari (YouTube @uzbekbabystv)
 - `jimi/avatar/`: `ovoz.py W [yozuv.mp3]` (`matn.txt` → edge-tts yoki foydalanuvchi yozuvi → `W/lab.json` lab harakati, `W/a.wav`) → `render.js W` (`bobo.js` `frame(t,m)` SVG, 25 kadr/s, 1920×1080) → ffmpeg → `mita_out/avatar/ertakchi-bobo.mp4`. Kreditsiz.
+- Ikkiga bo‘lingan 9:16 video (chapda haqiqiy surat – yuzi o‘zgartirilmaydi, o‘ngda 3D multfilm avatar – lab/ko‘z harakati): `ikki_ovoz.py` → `ikki.py W [t,t…]` → `W/out.mp4`; surat va video repoga qo‘yilmaydi. «Capuz» – foydalanuvchi ulagan o‘zbekcha AI xizmat (MCP), «CapCut» emas; pullik ishdan oldin narx va rozilik.
