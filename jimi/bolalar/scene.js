@@ -1,5 +1,5 @@
 // «Kim yashiringan?» – 40 s vertikal multfilm. frame(t) → SVG (vaqtga bog'liq, tasodifsiz).
-const T0=4.8,RD=7.6,OUT=35.2,END=40;
+let T0=4.8,RD=7.6,OUT=35.2;const END=40;
 const {sin,cos,PI,min,max,abs,floor,pow}=Math,cl=(x,a=0,b=1)=>min(b,max(a,x));
 const ease=x=>1-pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*pow(x-1,3)+c*pow(x-1,2)};
 const rnd=i=>{const s=sin(i*127.1+31.7)*43758.5453;return s-floor(s)};
@@ -83,29 +83,30 @@ function confetti(u,n=70){if(u<0||u>2.6)return'';let s='';for(let i=0;i<n;i++){c
   s+=`<rect x="-14" y="-9" width="28" height="18" rx="4" fill="${CO[i%6]}" opacity="${cl(2.6-u)}" transform="translate(${x} ${y}) rotate(${u*400*(rnd(i+2)-.5)*3+i*40})"/>`}return s}
 const star=(x,y,r,f,a='')=>{let d='';for(let i=0;i<10;i++){const q=i*PI/5-PI/2,z=i%2?r*.5:r;d+=(i?'L':'M')+(x+cos(q)*z)+' '+(y+sin(q)*z)}return P(d+'Z',f,`stroke="${f}" stroke-width="${r*.22}" stroke-linejoin="round" ${a}`)};
 function stars(n,pop){let s=`<rect x="300" y="196" width="480" height="104" rx="52" fill="#2b1d5a" opacity=".55"/>`;for(let i=0;i<4;i++){const k=i===n-1?pop:1;s+=star(375+i*110,250,34,'#fff',i<n?'opacity="0"':'opacity=".35"');if(i<n)s+=G(`translate(${375+i*110} 250) scale(${k})`,star(0,0,36,'#ffd91f'))}return s}
-const Q=[['Quloqlari uzun-uzun,','sabzini yaxshi ko‘radi'],['Yoli qalin, ovozi baland,','hayvonlar shohi'],['Xartumi uzun,','o‘zi juda katta'],['Muz ustida yuradi,','baliqni yaxshi ko‘radi']];
-const NM=['QUYON','SHER','FIL','PINGVIN'],AN=[rabbit,lion,elephant,penguin],AS=[1.12,1.1,1.08,1.08];
-const CL=[t=>ear(-78,-9,t)+ear(78,9,t),t=>G('translate(40 -520) scale(1.25)',lionTail(t)),t=>G('translate(0 -470)',trunkUp(t)),t=>G('translate(60 -590)',flipUp(t))];
-const CY=[300,250,230,310];
+let Q=[['Quloqlari uzun-uzun,','sabzini yaxshi ko‘radi'],['Yoli qalin, ovozi baland,','hayvonlar shohi'],['Xartumi uzun,','o‘zi juda katta'],['Muz ustida yuradi,','baliqni yaxshi ko‘radi']];
+let NM=['QUYON','SHER','FIL','PINGVIN'],AN=[rabbit,lion,elephant,penguin],AS=[1.12,1.1,1.08,1.08];
+let CL=[t=>ear(-78,-9,t)+ear(78,9,t),t=>G('translate(40 -520) scale(1.25)',lionTail(t)),t=>G('translate(0 -470)',trunkUp(t)),t=>G('translate(60 -590)',flipUp(t))];
+let CY=[300,250,230,310];
+let IN=[rabbit,penguin,lion],OU=[elephant,lion,rabbit,penguin],NS=[250,250,250,205],BI=[0,1,2,3]; // intro, yakun, javob shrifti, fonlar
 function title(t,o=0){const w=['KIM','YASHIRINGAN?'];return G(`translate(0 ${o})`,w.map((s,i)=>G(`translate(540 ${480+i*165}) scale(${back((t+.35-i*.12)/.5)*(1+sin(t*5+i)*.015)}) rotate(${sin(t*3+i*2)*1.6})`,TX(s,0,0,i?142:190,i?'#ffd91f':'#fff','#4a1f9e',34))).join(''))}
 function round(k,u,t){const c=u>=5.5?1:0,r=u-5.5,op=c?ease(r/.45):0,inn=ease(u/.45),cs=k?0:0;
-  let s=BG[k](t);if(c)s+=rays(t,.3*cl(r*4));
+  let s=BG[BI[k]](t);if(c)s+=rays(t,.3*cl(r*4));
   if(!c){const up=back((u-.5)/.6);s+=G(`translate(540 ${1560+CY[k]+(1-up)*(k?300:200)})`,CL[k](t))}
   else{const j=back(r/.5),hop=-abs(sin(max(0,r-.45)*7))*46*cl(2.6-r);s+=E(540,1610,240*j,34,'#000','opacity=".16"')
     +G(`translate(540 ${1610+hop+(1-j)*260}) scale(${AS[k]*(.55+.45*j)} ${AS[k]*(.55+.45*j)*(1+sin(r*14)*.02)})`,AN[k](t))}
-  s+=bush(k,t,op,c?0:(u>4.2?1:(u%1.6<.35?.6:0)));
+  s+=bush(BI[k],t,op,c?0:(u>4.2?1:(u%1.6<.35?.6:0)));
   if(!c){s+=G(`translate(540 ${430-(1-back(u/.5))*500})`,`<rect x="-475" y="-90" width="950" height="250" rx="60" fill="#fff"/><rect x="-475" y="-90" width="950" height="250" rx="60" fill="none" stroke="#7b3ff2" stroke-width="12"/>`+TX(Q[k][0],0,12,74,'#4a1f9e')+TX(Q[k][1],0,108,74,'#ff3f74'));
     if(u>4.3){const q=(u-4.3)/.4,n=3-floor(q),f=q%1;s+=G(`translate(540 1430) scale(${1.45-.45*ease(f*2)})`,E(0,0,150,150,CO[n-1])+E(0,0,150,150,'none','stroke="#fff" stroke-width="16"')+TX(n,0,72,210,'#fff'))}}
-  else s+=G(`translate(540 520) scale(${back(r/.45)}) rotate(${sin(t*5)*2.5})`,TX(NM[k]+'!',0,0,k==3?205:250,'#ffd91f','#4a1f9e',42));
+  else s+=G(`translate(540 520) scale(${back(r/.45)}) rotate(${sin(t*5)*2.5})`,TX(NM[k]+'!',0,0,NS[k],'#ffd91f','#4a1f9e',42));
   if(c)s+=confetti(r);
   s+=stars(k+c,c?back((r-.25)/.4):1);
   return s}
 function intro(t){let s=BG[0](t);const eyes=[[330,1390,30],[540,1480,38],[745,1385,30]];
-  [rabbit,penguin,lion].forEach((A,i)=>{const pk=sin(t*2.4+i*2);s+=G(`translate(${[300,560,820][i]} ${1640+(pk>0?-pk*250:0)}) scale(.62)`,A(t))});
+  IN.forEach((A,i)=>{const pk=sin(t*2.4+i*2);s+=G(`translate(${[300,560,820][i]} ${1640+(pk>0?-pk*250:0)}) scale(.62)`,A(t))});
   s+=bush(0,t,0,t%1.1<.4?.8:0)+eyes.map(([x,y,r],i)=>E(x,y,r*3.1,r*1.9,'#0f4d27')+eye(x-r*1.15,y,r,t+i*.8,sin(t*3))+eye(x+r*1.15,y,r,t+i*.8,sin(t*3))).join('');
   return s+title(t)}
 function outro(t){const u=t-OUT;let s=BG[0](t)+rays(t,.35);
-  [[elephant,310,1310,.66],[lion,790,1310,.66],[rabbit,290,1790,.68],[penguin,790,1790,.66]].forEach(([A,x,y,z],i)=>{const j=back((u-.1-i*.12)/.5);s+=E(x,y,150*j,22,'#000','opacity=".15"')+G(`translate(${x} ${y-abs(sin(t*6+i*.8))*42}) scale(${z*max(0,j)}) rotate(${sin(t*6+i)*4})`,A(t+i*.4))});
+  [[OU[0],310,1310,.66],[OU[1],790,1310,.66],[OU[2],290,1790,.68],[OU[3],790,1790,.66]].forEach(([A,x,y,z],i)=>{const j=back((u-.1-i*.12)/.5);s+=E(x,y,150*j,22,'#000','opacity=".15"')+G(`translate(${x} ${y-abs(sin(t*6+i*.8))*42}) scale(${z*max(0,j)}) rotate(${sin(t*6+i)*4})`,A(t+i*.4))});
   s+=confetti(u)+confetti(u-2);
   s+=G(`translate(540 480) scale(${back(u/.5)}) rotate(${sin(t*4)*2})`,TX('BARAKALLA!',0,0,172,'#ffd91f','#4a1f9e',38))+(u>2.4?G(`translate(540 620) scale(${back((u-2.4)/.4)})`,TX('Yana o‘ynaymizmi?',0,0,96,'#fff','#4a1f9e',26)):'');
   return s+stars(4,1)}

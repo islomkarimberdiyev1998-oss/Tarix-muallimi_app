@@ -1,0 +1,88 @@
+{
+ "kim1": {
+  "T0": 4.8,
+  "RD": 7.6,
+  "OUT": 35.2,
+  "n": 4,
+  "javob": 5.5,
+  "sanoq": [
+   4.3,
+   4.7,
+   5.1
+  ],
+  "ton": 0,
+  "temp": 120,
+  "kuy": 0,
+  "matn": {
+   "intro": "Salom, bolajonlar! Kim yashiringan? Keling, topamiz!",
+   "q1": "Quloqlari uzun-uzun, sabzini yaxshi ko'radi. Kim bu?",
+   "a1": "Bu, quyon!",
+   "q2": "Yoli qalin, ovozi baland, hayvonlar shohi. Kim bu?",
+   "a2": "Bu, sher!",
+   "q3": "Xartumi uzun, o'zi juda katta. Kim bu?",
+   "a3": "Bu, fil!",
+   "q4": "Muz ustida yuradi, baliqni yaxshi ko'radi. Kim bu?",
+   "a4": "Bu, pingvin!",
+   "outro": "Barakalla! Hammasini topdingiz! Yana o'ynaymizmi?"
+  },
+  "nom": "kim-yashiringan-1"
+ },
+ "kim2": {
+  "T0": 4.8,
+  "RD": 7.6,
+  "OUT": 35.2,
+  "n": 4,
+  "javob": 5.5,
+  "sanoq": [
+   4.3,
+   4.7,
+   5.1
+  ],
+  "ton": 2,
+  "temp": 126,
+  "kuy": 4,
+  "nom": "kim-yashiringan-2",
+  "matn": {
+   "intro": "Salom, bolajonlar! Kim yashiringan? Qani, topamiz!",
+   "q1": "Bo'yni juda uzun, daraxt barglarini yeydi. Kim bu?",
+   "a1": "Bu, jirafa!",
+   "q2": "Uyini orqasida olib yuradi, sekin yuradi. Kim bu?",
+   "a2": "Bu, toshbaqa!",
+   "q3": "Ko'lda yashaydi, vaq-vaq deb sayraydi. Kim bu?",
+   "a3": "Bu, qurbaqa!",
+   "q4": "Dumi momiq, mo'ynasi malla-qizil. Kim bu?",
+   "a4": "Bu, tulki!",
+   "outro": "Ofarin! Hammasini topdingiz! Yana o'ynaymizmi?"
+  }
+ },
+ "rang1": {
+  "T0": 4.6,
+  "RD": 6.0,
+  "OUT": 34.6,
+  "n": 5,
+  "javob": 3.5,
+  "sanoq": [
+   2.3,
+   2.7,
+   3.1
+  ],
+  "ton": -3,
+  "temp": 112,
+  "kuy": 2,
+  "nom": "sehrli-sharlar-1",
+  "matn": {
+   "intro": "Salom, bolajonlar! Sharlarning rangini topamiz!",
+   "q1": "Bu shar qanday rangda?",
+   "q2": "Bunisi-chi? Qanday rang?",
+   "q3": "Bu shar qanday rangda?",
+   "q4": "Bunisi-chi? Qanday rang?",
+   "q5": "Bu shar qanday rangda?",
+   "a1": "Qizil! Qizil olma!",
+   "a2": "Sariq! Sariq limon!",
+   "a3": "Yashil! Yashil bodring!",
+   "a4": "Ko'k! Ko'k kit!",
+   "a5": "Binafsharang uzum!",
+   "outro": "Barakalla! Beshta rangni bilib oldik! Yana o'ynaymizmi?"
+  }
+ }
+}

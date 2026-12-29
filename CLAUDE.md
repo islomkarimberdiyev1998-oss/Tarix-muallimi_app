@@ -187,7 +187,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Qoida: son, foiz, yil, sana va voqea-hikoya savol qilinmaydi – faqat joy nomlari, ismlar, atamalar, tashkilotlar, shartnomalar. Skript raqamli qatorni rad etadi.
 
 ## Bolalar videosi – «Kim yashiringan?» (YouTube @uzbekbabystv)
-- `bash jimi/bolalar/build.sh [papka]` → `mita_out/bolalar/kim-yashiringan-1.mp4` (40 s, 1080×1920, kreditsiz): `scene.js` (SVG sahna `frame(t)`: `Q` topishmoqlar, `NM`/`AN` hayvonlar, `CL` ko‘rinib turgan qismi, `BG` fonlar), `render.js` (Playwright kadrlar), `tts.py` (edge-tts, Madina), `audio.py` (o‘z musiqamiz va effektlar).
+- `bash jimi/bolalar/build.sh <qism>` → `mita_out/bolalar/<nom>.mp4` (40 s, 1080×1920, kreditsiz). Qismlar `qism.json` da (ovoz matni, vaqtlar, musiqa toni/tempi/kuyi): `kim1`, `kim2` («Kim yashiringan?»), `rang1` («Sehrli sharlar»).
+  `scene.js` – asosiy SVG sahna `frame(t)` (`Q`, `NM`/`AN`, `CL`, `CY`, `BI` fonlar); boshqa qism – `<qism>.js` shuni o‘zgartiradi yoki `frame` ni almashtiradi. `render.js` (Playwright), `tts.py` (Madina), `audio.py` (ovoz ustma-ust tushsa to‘xtaydi).
+- Har kuni 2 ta yangi video; ishlatilgan hayvon va mavzular – `jimi/bolalar/tarix.md` (takrorlanmasin, har safar to‘ldiriladi).
 - Kanalga joylash – faqat foydalanuvchi videoni ko‘rib tasdiqlagach.
 
 ## Rasmli ertaklar (YouTube @uzbekbabystv, 16:9, ~5 daqiqa)
