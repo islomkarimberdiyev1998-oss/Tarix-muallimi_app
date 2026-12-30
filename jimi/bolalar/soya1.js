@@ -1,0 +1,48 @@
+// «Soyasini top!» – 5 ta narsa: devordagi soya, keyin chiroq yonib narsaning o'zi ko'rinadi
+T0=4.6;RD=6;OUT=34.6;const AT=3.5;
+const face=(y,t,w=56,r=30)=>eye(-w,y,r,t)+eye(w,y,r,t)+smile(0,y+38,24)+G(`translate(0 ${y+32})`,cheeks(w+44,0));
+const bug=(x,y,t)=>[0,1,2].map(i=>{const u=(t*.5+i/3)%1;return S(`M${x+i*14-14} ${y-u*110} q16 -20 0 -40`,'#fff',10,`opacity="${.8*sin(PI*u)}"`)}).join('');
+const choynak=t=>S('M170 -60 C290 -90 300 110 160 100','#2b6fd0',40)+P('M-165 60 C-250 40 -240 -70 -310 -110 L-262 -140 C-200 -110 -190 -50 -150 -40 Z','#2b6fd0','stroke="#2b6fd0" stroke-width="14" stroke-linejoin="round"')+E(0,30,195,170,'#3f8cf0')+`<rect x="-105" y="180" width="210" height="34" rx="17" fill="#2b6fd0"/>`+P('M-110 -112 Q0 -205 110 -112 Z','#2b6fd0','stroke="#2b6fd0" stroke-width="16" stroke-linejoin="round"')+E(0,-186,30,30,'#ffd91f')+[-120,-60,60,120].map(x=>E(x,130-abs(x)*.25,15,22,'#fff')).join('')+E(0,142,15,22,'#fff')+face(5,t);
+const soyabon=t=>S('M0 -150 V190 Q0 245 50 245 Q98 245 98 195','#8a4b22',24)+P('M0 -255 V-215','#ff8b2e','stroke="#ff8b2e" stroke-width="22" stroke-linecap="round"')+P('M-285 20 C-280 -140 -150 -225 0 -225 C150 -225 280 -140 285 20 Q238 -30 190 20 Q142 -30 95 20 Q48 -30 0 20 Q-48 -30 -95 20 Q-142 -30 -190 20 Q-238 -30 -285 20 Z','#ff4d8d')+P('M-95 20 C-95 -90 -50 -190 0 -225 C50 -190 95 -90 95 20 Q48 -30 0 20 Q-48 -30 -95 20 Z','#ffd91f')+P('M-285 20 C-280 -140 -150 -225 0 -225 C-120 -180 -180 -90 -190 20 Q-238 -30 -285 20 Z','#38b6ff')+P('M285 20 C280 -140 150 -225 0 -225 C120 -180 180 -90 190 20 Q238 -30 285 20 Z','#38b6ff')+face(-100,t,48,28);
+const gild=(x,t)=>G(`translate(${x} 130) rotate(${t*200})`,E(0,0,74,74,'#33304a')+E(0,0,38,38,'#e9e6f5')+S('M-28 0 H28 M0 -28 V28','#a49fc4',10));
+const mashina=t=>P('M-150 -20 L-105 -150 Q-95 -172 -70 -172 H80 Q105 -172 120 -150 L185 -20 Z','#d9273f','stroke="#d9273f" stroke-width="26" stroke-linejoin="round"')+P('M-118 -28 L-84 -136 H-12 V-28 Z','#bdeaff')+P('M16 -28 V-136 H84 L142 -28 Z','#bdeaff')+`<rect x="-285" y="-30" width="570" height="165" rx="62" fill="#f5334b"/>`+E(262,35,24,32,'#ffe14d')+E(-268,35,18,28,'#ff9d2e')+gild(-150,t)+gild(150,t)+G('translate(0 -8)',eye(-46,28,30,t)+eye(46,28,30,t)+smile(0,66,22)+cheeks(88,64));
+const soat=t=>{const r=sin(t*40)*5;return S('M-95 165 L-150 225 M95 165 L150 225','#e07a10',30)+[1,-1].map(d=>G(`scale(${d} 1) rotate(${r})`,P('M55 -205 C80 -285 200 -240 195 -135 Z','#ffd91f','stroke="#e89a10" stroke-width="10" stroke-linejoin="round"'))).join('')+`<rect x="-14" y="-260" width="28" height="60" fill="#e07a10"/>`+E(0,-262,36,18,'#e07a10')+E(0,10,215,215,'#ff8b2e')+E(0,10,172,172,'#fffaf0')+[0,3,6,9].map(i=>E(sin(i*PI/6)*142,10-cos(i*PI/6)*142,12,12,'#e07a10')).join('')+face(20,t,60,30)+S(`M0 -48 L${sin(t*2)*58} ${-48-cos(t*2)*58}`,'#4a1f9e',14)+S('M0 -48 L44 -72','#f5334b',14)+E(0,-48,13,13,'#4a1f9e')};
+const raketa=t=>P(`M-62 175 Q-80 ${260+sin(t*30)*20} 0 ${320+sin(t*24)*28} Q80 ${260+cos(t*30)*20} 62 175 Z`,'#ff8b2e')+P(`M-32 175 Q-40 230 0 ${262+sin(t*28)*16} Q40 230 32 175 Z`,'#ffe14d')+P('M-105 30 C-200 80 -215 160 -200 215 L-80 160 Z','#7b3ff2','stroke="#7b3ff2" stroke-width="14" stroke-linejoin="round"')+P('M105 30 C200 80 215 160 200 215 L80 160 Z','#7b3ff2','stroke="#7b3ff2" stroke-width="14" stroke-linejoin="round"')+P('M0 -310 C120 -220 150 -60 90 180 H-90 C-150 -60 -120 -220 0 -310 Z','#f4f1ff')+P('M0 -310 C62 -264 100 -200 115 -130 Q0 -170 -115 -130 C-100 -200 -62 -264 0 -310 Z','#f5334b')+`<rect x="-96" y="118" width="192" height="34" fill="#38b6ff"/>`+face(-40,t,48,30);
+const C=[['CHOYNAK','#2b7be4',choynak,'Unda choy damlaymiz',210,['#ffb3d1','#fff0dc']],['SOYABON','#ff4d8d',soyabon,'Yomg‘irda kerak',205,['#8a7bff','#e8e3ff']],['MASHINA','#f5334b',mashina,'To‘rtta g‘ildiragi bor',205,['#4cc9b0','#e2fff4']],['SOAT','#ff8b2e',soat,'Vaqtni ko‘rsatadi',250,['#5aa9ff','#e4f3ff']],['RAKETA','#7b3ff2',raketa,'Koinotga uchadi',225,['#ffb547','#fff2d0']]];
+const SIL=`<defs><filter id="sil" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .32  0 0 0 1 0"/></filter></defs>`;
+// kuchukcha: (0,0) – oyoq osti; q – qo'ldagi fonar burchagi
+const fonar=()=>`<rect x="-26" y="-60" width="52" height="150" rx="18" fill="#ffb02e"/>`+P('M-34 -60 L-54 -125 H54 L34 -60 Z','#e07a10','stroke="#e07a10" stroke-width="10" stroke-linejoin="round"')+E(0,-126,54,16,'#fff7c2');
+function dog(t,up=0,lx=.5){const er=d=>G(`scale(${d} 1) rotate(${sin(t*5)*6+(up?-14:0)} 120 -450)`,E(178,-370,58,122,'#a8683a','transform="rotate(-12 178 -370)"'));
+ return G(`translate(-130 -90) rotate(${-30+sin(t*12)*20})`,S('M0 0 Q-20 -90 -70 -130','#e9b57a',38))+E(0,-145,135,148,'#f3c78f')+E(0,-118,86,106,'#fff6e6')+E(-70,-20,60,33,'#fff6e6')+E(70,-20,60,33,'#fff6e6')
+ +G(R(28+(up?60:0)+sin(t*7)*6,-105,-215),E(-130,-165,36,78,'#f3c78f')+E(-132,-105,34,29,'#fff6e6'))
+ +E(0,-370,178,145,'#f7d3a3')+E(74,-398,72,78,'#c98a55')+er(1)+er(-1)+E(0,-318,84,62,'#fff6e6')+eye(-66,-398,40,t,lx)+eye(70,-398,40,t,lx)+cheeks(126,-330)+E(0,-350,32,23,'#3a2216')+smile(0,-318,26)+P(`M-14 -288 Q0 ${-252+sin(t*8)*6} 14 -288 Z`,'#ff6f8f','stroke="#ff6f8f" stroke-width="10" stroke-linejoin="round"')
+ +S('M-100 -240 Q0 -200 100 -240','#38b6ff',28)+E(0,-205,24,24,'#ffd91f')}
+const DX=235,DY=1790;
+const qol=(t,on)=>G(`translate(${DX+92} ${DY-225})`,G(R(on?-10:26),S('M0 40 L70 -40','#f3c78f',64)+G('translate(84 -78) rotate(10) scale(1.05)',fonar())+E(78,-30,38,34,'#fff6e6')));
+function xona(g,t,id){let s=sky(id,...g);for(let i=0;i<30;i++)s+=star(90+(i%6)*180+(floor(i/6)%2)*90,330+floor(i/6)*270,16,'#fff','opacity=".35"');
+ s+=`<rect y="1610" width="1080" height="310" fill="#c98a55"/><rect y="1590" width="1080" height="36" fill="#fff"/>`;for(let i=0;i<4;i++)s+=S(`M0 ${1690+i*72} H1080`,'#b27643',6);return s+E(620,1790,460,75,'#7b3ff2','opacity=".85"')+E(620,1790,385,56,'#a77bff')}
+const tray=(n,pop)=>`<rect x="215" y="196" width="650" height="112" rx="56" fill="#2b1d5a" opacity=".5"/>`+C.map((c,i)=>{const x=300+i*120;return star(x,256,34,'#fff','opacity=".3"')+(i<n?G(`translate(${x} 256) scale(${i==n-1?pop:1})`,star(0,0,38,'#ffd91f')):'')}).join('');
+round=function(k,u,t){const c=C[k],r=u-AT,on=r>=0;let s=SIL+xona(c[5],t,'x'+k);const o=back((u-.35)/.45),cx=560,cy=1030,Rr=405*max(0,o);
+ if(on)s+=G('translate(20 -160)',rays(t,.5*cl(r*4)));
+ else s+=P(`M${DX+190} ${DY-420} L${cx-Rr*.96} ${cy-60} L${cx+Rr*.7} ${cy+Rr*.72} Z`,'#fff6b0',`opacity="${.5*cl((u-.3)*4)}"`);
+ s+=E(cx,cy,Rr+22,undefined,on?c[1]:'#ffe14d',`opacity="${on?1:.55}"`)+E(cx,cy,Rr,undefined,on?'#fff':'#fff8cf');
+ const sw=1+[2.3,2.7,3.1].reduce((a,q)=>a+(u>q?.07*(1-cl((u-q)/.35)):0),0),sh=u>3.1&&!on?sin(t*55)*6:0;
+ if(o>0){if(!on)s+=G(`translate(${cx+sh} ${cy+8}) scale(${1.24*sw*max(0,o)}) rotate(${sin(t*2)*3})`,G('',c[2](t),'filter="url(#sil)"'))+(u>2.3?G(`translate(${cx+300} ${cy-300}) scale(${back((u-2.3)/.3)}) rotate(${sin(t*6)*10})`,E(0,0,95,95,'#ff4d6d','stroke="#fff" stroke-width="12"')+TX('?',0,52,150,'#fff')):'');
+  else s+=G(`translate(${cx} ${cy+8+sin(t*3)*12}) scale(${1.24+.22*max(0,1-r/.35)}) rotate(${sin(t*4)*4})`,c[2](t))+(k==0?bug(cx-370,cy-170,t):'')}
+ if(on)s+=E(cx,cy,Rr,undefined,'#fff',`opacity="${1-cl(r/.3)}"`);
+ const hop=on?-abs(sin(r*6.5))*60*cl(2.4-r):0;s+=E(DX,DY,150,24,'#000','opacity=".18"')+G(`translate(0 ${hop})`,G(`translate(${DX} ${DY}) scale(.92)`,dog(t,on))+qol(t,on));
+ if(on)s+=G(`translate(540 500) scale(${back(r/.4)}) rotate(${sin(t*5)*2})`,TX(c[0]+'!',0,0,c[4],c[1],'#fff',40))+confetti(r,55);
+ else s+=G(`translate(540 ${400-(1-back(u/.5))*500})`,`<rect x="-470" y="-70" width="940" height="236" rx="64" fill="#fff" stroke="#7b3ff2" stroke-width="12"/>`+TX('Bu nimaning soyasi?',0,28,88,'#4a1f9e')+TX(c[3],0,126,76,'#ff3f74'));
+ return s+tray(k+(on?1:0),on?back((r-.2)/.4):1)};
+intro=function(t){let s=SIL+xona(['#7b5cff','#e6ddff'],t,'xi');
+ [[250,900,0],[560,1010,3],[850,890,4]].forEach(([x,y,i],j)=>{const o=max(0,back((t-.1-j*.15)/.5));s+=E(x,y,185*o,undefined,'#fff8cf')+G(`translate(${x} ${y+sin(t*3+j)*10}) scale(${.52*o}) rotate(${sin(t*3+j)*6})`,G('',C[i][2](t),'filter="url(#sil)"'))});
+ s+=E(540,1770,170,26,'#000','opacity=".18"')+G(`translate(540 ${1770-abs(sin(t*4))*40}) scale(1.05)`,dog(t,1,sin(t*3)));
+ return s+G(`translate(540 470) scale(${back((t+.35)/.5)*(1+sin(t*5)*.015)}) rotate(${sin(t*3)*1.6})`,TX('SOYASINI',0,0,190,'#fff','#4a1f9e',34))+G(`translate(540 655) scale(${back((t+.2)/.5)}) rotate(${sin(t*3+2)*1.6})`,TX('TOP!',0,0,215,'#ffd91f','#4a1f9e',34))};
+outro=function(t){const u=t-OUT;let s=SIL+xona(['#4cc3ff','#d6f6ff'],t,'xo')+rays(t,.4);
+ [[235,900],[845,900],[215,1260],[865,1260],[540,1010]].forEach(([x,y],i)=>{const j=max(0,back((u-.1-i*.12)/.5));s+=G(`translate(${x} ${y-abs(sin(t*5+i))*28}) scale(${.6*j}) rotate(${sin(t*5+i)*6})`,C[i][2](t+i*.4))});
+ s+=E(540,1780,170,26,'#000','opacity=".18"')+G(`translate(540 ${1780-abs(sin(t*6))*50}) scale(1)`,dog(t,1,0));
+ s+=confetti(u)+confetti(u-2)+G(`translate(540 480) scale(${back(u/.5)}) rotate(${sin(t*4)*2})`,TX('BARAKALLA!',0,0,172,'#ffd91f','#4a1f9e',38))+(u>2.6?G(`translate(540 620) scale(${back((u-2.6)/.4)})`,TX('Yana o‘ynaymizmi?',0,0,96,'#fff','#4a1f9e',26)):'');
+ return s+tray(5,1)};
+frame=function(t){let s;if(t<T0)s=intro(t);else if(t<OUT){const k=min(4,floor((t-T0)/RD+1e-9));s=round(k,t-T0-k*RD,t)}else s=outro(t);
+ [0,1,2,3,4,5].forEach(i=>{const d=t-T0-i*RD;if(abs(d)<.22)s+=E(540,960,1150*(1-abs(d)/.22),undefined,C[i%5][1])});
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" font-family="Baloo" font-weight="800">${s}</svg>`};

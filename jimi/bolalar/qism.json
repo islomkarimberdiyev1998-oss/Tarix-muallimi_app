@@ -84,5 +84,63 @@
    "a5": "Binafsharang uzum!",
    "outro": "Barakalla! Beshta rangni bilib oldik! Yana o'ynaymizmi?"
   }
+ },
+ "kim3": {
+  "T0": 4.8,
+  "RD": 7.6,
+  "OUT": 35.2,
+  "n": 4,
+  "javob": 5.5,
+  "sanoq": [
+   4.3,
+   4.7,
+   5.1
+  ],
+  "ton": 4,
+  "temp": 118,
+  "kuy": 6,
+  "nom": "kim-yashiringan-3",
+  "matn": {
+   "intro": "Salom, bolajonlar! Kim yashiringan? Qani, topamiz!",
+   "q1": "Tongda hammani uyg'otadi, qu-qu-quu deydi. Kim bu?",
+   "a1": "Bu, xo'roz!",
+   "q2": "Dalada o't yeydi, bizga sut beradi. Kim bu?",
+   "a2": "Bu, sigir!",
+   "q3": "Asalni yaxshi ko'radi, qishda uxlaydi. Kim bu?",
+   "a3": "Bu, ayiq!",
+   "q4": "Gullar ustida uchadi, qanoti rang-barang. Kim bu?",
+   "a4": "Bu, kapalak!",
+   "outro": "Ofarin! Hammasini topdingiz! Yana o'ynaymizmi?"
+  }
+ },
+ "soya1": {
+  "T0": 4.6,
+  "RD": 6.0,
+  "OUT": 34.6,
+  "n": 5,
+  "javob": 3.5,
+  "sanoq": [
+   2.3,
+   2.7,
+   3.1
+  ],
+  "ton": -5,
+  "temp": 108,
+  "kuy": 3,
+  "nom": "soyasini-top-1",
+  "matn": {
+   "intro": "Salom, bolajonlar! Bugun soyasidan topamiz!",
+   "q1": "Unda choy damlaymiz. Bu nima?",
+   "q2": "Yomg'irda kerak bo'ladi. Bu nima?",
+   "q3": "To'rtta g'ildiragi bor. Bu nima?",
+   "q4": "Vaqtni ko'rsatadi. Bu nima?",
+   "q5": "Koinotga uchadi. Bu nima?",
+   "a1": "Bu, choynak!",
+   "a2": "Bu, soyabon!",
+   "a3": "Bu, mashina!",
+   "a4": "Bu, soat!",
+   "a5": "Bu, raketa!",
+   "outro": "Barakalla! Hammasini topdingiz! Yana o'ynaymizmi?"
+  }
  }
 }
