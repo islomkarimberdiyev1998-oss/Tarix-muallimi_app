@@ -1477,3 +1477,100 @@ DAYS[15] = ('2026-12-29', [
     ('ortiqcha', 11, "Ortiqcha javobni toping: Turkiy davlatlar tashkilotining a’zo davlatlari.",
      ["Tojikiston", "Turkiya", "Qozog‘iston", "Ozarbayjon"]),
 ])
+
+DAYS[16] = ('2026-12-30', [
+    # ---- 5-sinf ----
+    ('oddiy', 5, "Ibtidoiy odamlar isinish, ovqat pishirish va yirtqich hayvonlardan himoyalanish uchun nimadan foydalanishni o‘rganishgan?",
+     ["olovdan", "elektrdan", "bug‘ mashinasidan", "temir pechdan"]),
+    ('tanlash', 5, "Qadimgi odamlarning ixtirolarini tanlang.\n"
+     "1) kamon va o‘q; 2) sopol idish; 3) g‘ildirak; 4) bug‘ mashinasi.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    ('hisob', 5, "Alisher Navoiy 1441-yilda tug‘ilgan. 2026-yilda uning tavalludiga necha yil to‘ladi?",
+     ["585 yil", "575 yil", "595 yil", "485 yil"]),
+    ('ortiqcha', 5, "Ortiqcha javobni toping: ibtidoiy odamlarning mashg‘ulotlari.",
+     ["kitob bosish", "ovchilik", "termachilik", "baliqchilik"]),
+    # ---- 6-sinf ----
+    ('oddiy', 6, "Rozetta toshidagi yozuvlar asosida Misr iyerogliflarini birinchi bo‘lib o‘qigan olim kim?",
+     ["Fransua Shampolon", "Gerodot", "Genrix Shliman", "Vasiliy Bartold"]),
+    ('nuqta', 6, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "Gomerning … A … dostonida yunonlarning … B … shahri uchun olib borgan urushi tasvirlangan.",
+     ["A – «Iliada»; B – Troya", "A – «Odisseya»; B – Sparta", "A – «Iliada»; B – Karfagen", "A – «Avesto»; B – Troya"]),
+    ('tn', 6, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Aristotel Rimda Yuliy Sezarning ustozi bo‘lgan.\n"
+     "2) Sokrat Afinada yashagan faylasuf bo‘lgan.\n"
+     "3) Aflotun (Platon) Sokratning shogirdi bo‘lgan.",
+     ["N, T, T", "T, T, T", "N, N, T", "N, T, N"]),
+    ('moslash', 6, "Qadimgi yodgorliklarni ular joylashgan hududlar bilan moslashtiring.\n"
+     "1) Afrosiyob; 2) Tuproqqal’a; 3) Dalvarzintepa; 4) Erqo‘rg‘on.\n"
+     "a) Qashqadaryo; b) Xorazm; c) Samarqand; d) Surxondaryo.",
+     ["1-c, 2-b, 3-d, 4-a", "1-b, 2-c, 3-d, 4-a", "1-c, 2-d, 3-b, 4-a", "1-c, 2-b, 3-a, 4-d"]),
+    # ---- 7-sinf ----
+    ('oddiy', 7, "Afrosiyobdagi devoriy suratlarda elchilarni qabul qilayotgani tasvirlangan VII asr Samarqand hukmdori kim?",
+     ["Varxuman", "Devashtich", "G‘urak", "Tarxun"]),
+    ('xron', 7, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Tohiriylar davlatining tashkil topishi; 2) Ismoil Somoniyning Amr ibn Laysni yengishi; "
+     "3) Muqanna qo‘zg‘oloni; 4) Qoraxoniylarning Buxoroni egallashi.",
+     ["3, 1, 2, 4", "1, 3, 2, 4", "3, 2, 1, 4", "3, 1, 4, 2"]),
+    ('sabab', 7, "Mo‘g‘ullar bosqini arafasida Xorazmshohlar davlati zaiflashuvining sabablaridan biri nima edi?",
+     ["Muhammad Xorazmshoh bilan onasi Turkon xotun o‘rtasidagi kelishmovchilik va amirlarning tarqoqligi",
+      "davlatning Amir Temur tomonidan bosib olingani", "arablarning shimoldan hujumi", "Xorazmshohning Xitoyga ko‘chib ketgani"]),
+    ('ortiqcha', 7, "Ortiqcha javobni toping: mo‘g‘ul bosqinchilariga qarshi kurashgan qahramonlar.",
+     ["Mahmud Yalavoch", "Temur Malik", "Jaloliddin Manguberdi", "Najmiddin Kubro"]),
+    # ---- 8-sinf ----
+    ('oddiy', 8, "1703-yilda Pyotr I asos solgan va keyinchalik Rossiya poytaxti bo‘lgan shahar qaysi?",
+     ["Sankt-Peterburg", "Moskva", "Novgorod", "Kiyev"]),
+    ('moslash', 8, "Hukmdorlarni ular mansub bo‘lgan sulolalar bilan moslashtiring.\n"
+     "1) Abdullaxon II; 2) Imomqulixon; 3) Muhammad Rahimbiy; 4) Elbarsxon.\n"
+     "a) Mang‘itlar; b) Arabshohiylar; c) Shayboniylar; d) Ashtarxoniylar.",
+     ["1-c, 2-d, 3-a, 4-b", "1-d, 2-c, 3-a, 4-b", "1-c, 2-a, 3-d, 4-b", "1-c, 2-d, 3-b, 4-a"]),
+    ('hisob', 8, "Pyotr I 1682-yildan 1725-yilgacha hukmronlik qilgan. Uning hukmronligi necha yil davom etgan?",
+     ["43 yil", "33 yil", "53 yil", "41 yil"]),
+    ('tn', 8, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Xristofor Kolumb Ispaniya qirolligi xizmatida bo‘lgan.\n"
+     "2) Vasko da Gama Amerikani kashf etgan.\n"
+     "3) Magellan ekspeditsiyasi dunyo bo‘ylab birinchi sayohatni amalga oshirgan.",
+     ["T, N, T", "T, T, T", "N, N, T", "T, N, N"]),
+    # ---- 9-sinf ----
+    ('oddiy', 9, "1815-yilda Napoleon uzil-kesil mag‘lubiyatga uchragan jang qaysi?",
+     ["Vaterloo jangi", "Borodino jangi", "Austerlis jangi", "Leypsig jangi"]),
+    ('sabab', 9, "Yaponiyada Meyji islohotlari o‘tkazilishining asosiy sababi nima edi?",
+     ["mamlakatni modernizatsiya qilib, G‘arb davlatlariga qaramlikdan saqlanish zarurati", "Xitoyning Yaponiyani bosib olishi",
+      "Rossiyaning talabi", "syogunlarning Amerikaga ko‘chib ketishi"]),
+    ('tanlash', 9, "XIX asr oxirida Rossiya imperiyasi tarkibidagi Turkiston o‘lkasi ma’muriy birliklarini tanlang.\n"
+     "1) Sirdaryo viloyati; 2) Kaspiyorti viloyati; 3) Samarqand viloyati; 4) Buxoro amirligi.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    ('nuqta', 9, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "1876-yilda Qo‘qon xonligi tugatilib, uning o‘rnida … A … viloyati tuzildi; uning birinchi harbiy gubernatori … B … bo‘ldi.",
+     ["A – Farg‘ona; B – M. D. Skobelev", "A – Farg‘ona; B – K. P. fon Kaufman", "A – Sirdaryo; B – M. D. Skobelev", "A – Samarqand; B – M. G. Chernyayev"]),
+    ('ortiqcha', 9, "Ortiqcha javobni toping: XIX asr Qo‘qon adabiy muhiti shoirlari.",
+     ["Alisher Navoiy", "Muqimiy", "Furqat", "Zavqiy"]),
+    # ---- 10-sinf ----
+    ('oddiy', 10, "1939-yilda xalq hashari yo‘li bilan 45 kunda qazilgan yirik kanal qaysi?",
+     ["Katta Farg‘ona kanali", "Qarshi magistral kanali", "Amu-Buxoro kanali", "Qoraqum kanali"]),
+    ('xron', 10, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Qoraqalpog‘iston ASSRning O‘zSSR tarkibiga kiritilishi; 2) SSSRning tuzilishi; "
+     "3) Tojikistonning ittifoqdosh respublikaga aylanishi; 4) O‘zSSRning tuzilishi.",
+     ["2, 4, 3, 1", "4, 2, 3, 1", "2, 3, 4, 1", "2, 4, 1, 3"]),
+    ('tn', 10, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Toshkentdagi kuchli zilzila 1986-yilda sodir bo‘lgan.\n"
+     "2) Sharof Rashidov 1959–1983-yillarda O‘zbekiston Kompartiyasi MK birinchi kotibi bo‘lgan.\n"
+     "3) «Paxta ishi» 1980-yillarda avj olgan.",
+     ["N, T, T", "T, T, T", "N, N, T", "N, T, N"]),
+    ('sabab', 10, "«Sovuq urush» boshlanishining asosiy sababi nima edi?",
+     ["SSSR va AQSh boshchiligidagi bloklar o‘rtasidagi mafkuraviy va geosiyosiy raqobat", "Germaniyaning qayta qurollanishi",
+      "Yaponiyaning AQShga hujumi", "Millatlar Ligasining tarqatib yuborilishi"]),
+    ('ortiqcha', 10, "Ortiqcha javobni toping: Ikkinchi jahon urushidagi bosqinchi «o‘q» davlatlari.",
+     ["Fransiya", "Germaniya", "Italiya", "Yaponiya"]),
+    # ---- 11-sinf ----
+    ('hisob', 11, "Toshkentda Amir Temur haykali 1993-yilda o‘rnatilgan. 2026-yilda o‘rnatilganiga necha yil to‘ladi?",
+     ["33 yil", "23 yil", "35 yil", "31 yil"]),
+    ('moslash', 11, "Muzey va tarixiy obidalarni ular joylashgan shaharlar bilan moslashtiring.\n"
+     "1) Temuriylar tarixi davlat muzeyi; 2) Ichan qal’a; 3) I. Savitskiy nomidagi san’at muzeyi; 4) Ulug‘bek rasadxonasi muzeyi.\n"
+     "a) Samarqand; b) Nukus; c) Toshkent; d) Xiva.",
+     ["1-c, 2-d, 3-b, 4-a", "1-d, 2-c, 3-b, 4-a", "1-c, 2-b, 3-d, 4-a", "1-c, 2-d, 3-a, 4-b"]),
+    ('tanlash', 11, "Tarixiy markazlari UNESCO Butunjahon merosi ro‘yxatiga kiritilgan O‘zbekiston shaharlarini tanlang.\n"
+     "1) Xiva; 2) Buxoro; 3) Shahrisabz; 4) Navoiy.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    ('oddiy', 11, "Temuriylar tarixi davlat muzeyi Toshkentda qaysi yili ochilgan?",
+     ["1996-yilda", "1991-yilda", "2001-yilda", "1993-yilda"]),
+])
