@@ -186,3 +186,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `us1` – «Qamariddin Usmonov 1-qism» (O‘zbekiston 1917–1991, 19 mavzu), `us2` – «Qamariddin Usmonov 2-qism» (istiqlol davri, 22), `lf` – «Mo‘yli Falsafa: Jahon tarixi» (1918–2008, 36).
 - `python3 jimi/kitob/build.py` ← `jimi/kitob/<kitob>-NN.txt` (`# mavzu nomi`, keyin `savol|to‘g‘ri|xato|xato|xato`) → `kitoblar.json`; har mavzuga 70 test. Mavzu fayli yo‘q bo‘lsa – hali tuzilmagan.
 - Qoida: son, foiz, yil, sana va voqea-hikoya savol qilinmaydi – faqat joy nomlari, ismlar, atamalar, tashkilotlar, shartnomalar. Skript raqamli qatorni rad etadi.
+
+## `/cloud-to-zoom` – bulutdan zoom videosi (loyiha skill'i)
+- `.claude/skills/cloud-to-zoom/` (`SKILL.md`, `cloud_zoom.py RASM CHIQISH.mp4 [--x --y] [--dur] [--zoom] [--size]`) → `mita_out/teaser/` (gitignore): bulut bilan boshlanib, bulutlar tarqaladi, kamera nishonga yaqinlashadi.
