@@ -1,0 +1,71 @@
+# 35-mavzu. Markaziy Osiyo mamlakatlari taraqqiyot yo‘llari
+Markaziy Osiyoda yakka hokimlikka asoslangan qishloq xo‘jaligi tizimi qanday ataladi?|monokultura|konformizm|federalizm|totalitarizm
+Befarqlik va loqaydlik kayfiyati qanday atama bilan ataladi?|konformizm|monokultura|etnokratiya|kosmopolitizm
+Tojikistonda dastlab qanday tizimni saqlab qolishga urinilgan?|«real sotsializm»|liberal demokratiya|monarxiya|islom davlati
+Qirg‘izistonda qanday islohotlar o‘tkazildi?|liberal-demokratik islohotlar|milliy-totalitar islohotlar|monarxik islohotlar|harbiy islohotlar
+Qozog‘istonda iqtisodiyotni erkinlashtirish qanday usul orqali amalga oshirildi?|«boshqariladigan demokratiya»|«shoksiz sotsializm»|«oq inqilob»|«harbiy rejim»
+Turkmanistonda qanday tuzum barpo etildi?|milliy-totalitar tuzum|parlament respublikasi|federativ tuzum|konstitutsion monarxiya
+O‘zbekistonda bozor iqtisodiyotiga qanday o‘tish usuli tanlandi?|bosqichma-bosqich o‘tish|shok terapiyasi|bir kunda erkinlashtirish|bozorni rad etish
+Qozoqlar uch qismga bo‘lingan urug‘ ittifoqi qanday atalgan?|juzlar|ulus|to‘plar|qabila sho‘rolari
+Qozog‘istonda milliy o‘zlikni anglash cho‘qqisi bo‘lgan voqea qaysi shaharda bo‘lgan?|Olmaotada|Ostonada|Chimkentda|Qarag‘andada
+Qozog‘istonda kompartiya rahbari bo‘lib, Prezident saylangan kim?|N. Nazarboyev|D. Kunayev|G. Kolbin|K. Tokayev
+Qozog‘iston milliy valutasi qanday atalgan?|tenge|som|manat|somoni
+Qozog‘iston poytaxti qaysi shahardan Ostonaga ko‘chirildi?|Olmaotadan|Chimkentdan|Qarag‘andadan|Semeydan
+Qozog‘istonda Prezident qoshidagi maslahat organi qanday atalgan?|Qozog‘iston xalqlari Assambleyasi|Jo‘qorg‘i Kengesh|Xalq maslahati|Iqtisodiy Kengash
+Qozog‘istonda parlament palatalari qanday atalgan?|senat va majlis|Jo‘qorg‘i Kengesh|Oliy Majlis va Senat|Duma va Federatsiya
+Yadro sinovlariga qarshi harakat qaysi respublikada kuchaydi?|Qozog‘istonda|Turkmanistonda|Tojikistonda|Armanistonda
+Qozog‘iston hududidagi Rossiya ijaraga olgan kosmodrom qaysi?|Baykonur|Plesetsk|Kapustin Yar|Vostochniy
+Qozog‘iston Rossiya va Belorussiya bilan qanday ittifoq tuzdi?|bojxona ittifoqi|harbiy blok|yagona federatsiya|valuta uyushmasi
+Qozog‘iston a’zo bo‘lgan mintaqaviy tashkilot qaysi?|Shanxay Hamkorlik Tashkiloti|ASEAN|Arab Ligasi|OPEK
+Qirg‘izistonning birinchi prezidenti etib saylangan akademik kim?|A. Akayev|Q. Bakiyev|A. Atambayev|S. Jeenbekov
+Qirg‘iziston parlamenti qanday atalgan?|Jo‘qorg‘i Kengesh|Majlisi Oliy|Xalq maslahati|Senat
+Qirg‘iziston poytaxtining yangi nomi qaysi?|Bishkek|Frunze|O‘sh|Toqmoq
+Qirg‘izistonning milliy valutasi qanday atalgan?|som|tenge|manat|somoni
+Rus mutaxassislarini saqlab qolish uchun ochilgan universitet qaysi?|Slavyan universiteti|Rossiya-Tojik universiteti|Yevrosiyo universiteti|Turk universiteti
+Qirg‘izistonda hukumatni ag‘dargan voqea qanday atalgan?|«Lola inqilobi»|«atirgul inqilobi»|«zarg‘aldoq inqilobi»|«baxmal inqilob»
+Akayevdan keyin Prezident bo‘lgan kim?|Q. Bakiyev|F. Kulov|A. Beknazarov|R. Otunboyeva
+Qirg‘iziston sanoatida yetakchi o‘rin tutuvchi mahsulot qaysi?|oltin|paxta|aluminiy|gaz
+Turkmaniston kompartiyasi rahbari bo‘lib Prezident saylangan kim?|S. Niyozov|G. Berdimuhamedov|A. Orazov|B. Shixmurodov
+Niyozov qanday unvon bilan atalgan?|Turkmanboshi|Sardor|Oqsoqol|Buyuk xon
+Turkmanistonda Qur’oni karim bilan tenglashtirilgan kitob qaysi?|«Ruxnoma»|«Turkmannoma»|«Saodat yo‘li»|«Ma’naviyat daftari»
+Turkmanboshi qabul qilgan majburiy axloqiy hujjat qanday atalgan?|«Turkmanlarning ma’naviyat kodeksi»|«Turkman xartiyasi»|«Fuqaro ustavi»|«Sodiqlik kitobi»
+Turkmanistonda yerga egalik qiluvchi dehqon qanday atalgan?|neyhan|fermer|pudratchi|kolxozchi
+Turkmanistonda oliy vakillik organi qaysi?|Xalq maslahati|Majlisi Oliy|Jo‘qorg‘i Kengesh|Senat
+Turkmanistonda qolgan yagona partiya qaysi?|Demokratik partiya|Kompartiya|Xalq fronti|Agrar partiya
+Niyozovdan so‘ng Prezident bo‘lgan kim?|G. Berdimuhamedov|A. Meredov|R. Berdiyev|O. Atayev
+Turkmanistonning tashqi siyosatida qanday maqom e’lon qilindi?|neytralitet|harbiy ittifoqchilik|protektorat|federatsiya
+Turkmanistonda birinchi masjid qurilgan shahar qaysi?|Ashxabodda|Marida|Toshhovuzda|Chorjo‘yda
+Tojikistonda milliy-demokratik «Uyg‘onish» harakati qanday atalgan?|«Rastoxez»|«Sayudis»|«Rux»|«Xalq ittifoqi»
+Islomiy partiya Tojikistonda qanday atalgan?|Islom tiklanish partiyasi|Musulmon birodarlar|Hizb ut-tahrir|Milliy qutqarish fronti
+Oliy Kengash raisi etib saylanib, hukumat tuzgan Xalq fronti vakili kim?|I. Rahmonov|S. A. Nuri|Q. Aslonov|R. Nabiyev
+Xalq fronti Dushanbeni qo‘lga olishiga qaysi armiya yordam berdi?|Rossiya motoo‘qchi diviziyasi|afg‘on mujohidlari|Eron qo‘riqchilari|Turk armiyasi
+Birlashgan tojik muxolifati rahbari kim?|S. A. Nuri|I. Rahmonov|D. Usmon|Q. Negmatov
+Tojikistonda Oliy Kengash chaqirilgan shimoliy shahar qaysi?|Xo‘jandda|Dushanbeda|Qo‘rg‘ontepada|Ko‘lobda
+Tojikiston parlamenti qanday atalgan?|Majlisi Oliy|Jo‘qorg‘i Kengesh|Xalq maslahati|Milliy Kengash
+Tojikistonda Rahmonov tayanadigan partiya qaysi?|Xalqdemokratik partiyasi|Kompartiya|Islom partiyasi|Demokratik partiya
+Tojikistonda muzokaralarda ishtirok etgan xalqaro tashkilot qaysi?|BMT|NATO|OPEK|ASEAN
+Markaziy Osiyoda qishloq xo‘jaligi nimaga moslashtirilgan edi?|markazga xomashyo tayyorlashga|ichki iste’mol sanoatiga|harbiy texnikaga|turizmga
+Yozuvning o‘zgartirilishi va qatag‘onlar nimaga zarar yetkazdi?|milliy o‘zlikni anglashga|neft qazib chiqarishga|paxta eksportiga|yo‘l qurilishiga
+Tojikiston, O‘zbekiston va Qirg‘izistonda qaysi tahdid faollashdi?|islom fundamentalizmi va terrorizm|monarxiya tarafdorlari|fashistik tashkilotlar|sionizm
+Qozog‘iston hududida yashovchi asosan shimoldagi millat qaysi?|ruslar|turkmanlar|tojiklar|armanlar
+Kompartiyaning mulkini Qozog‘iston hukumati nima qildi?|milliylashtirdi|sotib yubordi|Rossiyaga berdi|ijaraga qo‘ydi
+Qozog‘iston qaysi qurolni zararsizlantirishga rozi bo‘ldi?|raketa-yadro qurolini|kimyoviy qurolni|bakteriologik qurolni|dengiz minalarini
+Qozog‘iston eksport qiladigan asosiy mahsulotlardan biri qaysi?|neft va neft mahsulotlari|banan|kofe|ipak matolari
+Qirg‘izistonda «Qirg‘iziston» demokratik harakati nimaga da’vat etdi?|suverenitet va bozor islohotlariga|monarxiyaga qaytishga|kolxozlarni kengaytirishga|islom davlatiga
+Qirg‘iziston janubidagi to‘qnashuvlar qaysi xalqlar o‘rtasida bo‘lgan?|qirg‘izlar va o‘zbeklar|ruslar va nemislar|uyg‘urlar va tatarlar|tojiklar va turkmanlar
+Qirg‘izistonda uran ishlab chiqarish qaysi davlat bilan hamkorlikda amalga oshiriladi?|Rossiya|Xitoy|Fransiya|Yaponiya
+Turkmanistonda eng boy tabiiy boylik qaysi?|neft va gaz konlari|oltin konlari|temir rudasi|ko‘mir havzasi
+Turkmanistonda qishloq aholisi uchun hukumat qaysi dasturni amalga oshirdi?|«Yangi qishloq» dasturi|«Oq inqilob» dasturi|«Obod mahalla» dasturi|«Katta sakrash» dasturi
+Turkmanistonda oziq-ovqatning qolgan turlari qanday tarqatildi?|kartochkalar bilan|auksionda|bepul do‘konlarda|xususiy bozorda
+Turkmaniston qaysi mintaqaviy tashkilot bilan yaqin hamkorlik qiladi?|Osiyo iqtisodiy hamkorlik tashkiloti|ASEAN|Arab Ligasi|Yevropa Kengashi
+Turkmaniston gazini Ukrainaga qaysi davlat orqali yetkazish kelishildi?|Rossiya|Eron|Afg‘oniston|Gruziya
+Tojikistonda mustaqillikka erishishni murakkablashtirgan hodisa qaysi?|fuqarolik urushi|yer qimirlashi|neft inqirozi|qurg‘oqchilik
+Tojikistonda eksport qilinadigan qimmatbaho metall qaysi?|aluminiy|nikel|titan|mis
+Tojikiston muxolifati qayerdan tayanch topdi?|Afg‘oniston va Eron|Xitoy va Hindiston|Rossiya va Belorussiya|Turkiya va Suriya
+Tojikistonda eng yirik energiya manbasi bo‘lgan inshootlar qaysi?|GESlar|atom stansiyalari|quyosh stansiyalari|ko‘mir stansiyalari
+Sovet tuzumi qatag‘onlari Markaziy Osiyoda nimaga olib keldi?|milliy o‘zlikka zarar|iqtisodiy mustaqillik|til boyishi|diniy erkinlik
+Tojikistonning janubiy chegaralarini kimlar qo‘riqlagan?|Rossiya chegarachilari|Xitoy askarlari|NATO qo‘shinlari|Turk askarlari
+Tojikistonda koalitsion hukumatga kimlar kiritildi?|muxolifat vakillari|chet el vakillari|afg‘on qochoqlari|diniy xorijiy yetakchilar
+Tojikistonda qashshoqlikka qarshi dastur qaysi tashkilotlar homiyligida amalga oshirildi?|Xalqaro Valuta Fondi va Jahon banki|NATO va OPEK|ASEAN va SAARK|Arab Ligasi va ECO
+Tojikistonda kompartiya qanday vazifani qo‘ydi?|SSSRni qayta tiklash|monarxiya o‘rnatish|Afg‘onistonga qo‘shilish|neytralitet e’lon qilish
+Tojikistondagi Tog‘li mintaqa qanday atalgan?|Tog‘li Badaxshon|Tog‘li Qorabog‘|Zarafshon tog‘i|Pomir ostonasi

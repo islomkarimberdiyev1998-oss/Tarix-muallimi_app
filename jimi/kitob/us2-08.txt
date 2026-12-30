@@ -1,0 +1,71 @@
+# 8-mavzu. Milliy davlat boshqaruv hokimiyati tizimining shakllantirilishi
+Sovet davrida respublikada ijro etuvchi oliy organ qanday atalgan?|Ministrlar Soveti|Vazirlar Mahkamasi|Xalq komissarligi kengashi|Davlat kengashi
+Ijro hokimiyati maqomini o‘zgartirishga qaysi lavozim ta’sis etilishi turtki bo‘ldi?|Prezidentlik|Bosh vazirlik|Spikerlik|hokimlik
+Prezident huzurida tuzilgan hukumat qanday nomlandi?|Vazirlar Mahkamasi|Ministrlar Soveti|Davlat qo‘mitasi|Xalq kengashi
+Vazirlar Mahkamasiga rahbarlik vazifasi dastlab qaysi lavozimga yuklatilgan?|Vitse-Prezident|Spiker|Bosh prokuror|Senat raisi
+Vitse-Prezident lavozimi tugatilgach, qaysi lavozim ta’sis etildi?|Bosh vazir|Davlat kotibi|Bosh hokim|Vitse-spiker
+Vazirlar Mahkamasi qanday hokimiyatni amalga oshiradi?|ijro etuvchi|qonun chiqaruvchi|sud|nazorat qiluvchi prokurorlik
+Bosh vazir nomzodi kimning taklifiga binoan ko‘rib chiqiladi?|Prezident|Spiker|hokimlar|Oliy sud raisi
+Vazirlar Mahkamasi tarkibiga Qoraqalpog‘istondan kim kiradi?|Vazirlar Kengashining raisi|Juqorg‘i Kenges raisi|Bosh prokuror|hokim
+Vazirlar Mahkamasi qaysi hujjatni ishlab chiqib Oliy Majlisga taqdim etadi?|davlat budjetini|Konstitutsiyani|Prezident qasamyodini|sud hukmlarini
+Vazirlar Mahkamasi yagona qaysi siyosatni ta’minlaydi?|moliya, kredit va pul siyosati|diniy siyosat|partiya siyosati|harbiy blok siyosati
+Hukumatning ijtimoiy sohadagi yagona siyosati qaysi yo‘nalishlarni qamraydi?|fan, maorif, ekologiya|sud jazolari|saylov okruglari|monarxiya
+Vazirlar Mahkamasi qaroridan tashqari yana qanday hujjat chiqaradi?|farmoyish|farmon|qonun|hukm
+Konstitutsiya o‘zgartirilgach Vazirlar Mahkamasi tarkibida qaysi lavozim bo‘lmaydi?|Rais lavozimi|Bosh vazir|vazir|o‘rinbosar
+Vazirlar Mahkamasining boshqa a’zolari kimning taqdimiga binoan tasdiqlanadi?|Bosh vazir|Spiker|Senat raisi|Bosh prokuror
+Bozor iqtisodiyoti uchun boshqaruv qaysi usuldan voz kechdi?|ma’muriy-buyruqbozlikdan|huquqiy boshqaruvdan|iqtisodiy omillardan|o‘zini o‘zi idora etishdan
+Davlat reja qo‘mitasi o‘rniga qaysi vazirlik tuzildi?|Makroiqtisodiyot vazirligi|Savdo vazirligi|Sanoat vazirligi|Narx vazirligi
+Davlat ta’minot qo‘mitasi o‘rniga qanday uyushma tuzildi?|ulgurji va birja savdosi uyushmasi|paxta sanoati uyushmasi|qurilish banki uyushmasi|dehqon uyushmasi
+Davlat narx qo‘mitasi tugatilgach narx nazorati qaysi vazirlik tarkibiga o‘tdi?|Moliya vazirligi|Makroiqtisodiyot vazirligi|Tashqi ishlar vazirligi|Xalq ta’limi vazirligi
+Bank tizimi isloh qilinganda qaysi bank tugatildi?|Davlat banki|Markaziy bank|Paxtabank|G‘allabank
+Quyidagilardan qaysi biri mustaqillikda tuzilgan ixtisoslashtirilgan bank?|«Paxtabank»|«Sberbank»|«Volgabank»|«Tsentrobank»
+Sanoat va qurilish uchun qaysi aksiyadorlik bank tashkil etildi?|«O‘zsanoatqurilishbank»|«O‘zjamg‘armabank»|«Savdogarbank»|«Tadbirkorbank»
+Soliq va bojxona nazorati uchun qaysi qo‘mitalar tuzildi?|Davlat soliq va Bojxona qo‘mitalari|Narx va ta’minot qo‘mitalari|Plan va reja qo‘mitalari|Sud va adliya qo‘mitalari
+Davlat nazorati qo‘mitasi o‘rniga Prezident devonida nima tuzildi?|nazorat inspeksiyasi|tergov boshqarmasi|harbiy shtab|savdo palatasi
+Davlat suverenitetini amalga oshiruvchi tuzilmalardan biri qaysi?|Milliy xavfsizlik xizmati|Savdo vazirligi|Ta’minot qo‘mitasi|Narx qo‘mitasi
+Ilmiy kadrlarni baholash bilan bog‘liq qaysi organ tashkil etildi?|Oliy attestatsiya komissiyasi|Fanlar akademiyasi sudi|Matbuot komissiyasi|Ta’lim tribunali
+Tadbirkorlik va davlat mulki bo‘yicha qanday qo‘mita tashkil etildi?|Davlat mulkini boshqarish va tadbirkorlikni qo‘llash qo‘mitasi|Harbiy mulk qo‘mitasi|Yer kadastri sudi|Turizm qo‘mitasi
+Tashqi aloqalar uchun respublika tarixida birinchi marta qaysi vazirlik tuzildi?|Tashqi iqtisodiy aloqalar vazirligi|Sayyohlik vazirligi|Elchilik vazirligi|Bojxona vazirligi
+Ishlab chiqarish tarmoq vazirliklari nimalarga aylantirildi?|uyushma, konsern va korporatsiyalarga|sud palatalariga|harbiy korpuslarga|qo‘mita va sovetlarga
+Konstitutsiyaga ko‘ra mahalliy vakillik organlari qaysi?|xalq deputatlari Kengashlari|Oliy Majlis palatalari|qurultoylar|prokuraturalar
+Xalq deputatlari Kengashiga kim boshchilik qiladi?|hokim|oqsoqol|prokuror|sudya
+Qaysi hududlarda vakillik organlari tuzilmaydi?|shahar tarkibidagi tumanlarda|viloyat markazlarida|qishloq tumanlarida|Qoraqalpog‘istonda
+Mahalliy hokimiyat qanday ikki organga bo‘linadi?|vakillik va ijro|sud va tergov|harbiy va fuqarolik|saylov va nazorat
+Mahalliy ijro hokimiyati organi sifatida qaysi lavozim ta’sis etildi?|hokim|gubernator|rais|mudir
+Hokimlik tashkil etishda qaysi tarixiy davr tajribasidan foydalanildi?|Amir Temur davri|Somoniylar davri|Kushon davri|Chor mustamlaka davri
+Viloyat hokimlarini kim tayinlaydi?|Prezident|Bosh vazir|Oliy Majlis Spikeri|xalq deputatlari o‘zi
+Tuman va shahar hokimlarini kim tayinlaydi?|viloyat hokimi|Bosh vazir|Senat|Prezident
+Hokim tayinlash masalasi qayerda tasdiqlanadi?|tegishli xalq deputatlari Kengashida|Oliy sudda|Vazirlar Mahkamasida|referendumda
+Toshkent shahar tumanlari hokimlari kimning vakili hisoblanadi?|Toshkent shahar hokimining|Bosh vazirning|Spikerning|Bosh prokurorning
+Viloyat hokimlari joylarda kimning vakili hisoblanadi?|Prezidentning|Senatning|Vazirlar Mahkamasining|Oliy sudning
+Hokimlar kimga bo‘ysunmaydi, lekin hisob beradi?|xalq deputatlari Kengashiga|Prezidentga|Vazirlar Mahkamasiga|prokuraturaga
+Hokim o‘zi rahbarlik qiladigan organ faoliyati uchun qanday javobgar?|shaxsan|jamoaviy|javobgar emas|faqat moliyaviy
+Vazifasini uddalay olmagan hokimga nisbatan nima qo‘llanadi?|muddatidan oldin lavozimidan chetlashtirish|mukofotlash|umrbod tayinlash|yuqori lavozim
+Mahalliy hokimiyat vakolatiga kiruvchi masalalardan biri qaysi?|mahalliy budjetni shakllantirish|valyuta chiqarish|xalqaro shartnoma ratifikatsiyasi|armiyaga qo‘mondonlik
+Mahalliy hokimiyat fuqarolik bo‘yicha nimani qayd etishni ta’minlaydi?|fuqarolik holati aktlarini|diplomatik yorliqlarni|sud hukmlarini|birja bitimlarini
+Demokratik davlatda uchinchi mustaqil hokimiyat qaysi?|sud hokimiyati|ijro hokimiyati|matbuot|partiya
+Sud hokimiyati nimadan mustaqil ish yuritadi?|qonun chiqaruvchi, ijro hokimiyati va partiyalardan|Konstitutsiyadan|qonundan|xalqdan
+O‘zbekiston tarixida birinchi marta qaysi sud tuzildi?|Konstitutsiyaviy sud|Oliy sud|xo‘jalik sudi|harbiy sud
+Qoraqalpog‘istonda Konstitutsiyaviy nazorat bo‘yicha qanday organ tuzildi?|Konstitutsiyaviy nazorat qo‘mitasi|Oliy xo‘jalik sudi|Taftish komissiyasi|Saylov sudi
+Konstitutsiyaviy sud qaysi sohadagi mutaxassislardan tuziladi?|siyosat va huquq|tibbiyot va sport|savdo va moliya|harbiy va transport
+Konstitutsiyaviy sud nimaning mosligini aniqlaydi?|qonun va farmonlarning Konstitutsiyaga|narxlarning bozorga|soliqlarning budjetga|shartnomalarning savdo qoidasiga
+Konstitutsiyaviy sud Konstitutsiya va qonunlar bo‘yicha yana nima beradi?|sharh|farmon|jarima|qaror lug‘ati
+Sud ishlarida gumon qilinuvchining qaysi huquqi ta’minlanadi?|sud himoyasi huquqi|soliqdan ozod bo‘lish|deputatlik|harbiy xizmatdan voz kechish
+Sud hokimiyati nimaning ustunligini ta’minlash yo‘lida ishlaydi?|qonunning|hokimning|partiyaning|boylikning
+Jazo tizimini liberallashtirishga oid qonun nimaga o‘zgartirish kiritdi?|jinoyat va jinoyat-protsessual kodekslarga|Soliq kodeksiga|Oila kodeksiga|Yer kodeksiga
+Mustaqillikda O‘zbekistonda qanday boshqaruv shakli qaror topdi?|prezidentlik respublikasi|monarxiya|parlament monarxiyasi|federatsiya
+Sud hokimiyatida yuqori sudlardan biri qaysi?|Oliy xo‘jalik sudi|Savdo sudi|Arbitraj palatasi|Tribunal
+Xalq deputatlari Kengashlariga saylovlar qaysi tamoyil asosida o‘tadi?|ko‘ppartiyaviylik va muqobillik|yakka partiyalik|tayinlov|qur’a
+Banklar uchun islohotda nima oshirildi?|mustaqilligi va javobgarligi|davlat qaramligi|byurokratiyasi|cheklovi
+O‘zbekiston bank tizimida markaziy organ qaysi?|Markaziy bank|Davlat banki|Jamg‘arma kassasi|birja banki
+Tashqi iqtisodiy faoliyat bo‘yicha milliy bank qanday nom bilan tilga olingan?|Tashqi iqtisodiy faoliyat milliy banki|Paxtabank|Savdogarbank|Tadbirkorbank
+Qaysi sohalarda iqtisodiy mustaqil milliy kompaniyalar tashkil etildi?|sayyohlik, transport va madaniyat|harbiy sud|saylov|diplomatiya
+Hokimlar mahalliy ahamiyatga molik masalalarda qanday hujjat qabul qiladi?|majburiy qarorlar|konstitutsiyaviy qonun|kodeks|sud hukmi
+Mahalliy hokimiyat hududlarning qanday rivojlanishini ta’minlaydi?|iqtisodiy, ijtimoiy va madaniy|faqat harbiy|faqat diniy|faqat sport
+Mahalliy hokimiyat kommunal sohada nima qiladi?|xo‘jalikka rahbarlik qiladi|sud hukmlari chiqaradi|pul chiqaradi|diplomat tayinlaydi
+Mahalliy organlar hokimiyati tabiatga nisbatan qanday vazifa bajaradi?|atrof-muhitni muhofaza qiladi|resurslarni sotadi|o‘rmonlarni kesadi|cho‘llarni yo‘qotadi
+Hokimlar ijro organlarida qanday maqsadda Prezident va viloyat hokimi tomonidan tayinlanadi?|bog‘liqlikni ta’minlash uchun|soliq yig‘ish uchun|sud o‘tkazish uchun|saylovni bekor qilish uchun
+Mahalliy vakillik organlariga kimlar saylanadi?|saylov yoshiga yetgan fuqarolar|faqat amaldorlar|faqat partiya a’zolari|chet el fuqarolari
+Iqtisodiy islohot bo‘yicha Prezident huzurida qanday Kengash tuzildi?|idoralararo Kengash|harbiy Kengash|saylov Kengashi|diniy Kengash
+Sud tizimi haqidagi asosiy qonun qanday ataladi?|«Sudlar to‘g‘risida»|«Advokatura to‘g‘risida»|«Prokuratura to‘g‘risida»|«Arxivlar to‘g‘risida»
+Konstitutsiyaviy sud qaysi respublikaning Konstitutsiyasi muvofiqligi haqida xulosa beradi?|Qoraqalpog‘iston|Tojikiston|Qozog‘iston|Qirg‘iziston

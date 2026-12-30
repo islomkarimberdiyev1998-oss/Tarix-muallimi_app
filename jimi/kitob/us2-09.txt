@@ -1,0 +1,71 @@
+# 9-mavzu. Mahalliy o‘zini o‘zi boshqarishning tashkil etilishi
+O‘zbek jamiyatida jamoa bo‘lib yashashning sinalgan shakli nima?|mahalla|kolxoz|artel|qabila
+«Mahalla» so‘zi qaysi tildan kelib chiqqan?|arabcha|forscha|yunoncha|mo‘g‘ulcha
+«Mahalla» so‘zining asosi qaysi?|«Mahallun»|«Majlis»|«Madrasa»|«Masjid»
+Mahalla shaharlarda qanday birlik?|kichik hududiy birlik|harbiy okrug|soliq inspeksiyasi|sanoat tresti
+Yevropadan farqli ravishda mahallada turli tabaqalar qanday yashaydi?|yonma-yon|alohida kvartallarda|devor bilan ajratilgan|faqat boylar
+Mahallaga kim boshchilik qilgan?|oqsoqol|qozi|mingboshi|amin
+Mahalla oqsoqoli mahalladoshlarning qanday tadbirlari boshida turgan?|to‘y va ma’rakalar|harbiy yurishlar|sud majlislari|xalqaro muzokaralar
+Oqsoqol mahallaning qaysi ashyolarni ta’minlagan?|idish-tovoq va ko‘rpacha|qurol-yarog‘|traktorlar|pul-valyuta
+Oqsoqol oilaviy nizolarda qanday vazifani bajargan?|hakamlik|jazolash|soliq undirish|ko‘chirish
+Sovet tuzumi mahallani nima deb bilar edi?|mahalliychilik o‘zagi|davlatchilik negizi|sotsializm tayanchi|partiya uyasi
+Sovet davrida mahallalar haqida qaysi yo‘l tutilgan?|taqiqlanmagan, lekin boshqaruv tizimiga kiritilmagan|to‘liq taqiqlangan|davlat organiga aylantirilgan|parlamentga qo‘shilgan
+Mahalla qo‘mitalari sovet davrida aholiga nima berar edi?|ma’lumotnomalar|pensiyalar|viza|kredit
+Sovet davrida yirik shaharlarning yangi mavzelari qanday maqomda emas edi?|mahalla maqomida|shahar maqomida|tuman maqomida|viloyat maqomida
+Mustaqillikdan keyin yangi mahallalarga qanday nom qo‘yildi?|hududning tarixiy atalishiga mos|tartib raqami|chet el nomlari|partiya arboblari nomi
+Sovet davrida qishloqlardagi vakillik organlari qanday atalardi?|qishloq sovetlari|mahalla yig‘inlari|oqsoqollar kengashi|zemstvo
+Sovet davrida qishloq sovetlari kimga bo‘ysunardi?|tuman yoki shahar kengashlari ijroiya qo‘mitalariga|mahalla oqsoqoliga|Oliy sudga|diniy boshqarmaga
+Mustaqillikda o‘zini o‘zi boshqarish organlari nimadan ajratildi?|davlat hokimiyati tizimidan|xalqdan|mahalladan|qonundan
+Konstitutsiyaga ko‘ra o‘zini o‘zi boshqarish organlari qaysi?|fuqarolar yig‘inlari|partiya byurolari|kasaba qo‘mitalari|harbiy kengashlar
+O‘zini o‘zi boshqarish haqidagi qonun qishloqlarda qaysi organlarni tugatdi?|qishloq va posyolka sovetlarini|mahalla qo‘mitalarini|oqsoqollik lavozimini|fuqarolar yig‘inini
+Qishloq sovetlari o‘rniga nima tuzildi?|mahalla qo‘mitalari|qurultoylar|prokuraturalar|zemstvolar
+Mahalliy hokimiyat va o‘zini o‘zi boshqarish organlari munosabati qaysi qonunda belgilangan?|Mahalliy davlat hokimiyati to‘g‘risida|Fuqaroligi to‘g‘risida|Saylov to‘g‘risida|Jamoat birlashmalari to‘g‘risida
+Mahallalarni qo‘llab-quvvatlash uchun qanday jamg‘arma tuzildi?|«Mahalla» xayriya jamg‘armasi|«Sog‘lom avlod» jamg‘armasi|«Kamolot» jamg‘armasi|«Ekosan» jamg‘armasi
+Mahallalar faoliyatini yurituvchi gazeta qaysi?|«Mahalla»|«Xalq so‘zi»|«Turkiston»|«Ma’rifat»
+«Mahalla» jamg‘armalari qaysi qatlamlarga yordam bergan?|kam ta’minlangan oilalar, nogironlar va keksalarga|yirik mulkdorlarga|xorijiy sayyohlarga|harbiy qo‘mondonlarga
+Fuqarolar yig‘inining oqsoqol bilan birga ishlaydigan mansabdori kim?|mas’ul kotib|xazinachi|vakil|tekshiruvchi
+Qaysi mablag‘lar hisobidan oqsoqolga maosh tayinlandi?|mahalliy budjet|xususiy xayriya|chet el krediti|savdo daromadi
+O‘zini o‘zi boshqarish organlarining vazifalaridan biri qaysi?|fuqarolarga davlat ishlarida qatnashishda ko‘maklashish|sud hukmi chiqarish|valyuta chiqarish|armiyaga chaqirish
+O‘zini o‘zi boshqarish organlari o‘z hududlarida qanday tadbirlar o‘tkazadi?|ommaviy-madaniy|harbiy mashq|diplomatik qabul|birja savdosi
+Fuqarolar yig‘ini qanday organ?|kollegial organ|yakkaboshchi organ|sud organi|prokuratura organi
+Fuqarolar yig‘inini kim chaqiradi?|rais (oqsoqol)|prokuror|hokim yordamchisi|deputat
+Barcha aholini yig‘ish imkonsiz bo‘lsa yig‘in qanday o‘tkaziladi?|vakillik me’yorlari asosida|bekor qilinadi|sud zalida|yashirin
+Fuqarolar yig‘inining doimiy ishlovchi bo‘g‘ini kim?|rais (oqsoqol)|maslahatchi|prokuror|muxtor
+Qaysi qonun bilan o‘zini o‘zi boshqarish organlarining huquqi kengaytirildi?|yangi tahrirdagi qonun|eski qarorlar|sud hukmi|partiya ko‘rsatmasi
+Mahalla fuqarolar yig‘ini nimani eshitish huquqiga ega bo‘ldi?|korxona rahbarlarining ekologiya bo‘yicha hisobotlarini|sudyalarning maxfiy hisobotini|chet el elchilari nutqini|banklar balansini
+O‘zini o‘zi boshqarish organlari rahbarlarining qaysi ko‘rsatkichi oshib bormoqda?|ma’lumot darajasi|boyligi|mafkuraviy sodiqligi|harbiy unvoni
+Organlar qaysi tahdidning oldini olishga harakat qiladi?|diniy mutaassiblik kayfiyati|ob-havo o‘zgarishi|valyuta kursi|dengiz sathi
+Ogohlikka chaqiruvchi shior qaysi?|«O‘zingni, o‘z oilangni o‘zing asra»|«Kuchli davlatdan kuchli jamiyat sari»|«Tinchlik — hamma narsadan aziz»|«Yashasin mustaqillik»
+Mahallalarda tartibni saqlash uchun kimlar shakllantirildi?|mahalla posbonlari|mahalla sudyalari|mahalla askarlari|mahalla bankirlari
+Mahalla tantanalarda qaysi holatga yo‘l qo‘ymaslikka harakat qiladi?|dabdababozlik va manmanlikka|mehr-oqibatga|qo‘shnichilikka|sog‘lom turmushga
+Prezident tashabbusi bilan qaysi yil nomlandi?|«Obod mahalla yili»|«Sog‘lom avlod yili»|«Yoshlar yili»|«Oila yili»
+«Obod mahalla yili» dasturining maqsadlaridan biri nima?|mahallaning boshqaruvdagi roli va maqomini mustahkamlash|mahallalarni tugatish|soliqlarni oshirish|savdoni taqiqlash
+Dasturga ko‘ra mahallada yangi ish o‘rinlari qanday yaratiladi?|tadbirkorlik va xizmat sohasini rivojlantirish bilan|davlat idoralarini ko‘paytirish bilan|chet elga ko‘chirish bilan|harbiy xizmat bilan
+Dastur doirasida mahallalarda qaysi infratuzilma rivojlantiriladi?|gaz va toza suv tarmoqlari|temir yo‘l stansiyalari|aeroportlar|dengiz portlari
+Keksalarga nisbatan dasturda qaysi vazifa qo‘yildi?|e’tibor va g‘amxo‘rlikni kuchaytirish|uylaridan ko‘chirish|soliqni oshirish|mehnatga majburlash
+Bolalar uchun mahallada nima rivojlantirilishi ko‘zlandi?|bolalar sporti|harbiy tayyorgarlik|birja o‘yini|tog‘ konchiligi
+Mahalla aholisiga qaysi xizmatlarni yaxshilash ko‘zlandi?|tibbiy va sanatoriy-kurort|bankrotlik|diplomatik|sug‘urta sudi
+«Obod mahalla» guzarlari qanday binolar sifatida qurildi?|zamonaviy mahalla guzarlari|sud saroylari|harbiy shaharchalar|birja binolari
+Mustaqillikdan so‘ng mahalla tarixda birinchi marta nimaga aylandi?|fuqarolarning o‘zini o‘zi boshqaradigan tashkilotga|davlat vazirligiga|diniy markazga|savdo uyushmasiga
+Mahalla O‘zbekistonda qanday maskan sifatida ta’riflangan?|adolat maskani|sud zindoni|savdo maydoni|harbiy bazasi
+Demokratik jamiyatning xalqaro tamoyillaridan biri qaysi?|insonning xohish-irodasini erkin bildirishi|ko‘pchilikning ozchilikka bo‘ysunishi|mansabning merosiyligi|hisobot bermaslik
+O‘zbekiston demokratiyasi uchun asos qilib olingan qadriyatlar qaysi?|sharqona demokratik qadriyatlar|g‘arb individualizmi|sovet byurokratiyasi|feodal an’analar
+Sharqona demokratiyaning asosiy g‘oyasi nima?|hamjihatlik va jamoatchilik fikri|individualizm|inqilobiy keskinlik|yakka hokimlik
+G‘arb namunasi qanday falsafaga tayanadi?|individualizm|jamoaviylik|sinfiylik|fatalizm
+Demokratik o‘zgarishlar sur’ati nimaga mutanosib bo‘lishi kerak deb ko‘rsatilgan?|odamlar tafakkuri va ijtimoiy saviyasiga|chet el talabiga|soliq stavkasiga|narxlar darajasiga
+Oqsoqol beboshroq yoshlarga nisbatan qanday vazifa bajargan?|tartibga chaqirgan|jarima solgan|qamagan|haydab yuborgan
+Mahalla hayotining qaysi tarzi o‘zini o‘zi boshqarish tizimini keltirib chiqargan?|jamoa bo‘lib yashash|yakka xo‘jalik|ko‘chmanchilik|feodal qaramlik
+Mahalladagi odamlarni qo‘shnichilikdan tashqari nima bog‘laydi?|urf-odat va umumiy manfaatlar|soliq majburiyati|harbiy qasamyod|partiya a’zoligi
+Qaysi sohada mahallalar kichik biznesga sharoit yaratadi?|xizmat ko‘rsatish va savdo|kosmik soha|og‘ir mashinasozlik|neft qazib olish
+O‘zini o‘zi boshqarish organlari ta’lim muassasalari bilan qaysi ishlarda hamkorlik qiladi?|tarbiyaga oid masalalarda|sud jarayonida|harbiy operatsiyada|diplomatik qabulda
+Xorijiy vakillar O‘zbekiston mahalla tizimini nimaning asosi deb baholaydi?|fuqarolik jamiyatining|harbiy qudratning|bozor monopoliyasining|mustamlakachilikning
+Qaysi tashkilot faoliyati Prezident farmonlari ijrosida davlat organlariga ko‘maklashadi?|o‘zini o‘zi boshqarish organlari|xorijiy agentliklar|yozuvchilar uyushmasi|birja
+Mahallalarda qaysi xo‘jaliklarni tashkil etish organlar diqqat markazida?|fermer va dehqon xo‘jaliklari|kolxozlar|sovxozlar|harbiy xo‘jaliklar
+Tomorqa bilan bog‘liq qanday masala hal etilmoqda?|uchastkalardan samarali foydalanish|ularni tortib olish|ularni sotish|ularni o‘rmonga aylantirish
+O‘zini o‘zi boshqarish organlari aholining qaysi qismini ish bilan ta’minlashda ishtirok etadi?|muhtoj va ishsiz aholini|xorijliklarni|sudyalarni|deputatlarni
+Organlar voyaga yetmaganlarning nimasini himoya qiladi?|huquqlarini|banklarini|yerlarini|mandatini
+Obod mahalla dasturi amalga oshirilishi uchun qanday komissiya tuzildi?|respublika komissiyasi|harbiy komissiya|diplomatik komissiya|sud komissiyasi
+Mahalla guzarlari bilan birga yana nima barpo etildi?|bolalar sport inshootlari|harbiy bazalar|sud saroylari|qamoqxonalar
+Mahallada kam ta’minlanganlarga yordam qanday tamoyilda beriladi?|aniq yo‘naltirilgan tarzda|hammaga teng|qur’a bilan|tartibsiz
+Mahalla hayotida ma’naviy-axloqiy tarbiyaga oid qaysi vazifa qo‘yildi?|milliy qadriyatlarni asrab-avaylash|urf-odatlarni taqiqlash|chet el odatlarini majburlash|diniy mutaassiblikni kuchaytirish
+Demokratik jamiyatda davlat organlari nima qiladi?|saylanadi va saylovchilar oldida hisob beradi|tayinlanadi va hisobot bermaydi|meros orqali o‘tadi|qur’a bilan tanlanadi

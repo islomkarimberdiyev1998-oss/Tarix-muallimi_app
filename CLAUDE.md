@@ -16,7 +16,23 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
   adabiyotlar (tarixiy hujjatlar, xotiralar, tarixchilar asarlari, gazetalar) va
   darslikda yo‘q yangi ma’lumotlardan.
 - Darslik testlari (`questions2.json`, shu sinf) bilan ustma-ust tushgan savollar olib tashlanadi.
-- Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod7u.py`, `jimi/metod10u.py`.
+- Generatorlar: `jimi/metod5.py`, `jimi/metod6.py`, `jimi/metod7j.py`, `jimi/metod7u.py`, `jimi/metod10u.py`, `jimi/metod10j.py`.
+
+## «Qiziqarli tarix»: tangalar va o‘yinlar
+- `qz_*` bo‘limlari va Jumanji (`jm1`) **umumiy reytingga qo‘shilmaydi** —
+  `🪙 tanga` beradi (`cnQuiz`, `cnGame` – `index.html`; server `in_rating()` va `leaderboard()` ham ularni chiqarib tashlaydi).
+  Xronogame va Krossvord ham endi faqat tanga beradi, lekin avval olingan `xg-*`/`kr-*` ballari reytingda qoladi.
+  Shaxmat/Shashka Elo reytingi alohida qoladi, g‘alabalar qo‘shimcha ravishda tanga beradi.
+- Tangalar: oddiy bo‘limlar, anagramma, cheynvord, Xronogame bosqichi 5 tagacha (100% – 10);
+  yozma/xarita/tarixiy mantiq (`CN_HARD`) 20 tagacha (100% – 40); krossvord 20, jon yo‘qotmasa 40;
+  shaxmat/shashka partiyasi 10/20/40 (durang – yarmi, har daraja kuniga 3 marta).
+- «Tarixiy qal’a» (`qalaScreen`, `QA_ST`) – tangalar sarflanadigan o‘yin, serversiz, kompyuterga qarshi.
+  Ko‘rinish: hukmdorlar – animatsion multfilm portretlari (`QA_FACE`, `qaFace`: ko‘z qisadi, bosh tebranadi), davlat bayroqlari (`QA_FL`, `qaFlag`, hilpiraydi), `qaCrest`/`qaRuler`;
+  xarita – izometrik orol, bitta SVG (`qaMapSvg`, proyeksiya `qaJ`, 3D bloklar `qaBox`/`qaRoofG`/`qaCyl`/`qaDome`): har yer bloklardan devorli alohida qo‘rg‘on (`qaWalls`), olinmagan – qora, sotib olinadigan – yorug‘roq (oltin chiziq, narx), keyingi bosqichdagi – xira 🔒; atrofi o‘rmon; 🔍 – yaqinlashtirish (`QA_ZM`);
+  binolarda ishlayotgan aholi (`qaScene` → `{g: yer, s: [[x,y,svg]]}` chuqurlik bo‘yicha saralanadi, odam `qaP`/`qaM`, CSS animatsiyalar `.qa-sv .a*`).
+- «Mantiqiy jumboq» (`qz_jumboq`, `jumboqScreen`, ma’lumot `MN_D`: davlat–hukmdor–poytaxt–davr) – 10/20/40.
+- «So‘z zanjiri» (`qz_zanjir`, `zanjirScreen`, so‘zlar `wbAll()`: `qz_tshaxs`, `qz_davlat`, `qz_atama`, `MN_D`, `QA_ST`) – 5/7/10.
+
 
 ## «Tarix fani Olimpiadasi testlari» bo‘limi (`sections.olimpiada.topics`)
 - Generator va andoza: `jimi/olimp.py` (`TESTS` ga yangi olimpiada qo‘shiladi: ball oraliqlari + kalit).
@@ -76,6 +92,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - `jimi/ms_variant11..13.py` → `ms-11`…`ms-13` (umumiy yordamchi `jimi/ms_q.py`: `mc`, `map`, `venn`, `af`, `wq`, `save`).
 - `jimi/ms_pdf.py` ← `jimi/ms_pdf_data.json` → `ms-7`…`ms-10` (2025-yil may sinovlari: 23-may, 24-may va 2 ta namunaviy variant); xarita `img/q/msN-map1.jpg`, Venn `msN-venn1.svg` (skript chizadi). Muallif ismlari va havolalar yozilmaydi.
 
+- `python3 jimi/bank_var.py` – savollar bankidan (yangi darsliklar 6–11) takrorsiz variantlar: `ms-14…ms-17` va `att-y7…att-y10` (yo‘lakda 8–11-kataklar) (36–50 – `pedagogika` to‘plamlaridan).
+- `python3 jimi/ms_print.py [ms-7]` – ilovadagi variantni (35 test + 10 yozma) javobsiz PDF qiladi → `mita_out/msprint/` (+ `-kalit.txt`).
+
 ## «Mita» qo‘llanma kartalari
 - `python3 jimi/mita/qollanma.py [id|all]` ← `jimi/mita/qollanma_data.py` (`QOL`: id, sarlavha, [(ma’lumot, javob)]) → `mita_out/qollanma/`:
   jadval-rasm `qollanma_ID.jpg` (№ | Savol / Ma’lumot | Javob, yillar qizil, pastda @tarix_muallimi) va nusxa olinadigan matn `qollanma_ID.txt` («✅ ma’lumot» / «➖ javob»).
@@ -84,7 +103,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «tarix_muallimi Xronologiya Kitob» va «Xronogame»
 - `python3 jimi/xrono.py <PDF...>` ← xronologiya PDF’lari (6–11-sinf, yangi darsliklar) → `xrono.json` (faqat sana va voqea; mualliflar yozilmaydi), ilova ochganda yuklaydi.
 - Kurslar → 📚 Qo‘llanma → «tarix_muallimi Xronologiya Kitob» (`xrList`/`xrBook`: bo‘limlar, qidiruv).
-- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich reytingga 3 ball (`xg-K` yozuvi, `xgRate`, bir marta; «Yangi o‘yin» o‘chirmaydi). Holat `localStorage` `xg_st`.
+- Qiziqarli tarix → «Xronogame» (`QZ` `qz_xrono`, `xgScreen`/`xgPlay`): 70 bosqichli yo‘lak (chetida 622, 1370, 1501, 1776, 1991), har bosqichda 6 yil (yashil, o‘sish tartibida) – 6 voqea (sariq), 3 yurakcha; 👍/✋; 0 xato ⭐⭐⭐, 1 – ⭐⭐, 2 – ⭐; o‘tilgan bosqich tanga beradi (`xgCoin`: ⭐⭐⭐ – 10, kuniga bir marta; avval olingan `xg-K` ballari reytingda qoladi). Holat `localStorage` `xg_st`.
 
 ## «Zanjir» – kunlik 30 talik test PDF
 - `python3 jimi/zanjir/zanjir.py N` ← `jimi/zanjir/zanjir_data.py` (`DAYS[N] = (sana, 30 savol)`; savol: (tur, sinf, matn, [to‘g‘ri, xato×3])) → `mita_out/zanjir/Zanjir-N.pdf` + `-kalit.txt`.
@@ -95,7 +114,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## «Krossvord» (Qiziqarli tarix, `sections.qz_kross.puzzles`)
 - Generator: `jimi/kross.py` (so‘zlar ro‘yxati `P`: 6-sinf, 7j, 7u, 8j, 8u – atama / joy / shaxs) → gorizontal va vertikal kesishgan to‘r (≤15×15, o‘/g‘ – bitta katak).
-- Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); to‘liq yechilsa reytingga 10 ball (`kr-<id>`, bir marta). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
+- Ilovada `krList()`/`krPlay()`: savolni bosib javob yoziladi; 5 ta jon (xato – 1 jon); yechilsa 20 tanga, jon yo‘qotmasa 40 (kuniga bir marta; avval olingan `kr-<id>` ballari reytingda qoladi). Fon `img/qz/kross_bg.svg` (o‘rmon, kamon, qilich, Xitoy devori, ilk samolyot, lochin, Registon). Holat `localStorage` `kr_<id>`.
 - `jvBadge()` – 2026-yil 21-dekabrgacha test sahifalarida (`start`, `ask`) past burchakda `img/javohir.jpg` va «Javohir bizning faxrimiz».
 
 ## «CHEMPION» viktorinasi (29-dekabr, 09:00–10:00, o‘quvchilar uchun; avvalgi nomi «MITA viktorinasi»)
@@ -104,24 +123,37 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Savollar: `python3 jimi/viktorina.py` → `vk.json`: oldingi sinflar – butun darslik, oxirgi sinf – `CUT` (ikkinchi chorak oxiri); murakkab savollar + 5 ta xarita/Venn; olimpiada nisbatidagi ball `b` (1–10: 0,65; 11–25: 1,2; 26–40: 1,7 = 50), to‘g‘ri javob o‘rni teng.
 - Fanlar (`VK_FAN`, ikonkali): tarix, ingliz, ona, rus, matem, fizika, kimyo, bio, geo, huquq. Savollar: tarix – `vk.json` `cls`, boshqa fan – `vk.json` `fan[<fan>].cls[<daraja>]` (`{title, questions}`); bo‘lmasa formada «tez orada» (tanlab bo‘lmaydi).
 - Matematika: `python3 jimi/chempion_matem.py` → `vk.json` `fan.matem` (olimpiada III bosqichi qolipida 9/10/11-sinf, 30 savol: 0,9/1,5/2,6 = 50 ball; 68 ← 9-sinf testi; javoblar skriptda assert bilan tekshiriladi) + javobsiz PDF `mita_out/chempion/`. `viktorina.py` `fan` ni saqlab qoladi.
-- Fizika, Kimyo, Biologiya, Ona tili, Rus tili: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
+- Fizika, Kimyo, Biologiya, Ona tili, Rus tili, Ingliz tili, Geografiya, Huquq: `python3 jimi/vkfan.py` ← `jimi/vkfan/<fan>.py` (`L[daraja]` = 30 ta, to‘g‘ri javob birinchi; olimpiada namunalariga yaqin, lekin bir xil emas) → `vk.json` `fan` (boshqa fanlarni o‘chirmaydi); ball 1–10: 0,9; 11–20: 1,5; 21–30: 2,6 (= 50).
 - Eski arizalar (`VK_ROUND`, server): `settings.vk_round` boshqacha bo‘lsa, bir marta `vk_apps_arx` ga nusxa olinib, daraja `68` dan boshqa bo‘lmagan (eski sinf formatidagi) arizalar 6–8-sinf (`68`, fan `tarix`) ga o‘tkaziladi.
 - Server (`bot/server.py`): `vk_apps` (+`school`, `fan`), `vk_res` (+`ball`, `fan`); `/api/admin/vk` → `groups` (fan × daraja); `/api/vk/me`, `/api/vk/apply`, `/api/vk/result` (faqat `VK_DAY` 09:00–10:15), `/api/admin/vk` – daraja bo‘yicha reyting (ball ↓, vaqt ↑): 1–3 – CHEMPION sertifikati, 4–7 – maqtov yorlig‘i (`award`).
+- Sertifikatlar: `node jimi/sertifikat/make.js` → `bot/vk_cert_1..7.jpg` (1–3 CHEMPION, 4–7 maqtov; `--namuna` → `mita_out/sertifikat/`); server `run_vk_cert()` – `VK_DAY` 10:20 dan keyin avtomatik (`maybe_vkcert`), ism/maktab/fan·daraja·ball Pillow bilan (`vk_cert_img`, `bot/cert_font*.ttf`), jadval `vk_cert`; admin `/api/admin/vk/cert` (`{test:o‘rin}` – namuna o‘ziga), `python3 server.py vkcert`.
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
-- `python3 jimi/kanal.py SANA ZANJIR_N` → `kanal/SANA/` (repoga commit): Mita rasmlari `01..10.jpg`, `Zanjir-N.pdf`, `kanal.json` (post vaqti, turi, matni). 08:00 – Zanjir, Mita savollari 08:00–17:00 har soatda bittadan (Toshkent). 7 kundan eskilari o‘chadi.
-- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (branch, keyin main raw) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+- `python3 jimi/kanal.py SANA [KUN_SONI]` → `kanal/SANA/` (repoga commit, main ga): 06:00 kun aforizmi (motivatsion rasm, `APH`), 08:00 Zanjir PDF, 09–13 va 15–19 – 10 ta savol: 5 tasi rasmli (09 va 18 «Tarixiy shaxsni toping?» ← `qz_tshaxs`, 13 «Tarixiy davlatni toping?» ← `qz_davlat`, `guess_html`; 11 va 16 – Mita rasmi), 5 tasi (10, 12, 15, 17, 19) nusxa olinadigan matn (`text_q`); 14:00 Mini sertifikat – matn (10 test + kalit), 20:00 nusxa olinadigan matnli test (`type:'text'`). Toshkent vaqti.
+- Qo‘lda yozilgan kunlar (`mita_data`, `zanjir_data`) bo‘lsa o‘shalar, bo‘lmasa bankdan barqaror tanlanadi. Hozir 24.12.2026–06.01.2027 tayyor – tugashidan oldin davomi yaratiladi. 7 kundan eskilari o‘chadi.
+- Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (main, keyin branch) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument`/`sendMessage` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
+- PythonAnywhere WSGI `from server import application` bo‘lishi kerak (eski `tm_server6` emas).
 
 ## «Savol-javob» va «Majburiy fan» (bosh sahifa, SECS oxirida)
 - `python3 jimi/savjav.py` → `savjav.json` (`{mavzu_id: [[savol, javob, izoh?]]}`, ilova bo‘limni ochganda yuklaydi): eski va yangi darsliklar mavzulari bo‘yicha oddiy savol–javob.
   Manbalar: mavzu testlari (oddiy bir qatorlilar, «Voqea natijasi» → «… Natijasi qanday bo‘ldi?»), boshqa nashrdagi mos mavzu, metodik/olimpiada/milliy/qiziqarli bo‘limlar, atamalar lug‘ati, xrono.json – TF-IDF moslik (`MIN_SC`). Soni: `target()` – kichik ~20, o‘rtacha 40–45, katta 60+.
 - Ilovada `sjScreen` (Yangi/Eski, muqovalar `cov`) → `sjTopics` → `sjTopic` («Javobni ko‘rish», «Hammasini ochish»).
-- «Majburiy fan» (`mjScreen`): Tarix, Ona tili, Matematika – «tez orada».
+- «Majburiy fan» (`sections.majburiy`): `python3 jimi/majburiy.py` → Tarix va Matematika 7 tadan, Ona tili 4 variant × 10 test (`mj-t/m1..7`, `mj-o1..4`, `grp` – fan nomi); ball umumiy reytingga qo‘shiladi; ekranda uch fan yonma-yon ustunlarda (`.mjg`, `topicsScreen`); ranglar: tarix – tillarang, ona tili – binafsha, matematika – ko‘k (ustun va test sahifalari, `data-mj`, `mjTint`).
+  Tarix bankdan (6-sinf 1–5, 19–21, 33–42-§ va 7–11 O‘zbekiston tarixi), ona tili `jimi/majburiy_ona.py`, matematika javoblari skriptda hisoblanadi.
+  Foydalanuvchi bergan testlar – `jimi/majburiy_pdf.py` (`mj-m4..m7` matematika, `mj-o4` ona tili – kalit foydalanuvchidan; A–D tartibida `fx:1`, ishlanishi bilan; kanal nomlari yozilmaydi).
 ## Soxta ballar – bloklash (admin)
 - Reyting → admin → ishtirokchi sahifasida «🚫 Ballarini o‘chirish va bloklash» (`/api/admin/ban {id, ban}`): `points` o‘chiriladi, `users.banned=1` – `/api/sync` va `/api/result` qabul qilinmaydi, `leaderboard()` va faxriy yorliqdan chiqariladi; «Blokdan chiqarish» – ballar qaytmaydi. Admin ro‘yxatida 🚫 belgisi.
 
 ## «Milliy sertifikat uslubida» 50 talik PDF testlar
-- `python3 jimi/mstest.py [6 8j 8u]` → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; 10m: 1–17-mavzu, Turkiston muxtoriyatigacha; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
+- `python3 jimi/mstest.py [6 8j 8u] [--javobsiz]` (javobsiz – PDF da kalit sahifasi yo‘q, `-javobsiz.pdf`) → `mita_out/mstest/<Nom>.pdf` (+ `-kalit.txt`): 1–37 A–D (Venn/xarita ham, to‘g‘ri javob o‘rni teng taqsimlanadi), 38–40 moslashtirish A–F, 41–50 yozma (a, b); jami 60 ball. Mavzu oralig‘i `RANGES` da (6: 1–21-§, 8j: 1–15, 8u: 1–99-bet ≈ 1–13-mavzu, 10u: 1–100-bet ≈ 1–16-mavzu – taxminiy; 10m: 1–17-mavzu, Turkiston muxtoriyatigacha; butun kitob: 6t 7j 7u 8jt 8ut 9j 9u). Uslub – «Bob testi».
+
+- `python3 jimi/mstest.py s6 s7 s8 s9 s10 s11 [--javobsiz]` – har sinfga bitta variant (7–11: O‘zbekiston + jahon tarixi aralash, butun darsliklar) → `<sinf>-sinf-milliy-sertifikat*.pdf`.
+- `python3 jimi/msguruh.py` → `mita_out/msguruh/NN-<kitob>.pdf` (+ `-kalit.txt`): barcha yangi darsliklar (6–11), mavzular 5–7 tadan guruh, har guruhga 40 talik javobsiz test (37 A–D + 3 moslashtirish, yozma yo‘q).
+- `python3 jimi/yopiq.py` – har sinfga (6: 1–21-§, 10u: 1–26) alohida 50 talik A–D javobsiz PDF.
+
+- `python3 jimi/qollanma611.py` ← `jimi/qollanma611_data.py` → `mita_out/qollanma/tarix-6-11-qollanma.pdf`: 6–11-sinf tayanch qo‘llanmasi (sanalar, shaxslar, atamalar, «Adashtirmang», «Eslab qoling»).
+
+- `python3 jimi/toplam.py` → `mita_out/toplam/`: 6-sinf §1–21 100 yopiq + 100 ochiq, 8-sinf jahon+O‘zbekiston aralash 20 talik 2 variant (javobsiz, kalit alohida).
 
 ## «Mavzu testi» – tanlangan mavzular bo‘yicha PDF (javob har savol ostida)
 - `python3 jimi/mavzutest.py <sinf> <mavzu raqamlari…>` (masalan `5 25 26 27`) → `mita_out/mavzutest/<sinf>-sinf-<…>-mavzu.pdf` (javobli) + `-oquvchi.pdf` (javobsiz, F.I.Sh., kalit oxirgi sahifada) + `-kalit.txt`: yangi darslik (questions.json) mavzularining barcha testlari, har savol ostida «✅ Javob» va izoh; to‘g‘ri javob o‘rni A–D bo‘yicha teng.
@@ -145,6 +177,15 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Reklama videosi (Mini App)
 - `jimi/reklama/src/`: `cap.js` (playwright – ilova ekranlari, `node cap.js <papka>`), `tts.py` (o‘zbekcha ovoz – edge-tts `uz-UZ-SardorNeural`, proxy CA `/root/.ccr/ca-bundle.crt`), `lines.txt` (har qator – bitta sahna), `music.py` (128 BPM shiddatli musiqa, «BEPUL» oldidan riser), `render.py` (PIL kadrlar + ffmpeg → `reklama.mp4`, ovoz ostida musiqa pasayadi). Ekran suratlari `jimi/reklama/*.jpg`.
+- «Orbita» videosi: `python3 jimi/reklama/src/orbita.py <papka>` – qahramon reaksiyalari (`boy0..3`, `old0..3` + rembg `isnet-anime` niqoblari `*_m.png`) atrofida darslik muqovalari (`COV`) va bo‘lim kartalari aylanadi → `<papka>/orbita.mp4` (29,5 s). To‘liq 7 sahnali variant (61 s): `orbita2.py <papka>`. O‘zbekcha ovoz: `voice.py <papka>`.
+
+## «Mario» – mavzulashgan testlar (5–11-sinf)
+- `python3 jimi/mario.py [5 6 7j 7u … 11j 11u]` → `mita_out/mario/[kitob/]`: javobsiz PDF (40 test, mavzu sarlavhalari bilan) + kalit; 6-sinf – 9 guruh (1–5, 6–10 … 46–50), 7–11 – ketma-ket 5–7 mavzu (7u da 11–12).
+
+## Qo‘shimcha kitoblar – «Yangilangan darsliklar», 11-sinf tagida (`kitoblar.json`)
+- `us1` – «Qamariddin Usmonov 1-qism» (O‘zbekiston 1917–1991, 19 mavzu), `us2` – «Qamariddin Usmonov 2-qism» (istiqlol davri, 22), `lf` – «Mo‘yli Falsafa: Jahon tarixi» (1918–2008, 36).
+- `python3 jimi/kitob/build.py` ← `jimi/kitob/<kitob>-NN.txt` (`# mavzu nomi`, keyin `savol|to‘g‘ri|xato|xato|xato`) → `kitoblar.json`; har mavzuga 70 test. Mavzu fayli yo‘q bo‘lsa – hali tuzilmagan.
+- Qoida: son, foiz, yil, sana va voqea-hikoya savol qilinmaydi – faqat joy nomlari, ismlar, atamalar, tashkilotlar, shartnomalar. Skript raqamli qatorni rad etadi.
 
 ## `/cloud-to-zoom` – bulutdan zoom videosi (loyiha skill'i)
 - `.claude/skills/cloud-to-zoom/` (`SKILL.md`, `cloud_zoom.py RASM CHIQISH.mp4 [--x --y] [--dur] [--zoom] [--size]`) → `mita_out/teaser/` (gitignore): bulut bilan boshlanib, bulutlar tarqaladi, kamera nishonga yaqinlashadi.

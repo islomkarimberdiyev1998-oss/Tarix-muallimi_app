@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Milliy sertifikat ko‘rinishidagi 50 talik PDF test (yangi darsliklar savollar bankidan).
 
-Ishlatish: python3 jimi/mstest.py 6 8j 8u   → mita_out/mstest/<Nom>.pdf (+ -kalit.txt)
+Ishlatish: python3 jimi/mstest.py 6 8j 8u [--javobsiz]  → mita_out/mstest/<Nom>.pdf (+ -kalit.txt)
 Tuzilishi: 1–37 – bir to‘g‘ri javobli (A–D; Venn/xarita ham), 38–40 – moslashtirish (A–F),
 41–50 – yozma (a, b). Mavzu oralig‘i RANGES da; tanlov barqaror (seed).
 """
@@ -32,6 +32,12 @@ RANGES = {
     '10u': ('10-sinf · O‘zbekiston tarixi', '10-sinf-Uzbek-MS-test', T10['uz']['topics'][:16], '1–100-betlar (1–16-mavzular)'),
     '10m': ('10-sinf · O‘zbekiston tarixi (2022)', '10-sinf-Uzbek-1-17-mavzu-MS-test', T10['uz']['topics'][:17], '1–17-mavzular (Turkiston muxtoriyatigacha)'),
 }
+# har sinfga bitta variant: O‘zbekiston + jahon tarixi birga (python3 jimi/mstest.py s6 … s11)
+RANGES['s6'] = ('6-sinf · Tarix', '6-sinf-milliy-sertifikat', RANGES['6t'][2], 'butun darslik')
+for _g in ('7', '8', '9', '10', '11'):
+    _b = Q2['yangi']['grades'][_g]['books']
+    RANGES['s' + _g] = (f'{_g}-sinf · O‘zbekiston va jahon tarixi', f'{_g}-sinf-milliy-sertifikat',
+                        _b['uz']['topics'] + _b['jahon']['topics'], 'ikkala darslik to‘liq')
 N1, NAF, NW = 37, 3, 10
 BAD = re.compile(r'to‘g‘rimi|noto‘g‘rimi', re.I)
 
@@ -87,7 +93,14 @@ def build(k):
             used.add(id(q))
         W.append((j, c))
     # 38–40 A–F: 6 ta sodda savol javobi (turli mavzulardan), 3 tasi so‘raladi
-    af = take(simple, 6)
+    got_ans = set()
+
+    def uniq(q):
+        if not simple(q) or q['a'][q['c']].lower() in got_ans:
+            return False
+        got_ans.add(q['a'][q['c']].lower())
+        return True
+    af = take(uniq, 6)
     ans = [q['a'][q['c']] for _, q in af]
     assert len(set(a.lower() for a in ans)) == 6, ans
     opts = ans[:]; R.shuffle(opts)
@@ -138,6 +151,11 @@ def render(k):
     mav = ' · '.join(e(re.sub(r'\.\s.*', '', t['title'])) for t in ts)
     if rng == 'butun darslik':
         mav = f'{mav.split(" · ")[0]} … {mav.split(" · ")[-1]} – barcha {len(ts)} ta mavzu'
+    elif rng == 'ikkala darslik to‘liq':
+        mav = f'O‘zbekiston va jahon tarixi darsliklarining barcha {len(ts)} ta mavzusi'
+    keyd = f'''<div class="key"><h2>Javoblar kaliti · {e(title)}</h2><h3>1–{N1+NAF}-topshiriqlar</h3><div class="kg">{kt}</div>
+<h3>{N1+NAF+1}–50-topshiriqlar (yozma)</h3>{wk}
+<div class="res"><b>Baholash:</b> har bir test – 1 ball, har bir yozma qism (a, b) – 1 ball (jami 60 ball).<br>@tarix_muallimi</div></div>'''
     doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:10.4pt;line-height:1.4}}
@@ -159,7 +177,7 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .qi{{display:block;max-width:100%;max-height:55mm;margin:1.5mm auto;clear:left}}
 .ops{{margin-top:1.5mm;clear:left}}.op{{margin:.7mm 0;font-size:9.8pt}}.op b{{color:#e09a00;margin-right:1mm}}
 .af .afo{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1mm 4mm;margin:2mm 0 3mm;padding:2mm 3mm;background:rgba(255,201,60,.13);border-radius:2mm}}
-.afq{{display:flex;gap:2.5mm;align-items:flex-start;margin:2mm 0;font-weight:600}}
+.afq{{break-inside:avoid;display:flex;gap:2.5mm;align-items:flex-start;margin:2mm 0;font-weight:600}}
 .w .wp{{clear:left;margin:2mm 0 0}}.w .wp b{{color:#e09a00}}.ln{{height:7mm;border-bottom:.3mm dashed #9aa6c2}}
 .key{{break-before:page}}.key h2{{font:900 17pt Inter;color:#0f1d44;margin:0 0 4mm}}.key h3{{font:800 12pt Inter;color:#0f1d44;margin:6mm 0 3mm}}
 .kg{{display:grid;grid-template-columns:repeat(10,1fr);gap:2mm}}
@@ -168,23 +186,24 @@ body{{margin:0;font-family:Inter,'Segoe UI',sans-serif;color:#13203f;font-size:1
 .res{{margin-top:6mm;padding:4mm;border-radius:3mm;background:rgba(255,201,60,.15);font-size:10pt}}
 </style></head><body><div class="wm">{mark}</div><div class="wt"></div>
 <div class="hdr">{logo}<div><h1>MILLIY SERTIFIKAT USLUBIDA</h1><div class="s">{e(title)} · {e(rng)} · yangi darslik</div></div>
-<div class="r"><div class="n">50</div><div>savol</div></div></div>
-<div class="nm"><span>F.I.Sh.:</span><span>Sinf:</span><span>Natija: ____ / 60 ball</span></div>
+<div class="r"><div class="n">{N1+NAF+NW}</div><div>savol</div></div></div>
+<div class="nm"><span>F.I.Sh.:</span><span>Sinf:</span><span>Natija: ____ / {N1+NAF+2*NW} ball</span></div>
 <div class="ins"><b>Mavzular:</b> {mav}</div>
 <div class="cols"><div class="sec">1–{N1}: bir to‘g‘ri javobli test topshiriqlari (A–D)</div>{''.join(items)}
 <div class="sec">{N1+1}–{N1+NAF}: moslashtirish (A–F)</div>{afb}
-<div class="sec">{N1+NAF+1}–50: yozma topshiriqlar (a, b)</div>{wq}</div>
-<div class="key"><h2>Javoblar kaliti · {e(title)}</h2><h3>1–{N1+NAF}-topshiriqlar</h3><div class="kg">{kt}</div>
-<h3>{N1+NAF+1}–50-topshiriqlar (yozma)</h3>{wk}
-<div class="res"><b>Baholash:</b> har bir test – 1 ball, har bir yozma qism (a, b) – 1 ball (jami 60 ball).<br>@tarix_muallimi</div></div></body></html>'''
+{f'<div class="sec">{N1+NAF+1}–50: yozma topshiriqlar (a, b)</div>{wq}' if NW else ''}</div>
+{'' if JAVOBSIZ else keyd}</body></html>'''
     out = os.path.join(ROOT, 'mita_out', 'mstest')
     os.makedirs(out, exist_ok=True)
-    base = os.path.join(out, fn)
+    base = os.path.join(out, fn + ('-javobsiz' if JAVOBSIZ else ''))
     open(base + '.html', 'w', encoding='utf-8').write(doc)
     kl = [f'{title} · {rng}'] + [f'{i}-{x}' for i, x in enumerate(key, 1)] + \
          [f'{n}. ' + ' · '.join(f'{L}) {a}' for L, a in p) for n, p in wkey]
     open(base + '-kalit.txt', 'w', encoding='utf-8').write('\n'.join(kl) + '\n')
     return base, title
+
+
+JAVOBSIZ = '--javobsiz' in sys.argv  # o‘quvchilar uchun: PDF da kalit sahifasi bo‘lmaydi
 
 
 def main(keys):
@@ -198,4 +217,4 @@ def main(keys):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ['6', '8j', '8u'])
+    main([x for x in sys.argv[1:] if x != '--javobsiz'] or ['6', '8j', '8u'])

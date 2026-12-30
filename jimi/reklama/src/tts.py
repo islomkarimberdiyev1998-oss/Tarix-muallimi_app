@@ -8,7 +8,7 @@ try: c._SSL_CTX = ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')
 except Exception: pass
 import asyncio, edge_tts
 async def m(text, out, voice, rate, subs):
-    com = edge_tts.Communicate(text, voice, rate=rate, boundary='WordBoundary')
+    com = edge_tts.Communicate(text, voice, rate=rate, boundary='WordBoundary', pitch=sys.argv[6] if len(sys.argv) > 6 else '+0Hz')
     sm = edge_tts.SubMaker()
     with open(out,'wb') as f:
         async for ch in com.stream():

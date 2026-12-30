@@ -1,0 +1,71 @@
+# 12-mavzu. O‘zbekistonning bozor iqtisodiyotiga o‘tish yo‘li, huquqiy asoslari va bozor infratuzilmasining yaratilishi
+Tovar-pul munosabatlariga asoslanib ishlaydigan iqtisodiyot qanday ataladi?|bozor iqtisodiyoti|rejali iqtisodiyot|natural xo‘jalik|buyruqbozlik iqtisodiyoti
+Tartibsiz, oldindan kelishilmagan faoliyatli bozor qanday ataladi?|stixiyali bozor iqtisodiyoti|tartibga solinadigan bozor|rejali bozor|yopiq bozor
+Tartibga solinadigan bozor iqtisodiyotini kim boshqaradi?|davlat iqtisodiy vositalar bilan|harbiylar buyruq bilan|diniy arboblar|xorijiy banklar
+Tartibga solinadigan bozorda tovar oldi-sottisi nimaga asoslanadi?|erkin va ixtiyoriy munosabatga|majburiy taqsimotga|davlat naryadiga|talon tizimiga
+Bozorda o‘z shartini kim qo‘yadi?|iste’molchi|ishlab chiqaruvchi|prokuror|reja qo‘mitasi
+Bozorda nima ishlab chiqarish foydali bo‘ladi?|talabi oshgan narsa|reja bo‘yicha belgilangan narsa|hech kimga kerak bo‘lmagan narsa|faqat xomashyo
+Sovet davrida iqtisodiyot qanday asosda boshqarilgan?|ma’muriy-buyruqbozlik va rejalashtirish|erkin raqobat|xususiy tadbirkorlik|birja savdosi
+Sovet iqtisodiyotining oxirgi holati qanday edi?|tanazzulga uchragan|gullab-yashnagan|barqaror o‘sgan|to‘liq erkinlashgan
+Mustabid tuzumda O‘zbekiston korxonalari kimga bo‘ysundirilgan?|Markazga|mahalliy xalqqa|xususiy egalarga|xalqaro fondlarga
+Sovet davrida respublika qaysi valutaga ega emas edi?|o‘z milliy valutasiga|rublga|dollarga|hech qanday valutaga
+Sobiq tuzumdan qanday yo‘naltirilgan iqtisodiyot meros qoldi?|xomashyo yetishtirishga|yuqori texnologiyaga|xizmat eksportiga|turizmga
+Sovet davrida qaysi ekin yakka hokimligi o‘rnatilgan edi?|paxta|bug‘doy|sholi|uzum
+Paxta yakka hokimligi natijasida O‘zbekiston nimani chetdan keltirishga majbur bo‘lgan?|oziq-ovqat mahsulotlarini|paxtani|oltinni|qorako‘lni
+Ekologik xavflardan biri qaysi dengizning qurishi edi?|Orol dengizi|Kaspiy dengizi|Azov dengizi|Qora dengiz
+I. Karimov sobiq tuzumdagi O‘zbekistonni qanday mamlakat deb atagan?|yarim mustamlaka|to‘la mustaqil|sanoat qudrati|neytral
+Mustaqillik respublikaga o‘z yeri va boyliklariga qanday huquq berdi?|to‘la egalik huquqini|faqat ijaraga olish|Markaz bilan bo‘lishish|sotish taqiqini
+Iqtisodiy mustaqillik qaysi siyosatni mustaqil yuritish imkonini berdi?|moliya-kredit va bank siyosatini|diniy siyosatni|chet el siyosatini almashtirish|harbiy blok siyosatini
+Iqtisodiy islohot yo‘li asoslab berilgan asar qaysi?|«O‘zbekiston — bozor munosabatlariga o‘tishning o‘ziga xos yo‘li»|«Yuksak ma’naviyat»|«Tarixiy xotirasiz kelajak yo‘q»|«Ona yurtim»
+Bozor yo‘liga birinchi navbatda nima asos qilib olindi?|xalqaro tajriba|sovet rejasi|chor tajribasi|feodal an’analar
+Iqtisodiyotni nimadan xoli qilish birinchi tamoyil?|mafkuradan|qonundan|bozordan|raqobatdan
+Ikkinchi tamoyilga ko‘ra davlat kim bo‘lishi zarur?|bosh islohotchi|kuzatuvchi|raqib|qarzdor
+Uchinchi tamoyil qaysi ustuvorlikni ta’kidlaydi?|qonunning ustuvorligini|partiyaning|boylikning|hokim xohishining
+To‘rtinchi tamoyil nimani oldindan amalga oshirishni talab qiladi?|kuchli ijtimoiy siyosatni|harbiy tayyorgarlikni|narxlarni muzlatishni|yopiq iqtisodiyotni
+Beshinchi tamoyil islohotlarni qanday o‘tkazishni belgilaydi?|bosqichma-bosqich|birdaniga|tasodifiy|faqat farmon bilan
+Strategik maqsadlardan biri qanday iqtisodiyotni yaratish?|ko‘p ukladli iqtisodiyot|yagona mulkli iqtisodiyot|yopiq autarkiya|harbiy iqtisodiyot
+Strategik maqsadlarga ko‘ra insonning nimadan begonalashuvi bartaraf etilishi kerak?|mulkdan|qonundan|ilmdan|oiladan
+Korxona va fuqarolarga qanday erkinlik berish maqsad qilingan?|keng iqtisodiy erkinliklar|faqat siyosiy majburiyat|harbiy erkinlik|savdoni taqiqlash
+Islohotlar maqsadiga ko‘ra qanday mahsulot ishlab chiqarish kerak?|raqobatbardosh tayyor mahsulot|faqat xomashyo|eskirgan buyumlar|harbiy buyumlar
+Iqtisodiy islohot yo‘nalishlaridan biri qaysi?|mulkiy islohotlar|harbiy blok islohoti|cherkov islohoti|mustamlaka islohoti
+Islohot yo‘nalishlaridan yana biri qaysi?|agrar islohotlar|sud jangi islohotlari|monarxiya islohoti|qabila islohoti
+Iqtisodiyotda huquqiy negiz nima uchun kerak edi?|eski qonunlar totalitar tuzumga xizmat qilgani uchun|narxlarni bir xil qilish uchun|valyutani yo‘q qilish uchun|savdoni to‘xtatish uchun
+Mulkchilik munosabatlariga oid qonun qaysi?|mulkni davlat tasarrufidan chiqarish va xususiylashtirish to‘g‘risida|saylov to‘g‘risida|arxivlar to‘g‘risida|fuqarolik to‘g‘risida
+Xo‘jalik yuritishni tartibga soluvchi qonun qaysi?|dehqon xo‘jaligi to‘g‘risida|matbuot to‘g‘risida|harbiy xizmat to‘g‘risida|diplomatiya to‘g‘risida
+Bozor infratuzilmasini tartibga soluvchi qonun qaysi?|banklar va bank faoliyati to‘g‘risida|davlat sirlari to‘g‘risida|madaniy meros to‘g‘risida|sport to‘g‘risida
+Soliq va bojxona sohasida qanday hujjatlar qabul qilindi?|Soliq va Bojxona kodekslari|Oila va Yer kodekslari|Mehnat va Jinoyat kodekslari|Suv va Havo kodekslari
+Iqtisodiy nizolarni ko‘rish uchun qanday sud tuzildi?|Xo‘jalik sudi|Harbiy sud|Konstitutsiyaviy sud|Arbitraj sudi
+Bozor munosabatlarini yurituvchi muassasalar majmuasi qanday ataladi?|bozor infratuzilmasi|bozor kadastri|bozor bayonoti|bozor deklaratsiyasi
+Ishlab chiqarishga xizmat qiluvchi infratuzilmaga nima kiradi?|transport va aloqa|teatr va muzey|sud va prokuratura|maktab va bog‘cha
+Tovar va xomashyo bozoriga xizmat qiluvchi muassasa qaysi?|birja|kollej|poliklinika|muzey
+Moliya-kredit infratuzilmasiga nima kiradi?|banklar va sug‘urta kompaniyalari|maktab va kutubxonalar|sport saroylari|teatrlar
+Axborot infratuzilmasi nima bilan shug‘ullanadi?|ma’lumot to‘plash va umumlashtirish|paxta terish|neft qazish|harbiy qo‘riqlash
+Respublikada dastlab tashkil etilgan birjalardan biri qaysi?|«Toshkent fond birjasi»|«Moskva tovar birjasi»|«Nyu-York fond birjasi»|«London birjasi»
+Yana qaysi birja tashkil etilgan?|«Tovar xomashyo birjasi»|«Yevropa gaz birjasi»|«Osiyo oltin birjasi»|«Sharq paxta birjasi»
+Xo‘jalik subyektlariga xizmat qiluvchi muassasalardan biri qaysi?|biznes inkubator|sanatoriy|arxeologik ekspeditsiya|harbiy akademiya
+Tovarlarni ommaviy savdoda sotishning bir usuli qaysi?|auksion|referendum|qurultoy|plenum
+Ishsizlar uchun qanday muassasa tashkil etildi?|mehnat birjasi|ko‘chmas mulk birjasi|ombor xo‘jaligi|sud palatasi
+Davlat ishtirokidagi sug‘urta kompaniyalaridan biri qaysi?|«Kafolat»|«Nuroniy»|«Ekosan»|«Mahalla»
+Qishloq xo‘jaligi bilan bog‘liq sug‘urta kompaniyasi qaysi?|«Agrosug‘urta»|«Kamolot»|«Ulug‘bek»|«Sharq»
+Sug‘urtaning yana bir davlat ishtirokidagi kompaniyasi qaysi?|«O‘zbekinvest»|«O‘zpaxtasanoat»|«O‘zdonmahsulot»|«O‘ztransgaz»
+Narxlarni erkinlashtirishda davlat aholini qo‘llash uchun nima tuzdi?|kompensatsiya jamg‘armalari|harbiy jamg‘armalar|valuta banklari|savdo palatalari
+Narxni erkinlashtirish nima bilan bevosita bog‘liq?|raqobatchilik muhitini yaratish|yakkahokimlikni mustahkamlash|savdoni taqiqlash|bank yopish
+Monopolistik faoliyatni cheklash nima maqsadda?|raqobatni rivojlantirish|yakka hokimlikni kuchaytirish|narxni majburiy qilish|importni taqiqlash
+Narx-navo siyosatini nazorat qiluvchi boshqarma qayerda tuzilgan?|Moliya vazirligi tizimida|Mudofaa vazirligida|Adliya vazirligida|Sport qo‘mitasida
+Monopol mavqedagi korxonalarda nima tartibga solinadi?|narxlar va rentabellik|ta’lim dasturi|harbiy qo‘riq|saylov sanasi
+Mehnat birjasida ishsizlarga yana qanday imkoniyat yaratildi?|kasbini o‘zgartirish|chet elga majburiy ko‘chish|harbiy chaqiruv|pensiyadan voz kechish
+Bozor munosabatlarida jiddiy muammoga aylanadigan masala qaysi?|ish bilan bandlik|tog‘ qazish|dengiz kemasozligi|aerokosmos
+Aholiga xizmat qiluvchi infratuzilmaga nima kiradi?|uy-joy, madaniyat va sog‘liqni saqlash|neft quvurlari|harbiy bazalar|birja savdosi
+Tijorat banklari iqtisodiyotning qaysi qismiga kredit beradi?|real sektoriga|harbiy sektoriga|diniy sektoriga|sport sektoriga
+Bank tizimida viloyat va tumanlarda ochilgan kichik muassasalar qanday ataladi?|minibanklar|bank saroylari|valuta shoxobchalari|jamg‘arma uylari
+Xorijiy sarmoyani jalb qilishda qaysi muassasalar faol qatnashadi?|banklar|muzeylar|kutubxonalar|sanatoriylar
+Tartibga solinadigan bozorda ishlab chiqaruvchilar qanday faoliyat yuritadi?|erkin raqobatda|rejali topshiriqda|harbiy buyruqda|yopiq guruhda
+Bozor iqtisodiyotida jamiyat a’zolari nimaga qarab tabaqalanadi?|daromadiga ko‘ra|millatiga ko‘ra|diniga ko‘ra|yoshiga ko‘ra
+Sovet davrida xalq farovonligi uchun tanlangan yo‘l qanday natija berdi?|o‘zini oqlamadi|to‘la muvaffaqiyat|ijtimoiy adolat o‘rnatdi|erkin bozor yaratdi
+Iqtisodiy islohotlarning huquqiy bazasida tashqi aloqalarni belgilovchi hujjatlar qaysi?|tashqi iqtisodiy faoliyat to‘g‘risidagi qonunlar|ichki ishlar nizomlari|sud hukmlari|hokim farmoyishlari
+Strategik maqsadlardan biri kishilarda nimani shakllantirish?|yangicha iqtisodiy tafakkur|boqimandalik|mafkuraviy bir xillik|eski rejalashtirish
+Ko‘chmas mulk bilan savdo qiluvchi tashkilot qaysi?|ko‘chmas mulk birjasi|mehnat birjasi|savdo uyi|soliq idorasi
+Fuqarolar va tashkilotlarni zarardan himoya qiluvchi bozor qaysi?|sug‘urta bozori|qimmatbaho tosh bozori|ikkilamchi bozor|qora bozor
+Narxlar erkinlashtirilganda davlat bolalar uchun nima joriy etdi?|nafaqalar|soliqlar|majburiyat|jarimalar
+Iqtisodiy islohotlarning birinchi bosqichida nima erkinlashtirildi?|narxlar|chegaralar|sud tizimi|partiyalar
+Tijorat banklarining moliya bozoridagi ishtiroki qanday o‘zgarmoqda?|yildan yilga mustahkamlanmoqda|butunlay to‘xtagan|taqiqlangan|faqat davlatga o‘tgan
