@@ -145,3 +145,6 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Reklama videosi (Mini App)
 - `jimi/reklama/src/`: `cap.js` (playwright – ilova ekranlari, `node cap.js <papka>`), `tts.py` (o‘zbekcha ovoz – edge-tts `uz-UZ-SardorNeural`, proxy CA `/root/.ccr/ca-bundle.crt`), `lines.txt` (har qator – bitta sahna), `music.py` (128 BPM shiddatli musiqa, «BEPUL» oldidan riser), `render.py` (PIL kadrlar + ffmpeg → `reklama.mp4`, ovoz ostida musiqa pasayadi). Ekran suratlari `jimi/reklama/*.jpg`.
+
+## `/cloud-to-zoom` – bulutdan zoom videosi (loyiha skill'i)
+- `.claude/skills/cloud-to-zoom/` (`SKILL.md`, `cloud_zoom.py RASM CHIQISH.mp4 [--x --y] [--dur] [--zoom] [--size]`) → `mita_out/teaser/` (gitignore): bulut bilan boshlanib, bulutlar tarqaladi, kamera nishonga yaqinlashadi.
