@@ -189,3 +189,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## `/cloud-to-zoom` – bulutdan zoom videosi (loyiha skill'i)
 - `.claude/skills/cloud-to-zoom/` (`SKILL.md`, `cloud_zoom.py RASM CHIQISH.mp4 [--x --y] [--dur] [--zoom] [--size]`) → `mita_out/teaser/` (gitignore): bulut bilan boshlanib, bulutlar tarqaladi, kamera nishonga yaqinlashadi.
+
+## Video effektlar – 17 ta loyiha skill'i (`/orbit`, `/glass-type` …)
+- Dvigatel `.claude/skills/video-fx/fx.py EFFEKT KIRISH CHIQISH.mp4 [--text --items --imgs --bg --next --x --y --dur --size --music]` (rasm yoki video → MP4; odam niqobi – rembg `u2net_human_seg`). Har effektga `.claude/skills/<effekt>/SKILL.md`. Natija `mita_out/fx/`.
+- Effektlar: orbit, couch-wall, ui-world, frame-break, digital-zoom, phone-mockup, checklist, headline-wall, zoom-through-cut, chart-grow, pull-back-reveal, green-screen, paper-cut, doodle-boil, vertigo, cover-story, glass-type.
