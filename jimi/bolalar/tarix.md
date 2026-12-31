@@ -6,3 +6,5 @@
 | 29.12.2026 | rang1 | Sehrli sharlar (ranglar) | mushukcha; qizil olma, sariq limon, yashil bodring, ko‘k kit, binafsharang uzum |
 | 30.12.2026 | kim3 | Kim yashiringan? 3 | xo‘roz, sigir, ayiq, kapalak |
 | 30.12.2026 | soya1 | Soyasini top! | kuchukcha (fonar bilan); choynak, soyabon, mashina, soat, raketa |
+| 31.12.2026 | kim4 | Kim yashiringan? 4 | maymun, zebra, boyqush, tipratikan |
+| 31.12.2026 | sanoq1 | Archani bezaymiz! (1–5 sanoq, yangi yil) | qor odam; 1 yulduz, 2 qo‘ng‘iroq, 3 shar, 4 konfet, 5 sovg‘a |

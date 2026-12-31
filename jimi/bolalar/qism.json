@@ -142,5 +142,63 @@
    "a5": "Bu, raketa!",
    "outro": "Barakalla! Hammasini topdingiz! Yana o'ynaymizmi?"
   }
+ },
+ "kim4": {
+  "T0": 4.8,
+  "RD": 7.6,
+  "OUT": 35.2,
+  "n": 4,
+  "javob": 5.5,
+  "sanoq": [
+   4.3,
+   4.7,
+   5.1
+  ],
+  "ton": -2,
+  "temp": 122,
+  "kuy": 5,
+  "nom": "kim-yashiringan-4",
+  "matn": {
+   "intro": "Salom, bolajonlar! Kim yashiringan? Qani, topamiz!",
+   "q1": "Daraxtda sakraydi, bananni yaxshi ko'radi. Kim bu?",
+   "a1": "Bu, maymun!",
+   "q2": "Otga o'xshaydi, oq-qora yo'l-yo'l. Kim bu?",
+   "a2": "Bu, zebra!",
+   "q3": "Kechasi uchadi, kunduzi uxlaydi. Kim bu?",
+   "a3": "Bu, boyqush!",
+   "q4": "Ustida ignalari bor, qo'rqsa koptok bo'ladi. Kim bu?",
+   "a4": "Bu, tipratikan!",
+   "outro": "Ofarin! Hammasini topdingiz! Yana o'ynaymizmi?"
+  }
+ },
+ "sanoq1": {
+  "T0": 4.6,
+  "RD": 6.0,
+  "OUT": 34.6,
+  "n": 5,
+  "javob": 3.5,
+  "sanoq": [
+   2.3,
+   2.7,
+   3.1
+  ],
+  "ton": 2,
+  "temp": 116,
+  "kuy": 4,
+  "nom": "archani-bezaymiz",
+  "matn": {
+   "intro": "Salom, bolajonlar! Keling, archani bezaymiz!",
+   "q1": "Nechta yulduz? Sanaymiz!",
+   "q2": "Nechta qo'ng'iroq bor?",
+   "q3": "Nechta shar? Sanaymiz!",
+   "q4": "Nechta konfet bor?",
+   "q5": "Nechta sovg'a? Sanaymiz!",
+   "a1": "Bitta! Bitta yulduz!",
+   "a2": "Ikkita qo'ng'iroq!",
+   "a3": "Uchta! Uchta shar!",
+   "a4": "To'rtta konfet!",
+   "a5": "Beshta! Beshta sovg'a!",
+   "outro": "Barakalla! Archamiz tayyor! Yangi yilingiz muborak!"
+  }
  }
 }
