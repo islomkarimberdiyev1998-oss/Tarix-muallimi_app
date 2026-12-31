@@ -1574,3 +1574,101 @@ DAYS[16] = ('2026-12-30', [
     ('oddiy', 11, "Temuriylar tarixi davlat muzeyi Toshkentda qaysi yili ochilgan?",
      ["1996-yilda", "1991-yilda", "2001-yilda", "1993-yilda"]),
 ])
+
+DAYS[17] = ('2026-12-31', [
+    # ---- 5-sinf ----
+    ('oddiy', 5, "Quyidagilardan qaysi biri yozma tarixiy manbaga kiradi?",
+     ["qo‘lyozma kitob", "sopol ko‘za", "tosh bolta", "suyak igna"]),
+    ('nuqta', 5, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "Qadimgi odamlar tosh qurollardan keyin … A … , so‘ngra esa … B … qurollardan foydalana boshlagan.",
+     ["A – mis va bronza; B – temir", "A – temir; B – bronza", "A – oltin; B – temir", "A – temir; B – mis"]),
+    ('hisob', 5, "Samarqand shahrining 2750 yillik yubileyi 2007-yilda nishonlangan. 2026-yilda shahar necha yoshda bo‘ladi?",
+     ["2769 yil", "2759 yil", "2779 yil", "2766 yil"]),
+    ('tanlash', 5, "Odamlar eng qadimda qo‘lga o‘rgatgan uy hayvonlarini tanlang.\n"
+     "1) it; 2) qo‘y; 3) echki; 4) sher.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    # ---- 6-sinf ----
+    ('oddiy', 6, "Qadimgi Rimda mil. avv. 509-yilda podsho hokimiyati ag‘darilgach o‘rnatilgan, senat va saylanadigan konsullar boshqargan davlat tuzumi qanday nomlanadi?",
+     ["respublika", "monarxiya", "tiraniya", "imperiya"]),
+    ('xron', 6, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Spartak qo‘zg‘oloni; 2) G‘arbiy Rim imperiyasining qulashi; 3) Rimda respublika o‘rnatilishi; 4) Iskandar Makedonskiyning vafoti.",
+     ["3, 4, 1, 2", "4, 3, 1, 2", "3, 1, 4, 2", "3, 4, 2, 1"]),
+    ('moslash', 6, "Qadimgi davlatlarni ularning hukmdorlari bilan moslashtiring.\n"
+     "1) Ahamoniylar; 2) Makedoniya; 3) Bobil; 4) Qadimgi Misr.\n"
+     "a) Xammurapi; b) Tutanxamon; c) Kir II; d) Filipp II.",
+     ["1-c, 2-d, 3-a, 4-b", "1-d, 2-c, 3-a, 4-b", "1-c, 2-d, 3-b, 4-a", "1-a, 2-d, 3-c, 4-b"]),
+    ('ortiqcha', 6, "Ortiqcha javobni toping: Xitoyda kashf etilgan ixtirolar.",
+     ["papirus", "qog‘oz", "kompas", "porox"]),
+    # ---- 7-sinf ----
+    ('oddiy', 7, "«Buyuk ipak yo‘li» atamasini fanga birinchi bo‘lib kiritgan nemis olimi kim?",
+     ["Ferdinand fon Rixtgofen", "Aleksandr fon Gumboldt", "Genrix Shliman", "Karl Ritter"]),
+    ('tn', 7, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Islom dini VII asrda Arabiston yarimorolida vujudga kelgan.\n"
+     "2) Abbosiylar xalifaligining poytaxti Bag‘dod shahri bo‘lgan.\n"
+     "3) Arablar Movarounnahrni XII asrda bosib olgan.",
+     ["T, T, N", "T, T, T", "T, N, N", "N, T, N"]),
+    ('sabab', 7, "VIII asr boshida arablarning Movarounnahrni bosib olishiga imkon bergan sabablardan biri nima edi?",
+     ["mahalliy hukmdorlarning tarqoqligi va o‘zaro nizolari", "o‘qotar qurollarning qo‘llanilgani",
+      "mo‘g‘ullar bilan tuzilgan ittifoq", "Amir Temurning yordami"]),
+    ('moslash', 7, "Temuriylar davri obidalarini ular joylashgan shaharlar bilan moslashtiring.\n"
+     "1) Oqsaroy; 2) Go‘ri Amir; 3) Ahmad Yassaviy maqbarasi; 4) Musallo majmuasi.\n"
+     "a) Turkiston; b) Hirot; c) Shahrisabz; d) Samarqand.",
+     ["1-c, 2-d, 3-a, 4-b", "1-d, 2-c, 3-a, 4-b", "1-c, 2-d, 3-b, 4-a", "1-c, 2-a, 3-d, 4-b"]),
+    # ---- 8-sinf ----
+    ('oddiy', 8, "1588-yilda Ispaniyaning «Yengilmas armada»sini tor-mor keltirgan davlat qaysi?",
+     ["Angliya", "Fransiya", "Gollandiya", "Portugaliya"]),
+    ('xron', 8, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Qo‘qon xonligining tashkil topishi; 2) Shayboniyxonning Movarounnahrni egallashi; "
+     "3) Buxoroda mang‘itlar sulolasining hokimiyatga kelishi; 4) Ashtarxoniylar sulolasining hokimiyatga kelishi.",
+     ["2, 4, 1, 3", "2, 1, 4, 3", "4, 2, 1, 3", "2, 4, 3, 1"]),
+    ('tn', 8, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Nikolay Kopernik Yer Quyosh atrofida aylanadi degan ta’limotni ilgari surgan.\n"
+     "2) Galileo Galiley teleskop yordamida osmon jismlarini kuzatgan.\n"
+     "3) Isaak Nyuton bug‘ mashinasini ixtiro qilgan.",
+     ["T, T, N", "T, T, T", "N, T, N", "T, N, N"]),
+    ('ortiqcha', 8, "Ortiqcha javobni toping: Qo‘qon xonlari.",
+     ["Abulfayzxon", "Olimxon", "Umarxon", "Xudoyorxon"]),
+    # ---- 9-sinf ----
+    ('oddiy', 9, "1867-yilda tuzilgan Turkiston general-gubernatorligining ma’muriy markazi qaysi shahar bo‘lgan?",
+     ["Toshkent", "Samarqand", "Qo‘qon", "Buxoro"]),
+    ('moslash', 9, "Ixtirochilarni ixtirolari bilan moslashtiring.\n"
+     "1) Tomas Edison; 2) Aleksandr Bell; 3) Karl Bens; 4) Vilgelm Rentgen.\n"
+     "a) telefon; b) X-nurlar; c) cho‘g‘lanma lampa; d) benzinli avtomobil.",
+     ["1-c, 2-a, 3-d, 4-b", "1-a, 2-c, 3-d, 4-b", "1-c, 2-a, 3-b, 4-d", "1-d, 2-a, 3-c, 4-b"]),
+    ('hisob', 9, "Orenburg–Toshkent temir yo‘li 1906-yilda ishga tushirilgan. 2026-yilda bunga necha yil to‘ladi?",
+     ["120 yil", "110 yil", "130 yil", "116 yil"]),
+    ('nuqta', 9, "Nuqtalar o‘rnini to‘ldiring.\n"
+     "1857–1859-yillarda Hindistonda inglizlarga qarshi … A … qo‘zg‘oloni bo‘lib o‘tdi; undan so‘ng Hindiston bevosita … B … tojiga bo‘ysundirildi.",
+     ["A – sipohiylar; B – Britaniya", "A – taypinlar; B – Britaniya", "A – sipohiylar; B – Fransiya", "A – boksyorlar; B – Portugaliya"]),
+    ('sabab', 9, "XIX asrda Angliya va Rossiya o‘rtasidagi «Katta o‘yin» deb atalgan raqobatning asosiy sababi nima edi?",
+     ["O‘rta Osiyo va unga tutash hududlarda ta’sir doirasi uchun kurash", "Amerikadagi mustamlakalar uchun kurash",
+      "Afrikadagi oltin konlari uchun kurash", "Yevropada taxt vorisligi masalasi"]),
+    # ---- 10-sinf ----
+    ('oddiy', 10, "1924-yilda tuzilgan O‘zbekiston SSRning dastlabki poytaxti qaysi shahar bo‘lgan?",
+     ["Samarqand", "Toshkent", "Buxoro", "Qo‘qon"]),
+    ('xron', 10, "Voqealarni xronologik tartibda joylashtiring.\n"
+     "1) Toshkent zilzilasi; 2) Turkiston muxtoriyatining e’lon qilinishi; 3) Ikkinchi jahon urushining boshlanishi; 4) Milliy-hududiy chegaralash.",
+     ["2, 4, 3, 1", "4, 2, 3, 1", "2, 3, 4, 1", "2, 4, 1, 3"]),
+    ('tn', 10, "Ma’lumotlarning to‘g‘ri (T) yoki noto‘g‘ri (N) ekanini aniqlang.\n"
+     "1) Stalingrad jangi 1942–1943-yillarda bo‘lgan.\n"
+     "2) Yuriy Gagarin 1961-yilda koinotga uchgan birinchi inson bo‘lgan.\n"
+     "3) Berlin devori 1989-yilda qurilgan.",
+     ["T, T, N", "T, T, T", "T, N, N", "N, T, N"]),
+    ('ortiqcha', 10, "Ortiqcha javobni toping: Ikkinchi jahon urushida Gitlerga qarshi koalitsiyaning yetakchi davlatlari.",
+     ["Italiya", "SSSR", "AQSH", "Buyuk Britaniya"]),
+    ('tanlash', 10, "Sovet davrida O‘zbekistonda amalga oshirilgan siyosatni tanlang.\n"
+     "1) qishloq xo‘jaligini jamoalashtirish; 2) paxta yakkahokimligi; 3) ommaviy qatag‘onlar; 4) usuli jadid maktablarining keng ochilishi.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+    # ---- 11-sinf ----
+    ('oddiy', 11, "2022-yil sentabrida Shanxay hamkorlik tashkiloti (SHHT) davlat rahbarlari sammiti O‘zbekistonning qaysi shahrida o‘tgan?",
+     ["Samarqand", "Toshkent", "Buxoro", "Xiva"]),
+    ('moslash', 11, "Markaziy Osiyo davlatlarini ularning poytaxtlari bilan moslashtiring.\n"
+     "1) Qozog‘iston; 2) Qirg‘iziston; 3) Tojikiston; 4) Turkmaniston.\n"
+     "a) Dushanbe; b) Ashxobod; c) Astana; d) Bishkek.",
+     ["1-c, 2-d, 3-a, 4-b", "1-d, 2-c, 3-a, 4-b", "1-c, 2-a, 3-d, 4-b", "1-c, 2-d, 3-b, 4-a"]),
+    ('hisob', 11, "2007-yilda Toshkent «Islom madaniyati poytaxti» deb e’lon qilingan. 2026-yilda bunga necha yil to‘ladi?",
+     ["19 yil", "17 yil", "21 yil", "29 yil"]),
+    ('tanlash', 11, "YUNESKO Butunjahon merosi ro‘yxatiga tarixiy markazi kiritilgan O‘zbekiston shaharlarini tanlang.\n"
+     "1) Xiva; 2) Buxoro; 3) Shahrisabz; 4) Nukus.",
+     ["1, 2, 3", "1, 2, 4", "2, 3, 4", "1, 3, 4"]),
+])
