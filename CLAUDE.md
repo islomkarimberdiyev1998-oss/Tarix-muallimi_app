@@ -206,6 +206,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Shu ikki skript bosh sahifa kartalari belgisini ham yasaydi: `img/fon/ic_{eski,yangi,milliy}.jpg` (emoji o‘rniga, `.sec img.ic.pic`).
 - Darslik belgilari – 7, 8, 9-sinf kitoblari. Olimpiada: `img/fon/olimp.jpg` (foydalanuvchi bergan rasm, bo‘lim sahifasi tepasida) va `ic_olimp.jpg` (karta belgisi).
 - Qiziqarli tarix kartasi belgisi – `img/fon/ic_qiziq.jpg` (foydalanuvchi bergan «Strategy Games» gerbi).
+- Majburiy fan kartasi belgisi – `img/fon/ic_majburiy.webp` (foydalanuvchi bergan «Majburiy fanlar» gerbi, shaffof fon).
 - `python3 jimi/fon_sert.py` → `img/fon/milliy.jpg` (Milliy sertifikat sahifasi, `epScreen`). Faqat «NAMUNA» bezak sertifikatlar – haqiqiy odamning sertifikati, surati yoki raqamlari ishlatilmaydi.
 
 ## «Ustozlar uchun» bo‘limi (`ustozScreen`, avatar `img/ustoz.jpg`)
