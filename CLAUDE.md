@@ -208,6 +208,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Qiziqarli tarix kartasi belgisi – `img/fon/ic_qiziq.jpg` (foydalanuvchi bergan «Strategy Games» gerbi).
 - Majburiy fan kartasi belgisi – `img/fon/ic_majburiy.webp` (foydalanuvchi bergan «Majburiy fanlar» gerbi, shaffof fon).
 - Tezkor quiz va Savol-javob kartalari – `img/fon/ic_tezkor.jpg`, `ic_savjav.webp` (foydalanuvchi bergan rasmlar).
+- Diagnostik testlar kartasi – `img/fon/ic_diag.webp` (foydalanuvchi bergan rasm, shaffof fon).
 - `python3 jimi/fon_sert.py` → `img/fon/milliy.jpg` (Milliy sertifikat sahifasi, `epScreen`). Faqat «NAMUNA» bezak sertifikatlar – haqiqiy odamning sertifikati, surati yoki raqamlari ishlatilmaydi.
 
 ## «Ustozlar uchun» bo‘limi (`ustozScreen`, avatar `img/ustoz.jpg`)
