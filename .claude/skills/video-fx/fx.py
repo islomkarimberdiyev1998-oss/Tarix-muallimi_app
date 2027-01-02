@@ -334,7 +334,7 @@ def fx_headline_wall(c):
     cols = [(255, 255, 255), GOLD, (255, 70, 70), (120, 200, 255)]
     for r in range(rows):
         txt = ('  •  '.join(items[(r + j) % len(items)] for j in range(4)) + '  •  ')
-        ft = osw(rh * 0.82); tw = tsize(d, txt, ft)[0] or 1
+        ft = osw(rh * 0.82); tw = d.textlength(txt, font=ft) or 1
         sp = (140 + 60 * (r % 3)) * (1 if r % 2 else -1)
         off = (c.t * sp) % tw
         u = ease(seg(c.t, r * 0.05, r * 0.05 + 0.5))
@@ -581,6 +581,7 @@ FX = {'orbit': fx_orbit, 'couch-wall': fx_couch_wall, 'ui-world': fx_ui_world, '
       'doodle-boil': fx_doodle_boil, 'vertigo': fx_vertigo, 'cover-story': fx_cover_story, 'glass-type': fx_glass_type}
 NEED_MASK = {'orbit', 'couch-wall', 'ui-world', 'frame-break', 'digital-zoom', 'headline-wall', 'zoom-through-cut',
              'chart-grow', 'green-screen', 'paper-cut', 'doodle-boil', 'vertigo', 'cover-story', 'glass-type'}
+BBOX_ONLY = {'digital-zoom', 'zoom-through-cut'}
 DEF_DUR = {'checklist': 6, 'chart-grow': 5.5, 'pull-back-reveal': 5, 'zoom-through-cut': 4, 'digital-zoom': 5}
 
 def main():
@@ -591,6 +592,7 @@ def main():
     ap.add_argument('--x', type=float); ap.add_argument('--y', type=float)
     ap.add_argument('--dur', type=float); ap.add_argument('--size', default='1080x1920'); ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--model', default='u2net_human_seg'); ap.add_argument('--music')
+    ap.add_argument('--mask-every', type=int, default=2, help='videoda niqob har N kadrda (bbox uchun – 15)')
     ap.add_argument('--fy', type=float, default=0.5, help='rasmni vertikal kesish nuqtasi 0..1')
     a = ap.parse_args()
     W, H = map(int, a.size.split('x')); FPS = a.fps
@@ -678,7 +680,9 @@ def main():
         fr = src.get(i) or last; last = fr
         c.frame = fr
         if need:
-            c.mask = mask0 if (not src.video or i == 0) else mask_of(fr, a.model)
+            every = 15 if a.fx in BBOX_ONLY else max(1, a.mask_every)
+            if not src.video or i == 0: c.mask = mask0
+            elif i % every == 0: c.mask = mask_of(fr, a.model)
             if src.video and i % 15 == 0: c.bbox = bbox_of(c.mask)
         if nxt is not None: c.next_frame = nxt.get(max(0, i - int(D * 0.45 * FPS))) or nxt.get(0)
         elif a.fx == 'zoom-through-cut': c.next_frame = ImageOps.mirror(fr)
