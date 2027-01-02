@@ -204,4 +204,5 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 ## «Ustozlar uchun» bo‘limi (`ustozScreen`, avatar `img/ustoz.jpg`)
 - Bosh sahifada `SECS` dagi `ustoz` (`uz0:1`); `uz:1` bo‘limlar (attestatsiya, pedagogika) faqat uning ichida ko‘rinadi.
 - `oyinlar.js`: ta’limiy o‘yinlar (arqon tortish, baraban, juftini top, ballik savollar – reytingga qo‘shilmaydi) va interfaol metodlar (`METODLAR`). Rasmlar `img/oyin/`.
-- Savollar: `python3 jimi/oyin.py` → `oyin/5.json`…`11.json` (yangi darsliklar; `e` – oson–o‘rta, `h` – qiyin; `pe`/`ph` – juftlar).
+- Savollar: `python3 jimi/oyin.py` → `oyin/5.json`…`11.json` (`books[""|uz|jahon]` – mavzular ilova tartibida; `q` – aralash daraja, `w` – «Juftini top» so‘zlari).
+- Har o‘yinda: sinf → (7–11) kitob → mavzu rangli yumaloq raqamlardan (`oySetup`). «Juftini top» – 5×4 yopiq katak, bir xil so‘z juftlari.
