@@ -8,6 +8,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <title>Tarix muallim</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="oyinlar.js" defer></script>
 <style>
 :root{--bg:#0d1b36;--panel:#16294d;--line:#2a4172;--ink:#f1ede2;--mute:#9fb0cf;--tq:#34b8a6;--gold:#e6b445;--bad:#e5675b;--okbg:#12403f;--nobg:#4a2530;--onacc:#06231f;--ongold:#2a1d00;color-scheme:dark}
 :root[data-theme=light]{--bg:#f4f1ea;--panel:#ffffff;--line:#d8d2c2;--ink:#14213d;--mute:#5b6985;--tq:#0e8576;--gold:#a8741a;--bad:#c0392b;--okbg:#d7f0ea;--nobg:#f9dcd8;--onacc:#ffffff;--ongold:#ffffff;color-scheme:light}
@@ -204,6 +205,25 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
 .sec .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 20%,transparent)}
 .sec .tx{flex:1;min-width:0}
+.sec img.ic{object-fit:cover;border:2px solid var(--c);border-radius:50%}
+.uz-head{display:flex;gap:14px;align-items:center}.uz-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fb923c;flex:none}.uz-head b{font:700 20px Georgia,serif}
+/* ta’limiy o‘yinlar */
+.oy-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.oy-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:150px;justify-content:center;border-radius:22px;padding:14px;color:#fff;border:3px solid rgba(255,255,255,.35);box-shadow:0 6px 0 rgba(0,0,0,.3)}.oy-tile b{font-size:18px}.oy-tile small{font-size:12px;opacity:.9}.oy-tile .oy-ic{font-size:40px}
+.oy-arqon.oy-tile{background:linear-gradient(160deg,#16a34a,#8a4b17)}.oy-baraban.oy-tile{background:linear-gradient(160deg,#ff9f1c,#6b2e10)}.oy-juft.oy-tile{background:linear-gradient(160deg,#0ea5e9,#4c1d95)}.oy-ball.oy-tile{background:linear-gradient(160deg,#e11d48,#3b0764)}
+.oy-set b{display:block;margin:10px 0 6px}.oy-seg{display:flex;flex-wrap:wrap;gap:6px}.oy-seg button{flex:1;min-width:38px;padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}.oy-seg button.on{background:#fb923c;border-color:#fb923c;color:#2a1200}
+.oy-field{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#bfe6ff 0 62%,#86c45a 62%);padding:18px 14% 6px}.oy-field img{display:block;width:100%;transition:transform .5s}.oy-mid{position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #e11d48}.oy-score{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:20px;padding:2px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.oy-teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.oy-team{border:3px solid var(--t);border-radius:16px;padding:8px;background:color-mix(in srgb,var(--t) 16%,var(--panel));min-width:0}.oy-team>b{display:block;text-align:center;background:var(--t);color:#fff;border-radius:8px;padding:4px;margin-bottom:6px;font-size:13px}.oy-team .oy-q{font-size:13px}.oy-team .oy-opts button{font-size:13px;padding:8px 6px}
+.oy-q{white-space:pre-line;font-weight:700;margin:6px 0 10px;overflow-wrap:anywhere}.oy-opts{display:grid;gap:6px}.oy-opts button{padding:11px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;overflow-wrap:anywhere}.oy-opts button.ok{background:#15803d;color:#fff;border-color:#4ade80}.oy-opts button.no{background:#b91c1c;color:#fff;border-color:#fca5a5}
+.oy-bar{display:flex;gap:6px;margin-bottom:8px}.oy-pl{flex:1;text-align:center;border:2px solid var(--line);border-radius:12px;padding:6px 2px}.oy-pl small{display:block;font-size:11px;line-height:1.15}.oy-pl b{font-size:22px}.oy-pl.on{border-color:var(--t);background:color-mix(in srgb,var(--t) 28%,transparent)}.oy-turn{text-align:center;font-weight:700;margin:6px 0 10px}
+.oy-stage{background:#fff;border-radius:18px;padding:8px;overflow:hidden}.oy-stage>img{display:block;width:100%}.oy-wrow{display:grid;grid-template-columns:18% 1fr 18%;align-items:center}.oy-wrow img{width:100%}.oy-wheel{padding:0;background:none;border:0;width:100%}.oy-wheel svg{display:block;width:100%}.oy-rot{transform-origin:100px 100px;transition:transform 3.6s cubic-bezier(.12,.7,.1,1)}
+.btn.oy-spin{background:linear-gradient(90deg,#ff9f1c,#8f3a12);color:#fff;font-size:18px}
+.oy-card{margin-top:10px;border:2px solid #fb923c}.oy-pts{display:inline-block;background:#fb923c;color:#2a1200;font-weight:800;border-radius:20px;padding:2px 12px;font-size:13px}
+.oy-pairs{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.oy-col{display:flex;flex-direction:column;gap:8px}.oy-p{flex:1 0 auto;min-height:56px;line-height:1.3;padding:8px;border-radius:12px;font-size:13px;border:2px solid;overflow-wrap:anywhere}.oy-p.l{background:#0c4a6e;border-color:#38bdf8;color:#fff}.oy-p.r{background:#4c1d95;border-color:#a78bfa;color:#fff;font-weight:700}.oy-p.sel{outline:3px solid #facc15}.oy-p.ok{background:#15803d;border-color:#4ade80;opacity:.55}.oy-p.no{background:#b91c1c;border-color:#fca5a5}
+.oy-cat{font-weight:700;font-size:13px;margin:10px 0 4px;color:var(--gold)}.oy-cells{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.oy-cell{padding:14px 0;border-radius:12px;background:linear-gradient(160deg,#e11d48,#5b0f6e);color:#ffe8a3;font-weight:800;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.35)}.oy-cell:disabled{opacity:.2;box-shadow:none}
+.oy-pic{display:block;width:100%;border-radius:14px;margin-top:14px;background:#fff}
+.oy-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.75);overflow:auto;padding:60px 14px 90px}.oy-modal .card{max-width:520px;margin:0 auto}
+.oy-win{text-align:center;border:3px solid #facc15;border-radius:18px;padding:16px;margin-top:12px;background:var(--panel)}.oy-win b{display:block;font-size:20px}.oy-cup{font-size:54px}
+.oy-met summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:40px 1fr;align-items:center}.oy-met summary .oy-ic{grid-row:span 2;font-size:26px}.oy-met summary small{color:var(--mute)}.oy-met ol{padding-left:20px;margin:10px 0}.oy-met li{margin-bottom:5px}.oy-ex{border-left:3px solid #22d3ee;padding-left:10px;font-size:14px}
 .sec .tx b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.25}
 .sec .tx small{color:var(--mute);font-size:13px}
 .sec .price{display:table;margin-top:5px;font-size:11px;font-weight:700;color:#34d399;background:color-mix(in srgb,#34d399 14%,transparent);border-radius:8px;padding:1px 8px}
@@ -1052,11 +1072,12 @@ function toast(t){const e=h('div','toast',t);document.body.append(e);setTimeout(
 const SECS=[
 {k:'eski',ic:'📚',c:'#e6b445',t:'Eski darslik asosida testlar',s:'2017–2019 yillar',g:1},
 {k:'yangi',ic:'📖',c:'#34b8a6',t:'Yangilangan darslik asosida testlar',s:'2022–2025 yillar',g:1},
-{k:'attestatsiya',ic:'🎓',c:'#a78bfa',t:'Attestatsiya savollari',s:'O‘qituvchilar uchun'},
+{k:'ustoz',ic:'👨‍🏫',c:'#fb923c',t:'Ustozlar uchun',s:'Attestatsiya · Pedagogika · O‘yinlar · Interfaol metodlar',uz0:1},
+{k:'attestatsiya',ic:'🎓',c:'#a78bfa',t:'Attestatsiya savollari',s:'O‘qituvchilar uchun',uz:1},
 {k:'olimpiada',ic:'🏆',c:'#facc15',t:'Tarix fani Olimpiadasi testlari',s:'9, 10, 11-sinf o‘quvchilari uchun'},
 {k:'milliy',ic:'🏅',c:'#6aa7ff',t:'Milliy sertifikat savollari',s:'Tarix fanidan savollar'},
 {k:'metodik',ic:'👩‍🏫',c:'#ff8f6b',t:'Tarix fani metodik qo‘llanma testlari',s:'5–11-sinflar · Pedagoglar uchun',g:1},
-{k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat'},
+{k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat',uz:1},
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1},
 {k:'majburiy',ic:'📘',c:'#60a5fa',t:'Majburiy fan',s:'Tarix · Ona tili · Matematika'},
@@ -1113,7 +1134,7 @@ function payAdminScreen(){
   // 2) narxlar
   const pc=h('div','card'),ins={};
   pc.append(h('b',null,'2. Narxlar (⭐ Stars, 0 – bepul)'));
-  SECS.forEach(d=>{const r=h('div','row2'),i=document.createElement('input');i.className='fld';i.type='number';i.min=0;i.max=10000;i.value=PRICE[d.k]||0;i.style.width='90px';i.style.padding='6px 8px';ins[d.k]=i;
+  SECS.filter(d=>!d.uz0).forEach(d=>{const r=h('div','row2'),i=document.createElement('input');i.className='fld';i.type='number';i.min=0;i.max=10000;i.value=PRICE[d.k]||0;i.style.width='90px';i.style.padding='6px 8px';ins[d.k]=i;
     r.style.alignItems='center';r.append(h('span',null,`${d.ic} ${d.t}`),i);pc.append(r)});
   const sb=h('button','btn','💾 Saqlash',()=>{const pr={};for(const k in ins){const v=Math.round(+ins[k].value);if(!(v>=0&&v<=10000)){toast('Narx 0–10000 oralig‘ida bo‘lsin');return}pr[k]=v}
     sb.disabled=true;api('/api/admin/prices',{prices:pr}).then(r=>{Object.assign(PRICE,r.prices);toast('Narxlar saqlandi')}).catch(()=>toast('Saqlanmadi')).then(()=>{sb.disabled=false})});
@@ -1169,6 +1190,7 @@ const sd=k=>(DATA.sections&&DATA.sections[k])||{};
 const qcount=a=>a.reduce((n,t)=>n+(t.hide?0:t.questions.length),0);
 const gt=(k,g,b)=>b?(((((sd(k).grades||{})[g]||{}).books||{})[b]||{}).topics||[]):(((sd(k).grades||{})[g]||{}).topics||[]);
 function info(d){
+  if(d.uz0)return{has:true,q:0};
   if(d.dx)return{has:true,q:DX_N};
   if(d.sj)return{has:true,q:+L('sj_n')||0};
   if(d.tq)return{has:true,q:+L('tq_n')||0};
@@ -2106,7 +2128,7 @@ function profileScreen(){
   app.append(ac,mc);
   // pullik xizmatlar
   if(PAY_ON){const pc=h('div','card');pc.append(h('b',null,'💳 Pullik xizmatlar'));
-    SECS.forEach(d=>{const r=h('div','row2');r.append(h('span',null,`${d.ic} ${d.t}`),h('span','gold',PRICE[d.k]>0?(paidOk(d.k)?'Faol ✓':fmtStar(PRICE[d.k])):'0 so‘m · faol ✓'));pc.append(r)});
+    SECS.filter(d=>!d.uz0).forEach(d=>{const r=h('div','row2');r.append(h('span',null,`${d.ic} ${d.t}`),h('span','gold',PRICE[d.k]>0?(paidOk(d.k)?'Faol ✓':fmtStar(PRICE[d.k])):'0 so‘m · faol ✓'));pc.append(r)});
     pc.append(h('div','mute sm','To‘lov Telegram Stars orqali. Savol yoki pulni qaytarish uchun botga /paysupport yozing.'));
     if(AMI)pc.append(h('button','btn alt','⚙️ Sozlash (admin)',()=>payAdminScreen()));
     app.append(pc)}
@@ -2231,15 +2253,27 @@ function home(){
   qr.append(qb,qi);q.append(qr);
   app.append(b,me,dxCard());if(Date.now()<VK_T1)app.append(vkBanner());app.append(q,h('h2',null,'Bo‘limni tanlang'),fab);
   const l=h('div','secs');
-  SECS.forEach(d=>{
+  SECS.filter(d=>!d.uz).forEach(d=>{
     const f=info(d);
-    const x=h('button','sec'+(f.has?'':' soon'),null,()=>vkLock()?0:f.has?payGate(d,()=>d.dx?diagScreen():d.sj?sjScreen():d.tq?tqScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
+    const x=h('button','sec'+(f.has?'':' soon'),null,()=>vkLock()?0:f.has?payGate(d,()=>d.uz0?ustozScreen():d.dx?diagScreen():d.sj?sjScreen():d.tq?tqScreen():EP[d.k]?epScreen(d.k,home):d.sub?qiziqScreen():d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'));
     x.style.setProperty('--c',d.c);
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
-    if(PAY_ON)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
-    x.append(h('div','ic',d.ic),tx,h('span','pill',d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
+    if(PAY_ON&&!d.uz0)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
+    let ic=h('div','ic',d.ic);if(d.uz0){ic=document.createElement('img');ic.className='ic';ic.alt='';ic.src='img/ustoz.jpg'}
+    x.append(ic,tx,h('span','pill',d.uz0?'4 bo‘lim':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });
+  app.append(l);
+}
+function ustozScreen(){
+  screen(home);
+  const hd=h('div','card uz-head'),im=document.createElement('img');im.alt='Ustoz';im.src='img/ustoz.jpg';
+  const tx=h('div');tx.append(h('b',null,'Ustozlar uchun'),h('div','mute sm','Attestatsiya, pedagogika, ta’limiy o‘yinlar va interfaol metodlar'));hd.append(im,tx);app.append(hd);
+  const l=h('div','secs');
+  const tile=(ic,c,t,s,pill,go)=>{const x=h('button','sec',null,()=>vkLock()?0:go());x.style.setProperty('--c',c);const a=h('div','tx');a.append(h('b',null,t),h('small',null,s));x.append(h('div','ic',ic),a,h('span','pill',pill));l.append(x)};
+  SECS.filter(d=>d.uz).forEach(d=>{const f=info(d);tile(d.ic,d.c,d.t,d.s,f.q?`${f.q} ta test`:'tez kunda',()=>f.has?payGate(d,()=>EP[d.k]?epScreen(d.k,ustozScreen):topicsScreen(d.k,null)):toast('Tez kunda'))});
+  tile('🎮','#fb923c','Ta’limiy o‘yinlar','Arqon tortish, baraban, juftini top, ballik savollar','4 o‘yin',oyList);
+  tile('🧠','#22d3ee','Interfaol metodlar','Klaster, Venn, Sinkveyn, Zig-zag va boshqalar',`${METODLAR.length} metod`,oyMetod);
   app.append(l);
 }
 function gradesScreen(k){
@@ -3991,7 +4025,7 @@ function mjTint(k,t){if(k==='majburiy')app.dataset.mj=t.id[3];else if(KIT[t.id.s
 function topicsScreen(k,g,b){
   if(!g&&EP[k])return epScreen(k);
   const d=SECS.find(x=>x.k===k)||QZ.find(x=>x.k===k);
-  screen(g?()=>gradesScreen(k):(QZ.some(x=>x.k===k)?qiziqScreen:home));
+  screen(g?()=>gradesScreen(k):(QZ.some(x=>x.k===k)?qiziqScreen:d.uz?ustozScreen:home));
   const list=(g?gt(k,g,b):(sd(k).topics||[])).filter(t=>!t.hide);
   const c=g?cov(k,g,b):null;
   if(KIT[b])app.dataset.mj='k';
