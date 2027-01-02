@@ -1074,11 +1074,11 @@ function toast(t){const e=h('div','toast',t);document.body.append(e);setTimeout(
 const SECS=[
 {k:'eski',ic:'📚',c:'#e6b445',t:'Eski darslik asosida testlar',s:'2017–2019 yillar',g:1},
 {k:'yangi',ic:'📖',c:'#34b8a6',t:'Yangilangan darslik asosida testlar',s:'2022–2025 yillar',g:1},
-{k:'ustoz',ic:'👨‍🏫',c:'#fb923c',t:'Ustozlar uchun',s:'Attestatsiya · Pedagogika · O‘yinlar · Interfaol metodlar',uz0:1},
+{k:'ustoz',ic:'👨‍🏫',c:'#fb923c',t:'Ustozlar uchun',s:'Attestatsiya · Metodika · Pedagogika · O‘yinlar · Metodlar',uz0:1},
 {k:'attestatsiya',ic:'🎓',c:'#a78bfa',t:'Attestatsiya savollari',s:'O‘qituvchilar uchun',uz:1},
 {k:'olimpiada',ic:'🏆',c:'#facc15',t:'Tarix fani Olimpiadasi testlari',s:'9, 10, 11-sinf o‘quvchilari uchun'},
 {k:'milliy',ic:'🏅',c:'#6aa7ff',t:'Milliy sertifikat savollari',s:'Tarix fanidan savollar'},
-{k:'metodik',ic:'👩‍🏫',c:'#ff8f6b',t:'Tarix fani metodik qo‘llanma testlari',s:'5–11-sinflar · Pedagoglar uchun',g:1},
+{k:'metodik',ic:'👩‍🏫',c:'#ff8f6b',t:'Tarix fani metodik qo‘llanma testlari',s:'5–11-sinflar · Pedagoglar uchun',g:1,uz:1},
 {k:'pedagogika',ic:'🧭',c:'#7bd389',t:'Pedagogika + Kasb standarti',s:'Pedagogik mahorat',uz:1},
 {k:'qiziq',ic:'🎲',c:'#f472b6',t:'Qiziqarli tarix',s:'O‘yinlar, fleshkartalar, yillar, obidalar, shaxslar, atamalar',sub:1},
 {k:'diag',ic:'🎯',c:'#f59e0b',t:'Diagnostik testlar',s:'Har kuni 30 ta yangi savol · seriya va natijalar',dx:1},
@@ -2262,7 +2262,7 @@ function home(){
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
     if(PAY_ON&&!d.uz0)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
     let ic=h('div','ic',d.ic);if(d.uz0){ic=document.createElement('img');ic.className='ic';ic.alt='';ic.src='img/ustoz.jpg'}
-    x.append(ic,tx,h('span','pill',d.uz0?'4 bo‘lim':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
+    x.append(ic,tx,h('span','pill',d.uz0?'5 bo‘lim':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });
   app.append(l);
@@ -2270,17 +2270,17 @@ function home(){
 function ustozScreen(){
   screen(home);
   const hd=h('div','card uz-head'),im=document.createElement('img');im.alt='Ustoz';im.src='img/ustoz.jpg';
-  const tx=h('div');tx.append(h('b',null,'Ustozlar uchun'),h('div','mute sm','Attestatsiya, pedagogika, ta’limiy o‘yinlar va interfaol metodlar'));hd.append(im,tx);app.append(hd);
+  const tx=h('div');tx.append(h('b',null,'Ustozlar uchun'),h('div','mute sm','Attestatsiya, metodika, pedagogika, ta’limiy o‘yinlar va interfaol metodlar'));hd.append(im,tx);app.append(hd);
   const l=h('div','secs');
   const tile=(ic,c,t,s,pill,go)=>{const x=h('button','sec',null,()=>vkLock()?0:go());x.style.setProperty('--c',c);const a=h('div','tx');a.append(h('b',null,t),h('small',null,s));x.append(h('div','ic',ic),a,h('span','pill',pill));l.append(x)};
-  SECS.filter(d=>d.uz).forEach(d=>{const f=info(d);tile(d.ic,d.c,d.t,d.s,f.q?`${f.q} ta test`:'tez kunda',()=>f.has?payGate(d,()=>EP[d.k]?epScreen(d.k,ustozScreen):topicsScreen(d.k,null)):toast('Tez kunda'))});
+  SECS.filter(d=>d.uz).forEach(d=>{const f=info(d);tile(d.ic,d.c,d.t,d.s,f.q?`${f.q} ta test`:'tez kunda',()=>f.has?payGate(d,()=>EP[d.k]?epScreen(d.k,ustozScreen):d.g?gradesScreen(d.k):topicsScreen(d.k,null)):toast('Tez kunda'))});
   tile('🎮','#fb923c','Ta’limiy o‘yinlar','Arqon tortish, baraban, juftini top, ballik savollar','4 o‘yin',oyList);
   tile('🧠','#22d3ee','Interfaol metodlar','Klaster, Venn, Sinkveyn, Zig-zag va boshqalar',`${METODLAR.length} metod`,oyMetod);
   app.append(l);
 }
 function gradesScreen(k){
   const d=SECS.find(x=>x.k===k);
-  screen(home);
+  screen(d.uz?ustozScreen:home);
   app.append(h('h2',null,d.t),h('div','sub',d.s));
   const l=h('div','bks');
   for(let n=5;n<=11;n++){
