@@ -16,10 +16,14 @@ PUA = {'': '(', '': ')', '': '–', '': '–', '': '-', '': '+
 NAMES = {'Tarix': 'Tarix', 'Jahon': 'Jahon tarixi', 'O_zbek': 'O‘zbekiston tarixi'}
 
 
+JUNK = r'Kurs afzalliklari|Ustozlar jamoasi|Darslar onlayn formatda|Murojaat uchun|Tuzuvchi:\s*Bahrom Hikmatov'
+
+
 def clean(s):
     for a, b in PUA.items():
         s = s.replace(a, b)
     s = re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(JUNK, ' ', s); s = re.sub(r'\s+', ' ', s).strip()   # sahifa pastidagi reklama va muallif
     s = re.sub(r'(\d)- (?=[a-zA-Zo‘g‘ʻ])', r'\1-', s)      # «3- mingyillik» → «3-mingyillik»
     s = re.sub(r'(\w)- (?=[a-z])', r'\1-', s)               # qator ko‘chishidagi chiziqcha
     s = s.replace(' - ', ' – ').replace('( ', '(').replace(' )', ')')
