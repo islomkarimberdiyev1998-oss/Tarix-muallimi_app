@@ -10,3 +10,5 @@
 | 31.12.2026 | sanoq1 | Archani bezaymiz! (1–5 sanoq, yangi yil) | qor odam; 1 yulduz, 2 qo‘ng‘iroq, 3 shar, 4 konfet, 5 sovg‘a |
 | 01.01.2027 | kim5 | Kim yashiringan? 5 | tuya, olmaxon, o‘rdak, panda |
 | 01.01.2027 | shakl1 | Shakllar poyezdi | jo‘ja mashinist; doira–g‘ildirak, uchburchak–pitsa, kvadrat–deraza, oval–tuxum, yulduz–dengiz yulduzi |
+| 02.01.2027 | kim6 | Kim yashiringan? 6 | delfin, tovus, qo‘zichoq, kenguru |
+| 02.01.2027 | ortiq1 | Qaysi biri ortiqcha? | robotcha; mevalar–koptok, mashinalar–mushuk, kiyimlar–qoshiq, sabzavotlar–muzqaymoq, dengiz–jo‘ja |

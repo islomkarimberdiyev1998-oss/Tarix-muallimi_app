@@ -258,5 +258,63 @@
    "a5": "Yulduz! Dengiz yulduzi!",
    "outro": "Barakalla! Beshta shaklni bilib oldik! Yana o'ynaymizmi?"
   }
+ },
+ "kim6": {
+  "T0": 4.8,
+  "RD": 7.6,
+  "OUT": 35.2,
+  "n": 4,
+  "javob": 5.5,
+  "sanoq": [
+   4.3,
+   4.7,
+   5.1
+  ],
+  "ton": -2,
+  "temp": 118,
+  "kuy": 5,
+  "nom": "kim-yashiringan-6",
+  "matn": {
+   "intro": "Salom, bolajonlar! Kim yashiringan? Qani, topamiz!",
+   "q1": "Dengizda yashaydi, sakrab o'ynaydi. Kim bu?",
+   "a1": "Bu, delfin!",
+   "q2": "Dumi yelpig'ichdek, rang-barang. Kim bu?",
+   "a2": "Bu, tovus!",
+   "q3": "Juni oppoq, jingalak-jingalak. Kim bu?",
+   "a3": "Bu, qo'zichoq!",
+   "q4": "Sakrab yuradi, qornida xaltasi bor. Kim bu?",
+   "a4": "Bu, kenguru!",
+   "outro": "Ofarin! Hammasini topdingiz! Yana o'ynaymizmi?"
+  }
+ },
+ "ortiq1": {
+  "T0": 4.6,
+  "RD": 6.0,
+  "OUT": 34.6,
+  "n": 5,
+  "javob": 3.5,
+  "sanoq": [
+   2.3,
+   2.7,
+   3.1
+  ],
+  "ton": 2,
+  "temp": 122,
+  "kuy": 1,
+  "nom": "qaysi-biri-ortiqcha-1",
+  "matn": {
+   "intro": "Salom, bolajonlar! Qaysi biri ortiqcha? Topamiz!",
+   "q1": "Diqqat! Qaysi biri ortiqcha?",
+   "q2": "Endi-chi? Qaysi biri ortiqcha?",
+   "q3": "Qarang-chi! Qaysi biri ortiqcha?",
+   "q4": "O'ylab ko'ring! Qaysi biri ortiqcha?",
+   "q5": "Oxirgisi! Qaysi biri ortiqcha?",
+   "a1": "Koptok! U meva emas!",
+   "a2": "Mushuk! U mashina emas!",
+   "a3": "Qoshiq! U kiyim emas!",
+   "a4": "Muzqaymoq! U shirinlik!",
+   "a5": "Jo'ja! U qushcha!",
+   "outro": "Barakalla! Juda ziyraksiz! Yana o'ynaymizmi?"
+  }
  }
 }
