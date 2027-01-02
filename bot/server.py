@@ -67,6 +67,8 @@ _db.executescript(
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY, first_name TEXT, last_name TEXT, username TEXT,
   photo_url TEXT, first_seen INTEGER, last_seen INTEGER);
+CREATE TABLE IF NOT EXISTS exchanges(
+  rid TEXT, user_id INTEGER, pts INTEGER, coins INTEGER, at INTEGER, PRIMARY KEY(user_id, rid));
 CREATE TABLE IF NOT EXISTS points(
   user_id INTEGER, topic TEXT, title TEXT, pts REAL, updated INTEGER,
   PRIMARY KEY(user_id, topic));
@@ -347,6 +349,29 @@ def add_ref(uid, ref_by):
     return True, "ok"
 
 
+EX_RATE, EX_COINS = 100, 10  # 100 ochko -> 10 tanga; almashtirilgan ochko reytingdan ayiriladi
+
+
+def ex_of(uid):
+    r = _db.execute("SELECT COALESCE(SUM(pts),0), COALESCE(SUM(coins),0) FROM exchanges WHERE user_id=?", (uid,)).fetchone()
+    return {"pts": r[0], "coins": r[1]}
+
+
+def exchange(uid, pts, rid):
+    """Ochkoni tangaga almashtirish. rid takrorlansa, qayta ayirilmaydi."""
+    if _db.execute("SELECT 1 FROM exchanges WHERE user_id=? AND rid=?", (uid, rid)).fetchone():
+        return {"ok": True, "ex": ex_of(uid)}
+    gross = _db.execute(
+        "SELECT COALESCE(SUM(pts),0) FROM points WHERE user_id=? AND topic NOT LIKE 'qz!_%' ESCAPE '!' "
+        "AND topic NOT LIKE 'jm%'", (uid,)).fetchone()[0]
+    avail = round(gross - ex_of(uid)["pts"], 1)
+    if pts > avail:
+        return {"ok": False, "avail": max(0, avail), "ex": ex_of(uid)}
+    _db.execute("INSERT INTO exchanges(rid,user_id,pts,coins,at) VALUES(?,?,?,?,?)",
+                (rid, uid, pts, pts // EX_RATE * EX_COINS, int(time.time())))
+    return {"ok": True, "ex": ex_of(uid)}
+
+
 def name_of(r):
     return " ".join(x for x in (r["first_name"], r["last_name"]) if x) or "Ishtirokchi"
 
@@ -355,7 +380,9 @@ def leaderboard(limit=None, banned=False):
     """Reyting; bloklanganlar (soxta ball) faqat banned=True bo'lsa (admin ro'yxati) qo'shiladi."""
     _db.row_factory = sqlite3.Row
     rows = _db.execute(
-        """SELECT u.*, COALESCE(SUM(p.pts),0) AS total, COUNT(p.topic) AS topics
+        """SELECT u.*, COALESCE(SUM(p.pts),0)
+             - COALESCE((SELECT SUM(e.pts) FROM exchanges e WHERE e.user_id=u.id),0) AS total,
+           COUNT(p.topic) AS topics
            FROM users u LEFT JOIN points p ON p.user_id=u.id
              AND p.topic NOT LIKE 'qz!_%' ESCAPE '!' AND p.topic NOT LIKE 'jm%'"""
         + ("" if banned else " WHERE COALESCE(u.banned,0)=0") +
@@ -1074,7 +1101,16 @@ class Core:
                 if (isinstance(it, list) and len(it) == 3 and isinstance(it[0], str)
                         and TOPIC_RE.match(it[0]) and valid_pts(it[2])):
                     save_points(uid, it[0], it[1], it[2])
-            return self._send(200, {"ok": True, "admin": admin, "refs": ref_count(uid)})
+            return self._send(200, {"ok": True, "admin": admin, "refs": ref_count(uid), "ex": ex_of(uid)})
+
+        if method == "POST" and path == "/api/exchange":
+            touch_user(user)
+            n, rid = body.get("pts"), body.get("rid")
+            if not (type(n) is int and 0 < n <= 1_000_000 and n % EX_RATE == 0 and isinstance(rid, str) and 4 <= len(rid) <= 40):
+                return self._send(400, {"error": "data"})
+            if is_banned(uid):
+                return self._send(403, {"error": "banned"})
+            return self._send(200, exchange(uid, n, rid))
 
         if method == "POST" and path == "/api/ref":
             try:
@@ -1087,7 +1123,7 @@ class Core:
 
         if method == "GET" and path == "/api/me":
             touch_user(user)
-            return self._send(200, {"admin": admin, "refs": ref_count(uid)})
+            return self._send(200, {"admin": admin, "refs": ref_count(uid), "ex": ex_of(uid)})
 
         if method == "POST" and path == "/api/result":
             touch_user(user)
@@ -1236,7 +1272,7 @@ class Core:
                 "SELECT topic,title,ok,n,pts,first,at FROM attempts WHERE user_id=? ORDER BY at DESC LIMIT 300",
                 (tid,))]
             _db.row_factory = None
-            return self._send(200, {"user": {"id": u["id"], "name": name_of(u), "username": u["username"],
+            return self._send(200, {"ex": ex_of(tid), "user": {"id": u["id"], "name": name_of(u), "username": u["username"],
                                              "photo": u["photo_url"], "first_seen": u["first_seen"],
                                              "last_seen": u["last_seen"], "banned": bool(u["banned"])},
                                     "points": pts, "attempts": att})
