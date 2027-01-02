@@ -203,6 +203,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Darsliklar sahifalari foni
 - `python3 jimi/fon_kitob.py` → `img/fon/yangi.jpg`, `eski.jpg` (muqovalar `COV` dan, javonda sinf tartibida); `gradesScreen` da `.fon`. Muqova o‘zgarsa skriptni qayta ishga tushiring.
+- `python3 jimi/fon_sert.py` → `img/fon/milliy.jpg` (Milliy sertifikat sahifasi, `epScreen`). Faqat «NAMUNA» bezak sertifikatlar – haqiqiy odamning sertifikati, surati yoki raqamlari ishlatilmaydi.
 
 ## «Ustozlar uchun» bo‘limi (`ustozScreen`, avatar `img/ustoz.jpg`)
 - Bosh sahifada `SECS` dagi `ustoz` (`uz0:1`); `uz:1` bo‘limlar (attestatsiya, metodik, pedagogika) faqat uning ichida ko‘rinadi.

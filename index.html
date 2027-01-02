@@ -2278,12 +2278,13 @@ function ustozScreen(){
   tile('🧠','#22d3ee','Interfaol metodlar','Klaster, Venn, Sinkveyn, Zig-zag va boshqalar',`${METODLAR.length} metod`,oyMetod);
   app.append(l);
 }
+function addFon(k){const f=h('div','fon');f.style.backgroundImage=`linear-gradient(rgba(10,18,36,.5),rgba(10,18,36,.68)),url(img/fon/${k}.jpg)`;app.append(f)}
 function gradesScreen(k){
   const d=SECS.find(x=>x.k===k);
   screen(d.uz?ustozScreen:home);
   app.append(h('h2',null,d.t),h('div','sub',d.s));
   const l=h('div','bks');
-  if(k==='yangi'||k==='eski'){const f=h('div','fon');f.style.backgroundImage=`linear-gradient(rgba(10,18,36,.5),rgba(10,18,36,.68)),url(img/fon/${k}.jpg)`;l.classList.add('onfon');app.append(f)}
+  if(k==='yangi'||k==='eski'){l.classList.add('onfon');addFon(k)}
   for(let n=5;n<=11;n++){
     const G=String(n);
     LAYOUT(G).forEach(b=>{
@@ -3984,6 +3985,7 @@ function epScreen(k,back){
   const e=EP[k],ts=(sd(k).topics||[]).filter(t=>!t.hide&&t.exam&&t.questions.length),ms=k==='milliy';
   const n=Math.max(12,Math.ceil((ts.length+1)/3)*3),rows=n/3,H=EP_TOP+(rows-1)*EP_RH+90;
   app.style.setProperty('--epc',e.c);app.style.setProperty('--epd',e.d);
+  if(ms)addFon(k);
   app.append(h('h2',null,e.t),h('div','sub',ms?'Har bir katak – bitta variant (55 ballik). Natijangizga qarab katak ostida sertifikat darajasi chiqadi.':'Har bir katak – bitta variant (100 ballik). Natijangizga qarab katak ostida toifa chiqadi.'));
   const best=ts.map(t=>epBest(k,t)),done=best.filter(v=>v>0).length,top=Math.max(0,...best);
   const st=h('div','yl-top'),sx=h('div','yl-stat');
