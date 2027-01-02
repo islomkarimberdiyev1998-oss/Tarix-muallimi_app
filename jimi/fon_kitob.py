@@ -19,19 +19,16 @@ def book(uri):
     return im.crop((x, 0, x + BW, BH))
 
 
-def icon(k, books):
-    """Bosh sahifa kartasi belgisi: 4 ta kitob ketma tizilgan."""
+def icon(k):
+    """Bosh sahifa kartasi belgisi: 7, 8, 9-sinf kitoblari (tepada jahon, pastda O‘zbekiston tarixi)."""
     im = Image.new('RGB', (240, 240), (13, 27, 52))
     d = ImageDraw.Draw(im)
-    w, h = 104, 148
-    for n, b in enumerate(books):
-        x, y = 10 + n * 39, 30 + n * 12
-        sh = Image.new('L', (240, 240), 0)
-        ImageDraw.Draw(sh).rectangle([x - 7, y + 4, x + w - 7, y + h + 4], fill=200)
-        im.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(6)))
-        im.paste(b.resize((w, h), Image.LANCZOS), (x, y))
-        d.rectangle([x, y, x + w, y + h], outline=(255, 255, 255), width=2)
-    im.save(os.path.join(ROOT, 'img', 'fon', f'ic_{k}.jpg'), quality=86, optimize=True)
+    for r, b in enumerate(('jahon', 'uz')):
+        for c, g in enumerate((7, 8, 9)):
+            x, y = 7 + c * 77, 7 + r * 117
+            im.paste(book(COV[f'{k}:{g}:{b}']).resize((72, 109), Image.LANCZOS), (x, y))
+            d.rectangle([x, y, x + 72, y + 109], outline=(255, 255, 255), width=1)
+    im.save(os.path.join(ROOT, 'img', 'fon', f'ic_{k}.jpg'), quality=88, optimize=True)
 
 
 def main():
@@ -41,7 +38,7 @@ def main():
             keys += [f'yangi:11:{b}' for b in ('us1', 'us2', 'lf')]
         books = [book(COV.get(x) or f'img/muqova/{x.split(":")[2]}.jpg') for x in keys
                  if x in COV or x.split(':')[2] in ('us1', 'us2', 'lf')]
-        icon(k, [books[i] for i in (0, 1, 2, 3)])
+        icon(k)
         bg = Image.new('RGB', (W, H), (13, 27, 52))
         d = ImageDraw.Draw(bg)
         gap = (W - COLS * BW) // (COLS + 1)
