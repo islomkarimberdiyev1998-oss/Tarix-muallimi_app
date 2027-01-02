@@ -673,6 +673,8 @@ def main():
     top = []
     for g in (9, 10, 11):
         top += [t for t in TESTS if t['g'] == g]
+        ids = {t['id'] for t in TESTS}  # bankdan tuzilgan variantlar (bank_var2.py) saqlanadi
+        top += [t for t in old if t.get('g') == g and t['id'] not in ids and t['questions']]
         if g not in gs:
             top.append(ph[f"ol-{g}"])
     d['sections'].pop('olimp', None)

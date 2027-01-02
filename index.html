@@ -908,7 +908,7 @@ function syncPts(){
   dxIds().forEach(id=>{const v=getPts(id);if(v!=null)it.push([id,'Kunlik diagnostika · '+id.slice(4),v])});
   xgIds().forEach(id=>it.push([id,'Xronogame · '+id.slice(3)+'-bosqich',getPts(id)]));
   krIds().forEach(id=>{const p=(sd('qz_kross').puzzles||[]).find(x=>'kr-'+x.id===id);it.push([id,'Krossvord · '+(p?p.t:id),getPts(id)])});
-  return api('/api/sync',{items:it}).then(d=>{AMI=!!(d&&d.admin);setRefs(d)}).catch(()=>{});
+  return api('/api/sync',{items:it}).then(d=>{AMI=!!(d&&d.admin);setRefs(d);setEx(d)}).catch(()=>{});
 }
 function openUser(u){
   if(u.username){const l='https://t.me/'+u.username;if(tg&&tg.openTelegramLink)tg.openTelegramLink(l);else window.open(l,'_blank')}
@@ -992,7 +992,7 @@ function adminUser(id){
   const s=SCRN;
   api('/api/admin/user?id='+encodeURIComponent(id)).then(d=>{
     if(s!==SCRN)return;st.remove();
-    const u=d.user,tot=Math.round(d.points.reduce((a,p)=>a+p.pts,0)*10)/10,li=lgIdx(tot);
+    const u=d.user,tot=Math.max(0,Math.round((d.points.reduce((a,p)=>a+p.pts,0)-(d.ex?d.ex.pts:0))*10)/10),li=lgIdx(tot);
     const c=h('div','card');c.style.textAlign='center';
     const av=uAvatar(u);av.style.cssText='width:72px;height:72px;font-size:30px;margin:0 auto 8px';
     c.append(av,h('b',null,u.name));
@@ -1572,11 +1572,16 @@ function eachLeagueTopic(cb){
 }
 // Eski (100 ballik, eng yaxshi natija) yozuvlarni bir marta ko'chirish
 function migratePts(){if(L('tp_mig')==='2')return;eachLeagueTopic(t=>{const o=L('tm_'+t.id);if(o!=null&&getPts(t.id)==null)setPts(t.id,(+o||0)/2)});L('tp_mig','2')}
-function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});xgIds().forEach(id=>{s+=getPts(id)||0});krIds().forEach(id=>{s+=getPts(id)||0});return Math.round(s*10)/10} // Xronogame va Krossvord: faqat avval olingan ballar (endi ular tanga beradi)
-const LG=[[50,'Ibtidoiy'],[100,'Yunonlar'],[150,'Badaviylar'],[200,'Rim'],[250,'Salibchilar'],[300,'Karolinglar'],[350,'Guschilar'],[400,'Xorazmshohlar'],[450,'Temuriylar'],[500,'Gyozlar'],[550,'Elxoniylar'],
-[600,'Dekabristlar'],[650,'Yakobinchilar'],[700,'Sarbadorlar'],[750,'Sipohiylar'],[800,'Istiqlolchilar'],[850,'Jadidchilar'],[900,'Frontorti'],[950,'Gomindanchilar'],[1000,'BRIKS'],
-[1100,'Ahamoniylar'],[1200,'Kushonlar'],[1300,'Eftaliylar'],[1400,'Turk xoqonligi'],[1500,'Somoniylar'],[1600,'Qoraxoniylar'],[1700,'G‘aznaviylar'],[1800,'Saljuqiylar'],[1900,'Shayboniylar'],[2000,'Boburiylar'],[2100,'Usmonlilar'],[2200,'Ashtarxoniylar'],[2300,'Mang‘itlar'],[2400,'Qo‘ng‘irotlar'],[2500,'Minglar'],[2600,'Muxtoriyatchilar'],[2700,'Renessans'],[2800,'Ma’rifatchilar'],[2900,'YUNESKO'],[3000,'ShHT'],
-[3100,'Shumerlar'],[3200,'Bobilliklar'],[3300,'Fir’avnlar'],[3400,'Finikiyaliklar'],[3500,'Spartaliklar'],[3600,'Afinaliklar'],[3700,'Makedonlar'],[3800,'Parfiyaliklar'],[3900,'Sosoniylar'],[4000,'Xan sulolasi'],[4100,'Abbosiylar'],[4200,'Vikinglar'],[4300,'Mo‘g‘ullar'],[4400,'Chig‘atoy ulusi'],[4500,'Oltin O‘rda'],[4600,'Safaviylar'],[4700,'Kashfiyotchilar'],[4800,'Gumanistlar'],[4900,'Mustaqillik'],[5000,'Yangi O‘zbekiston']];
+// Ochko → tanga: almashtirilgan ochko reytingdan ayiriladi (server hisobi asosiy)
+const EX_R=100,EX_C=10;
+const exPts=()=>Math.max(0,+L('ex_pts')||0);
+function setEx(d){const x=d&&d.ex;if(!x||!(x.pts>=0)||!(x.coins>=0))return;L('ex_pts',String(x.pts));
+  const got=Math.max(0,+L('ex_coins')||0);if(x.coins>got){cnAdd(x.coins-got,'Ochko tangaga almashtirildi');L('ex_coins',String(x.coins))}}
+function myPoints(){let s=0;eachLeagueTopic(t=>{const v=getPts(t.id);if(v)s+=v});dxIds().forEach(id=>{const v=getPts(id);if(v)s+=v});xgIds().forEach(id=>{s+=getPts(id)||0});krIds().forEach(id=>{s+=getPts(id)||0});return Math.max(0,Math.round((s-exPts())*10)/10)} // Xronogame va Krossvord: faqat avval olingan ballar (endi ular tanga beradi)
+const LG=[[200,'Ibtidoiy'],[400,'Yunonlar'],[600,'Badaviylar'],[800,'Rim'],[1000,'Salibchilar'],[1200,'Karolinglar'],[1400,'Guschilar'],[1600,'Xorazmshohlar'],[1800,'Temuriylar'],[2000,'Gyozlar'],[2200,'Elxoniylar'],
+[2400,'Dekabristlar'],[2600,'Yakobinchilar'],[2800,'Sarbadorlar'],[3000,'Sipohiylar'],[3200,'Istiqlolchilar'],[3400,'Jadidchilar'],[3600,'Frontorti'],[3800,'Gomindanchilar'],[4000,'BRIKS'],
+[4200,'Ahamoniylar'],[4400,'Kushonlar'],[4600,'Eftaliylar'],[4800,'Turk xoqonligi'],[5000,'Somoniylar'],[5200,'Qoraxoniylar'],[5400,'G‘aznaviylar'],[5600,'Saljuqiylar'],[5800,'Shayboniylar'],[6000,'Boburiylar'],[6200,'Usmonlilar'],[6400,'Ashtarxoniylar'],[6600,'Mang‘itlar'],[6800,'Qo‘ng‘irotlar'],[7000,'Minglar'],[7200,'Muxtoriyatchilar'],[7400,'Renessans'],[7600,'Ma’rifatchilar'],[7800,'YUNESKO'],[8000,'ShHT'],
+[8200,'Shumerlar'],[8400,'Bobilliklar'],[8600,'Fir’avnlar'],[8800,'Finikiyaliklar'],[9000,'Spartaliklar'],[9200,'Afinaliklar'],[9400,'Makedonlar'],[9600,'Parfiyaliklar'],[9800,'Sosoniylar'],[10000,'Xan sulolasi'],[10200,'Abbosiylar'],[10400,'Vikinglar'],[10600,'Mo‘g‘ullar'],[10800,'Chig‘atoy ulusi'],[11000,'Oltin O‘rda'],[11200,'Safaviylar'],[11400,'Kashfiyotchilar'],[11600,'Gumanistlar'],[11800,'Mustaqillik'],[12000,'Yangi O‘zbekiston']];
 const LG_R1=11,LG_R2=20,LG_R3=40,LGC=['#e6b445','#a78bfa','#34d399','#38bdf8'];
 const lgRound=i=>i<LG_R1?0:i<LG_R2?1:i<LG_R3?2:3;
 const lgName=i=>LG[i][1]+' ligasi';
@@ -1694,6 +1699,27 @@ function coursesScreen(){
   c.append(h('div','big','🎓'),h('b',null,'Kurslar tez kunda'),h('div','mute sm','Video darslar va tayyorgarlik kurslari shu yerda paydo bo‘ladi.'));
   app.append(c);
 }
+function exCard(){
+  const c=h('div','card ex-card'),p=myPoints(),max=Math.floor(p/EX_R)*EX_R;
+  c.append(h('b',null,'🔄 To‘plagan ochkolaringizni tangalarga almashtiring'),
+    h('div','mute sm',`${EX_R} ochko → ${EX_C} 🪙 tanga. Bu tangalar «Tarixiy qal’a»da ishlatish uchun muhim! Almashtirilgan ochko reytingdan ayiriladi (ligangiz pasayishi mumkin).`),
+    h('div','gold',`Mavjud: ${fmtP(p)} ochko · Tangalaringiz: 🪙 ${cnGet()}`));
+  if(!apiOn()){c.append(h('div','mute sm','Almashtirish Telegram ichida ochilganda ishlaydi.'));return c}
+  let busy=false;
+  const go=n=>{
+    if(busy||!confirm(`${n} ochko ${n/EX_R*EX_C} tangaga almashtirilsinmi? Ochko reytingdan ayiriladi va qaytarilmaydi.`))return;
+    busy=true;const rid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    syncPts().then(()=>api('/api/exchange',{pts:n,rid})).then(d=>{busy=false;setEx(d);
+      toast(d.ok?`+${n/EX_R*EX_C} 🪙 tanga`:`Serverda ${fmtP(d.avail||0)} ochko bor – yetmaydi`);if(c.isConnected)ratingScreen()})
+    .catch(()=>{busy=false;toast('Almashtirib bo‘lmadi. Keyinroq urinib ko‘ring.')});
+  };
+  const row=h('div','cn-row');
+  [100,500,1000].forEach(n=>{if(n<=max)row.append(h('button','btn alt',`${n} → ${n/EX_R*EX_C} 🪙`,()=>go(n)))});
+  if(max>=EX_R)row.append(h('button','btn',`Hammasi: ${max} → ${max/EX_R*EX_C} 🪙`,()=>go(max)));
+  row.style.flexWrap='wrap';
+  c.append(max>=EX_R?row:h('div','mute sm',`Almashtirish uchun kamida ${EX_R} ochko kerak.`),h('button','btn alt','🏰 Tarixiy qal’a',qalaScreen));
+  return c;
+}
 function ratingScreen(){
   screen(null,'rating');
   const pts=myPoints();
@@ -1701,7 +1727,7 @@ function ratingScreen(){
   eachLeagueTopic(t=>{const v=getPts(t.id);if(v!=null){done++;best.push([t.title,v])}});
   best.sort((a,b)=>b[1]-a[1]);
   app.append(h('h2',null,'Reyting'));
-  app.append(leagueCard(false));
+  app.append(leagueCard(false),exCard());
   const st=h('div','card');st.append(h('b',null,`Natijalarim · ${done} ta mavzu`));
   if(!best.length)st.append(h('div','mute sm','Hali test yechilmagan. Birinchi testni boshlang!'));
   best.slice(0,5).forEach(([t,v])=>{const r=h('div','row2');r.append(h('span',null,t),h('span','gold',String(v).replace('.',',')+' ball'));st.append(r)});
@@ -1719,7 +1745,7 @@ function sendRef(){
   const r=L('ref_tm');if(!r||L('ref_sent')||!apiOn())return Promise.resolve();
   return api('/api/ref',{ref:r}).then(d=>{L('ref_sent','1');setRefs(d)}).catch(e=>{if(e===400)L('ref_sent','1')});
 }
-function refreshRefs(){return apiOn()?api('/api/me').then(d=>{AMI=!!(d&&d.admin);setRefs(d)}).catch(()=>{}):Promise.resolve()}
+function refreshRefs(){return apiOn()?api('/api/me').then(d=>{AMI=!!(d&&d.admin);setRefs(d);setEx(d)}).catch(()=>{}):Promise.resolve()}
 function refBar(){
   const p=refPts(),w=h('div','rfp');
   const lv=h('div','lvl'),li=h('i');li.style.width=Math.min(100,p/REF_NEED*100)+'%';lv.append(li);

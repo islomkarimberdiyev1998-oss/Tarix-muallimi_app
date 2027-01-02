@@ -47,7 +47,14 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## «Yangilangan darsliklar» — 6-sinf (2022, Qadimgi dunyo tarixi)
 - Generator: `jimi/yangi6.py` (savollar `yangi6_1..4.py`, yordamchi `yangi6_q.py`) → `sections.yangi.grades['6'].topics`.
-- Ligalar (`LG`, index.html): 60 ta, 5000 ballgacha, 4 davra (`LG_R1/R2/R3`); har liga uchun `LGG` da ikonka bo‘lishi shart.
+- Ligalar (`LG`, index.html): 60 ta, har 200 ballda bittadan (200…12 000), 4 davra (`LG_R1/R2/R3`); har liga uchun `LGG` da ikonka bo‘lishi shart.
+
+## Ochkoni tangaga almashtirish
+- Reyting sahifasida `exCard()`: 100 ochko → 10 🪙 tanga (`EX_R`/`EX_C`, serverda `EX_RATE`/`EX_COINS` – bir xil bo‘lishi shart); almashtirilgan ochko reytingdan ayiriladi.
+- Server: `exchanges(user_id, rid, pts, coins)`, `/api/exchange` (`rid` takrorlansa qayta ayirilmaydi), `leaderboard()` ayiradi; `/api/sync`, `/api/me` → `ex`; ilova `setEx()` bilan tangani qo‘shadi (`ex_pts`, `ex_coins`).
+
+## Bankdan qo‘shimcha variantlar (2-to‘lqin)
+- `python3 jimi/bank_var2.py` → `ms-18`, `ms-19`, `att-y11`, `att-y12`, `ol{9,10,11}v4/v5` (`olimp.py` ularni saqlaydi). `bank_var.py` ni endi qayta ishga tushirmang – eski variantlar tarkibi o‘zgaradi.
 
 ## «Qiziqarli tarix» → «Tarixiy mantiq» (`sections.qz_mantiq`)
 - Generator: `jimi/mantiq.py` – rasmli savollar (`img/qz/mantiq/mN.jpg`), javob yoziladi (`w`).
