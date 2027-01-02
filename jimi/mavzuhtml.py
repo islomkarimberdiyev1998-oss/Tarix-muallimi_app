@@ -2,9 +2,10 @@
 """Yangi darsliklar (5–11-sinf) – har kitobga bitta interaktiv HTML: mavzular ro‘yxati va testlar.
 
 python3 jimi/mavzuhtml.py  →  mita_out/mavzuhtml/<sinf>-sinf-<kitob>.html
+python3 jimi/mavzuhtml.py --alohida [5 6 7u 7j 8u 8j]  →  mita_out/mavzuhtml-alohida/: har mavzuga alohida HTML + kitob zip.
 Har testda 20–50 savol: savoli 20 dan kam mavzu yonidagisi bilan birlashtiriladi, 50 dan ortig‘i kesiladi.
 """
-import base64, json, os, random
+import base64, json, os, random, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'mita_out', 'mavzuhtml')
@@ -44,11 +45,11 @@ def groups(topics):
     return out
 
 
-def test(group, seed):
+def test(group, seed, limit=MAX):
     R = random.Random(seed)
     qs = [q for _, x in group for q in x]
-    if len(qs) > MAX:
-        qs = [qs[i] for i in sorted(R.sample(range(len(qs)), MAX))]
+    if limit and len(qs) > limit:
+        qs = [qs[i] for i in sorted(R.sample(range(len(qs)), limit))]
     pos = [i % 4 for i in range(len(qs))]
     R.shuffle(pos)
     items = []
@@ -99,14 +100,43 @@ for g in ('7', '8', '9', '10', '11'):
     BOOKS += [(g, 'uz', 'ozbekiston', 'O‘zbekiston tarixi'), (g, 'jahon', 'jahon', 'Jahon tarixi')]
 
 
+def render(title, tests):
+    data = json.dumps(tests, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return PAGE.replace('__TITLE__', title).replace('__DATA__', data)
+
+
+def alohida(keys):
+    """Har mavzuga alohida HTML (barcha savollari bilan), har kitobga bitta zip."""
+    one, two = load('questions.json'), load('questions2.json')
+    for g, b, slug, name in BOOKS:
+        if keys and g + (b or '')[:1] not in keys:
+            continue
+        topics = one[g]['topics'] if b is None else two[g]['books'][b]['topics']
+        d = os.path.join(OUT + '-alohida', f'{g}-sinf-{slug}')
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+        counts = []
+        for i, t in enumerate(topics, 1):
+            qs = [q for q in t['questions'] if ok(q)]
+            if not qs:
+                print('savolsiz:', g, slug, t['title'])
+                continue
+            x = test([(t['title'], qs)], f'alohida-{g}-{slug}-{i}', 0)
+            page = render(f'{g}-sinf · {name}', [x]).replace('menu();</script>', 'open_(0);</script>') \
+                .replace('<button type="button" onclick="menu()">Mavzular</button>', '')
+            open(os.path.join(d, f'{i:02d}-mavzu.html'), 'w', encoding='utf-8').write(page)
+            counts.append(len(x['q']))
+        z = shutil.make_archive(d, 'zip', d)
+        print(os.path.basename(z), len(counts), 'fayl', sum(counts), 'savol', min(counts), max(counts), os.path.getsize(z) // 1024, 'KB')
+
+
 def main():
     one, two = load('questions.json'), load('questions2.json')
     os.makedirs(OUT, exist_ok=True)
     for g, b, slug, name in BOOKS:
         topics = one[g]['topics'] if b is None else two[g]['books'][b]['topics']
         tests = [test(x, f'mavzuhtml-{g}-{slug}-{i}') for i, x in enumerate(groups(topics))]
-        data = json.dumps(tests, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-        page = PAGE.replace('__TITLE__', f'{g}-sinf · {name}').replace('__DATA__', data)
+        page = render(f'{g}-sinf · {name}', tests)
         f = os.path.join(OUT, f'{g}-sinf-{slug}.html')
         open(f, 'w', encoding='utf-8').write(page)
         n = [len(t['q']) for t in tests]
@@ -114,4 +144,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['--alohida']:
+        alohida(sys.argv[2:])
+    else:
+        main()
