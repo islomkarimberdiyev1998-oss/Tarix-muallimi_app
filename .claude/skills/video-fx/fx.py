@@ -301,8 +301,6 @@ def fx_checklist(c):
     ft = font(F_BLD, rowh * 0.42); fs = font(F_SEM, rowh * 0.46)
     d.text((34, rowh * 0.75), title, font=ft, fill=(120, 120, 130), anchor='lm')
     tw = tsize(d, title, ft)[0]
-    d.rounded_rectangle((34 + tw + 18, rowh * 0.45, 34 + tw + 18 + rowh * 1.6, rowh * 1.05), 20, fill=(40, 110, 240))
-    d.text((34 + tw + 18 + rowh * 0.8, rowh * 0.75), 'AI', font=ft, fill=(255, 255, 255), anchor='mm')
     per = (c.D - 1.0) / len(items)
     for k, it in enumerate(items):
         y = rowh * (1.55 + k); done = c.t > 0.8 + per * (k + 1); act = 0.8 + per * k < c.t <= 0.8 + per * (k + 1)
