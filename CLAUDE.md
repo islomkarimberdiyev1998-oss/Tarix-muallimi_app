@@ -203,6 +203,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Darsliklar sahifalari foni
 - `python3 jimi/fon_kitob.py` → `img/fon/yangi.jpg`, `eski.jpg` (muqovalar `COV` dan, javonda sinf tartibida); `gradesScreen` da `.fon`. Muqova o‘zgarsa skriptni qayta ishga tushiring.
+- Shu ikki skript bosh sahifa kartalari belgisini ham yasaydi: `img/fon/ic_{eski,yangi,milliy}.jpg` (emoji o‘rniga, `.sec img.ic.pic`).
 - `python3 jimi/fon_sert.py` → `img/fon/milliy.jpg` (Milliy sertifikat sahifasi, `epScreen`). Faqat «NAMUNA» bezak sertifikatlar – haqiqiy odamning sertifikati, surati yoki raqamlari ishlatilmaydi.
 
 ## «Ustozlar uchun» bo‘limi (`ustozScreen`, avatar `img/ustoz.jpg`)

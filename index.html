@@ -205,7 +205,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
 .sec .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 20%,transparent)}
 .sec .tx{flex:1;min-width:0}
-.sec img.ic{object-fit:cover;border:2px solid var(--c);border-radius:50%}
+.sec img.ic{object-fit:cover;border:2px solid var(--c);border-radius:50%}.sec img.ic.pic{width:72px;height:72px;border-radius:14px}
 .uz-head{display:flex;gap:14px;align-items:center}.uz-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fb923c;flex:none}.uz-head b{font:700 20px Georgia,serif}
 /* ta’limiy o‘yinlar */
 .oy-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.oy-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:150px;justify-content:center;border-radius:22px;padding:14px;color:#fff;border:3px solid rgba(255,255,255,.35);box-shadow:0 6px 0 rgba(0,0,0,.3)}.oy-tile b{font-size:18px}.oy-tile small{font-size:12px;opacity:.9}.oy-tile .oy-ic{font-size:40px}
@@ -2262,6 +2262,7 @@ function home(){
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
     if(PAY_ON&&!d.uz0)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
     let ic=h('div','ic',d.ic);if(d.uz0){ic=document.createElement('img');ic.className='ic';ic.alt='';ic.src='img/ustoz.jpg'}
+    if(d.k==='eski'||d.k==='yangi'||d.k==='milliy'){ic=document.createElement('img');ic.className='ic pic';ic.alt='';ic.src=`img/fon/ic_${d.k}.jpg`}
     x.append(ic,tx,h('span','pill',d.uz0?'5 bo‘lim':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Milliy sertifikat sahifasi foni: bezak sertifikatlar («NAMUNA», shaxsiy ma’lumot, gerb, imzo, QR yo‘q).
 python3 jimi/fon_sert.py → img/fon/milliy.jpg"""
-import os, random
+import math, os, random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,7 +33,8 @@ def cert(level, score):
             star(d, 40 + j * 34, CH - 40 - i * 34, 16, (255, 250, 232))
     c = CW // 2
     d.ellipse([c - 34, 48, c + 34, 116], fill=(30, 110, 130), outline=GOLD, width=5)
-    d.text((c, 82), '★', font=F(38), fill=(255, 222, 120), anchor='mm')
+    d.polygon([(c + r * math.sin(i * math.pi / 5), 82 - r * math.cos(i * math.pi / 5))
+               for i, r in ((i, 22 if i % 2 == 0 else 9) for i in range(10))], fill=(255, 222, 120))
     d.text((c, 150), 'MILLIY SERTIFIKAT', font=F(25), fill=INK, anchor='mm')
     d.text((c, 182), 'TARIX FANIDAN', font=F(17), fill=INK, anchor='mm')
     d.line([30, 204, CW - 30, 204], fill=INK, width=3)
@@ -65,6 +66,11 @@ def main():
             bg.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(10)))
             bg.paste(card, (x, y), card)
             n += 1
+    ic = Image.new('RGB', (240, 240), (13, 27, 52))
+    for lv, sc, ang, x in (('B', 37, 12, 4), ('A', 45, 0, 52), ('A+', 52, -10, 88)):  # kartadagi belgi
+        c = cert(lv, sc).resize((140, 196), Image.LANCZOS).convert('RGBA').rotate(ang, expand=True, resample=Image.BICUBIC)
+        ic.paste(c, (x - (c.width - 140) // 2, 22 - (c.height - 196) // 2), c)
+    ic.save(os.path.join(ROOT, 'img', 'fon', 'ic_milliy.jpg'), quality=86, optimize=True)
     f = os.path.join(ROOT, 'img', 'fon', 'milliy.jpg')
     bg.save(f, quality=74, optimize=True, progressive=True)
     print(os.path.getsize(f) // 1024, 'KB')
