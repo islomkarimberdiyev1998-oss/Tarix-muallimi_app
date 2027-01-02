@@ -137,7 +137,7 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 
 ## Kanalga avtomatik joylash (@tarix_muallimi)
 - `python3 jimi/kanal.py SANA [KUN_SONI]` → `kanal/SANA/` (repoga commit, main ga): 06:00 kun aforizmi (motivatsion rasm, `APH`), 08:00 Zanjir PDF, 09–13 va 15–19 – 10 ta savol: 5 tasi rasmli (09 va 18 «Tarixiy shaxsni toping?» ← `qz_tshaxs`, 13 «Tarixiy davlatni toping?» ← `qz_davlat`, `guess_html`; 11 va 16 – Mita rasmi), 5 tasi (10, 12, 15, 17, 19) nusxa olinadigan matn (`text_q`); 14:00 Mini sertifikat – matn (10 test + kalit), 20:00 nusxa olinadigan matnli test (`type:'text'`). Toshkent vaqti.
-- Qo‘lda yozilgan kunlar (`mita_data`, `zanjir_data`) bo‘lsa o‘shalar, bo‘lmasa bankdan barqaror tanlanadi. Hozir 24.12.2026–06.01.2027 tayyor – tugashidan oldin davomi yaratiladi. 7 kundan eskilari o‘chadi.
+- Qo‘lda yozilgan kunlar (`mita_data`, `zanjir_data`) bo‘lsa o‘shalar, bo‘lmasa bankdan barqaror tanlanadi. Hozir 31.01.2027 gacha tayyor – tugashidan oldin davomi yaratiladi. 7 kundan eskilari o‘chadi.
 - Server (`bot/server.py`): `kanal_tick()` – `KANAL_SRC` (main, keyin branch) dan `kanal.json` ni o‘qib, vaqti kelgan postni `sendPhoto`/`sendDocument`/`sendMessage` bilan kanalga yuboradi (`kanal_log`, bir marta; 3 soatdan kechikkani tashlanadi). Ishga tushishi: har so‘rovda `maybe_kanal()` (minutiga 1) va `GET /kanal/tick` (PythonAnywhere Tasks dagi curl tsikli).
 - PythonAnywhere WSGI `from server import application` bo‘lishi kerak (eski `tm_server6` emas).
 
