@@ -200,5 +200,63 @@
    "a5": "Beshta! Beshta sovg'a!",
    "outro": "Barakalla! Archamiz tayyor! Yangi yilingiz muborak!"
   }
+ },
+ "kim5": {
+  "T0": 4.8,
+  "RD": 7.6,
+  "OUT": 35.2,
+  "n": 4,
+  "javob": 5.5,
+  "sanoq": [
+   4.3,
+   4.7,
+   5.1
+  ],
+  "ton": 1,
+  "temp": 120,
+  "kuy": 3,
+  "nom": "kim-yashiringan-5",
+  "matn": {
+   "intro": "Salom, bolajonlar! Kim yashiringan? Qani, topamiz!",
+   "q1": "Cho'lda yuradi, o'rkachi bor. Kim bu?",
+   "a1": "Bu, tuya!",
+   "q2": "Daraxtda yashaydi, yong'oq yig'adi. Kim bu?",
+   "a2": "Bu, olmaxon!",
+   "q3": "Suvda suzadi, g'aq-g'aq deydi. Kim bu?",
+   "a3": "Bu, o'rdak!",
+   "q4": "Oq-qora ayiqcha, bambuk yeydi. Kim bu?",
+   "a4": "Bu, panda!",
+   "outro": "Ofarin! Hammasini topdingiz! Yana o'ynaymizmi?"
+  }
+ },
+ "shakl1": {
+  "T0": 4.6,
+  "RD": 6.0,
+  "OUT": 34.6,
+  "n": 5,
+  "javob": 3.5,
+  "sanoq": [
+   2.3,
+   2.7,
+   3.1
+  ],
+  "ton": -1,
+  "temp": 114,
+  "kuy": 7,
+  "nom": "shakllar-poyezdi",
+  "matn": {
+   "intro": "Salom, bolajonlar! Shakllar poyezdi keldi!",
+   "q1": "Dumaloq, burchagi yo'q. Bu nima?",
+   "q2": "Uchta burchagi bor. Bu nima?",
+   "q3": "To'rtta tomoni teng. Bu nima?",
+   "q4": "Cho'zinchoq, dumaloq. Bu nima?",
+   "q5": "Beshta uchi bor. Bu nima?",
+   "a1": "Doira! G'ildirak!",
+   "a2": "Uchburchak! Pitsa!",
+   "a3": "Kvadrat! Deraza!",
+   "a4": "Oval! Tuxum!",
+   "a5": "Yulduz! Dengiz yulduzi!",
+   "outro": "Barakalla! Beshta shaklni bilib oldik! Yana o'ynaymizmi?"
+  }
  }
 }
