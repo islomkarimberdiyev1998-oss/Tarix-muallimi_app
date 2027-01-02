@@ -245,7 +245,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .bh{display:flex;gap:12px;align-items:center;margin:0 0 16px}
 .bh img{width:60px;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:8px;border:1px solid var(--line);flex:none}
 .bh b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.25}
-.bks{display:grid;gap:12px}
+.bks{display:grid;gap:12px}.fon{position:fixed;inset:0;z-index:0;pointer-events:none;background:center top/cover no-repeat}#app>.fon~*,#app>h2:has(~.fon),#app>h2:has(~.fon)+.sub,#app>.back:has(~.fon){position:relative;z-index:1;color:#fff;background:rgba(10,18,36,.85);border-radius:20px;padding:4px 14px}.bks.onfon .bk{background:color-mix(in srgb,var(--panel) 86%,transparent)}h2:has(~.fon),h2:has(~.fon)+.sub{color:#fff;text-shadow:0 2px 6px #000}
 .bk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
 .bk .th{flex:none;width:72px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--line);display:grid;place-items:center;font:700 28px Georgia,serif;color:var(--gold)}
 .bk .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -2283,6 +2283,7 @@ function gradesScreen(k){
   screen(d.uz?ustozScreen:home);
   app.append(h('h2',null,d.t),h('div','sub',d.s));
   const l=h('div','bks');
+  if(k==='yangi'||k==='eski'){const f=h('div','fon');f.style.backgroundImage=`linear-gradient(rgba(10,18,36,.5),rgba(10,18,36,.68)),url(img/fon/${k}.jpg)`;l.classList.add('onfon');app.append(f)}
   for(let n=5;n<=11;n++){
     const G=String(n);
     LAYOUT(G).forEach(b=>{

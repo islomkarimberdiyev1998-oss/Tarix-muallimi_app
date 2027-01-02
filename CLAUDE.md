@@ -201,6 +201,9 @@ Asboblar `jimi/` papkasida (`qlib.py`, `build.py`, `ovl.py`, `t20.js`, `mapgen/`
 - Dvigatel `.claude/skills/video-fx/fx.py EFFEKT KIRISH CHIQISH.mp4 [--text --items --imgs --bg --next --x --y --dur --size --music]` (rasm yoki video → MP4; odam niqobi – rembg `u2net_human_seg`). Har effektga `.claude/skills/<effekt>/SKILL.md`. Natija `mita_out/fx/`.
 - Effektlar: orbit, couch-wall, ui-world, frame-break, digital-zoom, phone-mockup, checklist, headline-wall, zoom-through-cut, chart-grow, pull-back-reveal, green-screen, paper-cut, doodle-boil, vertigo, cover-story, glass-type.
 
+## Darsliklar sahifalari foni
+- `python3 jimi/fon_kitob.py` → `img/fon/yangi.jpg`, `eski.jpg` (muqovalar `COV` dan, javonda sinf tartibida); `gradesScreen` da `.fon`. Muqova o‘zgarsa skriptni qayta ishga tushiring.
+
 ## «Ustozlar uchun» bo‘limi (`ustozScreen`, avatar `img/ustoz.jpg`)
 - Bosh sahifada `SECS` dagi `ustoz` (`uz0:1`); `uz:1` bo‘limlar (attestatsiya, metodik, pedagogika) faqat uning ichida ko‘rinadi.
 - `oyinlar.js`: ta’limiy o‘yinlar (arqon tortish, baraban, juftini top, ballik savollar – reytingga qo‘shilmaydi) va interfaol metodlar (`METODLAR`). Rasmlar `img/oyin/`.
