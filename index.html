@@ -2262,7 +2262,7 @@ function home(){
     const tx=h('div','tx');tx.append(h('b',null,d.t),h('small',null,d.s));
     if(PAY_ON&&!d.uz0)tx.append(h('div','price'+(PRICE[d.k]>0?' pay':''),priceTxt(d.k)));
     let ic=h('div','ic',d.ic);if(d.uz0){ic=document.createElement('img');ic.className='ic';ic.alt='';ic.src='img/ustoz.jpg'}
-    if(['eski','yangi','milliy','olimpiada','qiziq','majburiy'].includes(d.k)){ic=document.createElement('img');ic.className='ic pic';ic.alt='';ic.src=d.k==='majburiy'?'img/fon/ic_majburiy.webp':`img/fon/ic_${d.k==='olimpiada'?'olimp':d.k}.jpg`;if(d.k==='majburiy')ic.className='ic pic emb'}
+    if(['eski','yangi','milliy','olimpiada','qiziq','majburiy','savjav','tezkor'].includes(d.k)){ic=document.createElement('img');ic.className='ic pic';ic.alt='';ic.src=d.k==='majburiy'?'img/fon/ic_majburiy.webp':`img/fon/ic_${d.k==='olimpiada'?'olimp':d.k}.jpg`;if(d.k==='savjav')ic.src='img/fon/ic_savjav.webp';if(d.k==='majburiy'||d.k==='savjav')ic.className='ic pic emb'}
     x.append(ic,tx,h('span','pill',d.uz0?'5 bo‘lim':d.sj?(f.q?`${f.q} ta savol`:'savol-javob'):d.tq?(f.q?`${f.q} ta quiz`:'⚡ reyting'):d.dx?(getPts('kun-'+dayStr())!=null?'✅ bugun':'🎯 kunlik'):(d.k==='milliy'&&f.q&&!msOpen()?'🔒 ':'')+(f.q?`${f.q} ta test`:'tez kunda')));
     l.append(x);
   });
